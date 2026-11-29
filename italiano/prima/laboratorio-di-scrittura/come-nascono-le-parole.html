@@ -1,0 +1,846 @@
+<!doctype html>
+<!--
+NOTE PER L'INSEGNANTE · DA CONTROLLARE (aggiornate al 26/11/2026)
+Laboratorio di scrittura di prima · Lezione 2 «Come nascono le parole»
+- Pagina NON ancora provata nel browser: provare l'officina delle parole, il pulsante
+  «Pesca cinque carte», «Inventa una parola» (anteprima e stampa della voce, contatore
+  delle ripetizioni nel testo), i 6 esercizi e i tasti A-/A+.
+- Storia di «petaloso» (2016, Copparo, risposta della Crusca): verificata su articoli di giornale.
+- Etimologie (testa, fegato, compagno, candidato, casa, settembre, cattivo), tabella dei
+  prestiti (germanici, arabi, francesi, inglesi) e parole da nomi propri: scritte da
+  conoscenze generali, non controllate su un dizionario etimologico. «Sandwich» è un aneddoto.
+- «La fabbrica delle parole» è ispirata al gioco 2.6 «Le parole inventate» di un libro di giochi
+  linguistici: aggiungere in pagina il titolo del libro come fonte.
+- Esempi delle carte-strada (pigiamattina, zainite...) e dell'officina: originali.
+  L'officina accetta solo le 36 parole dell'elenco; le altre risultano «non esistenti».
+- Rimandi a Matita verde: pp. M66-M85 (forma delle parole).
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come nascono le parole. Laboratorio di scrittura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6f7f4; --paper:#ffffff; --ink:#1d2b33; --muted:#5b6a70; --line:#d9dfdc;
+  --accent:#1f6f78; --hl:#ffe46b; --hl-ink:#3a2f00;
+  --ok:#2e7d4f; --ok-bg:#e3f3e8; --ko:#b23a3a; --ko-bg:#f9e3e1;
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141c20; --paper:#1c262b; --ink:#e7eeee; --muted:#9fb0b4; --line:#2f3d43;
+  --accent:#6cc3cc; --hl:#c9a92a; --hl-ink:#1a1500;
+  --ok:#7fd3a0; --ok-bg:#1c3527; --ko:#f19a92; --ko-bg:#3d2221; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#141c20; --paper:#1c262b; --ink:#e7eeee; --muted:#9fb0b4; --line:#2f3d43;
+  --accent:#6cc3cc; --hl:#c9a92a; --hl-ink:#1a1500;
+  --ok:#7fd3a0; --ok-bg:#1c3527; --ko:#f19a92; --ko-bg:#3d2221; color-scheme:dark }
+
+html{font-size:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:1.5rem 4rem}
+.wrap{max-width:46rem;margin:0 auto;display:flex;flex-direction:column;gap:2.5rem}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+h2{font-size:1.6rem;font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+.mark{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 88%,transparent 88%);color:var(--hl-ink);padding:0 .15em;border-radius:2px}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+header{display:flex;flex-direction:column;gap:.75rem;padding-top:1rem}
+header p{color:var(--muted);max-width:38rem}
+section{display:flex;flex-direction:column;gap:1rem}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.6rem}
+.tipi{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.75rem}
+.tipi.two{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.tipo{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.tipo b{font-family:var(--display);font-size:1.05rem}
+.tipo .q{font-size:.85rem;color:var(--muted)}
+.tipo .es{font-size:.95rem}
+.tipo.hl{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:.9rem;color:var(--accent)}
+tr:last-child td{border-bottom:none}
+.note ul,.note ol{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.3rem}
+.lettura{border-left:4px solid var(--hl)}
+.prova{border-left:4px solid var(--accent)}
+
+/* confronto prima / dopo */
+.confronto{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.75rem}
+.confronto .tipo p{font-size:.98rem}
+.gen{text-decoration:underline wavy var(--ko);text-underline-offset:3px}
+.pre{background:var(--ok-bg);color:var(--ink);border-radius:3px;padding:0 .15em}
+
+/* voce di dizionario */
+.voce{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1rem 1.15rem;font-size:.98rem;display:flex;flex-direction:column;gap:.35rem}
+.voce .lemma{font-family:var(--display);font-size:1.4rem;font-weight:800}
+.lab{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:var(--paper);border-radius:4px;padding:.05rem .4rem;margin-right:.35rem;vertical-align:middle}
+.voce i{color:var(--muted)}
+
+/* scala delle sfumature */
+.scala{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.scala span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.95rem}
+.scala .fr{border:none;background:none;color:var(--muted);padding:0}
+
+/* albero iperonimi */
+.albero{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.albero .su{font-family:var(--display);font-weight:800;font-size:1.15rem;background:var(--hl);color:var(--hl-ink);border-radius:8px;padding:.2rem .9rem}
+.albero .giu{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.albero .giu span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.15rem .7rem}
+.albero .freccia{color:var(--muted);font-size:.85rem}
+
+/* esercizi */
+.ex{display:flex;flex-direction:column;gap:.9rem}
+.ex .consegna{color:var(--muted)}
+.ex > div[id^="e"]{display:flex;flex-direction:column;gap:.6rem}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem}
+.item .frase{flex:1 1 16rem;min-width:0}
+.item.ok{border-color:var(--ok);background:var(--ok-bg)}
+.item.ko{border-color:var(--ko);background:var(--ko-bg)}
+.fb{flex-basis:100%;font-size:.9rem;color:var(--muted)}
+.fb:empty{display:none}
+select,input[type=text]{font:inherit;font-size:1rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}
+input[type=text]{width:13rem}
+textarea{font:inherit;font-size:1rem;line-height:1.6;width:100%;min-height:11rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical;box-sizing:border-box}
+.seg{display:flex;gap:.4rem;flex-wrap:wrap}
+.seg button,.btn{font:inherit;font-size:.95rem;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:.3rem .9rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.btn.main{background:var(--accent);color:var(--paper);font-weight:700}
+.azioni{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.punti{font-weight:700;font-variant-numeric:tabular-nums}
+.anteprima{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;line-height:1.9;white-space:pre-wrap}
+.anteprima:empty{display:none}
+.anteprima mark{background:var(--ko-bg);color:var(--ink);border-bottom:2px solid var(--ko);border-radius:2px;padding:0 .1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* zoom */
+.zoom{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:.3rem;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.3rem;box-shadow:0 4px 14px rgba(0,0,0,.15);z-index:20}
+.zoom button{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--display);font-weight:700;font-size:1rem;cursor:pointer}
+.zoom span{align-self:center;font-size:.8rem;min-width:2.8rem;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.item{transition:background .2s,border-color .2s}}
+
+/* layout con indice laterale */
+.layout{max-width:66rem;margin:0 auto;display:grid;grid-template-columns:13.5rem minmax(0,46rem);gap:2.5rem;justify-content:center;align-items:start}
+.layout > .wrap{margin:0;max-width:none;min-width:0}
+.side{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;font-size:.9rem}
+.side summary{font-family:var(--display);font-weight:700;cursor:pointer;color:var(--accent);list-style:none}
+.side summary::-webkit-details-marker{display:none}
+.side summary::after{content:" \25BE"}
+.side details:not([open]) summary::after{content:" \25B8"}
+.side .gruppo{margin-top:.8rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.side ol{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-direction:column;gap:.1rem}
+.side a{display:block;color:var(--ink);text-decoration:none;padding:.2rem .5rem;border-left:3px solid transparent;border-radius:0 4px 4px 0;line-height:1.3}
+.side a:hover{background:var(--bg)}
+.side a.on{border-left-color:var(--accent);color:var(--accent);font-weight:700;background:var(--bg)}
+section[id],header[id],.parte[id]{scroll-margin-top:1rem}
+@media (max-width:60rem){.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}.side{position:static;max-height:none}}
+.sottotitolo{font-family:var(--display);font-size:1.35rem;font-weight:700;color:var(--accent)}
+.parte{font-family:var(--display);font-weight:800;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border-top:3px solid var(--accent);padding-top:.6rem}
+@media print{.zoom,.side{display:none}.layout{display:block}}
+
+/* aggiunte: libro, quando scrivi, mappa, officina, giochi */
+.libro{align-self:flex-start;font-size:.78rem;font-weight:700;color:#2e6b2e;background:#e6f2e3;border:1px solid #b9d9b1;border-radius:999px;padding:.1rem .65rem}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .libro{color:#a9dc9c;background:#1f3320;border-color:#355a33}}
+:root[data-theme="dark"] .libro{color:#a9dc9c;background:#1f3320;border-color:#355a33}
+.serve{background:var(--paper);border:1px dashed var(--accent);border-radius:10px;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.serve::before{content:"✎ Quando scrivi";font-family:var(--display);font-weight:700;color:var(--accent);font-size:.9rem}
+.mappa{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.mappa .col{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.45rem}
+.mappa .col > b{font-family:var(--display);font-size:1.1rem;color:var(--accent)}
+.mappa .col > span{font-size:.88rem;color:var(--muted)}
+.mappa ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.mappa a{display:inline-block;font-size:.9rem;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.1rem .65rem;background:var(--bg)}
+.mappa a:hover{border-color:var(--accent);color:var(--accent)}
+.radice{font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:.02em}
+.radice .r{color:var(--accent)}
+.radice .d{background:var(--hl);color:var(--hl-ink);border-radius:4px;padding:0 .15em}
+.officina{background:var(--paper);border:2px solid var(--accent);border-radius:12px;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.8rem}
+.banco{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.banco .piu{font-family:var(--display);font-weight:800;color:var(--muted)}
+.risultato{border-radius:8px;padding:.7rem .9rem;background:var(--bg);border:1px solid var(--line);min-height:2.6rem}
+.risultato.ok{background:var(--ok-bg);border-color:var(--ok)}
+.risultato.ko{background:var(--ko-bg);border-color:var(--ko)}
+.risultato b.parola{font-family:var(--display);font-size:1.3rem}
+.trovate{display:flex;flex-wrap:wrap;gap:.35rem}
+.trovate span{font-size:.88rem;background:var(--ok-bg);border:1px solid var(--ok);border-radius:999px;padding:.05rem .6rem}
+.sfide{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.sfida{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--hl);border-radius:10px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.sfida b{font-family:var(--display);font-size:1.05rem}
+.sfida .t{font-size:.8rem;color:var(--muted);font-weight:700}
+.ex h3.gruppo-ex{color:var(--accent)}
+.campi{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem .9rem}
+.campi label{display:flex;flex-direction:column;gap:.2rem;font-size:.85rem;font-weight:700;color:var(--muted)}
+.campi label.largo{grid-column:1/-1}
+.campi input[type=text],.campi select{width:100%;box-sizing:border-box;font-weight:400}
+.voce:empty{display:none}
+@media print{body.stampa-voce *{visibility:hidden}body.stampa-voce #iv-voce,body.stampa-voce #iv-voce *{visibility:visible}body.stampa-voce #iv-voce{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="zoom" role="group" aria-label="Dimensione del testo">
+  <button id="zm" type="button" aria-label="Rimpicciolisci">A−</button>
+  <span id="zv">100%</span>
+  <button id="zp" type="button" aria-label="Ingrandisci">A+</button>
+</div>
+
+<div class="layout">
+<nav class="side" aria-label="Indice della lezione">
+<details id="indice" open>
+<summary>Indice</summary>
+<div class="gruppo">Le parole hanno una storia</div>
+<ol>
+<li><a href="#nascono">Una parola nuova</a></li>
+<li><a href="#strade">Le strade delle parole</a></li>
+<li><a href="#viaggio">Parole che vengono da lontano</a></li>
+<li><a href="#etimologia">La carta d'identità</a></li>
+</ol>
+<div class="gruppo">Costruite in casa</div>
+<ol>
+<li><a href="#struttura">Radice e desinenza</a></li>
+<li><a href="#derivate">Prefissi e suffissi</a></li>
+<li><a href="#officina">L'officina delle parole</a></li>
+<li><a href="#alterate">Le parole alterate</a></li>
+<li><a href="#composte">Le parole composte</a></li>
+<li><a href="#famiglie">Le famiglie di parole</a></li>
+</ol>
+<div class="gruppo">Le altre strade</div>
+<ol>
+<li><a href="#accorciate">Accorciate e siglate</a></li>
+<li><a href="#prestiti">Arrivate da fuori</a></li>
+<li><a href="#nomi">Nate da un nome</a></li>
+<li><a href="#rinnovate">Vecchie parole, nuovi significati</a></li>
+<li><a href="#suoni">Nate da un suono, nate in casa</a></li>
+<li><a href="#invecchiano">Parole che invecchiano</a></li>
+</ol>
+<div class="gruppo">Esercizi</div>
+<ol>
+<li><a href="#ex1">Costruite in casa (1–2)</a></li>
+<li><a href="#ex3">Le altre strade (3–6)</a></li>
+</ol>
+<div class="gruppo">In laboratorio</div>
+<ol>
+<li><a href="#fabbrica">La fabbrica delle parole</a></li>
+<li><a href="#inventa">Inventa una parola</a></li>
+<li><a href="#sfide">Sfide di squadra</a></li>
+</ol>
+</details>
+</nav>
+<main class="wrap">
+<header id="inizio">
+  <span class="eyebrow">Laboratorio di scrittura · lezione 2</span>
+  <h1>Come nascono le <span class="mark">parole</span></h1>
+  <p class="sottotitolo">Da dove vengono, come si costruiscono, come cambiano</p>
+  <p>Le parole non sono sempre esistite e non restano uguali per sempre. Nascono, viaggiano da una lingua all'altra, cambiano forma e significato, a volte invecchiano e scompaiono. In questa lezione seguiamo la loro storia: scopriremo come la lingua fabbrica le parole di cui ha bisogno e, alla fine, ne fabbricheremo una anche noi.</p>
+  <span class="libro">Sul libro: Matita verde, Lessico, unità 2, pp. M66–M85</span>
+  <p style="font-size:.9rem"><a href="lessico.html">← Lezione 1 · Le parole sono attrezzi</a></p>
+</header>
+
+<div class="parte">Prima parte · Le parole hanno una storia</div>
+
+<section id="nascono">
+  <h2>Una parola nuova</h2>
+  <div class="note lettura">
+    <span class="eyebrow">Una storia vera</span>
+    <p>Nel 2016, in una terza elementare di Copparo, in provincia di Ferrara, la maestra chiede ai bambini di trovare aggettivi per descrivere un fiore. Matteo scrive che il fiore è <b>petaloso</b>. La parola non esiste, ma alla maestra piace così tanto che la manda all'<b>Accademia della Crusca</b>, l'istituzione che da più di quattro secoli studia la lingua italiana.</p>
+    <p>La Crusca risponde a Matteo con una lettera: la parola è <b>ben formata</b> (come <i>peloso</i> da <i>pelo</i>, <i>coraggioso</i> da <i>coraggio</i>), ma per entrare nel dizionario non basta inventarla. Bisogna che <b>tante persone la usino e la capiscano</b>.</p>
+  </div>
+  <div class="note"><span class="eyebrow">Parliamone</span><ul>
+    <li>Come ha costruito Matteo la sua parola? Con quali «pezzi»?</li>
+    <li>Che cosa vuol dire, secondo te, <i>petaloso</i>? Una margherita è petalosa? E un tulipano?</li>
+    <li>Secondo la Crusca, chi decide se una parola nuova «esiste»?</li>
+  </ul></div>
+  <p>Ecco la prima scoperta: <span class="mark">le parole le inventano le persone</span>, e una parola vive finché qualcuno la usa. Ogni anno i dizionari ne accolgono di nuove (pensa a <i>spoilerare</i>, <i>apericena</i>, <i>selfie</i>) e ne segnano altre come antiche o in disuso.</p>
+</section>
+
+<section id="strade">
+  <h2>Le strade delle parole</h2>
+  <p>Da dove arrivano le parole che usiamo? Le strade principali sono queste. Tocca una voce per andarci.</p>
+  <div class="mappa">
+    <div class="col"><b>Da lontano</b><span>dal latino, attraverso i secoli</span>
+      <ul><li><a href="#viaggio">parole che vengono da lontano</a></li><li><a href="#etimologia">l'etimologia</a></li></ul></div>
+    <div class="col"><b>Costruite in casa</b><span>con i pezzi che la lingua ha già</span>
+      <ul><li><a href="#derivate">derivazione</a></li><li><a href="#alterate">alterazione</a></li><li><a href="#composte">composizione</a></li><li><a href="#famiglie">famiglie di parole</a></li></ul></div>
+    <div class="col"><b>Le altre strade</b><span>accorciate, prestate, rinnovate</span>
+      <ul><li><a href="#accorciate">accorciamenti e sigle</a></li><li><a href="#prestiti">prestiti e calchi</a></li><li><a href="#nomi">da un nome proprio</a></li><li><a href="#rinnovate">nuovi significati</a></li><li><a href="#suoni">da un suono</a></li><li><a href="#suoni">parole di casa</a></li><li><a href="#invecchiano">parole che invecchiano</a></li></ul></div>
+  </div>
+</section>
+
+<section id="viaggio">
+  <h2>Parole che vengono da lontano</h2>
+  <p>La maggior parte delle parole italiane viene dal <b>latino</b>, la lingua degli antichi Romani. In duemila anni di viaggio molte hanno cambiato forma, e alcune hanno cambiato anche significato, a volte in modo sorprendente.</p>
+  <div class="tipi">
+    <div class="tipo"><b>testa</b><span class="q">latino <i>testa</i> = «vaso di coccio»</span><span class="es">Per scherzo la testa veniva paragonata a un vaso. Lo scherzo è piaciuto tanto che è diventato la parola normale. In latino la testa era <i>caput</i>, da cui <i>capo</i> e <i>capitale</i>.</span></div>
+    <div class="tipo"><b>fegato</b><span class="q">latino <i>ficatum</i> = «con i fichi»</span><span class="es">I Romani ingrassavano le oche con i fichi: il fegato d'oca «ai fichi» era un piatto prelibato. Il nome del piatto è passato all'organo.</span></div>
+    <div class="tipo"><b>compagno</b><span class="q">latino <i>cum</i> + <i>panis</i> = «con il pane»</span><span class="es">Il compagno è, alla lettera, chi divide il pane con te.</span></div>
+    <div class="tipo"><b>candidato</b><span class="q">latino <i>candidatus</i> = «vestito di bianco»</span><span class="es">A Roma chi si presentava per una carica pubblica indossava una toga bianchissima (<i>candida</i>).</span></div>
+    <div class="tipo"><b>casa</b><span class="q">latino <i>casa</i> = «capanna»</span><span class="es">Per i Romani la casa vera e propria era la <i>domus</i>, da cui <i>domestico</i> e <i>duomo</i>. La parola più umile ha vinto.</span></div>
+    <div class="tipo"><b>settembre</b><span class="q">latino <i>september</i> = «settimo»</span><span class="es">Il calendario romano più antico cominciava a marzo: settembre era davvero il settimo mese, come <i>ottobre</i> l'ottavo e <i>dicembre</i> il decimo.</span></div>
+  </div>
+  <div class="serve"><p>Guarda la <b>testa</b>: una metafora (la testa come un vaso) è diventata la parola di tutti i giorni. Le metafore che inventi quando scrivi sono lo stesso motore che, nei secoli, ha creato parole nuove.</p></div>
+</section>
+
+<section id="etimologia">
+  <h2>La carta d'identità delle parole</h2>
+  <p>La storia di una parola si chiama <span class="mark">etimologia</span>. Nel dizionario la trovi di solito tra parentesi quadre, all'inizio o alla fine della voce, con abbreviazioni come <i>lat.</i> (latino), <i>gr.</i> (greco), <i>ingl.</i> (inglese), <i>ar.</i> (arabo).</p>
+  <div class="voce" aria-label="Esempio di voce con etimologia">
+    <p><span class="lemma">compagno</span> <i>s.m.</i> <span class="lab">etimologia</span>[lat. tardo <i>companio</i>, da <i>cum</i> «con» e <i>panis</i> «pane»]</p>
+    <p><b>1</b> Chi vive, studia, lavora o gioca insieme ad altri: <i>compagno di classe</i>; <i>compagno di squadra</i>. <b>2</b> Uno dei due elementi di una coppia: <i>ho perso il compagno di questo calzino</i>.</p>
+  </div>
+  <div class="note prova">
+    <span class="eyebrow">Prova anche tu</span>
+    <p>Cerca sul dizionario (anche online) l'etimologia di tre parole: <b>salario</b>, <b>scuola</b>, <b>zero</b>. Da quale lingua vengono? Che cosa significavano all'inizio? Scegli la storia più sorprendente e raccontala alla classe in tre frasi.</p>
+  </div>
+</section>
+
+<div class="parte">Seconda parte · Parole costruite in casa</div>
+
+<section id="casa-intro">
+  <p>Quando ha bisogno di una parola nuova, spesso la lingua non va a cercarla lontano: la costruisce con i pezzi che ha già, come con i mattoncini. È quello che ha fatto Matteo con <i>petaloso</i>. Vediamo quali sono i pezzi e come si montano.</p>
+</section>
+
+<section id="struttura">
+  <h2>Radice e desinenza</h2>
+  <p>Quasi tutte le parole hanno due parti:</p>
+  <div class="tipi two">
+    <div class="tipo"><b>la radice</b><span class="q">il significato di base, non cambia</span><span class="es"><span class="radice"><span class="r">gatt</span></span>: l'idea dell'animale</span></div>
+    <div class="tipo"><b>la desinenza</b><span class="q">le informazioni grammaticali, cambia</span><span class="es">genere, numero; nei verbi persona, tempo e modo</span></div>
+  </div>
+  <p class="radice"><span class="r">gatt</span><span class="d">o</span> · <span class="r">gatt</span><span class="d">a</span> · <span class="r">gatt</span><span class="d">i</span> · <span class="r">gatt</span><span class="d">e</span></p>
+  <p>Le parole formate solo da radice e desinenza, che non derivano da altre parole, si chiamano <b>primitive</b>: <i>mare, sole, pane, libro, felice, correre</i>. A partire dalle primitive la lingua costruisce moltissime altre parole, in tre modi: <b>derivandole</b>, <b>alterandole</b>, <b>componendole</b>. Sono le tre officine della lingua.</p>
+  <span class="libro">Sul libro: pp. M67–M68</span>
+</section>
+
+<section id="derivate">
+  <h2>Le parole derivate: prefissi e suffissi</h2>
+  <p>Le parole <b>derivate</b> nascono aggiungendo alla radice di una parola base un <b>prefisso</b> (davanti) o un <b>suffisso</b> (dopo), oppure tutti e due.</p>
+  <div class="tipi">
+    <div class="tipo"><b>prefisso</b><span class="es"><b>in</b>felice, <b>ri</b>leggere, <b>bis</b>nonno</span><span class="q">di solito la parola resta dello stesso tipo: un aggettivo resta aggettivo, un verbo resta verbo</span></div>
+    <div class="tipo"><b>suffisso</b><span class="es">fior<b>aio</b>, felic<b>ità</b>, mangia<b>bile</b></span><span class="q">la parola può cambiare tipo: da un aggettivo nasce un nome, da un verbo un aggettivo</span></div>
+    <div class="tipo"><b>tutti e due</b><span class="es"><b>im</b>mangia<b>bile</b>, <b>in</b>felic<b>ità</b></span></div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Prefissi</th><th>che cosa aggiungono</th><th>esempi</th></tr>
+    <tr><td>in-, im-, il-, ir-, dis-, s-</td><td>il contrario, una negazione</td><td>incapace, impossibile, illegale, disordine, scontento</td></tr>
+    <tr><td>ri-, re-</td><td>di nuovo</td><td>rileggere, ricominciare</td></tr>
+    <tr><td>pre-, ante-</td><td>prima, davanti</td><td>prevedere, anteprima</td></tr>
+    <tr><td>super-, stra-, iper-, ultra-</td><td>molto, troppo, oltre</td><td>supereroe, stracotto, ipermercato</td></tr>
+    <tr><td>bi-, bis-</td><td>due volte, doppio</td><td>bicicletta, bisnonna</td></tr>
+    <tr><td>anti-</td><td>contro</td><td>antifurto, antipioggia</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Suffissi</th><th>che cosa indicano</th><th>esempi</th></tr>
+    <tr><td>-aio, -iere, -ista, -tore, -trice</td><td>un mestiere, chi fa qualcosa</td><td>fornaio, giardiniere, dentista, scrittrice</td></tr>
+    <tr><td>-eria, -ificio</td><td>un luogo di lavoro o di vendita</td><td>libreria, panificio</td></tr>
+    <tr><td>-ese, -ano, -ino</td><td>da dove viene qualcuno</td><td>milanese, romano, fiorentino</td></tr>
+    <tr><td>-ezza, -ità, -anza</td><td>una qualità</td><td>bellezza, felicità, eleganza</td></tr>
+    <tr><td>-bile</td><td>che si può fare</td><td>lavabile, leggibile</td></tr>
+    <tr><td>-oso</td><td>che ha una caratteristica</td><td>coraggioso, rumoroso</td></tr>
+    <tr><td>-mente</td><td>in che modo (forma avverbi)</td><td>lentamente, felicemente</td></tr>
+  </table></div>
+  <div class="serve"><p>Prefissi e suffissi ti regalano parole nuove senza cercarle lontano. Invece di «non si poteva leggere» puoi scrivere «era <b>illeggibile</b>»; invece di «una persona che vende fiori», «il <b>fioraio</b>». Il testo diventa più breve e più preciso.</p></div>
+  <span class="libro">Sul libro: pp. M68 e M72–M74</span>
+</section>
+
+<section id="officina">
+  <h2>L'officina delle parole</h2>
+  <div class="officina">
+    <span class="eyebrow">Gioco · Costruisci una parola</span>
+    <p>Scegli un prefisso, una parola base e un suffisso (puoi anche lasciarne vuoto uno). Poi premi <b>Monta</b>: se la parola esiste, scopri che cosa significa.</p>
+    <div class="banco">
+      <select id="of-p" aria-label="Prefisso"></select><span class="piu">+</span>
+      <select id="of-b" aria-label="Parola base"></select><span class="piu">+</span>
+      <select id="of-s" aria-label="Suffisso"></select>
+      <button class="btn main" id="of-ok" type="button">Monta</button>
+    </div>
+    <div class="risultato" id="of-out" aria-live="polite">Nell'officina sono nascoste più di trenta parole. Trovale!</div>
+    <p class="punti" id="of-conta"></p>
+    <div class="trovate" id="of-trovate"></div>
+  </div>
+</section>
+
+<section id="alterate">
+  <h2>Le parole alterate</h2>
+  <p>L'<b>alterazione</b> è un tipo speciale di derivazione: un suffisso non cambia il significato della parola, ma gli aggiunge una <span class="mark">sfumatura</span>. Il libro resta un libro, ma può diventare piccolo, grande, caro o brutto.</p>
+  <div class="tipi">
+    <div class="tipo"><b>diminutivi</b><span class="q">piccolo · -ino, -etto, -ello</span><span class="es">tavolino, casetta, alberello</span></div>
+    <div class="tipo"><b>vezzeggiativi</b><span class="q">piccolo e caro · -uccio, -otto, -olino</span><span class="es">boccuccia, orsacchiotto, cagnolino</span></div>
+    <div class="tipo"><b>accrescitivi</b><span class="q">grande · -one</span><span class="es">nasone, librone, portone</span></div>
+    <div class="tipo"><b>peggiorativi</b><span class="q">brutto, cattivo · -accio, -astro, -ucolo</span><span class="es">tempaccio, giovinastro, poetucolo</span></div>
+  </div>
+  <p>Si possono alterare anche aggettivi (<i>bellino, grandicello</i>), avverbi (<i>benino, maluccio</i>) e verbi (<i>giocherellare, canticchiare</i>).</p>
+  <div class="note">
+    <p><b>Attenzione ai falsi alterati.</b> Alcune parole sembrano alterate, ma non lo sono: il <i>mulino</i> non è un piccolo mulo, il <i>fiorino</i> (un'antica moneta) non è un piccolo fiore, il <i>bottone</i> non è una grossa botte. Altre sono nate alterate ma ormai hanno un significato tutto loro: il <i>fazzoletto</i>, il <i>cerotto</i>, il <i>lampione</i>.</p>
+  </div>
+  <div class="serve"><p>Gli alterati mostrano come chi racconta vede le cose. «Abitava in una <b>casetta</b> in fondo al bosco» suona tenero; «abitava in una <b>casaccia</b> in fondo al bosco» fa già paura. Una sola parola cambia il tono di tutta la scena.</p></div>
+  <span class="libro">Sul libro: pp. M76–M77</span>
+</section>
+
+<section id="composte">
+  <h2>Le parole composte</h2>
+  <p>Le parole <b>composte</b> nascono unendo due (o più) parole in una sola, scritta attaccata: <i>porta + ombrelli = portaombrelli</i>. Si possono unire parole di tutti i tipi:</p>
+  <div class="tipi">
+    <div class="tipo"><b>verbo + nome</b><span class="es">apri + scatole → apriscatole</span></div>
+    <div class="tipo"><b>nome + nome</b><span class="es">capo + treno → capotreno</span></div>
+    <div class="tipo"><b>aggettivo + nome</b><span class="es">mezza + notte → mezzanotte</span></div>
+    <div class="tipo"><b>nome + aggettivo</b><span class="es">cassa + forte → cassaforte</span></div>
+    <div class="tipo"><b>avverbio + verbo</b><span class="es">bene + dire → benedire</span></div>
+    <div class="tipo"><b>preposizione + nome</b><span class="es">sotto + passaggio → sottopassaggio</span></div>
+  </div>
+  <h3>Altri modi di comporre</h3>
+  <div class="tipi two">
+    <div class="tipo"><b>con prefissoidi e suffissoidi</b><span class="q">pezzi di parole greche e latine</span><span class="es"><b>tele</b>fono («lontano» + «voce»), <b>bio</b>logia («vita» + «studio»), aracno<b>fobia</b> («paura dei ragni»), <b>micro</b>scopio («piccolo» + «vedere»)</span></div>
+    <div class="tipo"><b>parole macedonia</b><span class="q">pezzi di due parole fusi insieme</span><span class="es">cartoleria + libreria → cartolibreria; fantasia + scienza → fantascienza</span></div>
+    <div class="tipo"><b>conglomerati</b><span class="q">un pezzetto di frase diventato parola</span><span class="es">fuggifuggi, saliscendi, nontiscordardimé</span></div>
+    <div class="tipo"><b>voci polirematiche</b><span class="q">più parole staccate con un unico significato</span><span class="es">ferro da stiro, camera da letto, mulino a vento, scuola media</span></div>
+  </div>
+  <div class="serve"><p>Conoscere i «pezzi» ti aiuta a capire parole che non hai mai visto: se sai che <i>-logia</i> vuol dire «studio» e <i>geo-</i> «Terra», puoi immaginare che cos'è la <i>geologia</i>. E puoi perfino <b>inventare parole</b> per un racconto fantastico: un <i>nuvolografo</i>, un <i>mangiasogni</i>…</p></div>
+  <span class="libro">Sul libro: pp. M79–M82</span>
+</section>
+
+<section id="famiglie">
+  <h2>Le famiglie di parole</h2>
+  <p>Tutte le parole che nascono dalla stessa radice, per derivazione, alterazione o composizione, formano una <b>famiglia di parole</b>. Ecco la famiglia di <b>mare</b>:</p>
+  <div class="albero">
+    <span class="su">mare</span>
+    <span class="freccia">↓ nascono ↓</span>
+    <div class="giu"><span>marino</span><span>marinaio</span><span>marittimo</span><span>mareggiata</span><span>maremoto</span><span>sottomarino</span><span>oltremare</span></div>
+  </div>
+  <div class="note"><p><b>Non confondere</b> la famiglia di parole con il campo semantico (lo vedremo più avanti): la famiglia riunisce le parole con la <b>stessa radice</b> (<i>mare, marinaio</i>); il campo semantico riunisce le parole dello <b>stesso argomento</b>, anche con radici diverse (<i>mare, onda, scoglio, conchiglia</i>).</p></div>
+  <span class="libro">Sul libro: p. M68</span>
+</section>
+
+<div class="parte">Terza parte · Le altre strade</div>
+
+<section id="accorciate">
+  <h2>Parole accorciate e siglate</h2>
+  <div class="tipi">
+    <div class="tipo"><b>accorciamenti</b><span class="q">si tiene solo il primo pezzo</span><span class="es">bicicletta → <b>bici</b>; frigorifero → <b>frigo</b>; fotografia → <b>foto</b>; motocicletta → <b>moto</b>; cinematografo → <b>cinema</b>; professore → <b>prof</b></span></div>
+    <div class="tipo"><b>sigle</b><span class="q">le iniziali di più parole</span><span class="es"><b>Tv</b> (televisione), <b>Ue</b> (Unione europea), <b>Onu</b> (Organizzazione delle Nazioni Unite)</span></div>
+    <div class="tipo"><b>sigle diventate parole</b><span class="q">ormai nessuno pensa più alle iniziali</span><span class="es"><b>radar</b> e <b>laser</b> sono sigle inglesi che si leggono e si usano come parole normali</span></div>
+    <div class="tipo"><b>parole macedonia</b><span class="q">pezzi di due parole fusi</span><span class="es">cartoleria + libreria → <b>cartolibreria</b>; aperitivo + cena → <b>apericena</b></span></div>
+  </div>
+  <div class="serve"><p>Gli accorciamenti (<i>prof, bici, frigo</i>) vanno benissimo quando parli o nei dialoghi di un racconto. In un testo scritto a scuola usa di solito la parola intera; le sigle, la prima volta che compaiono, si spiegano: «l'Organizzazione delle Nazioni Unite (Onu)».</p></div>
+  <span class="libro">Sul libro: pp. M80–M82</span>
+</section>
+
+<section id="prestiti">
+  <h2>Parole arrivate da fuori</h2>
+  <p>Le lingue si scambiano parole di continuo, come le persone si scambiano oggetti, cibi e idee.</p>
+  <div class="tipi">
+    <div class="tipo"><b>prestiti</b><span class="q">la parola straniera entra così com'è</span><span class="es">sport, computer, film, bar, weekend, selfie</span></div>
+    <div class="tipo"><b>prestiti adattati</b><span class="q">la parola straniera si «veste» all'italiana</span><span class="es">inglese <i>beefsteak</i> → <b>bistecca</b>; <i>to dribble</i> → <b>dribblare</b>; <i>to chat</i> → <b>chattare</b></span></div>
+    <div class="tipo hl"><b>calchi</b><span class="q">la parola straniera viene tradotta pezzo per pezzo</span><span class="es"><i>skyscraper</i> (cielo + raschiare) → <b>grattacielo</b>; <i>weekend</i> → <b>fine settimana</b>; <i>basketball</i> → <b>pallacanestro</b></span></div>
+  </div>
+  <h3>Un viaggio lungo secoli</h3>
+  <p>I prestiti non sono una moda di oggi. Le parole arrivano insieme ai popoli, ai commerci, alle invenzioni: è un pezzo di storia nascosto nel vocabolario.</p>
+  <div class="tbl"><table>
+    <tr><th>Da dove</th><th>Quando</th><th>Parole</th></tr>
+    <tr><td>dalle lingue germaniche</td><td>con i popoli germanici, come i Longobardi, nell'Alto Medioevo</td><td>guerra, panca, balcone, schiena, guancia</td></tr>
+    <tr><td>dall'arabo</td><td>con i commerci nel Mediterraneo, la Sicilia araba, la scienza araba</td><td>zucchero, arancia, magazzino, zero, algebra</td></tr>
+    <tr><td>dal francese</td><td>soprattutto tra Settecento e Ottocento</td><td>bigiotteria, ristorante, toilette</td></tr>
+    <tr><td>dall'inglese</td><td>soprattutto dal Novecento a oggi</td><td>sport, computer, chattare, weekend</td></tr>
+  </table></div>
+  <p>E il viaggio va anche nell'altra direzione: in tutto il mondo si dice <i>pizza</i>, <i>ciao</i>, <i>spaghetti</i>, <i>piano</i>, <i>opera</i>, <i>paparazzo</i>.</p>
+  <div class="note"><p><b>Collegamento con storia.</b> Quando studierai i Longobardi e gli Arabi nel Mediterraneo, ricorda che hanno lasciato in eredità anche delle parole che usi ogni giorno.</p></div>
+</section>
+
+<section id="nomi">
+  <h2>Parole nate da un nome</h2>
+  <p>A volte il nome di una persona (vera o inventata) diventa una parola comune.</p>
+  <div class="tipi">
+    <div class="tipo"><b>sandwich</b><span class="es">Si racconta che il conte inglese di Sandwich, per non interrompere il gioco delle carte, si facesse portare la carne tra due fette di pane.</span></div>
+    <div class="tipo"><b>biro</b><span class="es">Dal cognome di László Bíró, il giornalista ungherese che inventò la penna a sfera.</span></div>
+    <div class="tipo"><b>pantaloni</b><span class="es">Da Pantalone, la maschera veneziana della commedia, che portava calzoni lunghi.</span></div>
+    <div class="tipo"><b>cicerone</b><span class="es">Cicerone era un grande oratore romano; oggi un cicerone è una guida che spiega tutto, parlando tanto.</span></div>
+    <div class="tipo"><b>mecenate</b><span class="es">Mecenate, amico dell'imperatore Augusto, aiutava poeti e artisti; oggi è chi sostiene l'arte e la cultura con il proprio denaro.</span></div>
+  </div>
+  <div class="note"><p>Ti ricordi l'<b>antonomasia</b> (lezione 1)? «Sei un Pinocchio» usa un nome proprio al posto di una qualità. Quando questo uso diventa abituale, il nome proprio può diventare una parola comune, con la lettera minuscola.</p></div>
+</section>
+
+<section id="rinnovate">
+  <h2>Vecchie parole, nuovi significati</h2>
+  <p>Non sempre per una cosa nuova serve una parola nuova: a volte si riusa una parola vecchia, dandole un significato in più. Internet e i computer ne sono pieni.</p>
+  <div class="tbl"><table>
+    <tr><th>Parola</th><th>Significato di partenza</th><th>Significato nuovo</th></tr>
+    <tr><td>navigare</td><td>andare per mare</td><td>spostarsi tra le pagine di internet</td></tr>
+    <tr><td>rete</td><td>attrezzo per pescare</td><td>internet; un insieme di computer collegati</td></tr>
+    <tr><td>salvare</td><td>mettere in salvo qualcuno</td><td>conservare un file</td></tr>
+    <tr><td>virus</td><td>microrganismo che causa malattie</td><td>programma che danneggia il computer</td></tr>
+    <tr><td>chiocciola</td><td>lumaca con il guscio</td><td>il simbolo @ degli indirizzi e-mail</td></tr>
+    <tr><td>finestra, cartella, cestino</td><td>oggetti della casa e della scuola</td><td>parti dello schermo del computer</td></tr>
+  </table></div>
+  <p>Curiosità: in francese e in spagnolo il <i>mouse</i> si chiama «topo» (<i>souris</i>, <i>ratón</i>). Noi invece abbiamo preso la parola inglese.</p>
+  <div class="serve"><p>Ogni nuovo significato nasce da una <b>somiglianza</b>: la rete di internet assomiglia a una rete da pesca, il simbolo @ a una chiocciola. È la stessa operazione della metafora. Quando scrivi e cerchi un'immagine, chiediti: a che cosa assomiglia?</p></div>
+  <span class="libro">Sul libro: p. M89 (le parole nuove nei dizionari)</span>
+</section>
+
+<section id="suoni">
+  <h2>Parole nate da un suono, parole nate in casa</h2>
+  <h3>Dal suono alla parola</h3>
+  <p>Alcune parole imitano un rumore: sono le <b>onomatopee</b> (<i>tic tac, din don, splash, zzz</i>). Spesso da un'onomatopea nasce un verbo vero e proprio: dal miao del gatto <i>miagolare</i>, dal ronzio dell'insetto <i>ronzare</i>, dal suono del campanello <i>tintinnare</i>, dal <i>click</i> del mouse <i>cliccare</i>. Prova a dire ad alta voce <i>sussurrare</i>, <i>borbottare</i>, <i>gorgogliare</i>: il suono della parola assomiglia al suono che indica.</p>
+  <h3>Le parole di casa</h3>
+  <p>Ogni famiglia ha qualche parola tutta sua: un nomignolo, una parola storpiata da un bambino piccolo e rimasta in uso, un modo di dire che fuori di casa nessuno capirebbe. È il <b>lessico famigliare</b>, come lo ha chiamato la scrittrice Natalia Ginzburg in un suo famoso libro di ricordi. Sono parole vere, solo che le usano in pochi: se un giorno le usassero in tanti, potrebbero entrare nel dizionario.</p>
+  <div class="note prova">
+    <span class="eyebrow">Prova anche tu</span>
+    <p>C'è una parola che si usa solo a casa tua (o solo tra te e i tuoi amici)? Scrivila, spiega che cosa significa e racconta come è nata. Se non vuoi parlare della tua famiglia, puoi inventarne una.</p>
+  </div>
+  <div class="serve"><p>Nei dialoghi di un racconto, una parola «di casa» o un verbo nato da un suono rende i personaggi vivi e riconoscibili. Basta una parola per far capire che due personaggi sono fratelli, o che il gatto sta per combinare un guaio.</p></div>
+</section>
+
+<section id="invecchiano">
+  <h2>Parole che invecchiano</h2>
+  <p>Così come nascono, le parole possono anche invecchiare. Succede soprattutto quando scompaiono le cose che indicavano: chi usa più il <i>calamaio</i> (il vasetto d'inchiostro dei banchi di scuola), il <i>gettone</i> del telefono pubblico, la <i>ghiacciaia</i>, il <i>rullino</i> della macchina fotografica? Le parole che non si usano più si chiamano <b>arcaismi</b> o parole <b>in disuso</b>.</p>
+  <div class="note prova">
+    <span class="eyebrow">Intervista a casa</span>
+    <p>Chiedi a un nonno, a una nonna o a un adulto anziano che conosci <b>tre parole</b> che usavano da ragazzi e che oggi non si sentono quasi più. Per ognuna scrivi che cosa significava e perché, secondo te, è uscita dall'uso (è scomparsa la cosa? è arrivata un'altra parola?). In classe facciamo il <b>museo delle parole perdute</b>.</p>
+  </div>
+</section>
+
+<div class="parte" id="esercizi">Quarta parte · Esercizi</div>
+<section class="ex" id="ex1">
+  <span class="eyebrow">Esercizio 1 · Costruite in casa</span>
+  <h2>Che parola è?</h2>
+  <p class="consegna">Indica se la parola è primitiva, derivata, alterata o composta.</p>
+  <div id="e1"></div>
+</section>
+<section class="ex" id="ex2">
+  <span class="eyebrow">Esercizio 2 · Costruite in casa</span>
+  <h2>Che alterato è?</h2>
+  <p class="consegna">Indica il tipo di alterazione.</p>
+  <div id="e2"></div>
+</section>
+<section class="ex" id="ex3">
+  <span class="eyebrow">Esercizio 3 · Le altre strade</span>
+  <h2>Come è nata?</h2>
+  <p class="consegna">Indica la strada da cui è nata la parola.</p>
+  <div id="e3"></div>
+</section>
+<section class="ex" id="ex4">
+  <span class="eyebrow">Esercizio 4 · Da lontano</span>
+  <h2>Allora e oggi</h2>
+  <p class="consegna">Che cosa significava, all'origine, la parola latina da cui viene?</p>
+  <div id="e4"></div>
+</section>
+<section class="ex" id="ex5">
+  <span class="eyebrow">Esercizio 5 · Le altre strade</span>
+  <h2>Accorcia la parola</h2>
+  <p class="consegna">Scrivi la forma accorciata che si usa parlando.</p>
+  <div id="e5"></div>
+</section>
+<section class="ex" id="ex6">
+  <span class="eyebrow">Esercizio 6 · Le altre strade</span>
+  <h2>Prestito o calco?</h2>
+  <p class="consegna">La parola è un prestito (entra così com'è), un prestito adattato (si veste all'italiana) o un calco (è tradotta pezzo per pezzo)?</p>
+  <div id="e6"></div>
+</section>
+<section class="ex">
+  <div class="note">
+    <div class="azioni">
+      <button class="btn main" id="check" type="button">Correggi tutto</button>
+      <button class="btn" id="reset" type="button">Ricomincia</button>
+      <span class="punti" id="score" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<div class="parte">Quinta parte · In laboratorio</div>
+<section id="fabbrica">
+  <h2>La fabbrica delle parole</h2>
+  <p>Un gioco a squadre per scoprire una cosa importante: una parola nuova funziona solo se <b>gli altri</b> riescono a capirla. Tempo: circa 30 minuti.</p>
+  <div class="note prova">
+    <span class="eyebrow">Come si gioca</span>
+    <ol>
+      <li><b>Le squadre.</b> Formate gruppi di 2-4 compagni.</li>
+      <li><b>Le strade.</b> Ogni squadra pesca cinque carte-strada con il pulsante qui sotto (oppure le sceglie l'insegnante).</li>
+      <li><b>Le parole.</b> Per ogni strada la squadra inventa una parola che non esiste e la scrive su un foglietto. Solo la parola, senza significato! Il significato che avevate in mente scrivetelo a parte e tenetelo segreto.</li>
+      <li><b>Lo scambio.</b> Le squadre si scambiano i foglietti. Guardando i «pezzi» di ogni parola, ogni squadra decide in segreto un significato possibile per le parole che ha ricevuto.</li>
+      <li><b>Il racconto.</b> Ogni squadra scrive una lettera o un breve racconto (dieci-quindici righe) che usi tutte e cinque le parole ricevute, con il significato che ha deciso.</li>
+      <li><b>La lettura.</b> I racconti si leggono ad alta voce. Poi gli inventori svelano il significato segreto: chi ci è andato più vicino? Quali parole sono state capite subito, e perché?</li>
+    </ol>
+  </div>
+  <div class="officina">
+    <span class="eyebrow">Pesca le strade</span>
+    <p>Premi il pulsante: escono cinque strade diverse, ognuna con un esempio inventato.</p>
+    <div class="azioni"><button class="btn main" id="fb-pesca" type="button">Pesca cinque carte</button></div>
+    <div class="sfide" id="fb-carte" aria-live="polite"></div>
+  </div>
+  <div class="serve"><p>Quando una parola inventata viene capita al primo colpo, di solito è perché è <b>ben formata</b>: usa pezzi che conosciamo (un suffisso, una parola nota, un suono riconoscibile). È proprio quello che l'Accademia della Crusca aveva detto a Matteo di <i>petaloso</i>.</p></div>
+</section>
+
+<section id="inventa">
+  <h2>Inventa una parola</h2>
+  <p>Dopo il gioco di squadra, ora tocca a te da solo, come a Matteo. Pensa a qualcosa che non ha ancora un nome: un oggetto, un'azione, una sensazione, un tipo di persona (per esempio la sensazione della domenica sera prima di una verifica, o chi lascia sempre il tappo del dentifricio aperto). Poi costruisci la sua parola con una delle strade che hai conosciuto e scrivi la sua <b>voce di dizionario</b>.</p>
+  <div class="officina">
+    <span class="eyebrow">La tua voce di dizionario</span>
+    <div class="campi">
+      <label>La parola <input type="text" id="iv-parola" autocomplete="off" placeholder="es. petaloso"></label>
+      <label>Che parola è
+        <select id="iv-cat"><option value="">scegli…</option><option>nome maschile</option><option>nome femminile</option><option>aggettivo</option><option>verbo</option><option>avverbio</option></select></label>
+      <label>Come è nata
+        <select id="iv-strada"><option value="">scegli…</option><option>derivazione</option><option>alterazione</option><option>composizione</option><option>parola macedonia</option><option>accorciamento</option><option>nuovo significato di una parola vecchia</option></select></label>
+      <label>Con quali pezzi <input type="text" id="iv-pezzi" autocomplete="off" placeholder="es. petal(o) + -oso"></label>
+      <label class="largo">Che cosa significa <input type="text" id="iv-sign" autocomplete="off" placeholder="es. che ha molti petali"></label>
+      <label class="largo">Un esempio <input type="text" id="iv-es" autocomplete="off" placeholder="es. Una margherita è un fiore petaloso."></label>
+    </div>
+    <div class="voce" id="iv-voce" aria-live="polite"></div>
+    <div class="azioni"><button class="btn" id="iv-stampa" type="button">Stampa la voce</button></div>
+  </div>
+  <div class="note prova">
+    <span class="eyebrow">Ora usala</span>
+    <p>Scrivi un breve testo (otto-dieci righe) in cui la tua parola compare <b>almeno due volte</b>, senza spiegarla: il lettore deve capire che cosa significa solo dal contesto. Poi fallo leggere a un compagno e chiedigli che cosa vuol dire la tua parola. Se indovina, la tua parola funziona!</p>
+  </div>
+  <label for="iv-testo" class="eyebrow">Il tuo testo</label>
+  <textarea id="iv-testo" spellcheck="true" placeholder="Scrivi qui il tuo testo…"></textarea>
+  <p class="punti" id="iv-conta" aria-live="polite"></p>
+  <p style="color:var(--muted);font-size:.9rem">La voce e il testo restano salvati in questo dispositivo.</p>
+</section>
+
+<section id="sfide">
+  <h2>Sfide di squadra</h2>
+  <div class="sfide">
+    <div class="sfida"><span class="t">15 minuti · famiglie di parole</span><b>La catena della famiglia</b><p>In cerchio, con una palla. L'insegnante dice una parola primitiva (<i>pane, scuola, fiore, terra</i>) e lancia la palla: chi la prende ha cinque secondi per dire una parola della stessa famiglia, poi la rilancia. Chi ripete una parola o resta senza esce dal cerchio.</p></div>
+    <div class="sfida"><span class="t">20 minuti · composte</span><b>Il puzzle delle composte</b><p>Ogni squadra riceve la stessa lista di parole (<i>porta, sotto, pesce, forte, passa, cassa, arco, baleno, mano, capo…</i>) e deve formare più parole composte possibili. Un punto per ogni parola che esiste davvero: controllate sul dizionario!</p></div>
+    <div class="sfida"><span class="t">una settimana · prestiti</span><b>Caccia ai prestiti</b><p>Per una settimana ogni squadra raccoglie parole straniere trovate in giro: insegne, menu, pubblicità, videogiochi, canzoni. Poi le classifica (prestiti, prestiti adattati) e prova a trovare per ognuna una parola italiana che potrebbe sostituirla.</p></div>
+    <div class="sfida"><span class="t">20 minuti · votazione</span><b>L'Accademia della classe</b><p>Ogni squadra presenta la parola inventata migliore, con la sua voce. La classe fa da Accademia: per ogni parola vota se è <b>ben formata</b>, se è <b>utile</b> e se è <b>bella</b>. Le parole vincitrici entrano nel dizionario della classe, e per una settimana tutti devono provare a usarle.</p></div>
+  </div>
+  <span class="libro">Sul libro: «Una sfida a colpi di… lessico!», pp. M108–M110</span>
+</section>
+</main>
+</div>
+<script>
+(function(){
+  var KEY="come-nascono-le-parole", DATA=[
+  {"type":"scelta","opts":["primitiva","derivata","alterata","composta"],"items":[
+    ["mare","primitiva"],
+    ["marinaio","derivata","mar- + il suffisso -aio, che indica un mestiere."],
+    ["barchetta","alterata","una barca piccola: è un diminutivo."],
+    ["portaombrelli","composta","porta + ombrelli."],
+    ["infelice","derivata","il prefisso in- + felice."],
+    ["ventaccio","alterata","un vento brutto: è un peggiorativo."],
+    ["arcobaleno","composta","arco + baleno."],
+    ["sole","primitiva"],
+    ["giornalaio","derivata"],
+    ["pescecane","composta"]
+  ]},
+  {"type":"select","label":"Tipo di alterato","opts":["diminutivo","vezzeggiativo","accrescitivo","peggiorativo"],"items":[
+    ["tavolino","diminutivo"],
+    ["orsacchiotto","vezzeggiativo"],
+    ["nasone","accrescitivo"],
+    ["tempaccio","peggiorativo"],
+    ["casetta","diminutivo"],
+    ["boccuccia","vezzeggiativo"],
+    ["librone","accrescitivo"],
+    ["giovinastro","peggiorativo"]
+  ]},
+  {"type":"select","label":"Strada","opts":["derivazione","composizione","accorciamento","sigla","prestito","calco","da un nome proprio","nuovo significato"],"items":[
+    ["bici","accorciamento","da bicicletta."],
+    ["Tv","sigla","da televisione."],
+    ["computer","prestito","dall'inglese, entrato così com'è."],
+    ["grattacielo","calco","traduce pezzo per pezzo l'inglese skyscraper."],
+    ["sandwich","da un nome proprio","dal conte di Sandwich."],
+    ["navigare (in internet)","nuovo significato","prima voleva dire solo andare per mare."],
+    ["portachiavi","composizione","porta + chiavi."],
+    ["panificio","derivazione","pan- + il suffisso -ificio."],
+    ["Onu","sigla"],
+    ["pallacanestro","calco","traduce l'inglese basketball."],
+    ["biro","da un nome proprio","dall'inventore László Bíró."],
+    ["chiocciola (@)","nuovo significato"]
+  ]},
+  {"type":"select","label":"Significato in latino","opts":["capanna","vaso di coccio","prigioniero","con il pane","vestito di bianco","settimo"],"items":[
+    ["casa","capanna"],
+    ["testa","vaso di coccio"],
+    ["cattivo","prigioniero","dal latino captivus: chi era «prigioniero» del male."],
+    ["compagno","con il pane","chi divide il pane con te."],
+    ["candidato","vestito di bianco"],
+    ["settembre","settimo"]
+  ]},
+  {"type":"input","label":"Forma accorciata","items":[
+    ["bicicletta",["bici"]],
+    ["frigorifero",["frigo"]],
+    ["fotografia",["foto"]],
+    ["motocicletta",["moto"]],
+    ["automobile",["auto"]],
+    ["cinematografo",["cinema"]],
+    ["professoressa",["prof","prof."]]
+  ]},
+  {"type":"scelta","opts":["prestito","prestito adattato","calco"],"items":[
+    ["weekend","prestito"],
+    ["fine settimana","calco"],
+    ["bistecca","prestito adattato","dall'inglese beefsteak."],
+    ["sport","prestito"],
+    ["pallacanestro","calco"],
+    ["dribblare","prestito adattato","dall'inglese to dribble, con la desinenza italiana -are."],
+    ["grattacielo","calco"],
+    ["chattare","prestito adattato"]
+  ]}
+  ];
+  var z=100, zv=document.getElementById('zv');
+  try{ z=parseInt(localStorage.getItem(KEY+'-zoom'))||100 }catch(e){}
+  function setZ(v){ z=Math.max(70,Math.min(200,v)); document.documentElement.style.fontSize=z+'%'; zv.textContent=z+'%'; try{localStorage.setItem(KEY+'-zoom',z)}catch(e){} }
+  document.getElementById('zp').onclick=function(){setZ(z+10)};
+  document.getElementById('zm').onclick=function(){setZ(z-10)};
+  setZ(z);
+  function el(t,c,h){var e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e}
+  function norm(s){return String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s*-\s*/g,'-').replace(/\s+/g,' ').replace(/^[\s.]+|[\s.]+$/g,'')}
+
+  var checks=[];
+  DATA.forEach(function(ex,n){
+    var box=document.getElementById('e'+(n+1)), id='e'+(n+1);
+    if(ex.type==='select'){
+      var arr=[];
+      ex.items.forEach(function(d,i){var it=el('div','item'),fr=el('div','frase',d[0]),sel=el('select'),fb=el('div','fb');
+        sel.id=id+'-'+i; sel.setAttribute('aria-label',ex.label||'Risposta'); sel.appendChild(new Option('scegli…',''));
+        (d[3]||ex.opts).forEach(function(o){sel.appendChild(new Option(o,o))});
+        it.append(fr,sel,fb); box.appendChild(it); arr.push([it,sel,d])});
+      checks.push(function(){var ok=0; arr.forEach(function(x){var g=x[1].value===x[2][1]; x[0].className='item '+(g?'ok':'ko'); x[0].querySelector('.fb').innerHTML=(g?'Giusto! ':'Risposta corretta: <b>'+x[2][1]+'</b>. ')+(x[2][2]||''); if(g)ok++}); return [ok,arr.length]});
+    } else if(ex.type==='scelta'){
+      var arr2=[];
+      ex.items.forEach(function(d,i){var it=el('div','item'),fr=el('div','frase',d[0]),seg=el('div','seg'),fb=el('div','fb');
+        (d[3]||ex.opts).forEach(function(o,k){var b=el('button'); b.type='button'; b.id=id+'-'+i+'-'+k; b.textContent=o; b.setAttribute('aria-pressed','false');
+          b.onclick=function(){seg.dataset.v=o; seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}; seg.appendChild(b)});
+        it.append(fr,seg,fb); box.appendChild(it); arr2.push([it,seg,d])});
+      checks.push(function(){var ok=0; arr2.forEach(function(x){var g=x[1].dataset.v===x[2][1]; x[0].className='item '+(g?'ok':'ko'); x[0].querySelector('.fb').innerHTML=(g?'Giusto! ':'Risposta corretta: <b>'+x[2][1]+'</b>. ')+(x[2][2]||''); if(g)ok++}); return [ok,arr2.length]});
+    } else if(ex.type==='input'){
+      var arr3=[];
+      ex.items.forEach(function(d,i){var it=el('div','item'),fr=el('div','frase',d[0]),inp=el('input'),fb=el('div','fb');
+        inp.type='text'; inp.id=id+'-'+i; inp.autocomplete='off'; inp.spellcheck=false; inp.setAttribute('aria-label',ex.label||'Risposta');
+        it.append(fr,inp,fb); box.appendChild(it); arr3.push([it,inp,d])});
+      checks.push(function(){var ok=0; arr3.forEach(function(x){var v=norm(x[1].value), g=x[2][1].some(function(a){return norm(a)===v}); x[0].className='item '+(g?'ok':'ko'); x[0].querySelector('.fb').innerHTML=(g?'Giusto! ':'Una soluzione: <b>'+x[2][1][0]+'</b>. ')+(x[2][2]||''); if(g)ok++}); return [ok,arr3.length]});
+    }
+  });
+
+  var score=document.getElementById('score');
+  document.getElementById('check').onclick=function(){var ok=0,tot=0; checks.forEach(function(c){var r=c(); ok+=r[0]; tot+=r[1]}); score.textContent='Risposte giuste: '+ok+' su '+tot};
+  document.getElementById('reset').onclick=function(){
+    document.querySelectorAll('.ex .item').forEach(function(i){i.className='item'; var f=i.querySelector('.fb'); if(f)f.textContent=''});
+    document.querySelectorAll('.ex select').forEach(function(s){s.value=''});
+    document.querySelectorAll('.ex input[type=text]').forEach(function(s){s.value=''});
+    document.querySelectorAll('.seg').forEach(function(s){delete s.dataset.v; s.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed','false')})});
+    score.textContent=''; document.getElementById('esercizi').scrollIntoView()};
+
+  /* gioco: l'officina delle parole */
+  var P=['','in','im','il','ri','bis','pre'], B=['felice','possibile','mangiare','leggere','nonno','libro','fiore','vedere','scrivere'],
+      S=['','ino','etto','one','accio','aio','eria','ità','mente','bile','tore'];
+  var RAD={felice:'felic',possibile:'possibil',mangiare:'mangia',leggere:'legg',nonno:'nonn',libro:'libr',fiore:'fior',vedere:'ved',scrivere:'scriv'};
+  var OF={
+    'in|felice|':['infelice','derivata con prefisso','non felice, triste.'],
+    '|felice|ità':['felicità','derivata con suffisso','lo stato di chi è felice. Da un aggettivo è nato un nome!'],
+    '|felice|mente':['felicemente','derivata con suffisso','in modo felice. Il suffisso -mente forma gli avverbi.'],
+    'in|felice|ità':['infelicità','derivata con prefisso e suffisso','lo stato di chi non è felice.'],
+    'in|felice|mente':['infelicemente','derivata con prefisso e suffisso','in modo infelice: «la storia finì infelicemente».'],
+    'im|possibile|':['impossibile','derivata con prefisso','che non può succedere.'],
+    '|possibile|ità':['possibilità','derivata con suffisso','il fatto che qualcosa possa succedere; un\'occasione.'],
+    'im|possibile|ità':['impossibilità','derivata con prefisso e suffisso','il fatto che qualcosa non possa succedere.'],
+    '|possibile|mente':['possibilmente','derivata con suffisso','se è possibile.'],
+    '|mangiare|bile':['mangiabile','derivata con suffisso','che si può mangiare.'],
+    'im|mangiare|bile':['immangiabile','derivata con prefisso e suffisso','che non si può mangiare: cattivissimo o andato a male.'],
+    'ri|mangiare|':['rimangiare','derivata con prefisso','mangiare di nuovo. E «rimangiarsi la parola» vuol dire non mantenere una promessa!'],
+    '|mangiare|tore':['mangiatore','derivata con suffisso','chi mangia, spesso molto: «un mangiatore di spaghetti».'],
+    '|mangiare|one':['mangione','derivata con suffisso','chi mangia tanto. Da un verbo è nato un nome.'],
+    'ri|leggere|':['rileggere','derivata con prefisso','leggere di nuovo. Da fare sempre, alla fine di un testo!'],
+    '|leggere|bile':['leggibile','derivata con suffisso','che si può leggere.'],
+    'il|leggere|bile':['illeggibile','derivata con prefisso e suffisso','che non si riesce a leggere: «una calligrafia illeggibile».'],
+    '|leggere|tore':['lettore','derivata con suffisso','chi legge. Attenzione: la radice cambia, legg- diventa lett-.'],
+    'bis|nonno|':['bisnonno','derivata con prefisso','il padre del nonno o della nonna.'],
+    '|nonno|ino':['nonnino','alterata (vezzeggiativo)','un nonno caro, piccolo e tenero.'],
+    '|nonno|etto':['nonnetto','alterata (vezzeggiativo)','un nonno anziano e simpatico.'],
+    '|nonno|one':['nonnone','alterata (accrescitivo)','un nonno grande e grosso, detto con affetto.'],
+    '|libro|etto':['libretto','alterata (diminutivo)','un piccolo libro. Ma ha anche significati suoi: il libretto delle giustificazioni, il libretto di un\'opera lirica.'],
+    '|libro|one':['librone','alterata (accrescitivo)','un libro grande e pesante.'],
+    '|libro|accio':['libraccio','alterata (peggiorativo)','un libro brutto o rovinato.'],
+    '|libro|aio':['libraio','derivata con suffisso','chi vende libri: è un mestiere.'],
+    '|libro|eria':['libreria','derivata con suffisso','il negozio dove si vendono libri, ma anche il mobile dove si mettono.'],
+    '|fiore|aio':['fioraio','derivata con suffisso','chi vende fiori.'],
+    '|fiore|etto':['fioretto','alterata con significato autonomo','in origine un piccolo fiore; oggi è soprattutto la spada della scherma.'],
+    '|fiore|ino':['fiorino','falso alterato!','non è un piccolo fiore: era un\'antica moneta d\'oro di Firenze, che aveva un giglio disegnato sopra.'],
+    'pre|vedere|':['prevedere','derivata con prefisso','vedere prima: immaginare che cosa succederà.'],
+    'ri|vedere|':['rivedere','derivata con prefisso','vedere di nuovo; controllare: «rivedere un compito».'],
+    'pre|vedere|bile':['prevedibile','derivata con prefisso e suffisso','che si può prevedere. Un finale prevedibile non sorprende il lettore!'],
+    '|vedere|bile':['visibile','derivata con suffisso','che si può vedere. Attenzione: la radice cambia, ved- diventa vis-.'],
+    'ri|scrivere|':['riscrivere','derivata con prefisso','scrivere di nuovo, migliorando: è quello che faremo in laboratorio!'],
+    '|scrivere|tore':['scrittore','derivata con suffisso','chi scrive libri. La radice cambia: scriv- diventa scritt-.'],
+    'pre|scrivere|':['prescrivere','derivata con prefisso','indicare che cosa si deve fare, come fa il medico con una medicina.']
+  };
+  var TOT=Object.keys(OF).length, ofOk={};
+  var sp=document.getElementById('of-p'), sb=document.getElementById('of-b'), ss=document.getElementById('of-s'),
+      out=document.getElementById('of-out'), conta2=document.getElementById('of-conta'), tr=document.getElementById('of-trovate');
+  P.forEach(function(p){sp.appendChild(new Option(p?p+'-':'(nessun prefisso)',p))});
+  B.forEach(function(b){sb.appendChild(new Option(b,b))});
+  S.forEach(function(s){ss.appendChild(new Option(s?'-'+s:'(nessun suffisso)',s))});
+  document.getElementById('of-ok').onclick=function(){
+    var p=sp.value,b=sb.value,s=ss.value, pezzi=(p?p+' + ':'')+RAD[b]+(s?' + '+s:''), r=OF[p+'|'+b+'|'+s];
+    if(!p&&!s){ out.className='risultato'; out.innerHTML='<b class="parola">'+b+'</b> è la parola base, cioè la parola <b>primitiva</b>. Aggiungi un prefisso o un suffisso!'; return }
+    if(!r){ out.className='risultato ko'; out.innerHTML='<b>'+pezzi+'</b>: questa parola non esiste in italiano (o non è nella nostra officina). Prova un altro pezzo… oppure inventale un significato per un racconto fantastico!'; return }
+    out.className='risultato ok';
+    out.innerHTML='<b>'+pezzi+'</b> → <b class="parola">'+r[0]+'</b> <span class="lab">'+r[1]+'</span><br>'+r[2];
+    if(!ofOk[r[0]]){ ofOk[r[0]]=1; var t=el('span'); t.textContent=r[0]; tr.appendChild(t) }
+    var n=Object.keys(ofOk).length; conta2.textContent='Parole trovate: '+n+' su '+TOT+(n===TOT?'. Officina completata!':'');
+  };
+
+  /* gioco: pesca le strade */
+  var STRADE=[
+    ['Parola macedonia','fondi due parole in una','pigiamattina: pigiama + mattina, la mattina della domenica passata in pigiama'],
+    ['Suffisso','aggiungi un suffisso a una parola che esiste','zainite: il mal di schiena da zaino troppo pesante (come otite, gastrite)'],
+    ['Alterato','fai un accrescitivo, un diminutivo o un peggiorativo nuovo','compitone: una verifica lunghissima'],
+    ['Composta','unisci un verbo e un nome','acchiappanoia: una cosa che fa passare la noia'],
+    ['Prestito','prendi una parola straniera e vestila all\'italiana','pausare: mettere in pausa un video (dall\'inglese to pause)'],
+    ['Da un suono','parti da un rumore e fanne un verbo','sciaffare: camminare con le ciabatte facendo sciaf sciaf'],
+    ['Parola di casa','inventa la parola che userebbe una famiglia','la bubù: la coperta preferita del fratellino'],
+    ['Prefissoide','usa un pezzo greco o latino','telescarpa: la scarpa che ti porta lontano'],
+    ['Nuovo significato','dai un significato nuovo a una parola che esiste','pinguino: chi va in giro sempre vestito di bianco e nero']
+  ];
+  document.getElementById('fb-pesca').onclick=function(){
+    var a=STRADE.slice(), box=document.getElementById('fb-carte'); box.innerHTML='';
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t}
+    a.slice(0,5).forEach(function(c,i){var d=el('div','sfida'); d.innerHTML='<span class="t">Carta '+(i+1)+'</span><b>'+c[0]+'</b><p>'+c[1]+'.</p><p style="font-size:.9rem;color:var(--muted)">Per esempio: <i>'+c[2]+'</i></p>'; box.appendChild(d)});
+  };
+  /* laboratorio: inventa una parola */
+  var F=['parola','cat','strada','pezzi','sign','es'], ivv=document.getElementById('iv-voce'), ivt=document.getElementById('iv-testo'), ivc=document.getElementById('iv-conta');
+  function g(k){return document.getElementById('iv-'+k)}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function voce(){
+    var v={}; F.forEach(function(k){v[k]=g(k).value.trim()});
+    try{localStorage.setItem(KEY+'-voce',JSON.stringify(v))}catch(e){}
+    if(!v.parola){ivv.innerHTML=''; return}
+    var et=(v.strada||v.pezzi)?' <span class="lab">come è nata</span>['+esc(v.strada)+(v.strada&&v.pezzi?': ':'')+esc(v.pezzi)+']':'';
+    ivv.innerHTML='<p><span class="lemma">'+esc(v.parola.toLowerCase())+'</span> '+(v.cat?'<i>'+esc(v.cat)+'</i>':'')+et+'</p>'+
+      (v.sign?'<p><b>1</b> '+esc(v.sign.charAt(0).toUpperCase()+v.sign.slice(1))+(/[.!?]$/.test(v.sign)?'':'.')+(v.es?' <i>'+esc(v.es)+'</i>':'')+'</p>':'');
+    contaUsi();
+  }
+  function contaUsi(){
+    var p=g('parola').value.trim().toLowerCase(), t=ivt.value;
+    if(!p||!t.trim()){ivc.textContent=''; return}
+    var rad=p.length>4?p.slice(0,-1):p;
+    var n=(t.toLowerCase().match(new RegExp('(^|[^a-zà-ÿ])'+rad.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'))||[]).length;
+    ivc.textContent= n>=2 ? 'La tua parola compare '+n+' volte: bene! Adesso falla leggere a un compagno.' : 'La tua parola compare '+n+(n===1?' volta':' volte')+': usala almeno due volte.';
+  }
+  try{var sv=JSON.parse(localStorage.getItem(KEY+'-voce')||'{}'); F.forEach(function(k){if(sv[k])g(k).value=sv[k]}); ivt.value=localStorage.getItem(KEY+'-testo')||''}catch(e){}
+  F.forEach(function(k){g(k).addEventListener('input',voce); g(k).addEventListener('change',voce)});
+  ivt.addEventListener('input',function(){try{localStorage.setItem(KEY+'-testo',ivt.value)}catch(e){} contaUsi()});
+  voce();
+  document.getElementById('iv-stampa').onclick=function(){ if(!g('parola').value.trim()){alert('Prima scrivi la tua parola.');return} document.body.classList.add('stampa-voce'); window.print(); setTimeout(function(){document.body.classList.remove('stampa-voce')},500)};
+})();
+</script>
+<script>
+(function(){
+  var d=document.getElementById('indice'), mq=window.matchMedia('(min-width: 60.01rem)');
+  d.open=mq.matches;
+  if(mq.addEventListener) mq.addEventListener('change',function(){d.open=mq.matches});
+  var links=[].slice.call(document.querySelectorAll('.side a')), map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){ if(!mq.matches) d.open=false; })});
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){ links.forEach(function(a){a.classList.remove('on')}); map[e.target.id].classList.add('on'); }})},
+    {rootMargin:'-10% 0px -75% 0px'});
+  Object.keys(map).forEach(function(id){var t=document.getElementById(id); if(t) io.observe(t)});
+})();
+</script>
+<script src="../../../assets/barra.js"></script>
+</body>
+</html>

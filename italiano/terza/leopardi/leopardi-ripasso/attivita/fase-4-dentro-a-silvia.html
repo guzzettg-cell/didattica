@@ -171,7 +171,12 @@ button,input,select,textarea{font:inherit;color:inherit}
   html.ws-print .ws-grid{border-color:#000}
 }
 
-body{margin:0}.wrap{padding:24px 16px 48px}</style>
+body{margin:0}.wrap{padding:24px 16px 48px}
+/* Parola mancante a strofe */
+.cz-st{margin:0 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);line-height:1.4}
+.cz-l{display:block}
+.pl-k-mancante .cz-text{line-height:2.15}
+</style>
 <style id="parole-a-lato">
 @media (min-width:900px){
  .pl.pl-k-mancante{max-width:1180px}
@@ -181,6 +186,7 @@ body{margin:0}.wrap{padding:24px 16px 48px}</style>
  .pl-k-mancante .cz-bank{grid-column:2;grid-row:2;justify-content:flex-start;align-content:flex-start;position:sticky;top:70px}
 }
 </style>
+<script src="../opere.js"></script>
 </head>
 <body>
 <div class="wrap"><div id="play"></div></div>
@@ -291,36 +297,49 @@ function plBase(s){ return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, 
 window.GAME = {
   label: 'Parola mancante', unit: ['spazio da completare', 'spazi da completare'], single: true,
   keys: 'Tocca una parola e poi lo spazio vuoto (o trascinala) · tocca uno spazio pieno per svuotarlo',
+  /* Ogni elemento di items è una strofa: i versi vanno a capo con \n, le parole da completare sono tra [ ]; extra = parole in più per quella strofa. */
   prepare: function(act, api){
-    var sents = (act.items || []).map(function(x){ return (x.s || '').trim(); }).filter(function(s){ return /\[[^\]]+\]/.test(s); });
-    if (act.shuffleQ) api.shuffle(sents);
-    var gaps = [], parsed = sents.map(function(s){
-      var parts = [], re = /\[([^\]]+)\]/g, m, last = 0;
-      while ((m = re.exec(s))) { parts.push({t:s.slice(last, m.index)}); parts.push({g:gaps.length}); gaps.push({ans:m[1].trim(), sent:s}); last = re.lastIndex; }
-      parts.push({t:s.slice(last)});
-      return parts;
-    });
-    var extra = String(act.extra || '').split(/[,;\n]/).map(function(w){ return w.trim(); }).filter(Boolean);
-    var bank = api.shuffle(gaps.map(function(g){ return g.ans; }).concat(extra)).map(function(w, i){ return {w:w, i:i, used:false}; });
-    return [{count:gaps.length, sents:parsed, gaps:gaps, bank:bank}];
+    var total = 0;
+    var stanze = (act.items || []).map(function(x){
+      var gaps = [];
+      var lines = String(x.s || '').split('\n').map(function(l){
+        l = l.trim();
+        var parts = [], re = /\[([^\]]+)\]/g, m, last = 0;
+        while ((m = re.exec(l))) { parts.push({t:l.slice(last, m.index)}); parts.push({g:gaps.length}); gaps.push({ans:m[1].trim(), line:l}); last = re.lastIndex; }
+        parts.push({t:l.slice(last)});
+        return parts;
+      }).filter(function(p){ return p.length > 1 || p[0].t; });
+      var extra = String(x.extra || '').split(/[,;]/).map(function(w){ return w.trim(); }).filter(Boolean);
+      var bank = api.shuffle(gaps.map(function(g){ return g.ans; }).concat(extra)).map(function(w, i){ return {w:w, i:i, used:false}; });
+      total += gaps.length;
+      return {lines:lines, gaps:gaps, bank:bank};
+    }).filter(function(s){ return s.lines.length; });
+    return [{count:total, stanze:stanze}];
   },
   render: function(el, r, ctx){
-    var api = ctx.api, h = api.h, fill = r.gaps.map(function(){ return null; }), sel = null, selGap = null, locked = false;
-    r.bank.forEach(function(b){ b.used = false; });
+    var api = ctx.api, h = api.h, N = r.stanze.length, k = 0, score = 0, log = [];
+    var S, fill, sel, selGap, locked;
     el.innerHTML = '<div class="cz-text"></div><p class="g-hint cz-bank-label">Parole da usare</p><div class="cz-bank"></div>';
-    ctx.extra.innerHTML = '<button class="btn primary" data-x="check" type="button">Controlla</button>';
     var textEl = el.querySelector('.cz-text'), bankEl = el.querySelector('.cz-bank');
+    function open(i){
+      k = i; S = r.stanze[k]; fill = S.gaps.map(function(){ return null; }); sel = null; selGap = null; locked = false;
+      S.bank.forEach(function(b){ b.used = false; });
+      ctx.extra.innerHTML = '<button class="btn primary" data-x="check" type="button">Controlla</button>';
+      ctx.extra.querySelector('[data-x=check]').onclick = check;
+      draw();
+      if (k > 0) ctx.root.scrollIntoView({block:'start'});
+    }
     function draw(){
-      textEl.innerHTML = r.sents.map(function(parts){
-        return '<p>' + parts.map(function(p){
+      textEl.innerHTML = '<p class="cz-st">Strofa ' + (k + 1) + ' di ' + N + '</p>' + S.lines.map(function(parts){
+        return '<span class="cz-l">' + parts.map(function(p){
           if (p.t != null) return h(p.t);
           var c = fill[p.g];
           return '<button type="button" class="cz-gap' + (c ? ' full' : '') + (selGap === p.g ? ' sel' : '') + '" data-g="' + p.g + '">' + (c ? h(c.w) : '&nbsp;') + '</button>';
-        }).join('') + '</p>';
+        }).join('') + '</span>';
       }).join('');
-      bankEl.innerHTML = r.bank.map(function(b){ return b.used ? '' : '<button type="button" draggable="true" class="tile word chip' + (sel === b ? ' sel' : '') + '" data-b="' + b.i + '">' + h(b.w) + '</button>'; }).join('') || '<span class="uj-ph">Hai usato tutte le parole</span>';
+      bankEl.innerHTML = S.bank.map(function(b){ return b.used ? '' : '<button type="button" draggable="true" class="tile word chip' + (sel === b ? ' sel' : '') + '" data-b="' + b.i + '">' + h(b.w) + '</button>'; }).join('') || '<span class="uj-ph">Hai usato tutte le parole</span>';
     }
-    function chip(i){ return r.bank.find(function(b){ return b.i === i; }); }
+    function chip(i){ return S.bank.find(function(b){ return b.i === i; }); }
     function put(g, b){
       if (locked || !b || b.used) return;
       if (fill[g]) fill[g].used = false;
@@ -342,27 +361,30 @@ window.GAME = {
     textEl.addEventListener('drop', function(e){ var t = e.target.closest('.cz-gap'); if (!t) return; e.preventDefault(); put(+t.dataset.g, chip(+e.dataTransfer.getData('text/plain'))); });
     function check(){
       if (locked) return; locked = true;
-      var score = 0, log = [];
-      r.gaps.forEach(function(g, i){
+      var giuste = 0;
+      S.gaps.forEach(function(g, i){
         var given = fill[i] ? fill[i].w : '', ok = plBase(given) === plBase(g.ans);
-        if (ok) score++;
-        log.push({q:g.sent.replace(/\[([^\]]+)\]/g, function(m, w){ return w === g.ans ? '_____' : w; }), ok:ok, given:given, right:g.ans});
+        if (ok) giuste++;
+        log.push({q:'Strofa ' + (k + 1) + ': ' + g.line.replace(/\[([^\]]+)\]/g, function(m, w){ return w === g.ans ? '_____' : w; }), ok:ok, given:given, right:g.ans});
       });
+      score += giuste;
       textEl.querySelectorAll('.cz-gap').forEach(function(b){
-        var g = +b.dataset.g, ok = fill[g] && plBase(fill[g].w) === plBase(r.gaps[g].ans);
+        var g = +b.dataset.g, ok = fill[g] && plBase(fill[g].w) === plBase(S.gaps[g].ans);
         b.classList.add(ok ? 'right' : 'wrong'); b.disabled = true;
-        if (!ok) b.innerHTML = (fill[g] ? '<s>' + h(fill[g].w) + '</s> ' : '') + h(r.gaps[g].ans);
+        if (!ok) b.innerHTML = (fill[g] ? '<s>' + h(fill[g].w) + '</s> ' : '') + h(S.gaps[g].ans);
       });
-      ctx.extra.innerHTML = '<span class="g-score">' + score + ' su ' + r.gaps.length + ' giuste</span> <button class="btn primary" data-x="res" type="button">Vedi il risultato</button>';
-      ctx.extra.querySelector('[data-x=res]').onclick = function(){ ctx.done({score:score, total:r.gaps.length, log:log}); };
+      var last = k + 1 >= N;
+      ctx.extra.innerHTML = '<span class="g-score">' + giuste + ' su ' + S.gaps.length + ' giuste</span> <button class="btn primary" data-x="go" type="button">' + (last ? 'Vedi il risultato' : 'Strofa successiva →') + '</button>';
+      var go = ctx.extra.querySelector('[data-x=go]');
+      go.onclick = function(){ if (last) ctx.done({score:score, total:r.count, log:log}); else open(k + 1); };
+      go.focus({preventScroll:true});
     }
-    ctx.extra.querySelector('[data-x=check]').onclick = check;
-    draw();
-    return { timeout: check };
+    open(0);
+    return { timeout: function(){ check(); } };
   }
 };
 </script>
-<script>mountPlayer(document.getElementById('play'), {"kind": "mancante", "title": "Dentro «A Silvia»", "time": 0, "shuffleQ": false, "items": [{"s": "«quando beltà splendea / negli [occhi] tuoi ridenti e fuggitivi»"}, {"s": "«e tu, lieta e pensosa, il limitare / di [gioventù] salivi?»"}, {"s": "«Sonavan le quiete / stanze, e le vie dintorno, / al tuo perpetuo [canto]»"}, {"s": "«Era il [maggio] odoroso: e tu solevi / così menare il giorno.»"}, {"s": "«Io gli studi leggiadri / talor lasciando e le sudate [carte]»"}, {"s": "«d'in su i veroni del paterno ostello / porgea gli orecchi al suon della tua [voce]»"}, {"s": "«ed alla man veloce / che percorrea la faticosa [tela]»"}, {"s": "«O natura, o natura, / perché non rendi poi / quel che [prometti] allor?»"}, {"s": "«All'apparir del [vero] / tu, misera, cadesti»"}, {"s": "Silvia muore giovane, e con lei muore anche la [speranza] del poeta."}], "extra": "aprile, sogno, pianto, amore, luce"});</script>
+<script>mountPlayer(document.getElementById('play'), LEO.filtra({"kind": "mancante", "title": "Dentro «A Silvia»", "time": 0, "shuffleQ": false, "items": [{"s": "Silvia, rimembri ancora\nquel tempo della tua vita [mortale],\nquando [beltà] splendea\nnegli [occhi] tuoi ridenti e fuggitivi,\ne tu, lieta e pensosa, il limitare\ndi [gioventù] salivi?", "extra": "sguardi, vecchiezza"}, {"s": "Sonavan le quiete\nstanze, e le vie dintorno,\nal tuo perpetuo [canto],\nallor che all'opre femminili intenta\nsedevi, assai [contenta]\ndi quel vago [avvenir] che in mente avevi.\nEra il [maggio] odoroso: e tu solevi\ncosì menare il giorno.", "extra": "aprile, passato"}, {"s": "Io gli studi leggiadri\ntalor lasciando e le sudate [carte],\nove il tempo mio primo\ne di me si spendea la miglior parte,\nd'in su i veroni del paterno [ostello]\nporgea gli orecchi al suon della tua [voce],\ned alla man veloce\nche percorrea la faticosa [tela].\nMirava il ciel sereno,\nle vie dorate e gli orti,\ne quinci il [mar] da lungi, e quindi il monte.\nLingua mortal non dice\nquel ch'io sentiva in seno.", "extra": "pagine, castello, lago"}, {"s": "Che pensieri [soavi],\nche speranze, che cori, o Silvia mia!\nQuale allor ci apparia\nla vita umana e il fato!\nQuando sovviemmi di cotanta speme,\nun affetto mi preme\nacerbo e [sconsolato],\ne tornami a doler di mia sventura.\nO [natura], o natura,\nperché non rendi poi\nquel che [prometti] allor? perché di tanto\n[inganni] i figli tuoi?", "extra": "felice, fortuna, aiuti"}, {"s": "Tu pria che l'erbe inaridisse il [verno],\nda chiuso [morbo] combattuta e vinta,\nperivi, o tenerella. E non vedevi\nil fior degli anni tuoi;\nnon ti molceva il core\nla dolce lode or delle negre [chiome],\nor degli sguardi innamorati e schivi;\nné teco le compagne ai dì festivi\nragionavan d'[amore].", "extra": "sole, guerra, mani"}, {"s": "Anche peria fra poco\nla [speranza] mia dolce: agli anni miei\nanche negaro i fati\nla [giovinezza]. Ahi come,\ncome passata sei,\ncara compagna dell'età mia nova,\nmia lacrimata speme!\nQuesto è il [mondo]? questi\ni diletti, l'amor, l'opre, gli eventi\nonde cotanto ragionammo insieme?\nquesta la sorte dell'umane genti?\nAll'apparir del [vero]\ntu, misera, cadesti: e con la mano\nla fredda [morte] ed una tomba ignuda\nmostravi di lontano.", "extra": "sogno, cielo, vita"}]}));</script>
 <style id="nav-fasi-css">
 .nav-fasi{max-width:1100px;margin:28px auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;box-sizing:border-box}
 .nav-fasi a{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 14px;border:1px solid var(--line,#d6dbe6);border-radius:12px;background:var(--surface,var(--card,#fff));color:var(--ink,#16213a);text-decoration:none;font-weight:700;line-height:1.25}

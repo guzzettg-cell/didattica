@@ -44,7 +44,8 @@
 var LIBRI = {
   "paesaggi":  { nome: "Paesaggi vicini e lontani", colore: "#2e7d4f" },
   "geoagenda": { nome: "GeoAgenda",                 colore: "#7a3fa0" },
-  "vivi":      { nome: "Vivi la Geografia",         colore: "#1d6fa5" }
+  "vivi":      { nome: "Vivi la Geografia",         colore: "#1d6fa5" },
+  "matitaverde": { nome: "Matita verde",            colore: "#5a8f29" }
 };
 
 var MODULI = [
@@ -880,6 +881,12 @@ var MODULI = [
     titolo: "Laboratorio di scrittura",
     descrizione: "Produzione di varie tipologie testuali. Primo e secondo quadrimestre, in collegamento con Storia, Educazione civica e Geografia.",
     lezioni: [
+      { titolo: "Le parole sono attrezzi: il significato e la scelta delle parole", descrizione: "Lezione di apertura del laboratorio. Lessico attivo e passivo, significante e significato, il dizionario; polisemia, senso figurato e figure retoriche, sinonimi e sfumature, contrari, omonimi, campi semantici, iperonimi; parole precise, registro, il quaderno delle parole. Dieci esercizi, la riscrittura di un testo e le sfide di squadra.", libri: ["matitaverde"], pagine: "M86–M99", link: "italiano/prima/laboratorio-di-scrittura/lessico.html", data: "2026-11-25", attivita: [
+          { tipo: "Lezione", titolo: "Le parole sono attrezzi", link: "italiano/prima/laboratorio-di-scrittura/lessico.html", data: "2026-11-25" }
+        ] },
+      { titolo: "Come nascono le parole", descrizione: "Il filo rosso della forma delle parole: dal latino all'italiano, le parole costruite in casa (radice e desinenza, derivate, alterate, composte, famiglie), accorciamenti e sigle, prestiti e calchi, parole nate da un nome, nuovi significati, parole nate da un suono e parole di casa, parole che invecchiano. L'officina delle parole, sei esercizi, il gioco a squadre «La fabbrica delle parole» e «Inventa una parola» con la sua voce di dizionario.", libri: ["matitaverde"], pagine: "M66–M85", link: "italiano/prima/laboratorio-di-scrittura/come-nascono-le-parole.html", data: "2026-11-25", attivita: [
+          { tipo: "Lezione", titolo: "Come nascono le parole", link: "italiano/prima/laboratorio-di-scrittura/come-nascono-le-parole.html", data: "2026-11-25" }
+        ] },
       { titolo: "Il riassunto", attivita: [] },
       { titolo: "Il testo descrittivo", attivita: [] },
       { titolo: "Il testo narrativo", attivita: [] },
@@ -943,7 +950,9 @@ var MODULI = [
           { tipo: "Fase 5", titolo: "Dentro il sonetto", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-5-dentro-il-sonetto.html", data: "2026-10-16" },
           { tipo: "Fase 6", titolo: "Il cruciverba dello Stilnovo", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-6-cruciverba.html", data: "2026-10-16" },
           { tipo: "Fase 7", titolo: "Vero o falso?", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-7-vero-o-falso.html", data: "2026-10-16" },
-          { tipo: "Fase 8", titolo: "Rischiatutto stilnovista", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-8-rischiatutto-stilnovista.html", data: "2026-10-16" }
+          { tipo: "Fase 8", titolo: "Rischiatutto stilnovista", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-8-rischiatutto-stilnovista.html", data: "2026-10-16" },
+          { tipo: "Rubrica", titolo: "Un neologismo al giorno: le parole di Dante", descrizione: "Ogni giorno di scuola una parola: 17 neologismi (quasi tutti del Paradiso) e 15 espressioni della Commedia entrate nell'italiano. Con l'officina dantesca, tre esercizi e la scrittura.", link: "italiano/seconda/dante/parole-di-dante/index.html", data: "2026-11-26" },
+          { tipo: "Gioco di scrittura", titolo: "Rispondimi per le rime! Messaggi in versi come i poeti del Duecento", descrizione: "I sonetti di proposta e risposta (Dante e Cavalcanti), la risposta per le rime, una bottega per scrivere quartine con le rime riconosciute in automatico, il dizionarietto delle parole antiche, la tenzone in classe.", link: "italiano/seconda/dante/messaggi-in-versi/index.html", data: "2026-11-26" }
         ]
       },
       { titolo: "Petrarca", descrizione: "La vita tra Avignone e Arquà, Laura, il Canzoniere e il sonetto «Solo et pensoso».", attivita: [

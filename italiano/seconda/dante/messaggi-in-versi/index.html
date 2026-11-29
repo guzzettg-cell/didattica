@@ -1,0 +1,571 @@
+<!doctype html>
+<!--
+NOTE PER L'INSEGNANTE · DA CONTROLLARE (aggiornate al 26/11/2026)
+Seconda · Dante e lo Stilnovo · Gioco «Rispondimi per le rime!»
+- Pagina NON ancora provata nel browser: provare la bottega della proposta (rime e schema
+  riconosciuti), «Prepara il biglietto» e la stampa, «Copia il testo», la risposta per le rime
+  con il controllo, il rimario, i tasti A-/A+.
+- Testi: «Guido, i' vorrei» e le prime strofe di «S'io fosse quelli» e «Vedeste, al mio parere»
+  confrontati con fonti in rete; la prima strofa di «A ciascun'alma presa» è scritta a memoria.
+  Confrontare tutto con l'antologia in uso (grafie e punteggiatura variano tra le edizioni;
+  al v. 13 di «Guido, i' vorrei» alcune edizioni hanno «ciascuno», altre «ciascuna»).
+- L'origine di «rispondere per le rime» dalla tenzone è l'ipotesi più diffusa, presentata in pagina
+  con un «sembra».
+- La tenzone Dante-Forese è citata come di Dante: alcuni studiosi ne discutono l'autenticità.
+- Il riconoscimento delle rime è approssimativo: non sa dove cade l'accento (considera «gioia»
+  in rima con «mia») e non unisce forme tronche e intere («cor» / «core»). In pagina c'è l'avviso.
+- Il dizionarietto delle parole antiche è semplificato (es. «ché» = perché).
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rispondimi per le rime! Messaggi in versi come i poeti del Duecento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6f7f4; --paper:#ffffff; --ink:#1d2b33; --muted:#5b6a70; --line:#d9dfdc;
+  --accent:#1f6f78; --hl:#ffe46b; --hl-ink:#3a2f00;
+  --ok:#2e7d4f; --ok-bg:#e3f3e8; --ko:#b23a3a; --ko-bg:#f9e3e1;
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141c20; --paper:#1c262b; --ink:#e7eeee; --muted:#9fb0b4; --line:#2f3d43;
+  --accent:#6cc3cc; --hl:#c9a92a; --hl-ink:#1a1500;
+  --ok:#7fd3a0; --ok-bg:#1c3527; --ko:#f19a92; --ko-bg:#3d2221; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#141c20; --paper:#1c262b; --ink:#e7eeee; --muted:#9fb0b4; --line:#2f3d43;
+  --accent:#6cc3cc; --hl:#c9a92a; --hl-ink:#1a1500;
+  --ok:#7fd3a0; --ok-bg:#1c3527; --ko:#f19a92; --ko-bg:#3d2221; color-scheme:dark }
+
+html{font-size:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:1.5rem 4rem}
+.wrap{max-width:46rem;margin:0 auto;display:flex;flex-direction:column;gap:2.5rem}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+h2{font-size:1.6rem;font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+.mark{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 88%,transparent 88%);color:var(--hl-ink);padding:0 .15em;border-radius:2px}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+header{display:flex;flex-direction:column;gap:.75rem;padding-top:1rem}
+header p{color:var(--muted);max-width:38rem}
+section{display:flex;flex-direction:column;gap:1rem}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.6rem}
+.tipi{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.75rem}
+.tipi.two{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.tipo{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.tipo b{font-family:var(--display);font-size:1.05rem}
+.tipo .q{font-size:.85rem;color:var(--muted)}
+.tipo .es{font-size:.95rem}
+.tipo.hl{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:.9rem;color:var(--accent)}
+tr:last-child td{border-bottom:none}
+.note ul,.note ol{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.3rem}
+.lettura{border-left:4px solid var(--hl)}
+.prova{border-left:4px solid var(--accent)}
+
+/* confronto prima / dopo */
+.confronto{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.75rem}
+.confronto .tipo p{font-size:.98rem}
+.gen{text-decoration:underline wavy var(--ko);text-underline-offset:3px}
+.pre{background:var(--ok-bg);color:var(--ink);border-radius:3px;padding:0 .15em}
+
+/* voce di dizionario */
+.voce{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1rem 1.15rem;font-size:.98rem;display:flex;flex-direction:column;gap:.35rem}
+.voce .lemma{font-family:var(--display);font-size:1.4rem;font-weight:800}
+.lab{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:var(--paper);border-radius:4px;padding:.05rem .4rem;margin-right:.35rem;vertical-align:middle}
+.voce i{color:var(--muted)}
+
+/* scala delle sfumature */
+.scala{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.scala span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.95rem}
+.scala .fr{border:none;background:none;color:var(--muted);padding:0}
+
+/* albero iperonimi */
+.albero{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.albero .su{font-family:var(--display);font-weight:800;font-size:1.15rem;background:var(--hl);color:var(--hl-ink);border-radius:8px;padding:.2rem .9rem}
+.albero .giu{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.albero .giu span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.15rem .7rem}
+.albero .freccia{color:var(--muted);font-size:.85rem}
+
+/* esercizi */
+.ex{display:flex;flex-direction:column;gap:.9rem}
+.ex .consegna{color:var(--muted)}
+.ex > div[id^="e"]{display:flex;flex-direction:column;gap:.6rem}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem}
+.item .frase{flex:1 1 16rem;min-width:0}
+.item.ok{border-color:var(--ok);background:var(--ok-bg)}
+.item.ko{border-color:var(--ko);background:var(--ko-bg)}
+.fb{flex-basis:100%;font-size:.9rem;color:var(--muted)}
+.fb:empty{display:none}
+select,input[type=text]{font:inherit;font-size:1rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}
+input[type=text]{width:13rem}
+textarea{font:inherit;font-size:1rem;line-height:1.6;width:100%;min-height:11rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical;box-sizing:border-box}
+.seg{display:flex;gap:.4rem;flex-wrap:wrap}
+.seg button,.btn{font:inherit;font-size:.95rem;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:.3rem .9rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.btn.main{background:var(--accent);color:var(--paper);font-weight:700}
+.azioni{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.punti{font-weight:700;font-variant-numeric:tabular-nums}
+.anteprima{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;line-height:1.9;white-space:pre-wrap}
+.anteprima:empty{display:none}
+.anteprima mark{background:var(--ko-bg);color:var(--ink);border-bottom:2px solid var(--ko);border-radius:2px;padding:0 .1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* zoom */
+.zoom{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:.3rem;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.3rem;box-shadow:0 4px 14px rgba(0,0,0,.15);z-index:20}
+.zoom button{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--display);font-weight:700;font-size:1rem;cursor:pointer}
+.zoom span{align-self:center;font-size:.8rem;min-width:2.8rem;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.item{transition:background .2s,border-color .2s}}
+
+/* layout con indice laterale */
+.layout{max-width:66rem;margin:0 auto;display:grid;grid-template-columns:13.5rem minmax(0,46rem);gap:2.5rem;justify-content:center;align-items:start}
+.layout > .wrap{margin:0;max-width:none;min-width:0}
+.side{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;font-size:.9rem}
+.side summary{font-family:var(--display);font-weight:700;cursor:pointer;color:var(--accent);list-style:none}
+.side summary::-webkit-details-marker{display:none}
+.side summary::after{content:" \25BE"}
+.side details:not([open]) summary::after{content:" \25B8"}
+.side .gruppo{margin-top:.8rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.side ol{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-direction:column;gap:.1rem}
+.side a{display:block;color:var(--ink);text-decoration:none;padding:.2rem .5rem;border-left:3px solid transparent;border-radius:0 4px 4px 0;line-height:1.3}
+.side a:hover{background:var(--bg)}
+.side a.on{border-left-color:var(--accent);color:var(--accent);font-weight:700;background:var(--bg)}
+section[id],header[id],.parte[id]{scroll-margin-top:1rem}
+@media (max-width:60rem){.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}.side{position:static;max-height:none}}
+.sottotitolo{font-family:var(--display);font-size:1.35rem;font-weight:700;color:var(--accent)}
+.parte{font-family:var(--display);font-weight:800;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border-top:3px solid var(--accent);padding-top:.6rem}
+@media print{.zoom,.side{display:none}.layout{display:block}}
+
+/* aggiunte: libro, quando scrivi, mappa, officina, giochi */
+.libro{align-self:flex-start;font-size:.78rem;font-weight:700;color:#2e6b2e;background:#e6f2e3;border:1px solid #b9d9b1;border-radius:999px;padding:.1rem .65rem}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .libro{color:#a9dc9c;background:#1f3320;border-color:#355a33}}
+:root[data-theme="dark"] .libro{color:#a9dc9c;background:#1f3320;border-color:#355a33}
+.serve{background:var(--paper);border:1px dashed var(--accent);border-radius:10px;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.serve::before{content:"✎ Quando scrivi";font-family:var(--display);font-weight:700;color:var(--accent);font-size:.9rem}
+.mappa{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.mappa .col{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.45rem}
+.mappa .col > b{font-family:var(--display);font-size:1.1rem;color:var(--accent)}
+.mappa .col > span{font-size:.88rem;color:var(--muted)}
+.mappa ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.mappa a{display:inline-block;font-size:.9rem;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.1rem .65rem;background:var(--bg)}
+.mappa a:hover{border-color:var(--accent);color:var(--accent)}
+.radice{font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:.02em}
+.radice .r{color:var(--accent)}
+.radice .d{background:var(--hl);color:var(--hl-ink);border-radius:4px;padding:0 .15em}
+.officina{background:var(--paper);border:2px solid var(--accent);border-radius:12px;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.8rem}
+.banco{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.banco .piu{font-family:var(--display);font-weight:800;color:var(--muted)}
+.risultato{border-radius:8px;padding:.7rem .9rem;background:var(--bg);border:1px solid var(--line);min-height:2.6rem}
+.risultato.ok{background:var(--ok-bg);border-color:var(--ok)}
+.risultato.ko{background:var(--ko-bg);border-color:var(--ko)}
+.risultato b.parola{font-family:var(--display);font-size:1.3rem}
+.trovate{display:flex;flex-wrap:wrap;gap:.35rem}
+.trovate span{font-size:.88rem;background:var(--ok-bg);border:1px solid var(--ok);border-radius:999px;padding:.05rem .6rem}
+.sfide{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.sfida{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--hl);border-radius:10px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.sfida b{font-family:var(--display);font-size:1.05rem}
+.sfida .t{font-size:.8rem;color:var(--muted);font-weight:700}
+.ex h3.gruppo-ex{color:var(--accent)}
+.campi{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem .9rem}
+.campi label{display:flex;flex-direction:column;gap:.2rem;font-size:.85rem;font-weight:700;color:var(--muted)}
+.campi label.largo{grid-column:1/-1}
+.campi input[type=text],.campi select{width:100%;box-sizing:border-box;font-weight:400}
+.voce:empty{display:none}
+@media print{body.stampa-voce *{visibility:hidden}body.stampa-voce #iv-voce,body.stampa-voce #iv-voce *{visibility:visible}body.stampa-voce #iv-voce{position:absolute;left:0;top:0;width:100%}}
+
+:root{--accent:#2f4b7c}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--accent:#8fb0e8}}
+:root[data-theme="dark"]{--accent:#8fb0e8}
+.due{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:.9rem;align-items:start}
+.versi{margin:0;border-left:4px solid var(--hl);padding:.3rem 0 .3rem 1rem;font-style:italic;font-size:1.05rem;line-height:1.75}
+.versi small{display:block;font-style:normal;color:var(--muted);font-size:.82rem;margin-top:.4rem}
+.lettera{background:#fbf6e9;color:#3b2f1c;border:1px solid #e3d6b4;border-left:4px solid #b08a3c;border-radius:10px;padding:.9rem 1.1rem}
+.lettera .eyebrow{display:block;font-style:normal;color:#8a6a24;margin-bottom:.35rem}
+.lettera small{color:#7a6a50}
+.r{font-style:normal;font-weight:700;border-radius:3px;padding:0 .1em}
+.ra{background:#ffe2a8;color:#5a3a00}
+.rb{background:#cfe3ff;color:#123a6b}
+.puntini{color:#7a6a50}
+.versi-in{display:flex;flex-direction:column;gap:.45rem}
+.versi-in label.verso{display:flex;flex-direction:column;gap:.15rem;font-size:.82rem;font-weight:700;color:var(--muted)}
+.versi-in label.verso input{width:100%;box-sizing:border-box;font-size:1.05rem;font-style:italic}
+.versi-in .tag{font-weight:700;color:var(--accent);margin-left:.4rem}
+textarea#ri-prop{min-height:7rem}
+.biglietto{background:#fbf6e9;color:#3b2f1c;border:2px solid #b08a3c;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.15);padding:1.4rem 1.6rem;max-width:30rem;margin:0 auto;font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column;gap:.6rem}
+.biglietto .intest{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#8a6a24;text-align:center}
+.biglietto .dest{font-style:italic}
+.biglietto .testo{font-size:1.15rem;line-height:1.8;font-style:italic}
+.biglietto .firma{text-align:right;font-style:italic}
+@media print{body.stampa-card *{visibility:hidden}body.stampa-card .da-stampare,body.stampa-card .da-stampare *{visibility:visible}body.stampa-card .da-stampare{position:absolute;left:0;top:0;width:100%;box-shadow:none}.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<div class="zoom" role="group" aria-label="Dimensione del testo">
+  <button id="zm" type="button" aria-label="Rimpicciolisci">A−</button>
+  <span id="zv">100%</span>
+  <button id="zp" type="button" aria-label="Ingrandisci">A+</button>
+</div>
+
+<div class="layout">
+<nav class="side" aria-label="Indice della pagina">
+<details id="indice" open>
+<summary>Indice</summary>
+<div class="gruppo">I poeti si scrivono</div>
+<ol>
+<li><a href="#posta">La posta in versi</a></li>
+<li><a href="#invito">Un invito e un rifiuto</a></li>
+<li><a href="#perlerime">Per le rime</a></li>
+</ol>
+<div class="gruppo">Le regole</div>
+<ol>
+<li><a href="#regole">Quartina e rime</a></li>
+<li><a href="#antico">Parlare all'antica</a></li>
+<li><a href="#rimario">Il piccolo rimario</a></li>
+</ol>
+<div class="gruppo">Il gioco</div>
+<ol>
+<li><a href="#proposta">Scrivi la proposta</a></li>
+<li><a href="#risposta">Rispondi per le rime</a></li>
+<li><a href="#classe">Come si gioca in classe</a></li>
+</ol>
+</details>
+</nav>
+<main class="wrap">
+<header id="inizio">
+  <span class="eyebrow">Storia della letteratura · Dante e lo Stilnovo · gioco di scrittura</span>
+  <h1>Rispondimi <span class="mark">per le rime</span>!</h1>
+  <p class="sottotitolo">Messaggi in versi, come i poeti del Duecento</p>
+  <p>Oggi ci scriviamo messaggi sul telefono. Settecento anni fa, i poeti si scrivevano… in poesia. Un poeta mandava un sonetto a un amico con un invito, una domanda, una sfida; l'amico rispondeva con un altro sonetto, spesso usando <b>le stesse rime</b>. Proviamo anche noi.</p>
+  <p style="font-size:.9rem"><a href="../parole-di-dante/index.html">← Un neologismo al giorno: le parole di Dante</a> · <a href="../stilnovo-ripasso/index.html">Dante, Cavalcanti e lo Stilnovo</a></p>
+</header>
+
+<div class="parte">Prima parte · Quando i poeti si scrivevano in versi</div>
+
+<section id="posta">
+  <h2>La posta in versi</h2>
+  <p>Alla fine del Duecento il <b>sonetto</b> era il «messaggio» preferito dei poeti. Funzionava come una conversazione:</p>
+  <div class="tipi">
+    <div class="tipo"><b>la proposta</b><span class="es">Un poeta scrive un sonetto a un altro poeta: lo invita, gli fa una domanda, gli chiede un consiglio, lo sfida.</span></div>
+    <div class="tipo"><b>la risposta</b><span class="es">L'altro risponde con un sonetto. Spesso usa <b>le stesse rime</b> della proposta: è la risposta <b>per le rime</b>, una vera prova di bravura.</span></div>
+    <div class="tipo"><b>la tenzone</b><span class="es">A volte lo scambio diventa una sfida, con botta e risposta anche pungenti. Dante ne ha scritta una, scherzosa e piena di prese in giro, con l'amico Forese Donati.</span></div>
+  </div>
+  <div class="note">
+    <p><b>Una parola, una storia.</b> Quando oggi diciamo «gli ho risposto per le rime» intendiamo «gli ho risposto a tono, senza farmi mettere i piedi in testa». Il modo di dire sembra venire proprio da qui: dalle risposte in versi che riprendevano le rime dell'avversario per batterlo sul suo stesso terreno.</p>
+  </div>
+</section>
+
+<section id="invito">
+  <h2>Un invito e un rifiuto</h2>
+  <p>Dante, giovane, scrive all'amico poeta Guido Cavalcanti. Sogna di partire per mare con lui e con un altro amico, Lapo Gianni, su una nave incantata che va dove vogliono loro, insieme alle loro donne, per parlare sempre d'amore.</p>
+  <div class="due">
+    <blockquote class="versi lettera">
+      <span class="eyebrow">Dante a Guido · la proposta</span>
+      Guido, i' vorrei che tu e Lapo ed <span class="r ra">io</span><br>
+      fossimo presi per incanta<span class="r rb">mento</span><br>
+      e messi in un vasel, ch'ad ogni <span class="r rb">vento</span><br>
+      per mare andasse al voler vostro e <span class="r ra">mio</span>;<br>
+      sì che fortuna od altro tempo <span class="r ra">rio</span><br>
+      non ci potesse dare impedi<span class="r rb">mento</span>,<br>
+      anzi, vivendo sempre in un ta<span class="r rb">lento</span>,<br>
+      di stare insieme crescesse 'l di<span class="r ra">sio</span>.<br>
+      E monna Vanna e monna Lagia poi<br>
+      con quella ch'è sul numer de le trenta<br>
+      con noi ponesse il buono incantatore:<br>
+      e quivi ragionar sempre d'amore,<br>
+      e ciascuna di lor fosse contenta,<br>
+      sì come i' credo che saremmo noi.
+      <small>Dante Alighieri, <i>Rime</i></small>
+    </blockquote>
+    <blockquote class="versi lettera">
+      <span class="eyebrow">Guido a Dante · la risposta</span>
+      S'io fosse quelli che d'amor fu degno,<br>
+      del qual non trovo sol che rimembranza,<br>
+      e la donna tenesse altra sembianza,<br>
+      assai mi piaceria sì fatto legno.<br>
+      <span class="puntini">…</span>
+      <small>Guido Cavalcanti, <i>Rime</i> (prima strofa)</small>
+    </blockquote>
+  </div>
+  <div class="note">
+    <span class="eyebrow">Parliamone</span>
+    <ul>
+      <li>Che cosa propone Dante all'amico? Che cosa ti ricorda (una gita, una vacanza, un viaggio in barca con gli amici)?</li>
+      <li>Guido risponde che quella nave («sì fatto legno») gli piacerebbe molto… se fosse ancora degno dell'amore e se la sua donna fosse meno severa con lui. Accetta o rifiuta l'invito?</li>
+      <li>Guarda i colori nella proposta di Dante: quali parole fanno rima? Quante rime diverse usa nelle prime otto righe?</li>
+    </ul>
+  </div>
+</section>
+
+<section id="perlerime">
+  <h2>Una risposta per le rime</h2>
+  <p>Nella <i>Vita nova</i> Dante racconta di aver mandato ai poeti del suo tempo un sonetto su un sogno misterioso, chiedendo loro di spiegarglielo. Gli risposero in diversi, e fra loro Guido Cavalcanti. Guarda come comincia la sua risposta: le rime sono <b>le stesse</b> della proposta.</p>
+  <div class="due">
+    <blockquote class="versi lettera">
+      <span class="eyebrow">Dante · la proposta</span>
+      A ciascun'alma presa e gentil <span class="r ra">core</span><br>
+      nel cui cospetto ven lo dir pre<span class="r rb">sente</span>,<br>
+      in ciò che mi rescrivan suo par<span class="r rb">vente</span>,<br>
+      salute in lor segnor, cioè A<span class="r ra">more</span>.
+      <small>Dante Alighieri, <i>Vita nova</i> (prima strofa)</small>
+    </blockquote>
+    <blockquote class="versi lettera">
+      <span class="eyebrow">Guido · la risposta per le rime</span>
+      Vedeste, al mio parere, onne va<span class="r ra">lore</span><br>
+      e tutto gioco e quanto bene om <span class="r rb">sente</span>,<br>
+      se foste in prova del segnor va<span class="r rb">lente</span><br>
+      che segnoreggia il mondo de l'o<span class="r ra">nore</span>,
+      <small>Guido Cavalcanti, <i>Rime</i> (prima strofa)</small>
+    </blockquote>
+  </div>
+  <p>Stesse rime (<b>-ore</b>, <b>-ente</b>), stesso ordine (ABBA), ma <b>parole diverse</b>: questa è la regola. Ripetere le stesse parole sarebbe troppo facile!</p>
+</section>
+
+<div class="parte">Seconda parte · Le regole del gioco</div>
+
+<section id="regole">
+  <h2>Quartina e rime</h2>
+  <p>Un sonetto ha 14 versi: per cominciare, noi scriviamo solo la prima strofa, una <span class="mark">quartina</span> di 4 versi.</p>
+  <div class="tipi">
+    <div class="tipo"><b>la rima</b><span class="es">Due parole fanno rima quando sono uguali dalla vocale su cui cade l'accento fino alla fine: am<b>ore</b> / cu<b>ore</b>; v<b>ento</b> / mom<b>ento</b>; citt<b>à</b> / verit<b>à</b>.</span></div>
+    <div class="tipo"><b>il verso</b><span class="es">I poeti usavano l'<b>endecasillabo</b>, un verso di 11 sillabe. Prova a contarle battendo le dita, ma non preoccuparti troppo: conta di più la rima.</span></div>
+    <div class="tipo"><b>la regola d'oro</b><span class="es">Nella risposta per le rime si usano le stesse rime della proposta, nello stesso ordine, ma con <b>parole diverse</b>.</span></div>
+  </div>
+  <h3>Tre schemi per la quartina</h3>
+  <div class="tipi">
+    <div class="tipo"><b>ABBA · rima incrociata</b><span class="es">È lo schema di Dante e Cavalcanti: <i>core · presente · parvente · Amore</i>.</span></div>
+    <div class="tipo"><b>ABAB · rima alternata</b><span class="es"><i>mare · vento · andare · contento</i></span></div>
+    <div class="tipo"><b>AABB · rima baciata</b><span class="es"><i>sole · parole · via · compagnia</i>. È la più facile, ma la meno elegante.</span></div>
+  </div>
+</section>
+
+<section id="antico">
+  <h2>Parlare all'antica</h2>
+  <p>Per dare al messaggio il sapore del Duecento, usa almeno <b>due parole antiche</b> di questo piccolo dizionario. Le trovi anche nei sonetti che hai letto.</p>
+  <div class="tbl"><table>
+    <tr><th>Oggi</th><th>All'antica</th><th>Oggi</th><th>All'antica</th></tr>
+    <tr><td>cuore</td><td>core</td><td>desiderio</td><td>disio</td></tr>
+    <tr><td>speranza</td><td>speme</td><td>bellezza</td><td>beltà</td></tr>
+    <tr><td>signora</td><td>madonna, monna</td><td>signore</td><td>messere, segnor</td></tr>
+    <tr><td>uccello</td><td>augello</td><td>luogo</td><td>loco</td></tr>
+    <tr><td>fuoco</td><td>foco</td><td>spesso</td><td>sovente</td></tr>
+    <tr><td>parlare</td><td>favellare, ragionare</td><td>guardare</td><td>mirare</td></tr>
+    <tr><td>ricordare</td><td>rimembrare</td><td>nave</td><td>vasel, legno</td></tr>
+    <tr><td>molto</td><td>assai</td><td>perché</td><td>ché</td></tr>
+    <tr><td>lontano</td><td>lungi</td><td>gentile</td><td>gentil (con il cor gentil!)</td></tr>
+  </table></div>
+  <div class="serve"><p>Le parole antiche sono un ottimo esercizio di lessico: per usarle bene devi sapere che cosa significano davvero. E alcune sono ancora vive oggi: si dice ancora <i>mirare</i> (al bersaglio), <i>assai</i>, <i>sovente</i>, <i>rimembranza</i>.</p></div>
+</section>
+
+<section id="rimario">
+  <h2>Il piccolo rimario</h2>
+  <p>Un <b>rimario</b> è un dizionario delle rime. Eccone uno minimo, per cominciare. Tocca una rima per vedere le parole.</p>
+  <div class="seg" id="rim-sel" role="group" aria-label="Scegli una rima"></div>
+  <div class="trovate" id="rim-parole" aria-live="polite"></div>
+</section>
+
+<div class="parte">Terza parte · Il gioco</div>
+
+<section id="proposta">
+  <h2>Scrivi la proposta</h2>
+  <div class="officina">
+    <span class="eyebrow">La bottega del poeta</span>
+    <div class="campi">
+      <label>Da (il tuo nome) <input type="text" id="pr-da" autocomplete="off"></label>
+      <label>A (il destinatario) <input type="text" id="pr-a" autocomplete="off"></label>
+      <label class="largo">Che cosa vuoi fare
+        <select id="pr-tema">
+          <option value="">scegli…</option>
+          <option>un invito (come Dante a Guido)</option>
+          <option>una domanda (che cos'è l'amicizia? che cos'è il coraggio?)</option>
+          <option>una richiesta di consiglio</option>
+          <option>un complimento</option>
+          <option>una sfida scherzosa (gentile!)</option>
+          <option>un ringraziamento</option>
+        </select></label>
+      <label>Schema delle rime
+        <select id="pr-schema"><option>ABBA</option><option>ABAB</option><option>AABB</option></select></label>
+    </div>
+    <div class="versi-in" id="pr-versi"></div>
+    <div class="risultato" id="pr-esito" aria-live="polite">Scrivi i quattro versi: qui vedrai le rime che hai usato.</div>
+    <div class="azioni">
+      <button class="btn main" id="pr-biglietto" type="button">Prepara il biglietto</button>
+      <button class="btn" id="pr-copia" type="button">Copia il testo</button>
+    </div>
+    <div class="biglietto" id="pr-card" hidden></div>
+  </div>
+</section>
+
+<section id="risposta">
+  <h2>Rispondi per le rime</h2>
+  <p>Hai ricevuto una proposta? Copiala qui sotto (o scrivila a mano). La bottega ti dirà quali sono le tue <b>rime obbligate</b>: tocca a te trovare parole nuove.</p>
+  <div class="officina">
+    <span class="eyebrow">La proposta che hai ricevuto</span>
+    <textarea id="ri-prop" spellcheck="false" placeholder="Incolla qui i quattro versi della proposta, uno per riga…"></textarea>
+    <div class="azioni"><button class="btn main" id="ri-leggi" type="button">Trova le rime obbligate</button></div>
+    <div class="risultato" id="ri-obbl" aria-live="polite">Le rime obbligate compariranno qui.</div>
+    <span class="eyebrow">La tua risposta</span>
+    <div class="campi"><label>Da (il tuo nome) <input type="text" id="ri-da" autocomplete="off"></label><label>A (chi ti ha scritto) <input type="text" id="ri-a" autocomplete="off"></label></div>
+    <div class="versi-in" id="ri-versi"></div>
+    <div class="risultato" id="ri-esito" aria-live="polite"></div>
+    <div class="azioni">
+      <button class="btn main" id="ri-controlla" type="button">Controlla le rime</button>
+      <button class="btn" id="ri-biglietto" type="button">Prepara il biglietto</button>
+    </div>
+    <div class="biglietto" id="ri-card" hidden></div>
+  </div>
+  <p style="color:var(--muted);font-size:.9rem">Il controllo delle rime è automatico ma approssimativo (non sa sempre dove cade l'accento): alla fine fidati del tuo orecchio e leggi i versi ad alta voce. Quello che scrivi resta salvato in questo dispositivo.</p>
+</section>
+
+<section id="classe">
+  <h2>Come si gioca in classe</h2>
+  <div class="sfide">
+    <div class="sfida"><span class="t">prima lezione · 30 minuti</span><b>Il postino</b><p>Ognuno estrae a sorte il nome di un compagno e un tema. Scrive la sua proposta, la firma e la consegna al «postino» della classe, che la recapita. Chi la riceve ha tempo fino alla lezione successiva per rispondere per le rime.</p></div>
+    <div class="sfida"><span class="t">a coppie · 20 minuti</span><b>Botta e risposta</b><p>Due compagni si scambiano proposta e risposta e poi vanno avanti: la risposta diventa una nuova proposta, con rime nuove. Quante strofe riuscite a scrivere?</p></div>
+    <div class="sfida"><span class="t">a squadre · 40 minuti</span><b>La tenzone</b><p>Due squadre si sfidano su una domanda (<i>meglio il mare o la montagna? meglio leggere o giocare?</i>). Ogni squadra difende la sua idea in una quartina e l'altra risponde per le rime. La classe vota la risposta più brillante. Regola d'oro: si scherza, non si offende.</p></div>
+    <div class="sfida"><span class="t">fine del percorso</span><b>Il canzoniere della classe</b><p>Si raccolgono tutte le coppie di proposta e risposta in un libretto: il <i>Canzoniere</i> della classe, da leggere ad alta voce o da regalare.</p></div>
+  </div>
+  <div class="serve"><p>Rispondere per le rime obbliga a cercare parole: per trovare una rima in <i>-ente</i> che non sia già stata usata devi frugare nel tuo lessico e magari aprire il dizionario. È lo stesso lavoro che facevano Dante e i suoi amici.</p></div>
+</section>
+</main>
+</div>
+<script>
+(function(){
+  var KEY="per-le-rime";
+  var z=100, zv=document.getElementById('zv');
+  try{ z=parseInt(localStorage.getItem(KEY+'-zoom'))||100 }catch(e){}
+  function setZ(v){ z=Math.max(70,Math.min(200,v)); document.documentElement.style.fontSize=z+'%'; zv.textContent=z+'%'; try{localStorage.setItem(KEY+'-zoom',z)}catch(e){} }
+  document.getElementById('zp').onclick=function(){setZ(z+10)};
+  document.getElementById('zm').onclick=function(){setZ(z-10)};
+  setZ(z);
+  function el(t,c,h){var e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e}
+  /* ---------- rime ---------- */
+  var VOC='aeiouàèéìíòóùú', ACC='àèéìíòóùú';
+  function ultimaParola(v){var m=String(v).toLowerCase().match(/[a-zà-ÿ]+/g); return m?m[m.length-1]:''}
+  function rima(w){
+    w=String(w).toLowerCase().replace(/[^a-zà-ÿ]/g,''); if(!w) return '';
+    var n=w.length, last=w[n-1];
+    if(ACC.indexOf(last)>=0) return last;
+    var i=n-1;
+    if(VOC.indexOf(last)<0){ while(i>=0&&VOC.indexOf(w[i])<0) i--; return i<0?w:w.slice(i) }
+    while(i>0&&VOC.indexOf(w[i-1])>=0) i--;
+    if(i<n-1) return w.slice(n-2);
+    var j=i-1; while(j>=0&&VOC.indexOf(w[j])<0) j--;
+    return j<0?w:w.slice(j);
+  }
+  function schemaDi(rs){var map={},lett='ABCD',k=0; return rs.map(function(r){if(!r) return '·'; if(!(r in map)){map[r]=lett[k++]} return map[r]}).join('')}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function campiVersi(box,pref){
+    for(var i=0;i<4;i++){var l=el('label','verso'); l.innerHTML='<span>verso '+(i+1)+' <b class="tag" id="'+pref+'-t'+i+'"></b></span>'; var inp=el('input'); inp.type='text'; inp.id=pref+'-v'+i; inp.autocomplete='off'; l.appendChild(inp); box.appendChild(l)}
+  }
+  function salva(id){var e=document.getElementById(id); try{var v=localStorage.getItem(KEY+'-'+id); if(v!=null) e.value=v}catch(x){} e.addEventListener('input',function(){try{localStorage.setItem(KEY+'-'+id,e.value)}catch(x){}})}
+  function biglietto(card,da,a,titolo,versi){
+    card.hidden=false;
+    card.innerHTML='<p class="intest">'+esc(titolo)+'</p><p class="dest">'+(a?'A '+esc(a):'')+'</p><p class="testo">'+versi.map(esc).join('<br>')+'</p><p class="firma">'+(da?esc(da):'')+'</p><div class="azioni noprint"><button class="btn" type="button">Stampa il biglietto</button></div>';
+    card.querySelector('button').onclick=function(){document.body.classList.add('stampa-card'); card.classList.add('da-stampare'); window.print(); setTimeout(function(){document.body.classList.remove('stampa-card'); card.classList.remove('da-stampare')},500)};
+  }
+
+  /* rimario */
+  var RIMARIO={
+    '-ore':['amore','cuore','core','dolore','valore','colore','fiore','onore','signore','rumore','calore','ore'],
+    '-ento':['vento','sento','momento','contento','lento','argento','talento','spavento','tormento','cento'],
+    '-ente':['mente','gente','niente','presente','lucente','sorridente','corrente','ardente','sente','potente'],
+    '-io':['io','mio','addio','disio','rio','fruscio','brusio','oblio','avvio'],
+    '-are':['mare','pensare','andare','cantare','sognare','parlare','aspettare','volare','ricordare','stare'],
+    '-ita':['vita','salita','gita','dita','partita','infinita','smarrita','fiorita','uscita'],
+    '-ella':['stella','bella','sorella','storia? no: favella','novella','cella','barchetta? no: navicella','procella'],
+    '-ole':['sole','parole','viole','vuole','scuole','aiuole','fole','suole'],
+    '-ato':['prato','fiato','stato','amato','passato','beato','incantato','pensato','arrivato'],
+    '-ia':['via','mia','compagnia','poesia','fantasia','allegria','magia','follia','scia','malinconia']
+  };
+  RIMARIO['-ella']=['stella','bella','sorella','favella','novella','cella','navicella','procella','fiammella'];
+  var rs=document.getElementById('rim-sel'), rp=document.getElementById('rim-parole');
+  Object.keys(RIMARIO).forEach(function(k,i){var b=el('button'); b.type='button'; b.textContent=k; b.setAttribute('aria-pressed',i?'false':'true');
+    b.onclick=function(){rs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')}); rp.innerHTML=''; RIMARIO[k].forEach(function(w){var s=el('span'); s.textContent=w; rp.appendChild(s)})};
+    rs.appendChild(b)});
+  rs.querySelector('button').click();
+
+  /* proposta */
+  var ANTICHE=['core','disio','speme','beltà','madonna','monna','messere','segnor','augello','loco','foco','sovente','favellare','favella','ragionare','mirare','miro','mira','rimembrare','rimembranza','vasel','legno','assai','ché','lungi','gentil'];
+  function contaAntiche(t){t=' '+t.toLowerCase().replace(/[^a-zà-ÿ]+/g,' ')+' '; return ANTICHE.filter(function(w){return t.indexOf(' '+w+' ')>=0})}
+  var prBox=document.getElementById('pr-versi'); campiVersi(prBox,'pr');
+  ['pr-da','pr-a','pr-tema','pr-schema','pr-v0','pr-v1','pr-v2','pr-v3'].forEach(salva);
+  function versiDi(p){return [0,1,2,3].map(function(i){return document.getElementById(p+'-v'+i).value.trim()})}
+  function aggiornaProposta(){
+    var vs=versiDi('pr'), rs2=vs.map(function(v){return v?rima(ultimaParola(v)):''}), sch=schemaDi(rs2), atteso=document.getElementById('pr-schema').value;
+    vs.forEach(function(v,i){document.getElementById('pr-t'+i).textContent=rs2[i]?'-'+rs2[i]+' ('+sch[i]+')':''});
+    var es=document.getElementById('pr-esito'), pieni=vs.filter(Boolean).length;
+    if(!pieni){es.className='risultato'; es.textContent='Scrivi i quattro versi: qui vedrai le rime che hai usato.'; return}
+    var ant=contaAntiche(vs.join(' ')), msg='';
+    if(pieni<4){ msg='Hai scritto '+pieni+' versi su 4.'; es.className='risultato'; }
+    else if(sch===atteso){ msg='Il tuo schema è <b>'+sch+'</b>, proprio quello che hai scelto. Bravo!'; es.className='risultato ok'; }
+    else { msg='Il tuo schema sembra <b>'+sch+'</b>, ma hai scelto <b>'+atteso+'</b>. Controlla le parole finali dei versi (o fidati del tuo orecchio, se il controllo sbaglia).'; es.className='risultato ko'; }
+    msg+='<br>Parole antiche usate: '+(ant.length?'<b>'+ant.join(', ')+'</b>':'nessuna')+(ant.length<2?' (prova a usarne almeno due).':'.');
+    es.innerHTML=msg;
+  }
+  ['pr-v0','pr-v1','pr-v2','pr-v3','pr-schema'].forEach(function(id){document.getElementById(id).addEventListener('input',aggiornaProposta); document.getElementById(id).addEventListener('change',aggiornaProposta)});
+  aggiornaProposta();
+  document.getElementById('pr-biglietto').onclick=function(){var vs=versiDi('pr'); if(vs.filter(Boolean).length<4){alert('Scrivi prima tutti e quattro i versi.'); return}
+    var t=document.getElementById('pr-tema').value; biglietto(document.getElementById('pr-card'),document.getElementById('pr-da').value.trim(),document.getElementById('pr-a').value.trim(),'Proposta'+(t?' · '+t:''),vs)};
+  document.getElementById('pr-copia').onclick=function(){var vs=versiDi('pr'), a=document.getElementById('pr-a').value.trim(), da=document.getElementById('pr-da').value.trim();
+    var txt=(a?'A '+a+'\n\n':'')+vs.join('\n')+(da?'\n\n'+da:''); var b=this;
+    function ok(){b.textContent='Copiato!'; setTimeout(function(){b.textContent='Copia il testo'},1500)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){prompt('Copia il testo:',txt)})} else prompt('Copia il testo:',txt)};
+
+  /* risposta per le rime */
+  var riBox=document.getElementById('ri-versi'); campiVersi(riBox,'ri');
+  ['ri-prop','ri-da','ri-a','ri-v0','ri-v1','ri-v2','ri-v3'].forEach(salva);
+  var OBBL=[], PAROLEPROP=[];
+  function leggiProposta(){
+    var righe=document.getElementById('ri-prop').value.split(/\n/).map(function(s){return s.trim()}).filter(Boolean).slice(0,4), out=document.getElementById('ri-obbl');
+    if(righe.length<4){out.className='risultato ko'; out.textContent='Servono quattro versi, uno per riga. Ne ho trovati '+righe.length+'.'; OBBL=[]; return false}
+    PAROLEPROP=righe.map(ultimaParola); OBBL=PAROLEPROP.map(rima);
+    var sch=schemaDi(OBBL);
+    out.className='risultato ok';
+    out.innerHTML='Lo schema della proposta è <b>'+sch+'</b>. Le tue rime obbligate sono:<br>'+OBBL.map(function(r,i){return 'verso '+(i+1)+': <b>-'+r+'</b> <span style="color:var(--muted)">(non puoi usare «'+esc(PAROLEPROP[i])+'»)</span>'}).join('<br>');
+    OBBL.forEach(function(r,i){document.getElementById('ri-t'+i).textContent='deve finire in -'+r});
+    return true;
+  }
+  document.getElementById('ri-leggi').onclick=leggiProposta;
+  if(document.getElementById('ri-prop').value.trim()) leggiProposta();
+  document.getElementById('ri-controlla').onclick=function(){
+    var es=document.getElementById('ri-esito'); if(!OBBL.length&&!leggiProposta()){es.className='risultato ko'; es.textContent='Prima incolla la proposta e trova le rime obbligate.'; return}
+    var vs=versiDi('ri'), ok=0, righe=[];
+    vs.forEach(function(v,i){var w=ultimaParola(v), r=w?rima(w):'';
+      if(!v){righe.push('verso '+(i+1)+': manca.'); return}
+      if(w===PAROLEPROP[i]){righe.push('verso '+(i+1)+': «'+esc(w)+'» è la stessa parola della proposta! Trovane un\'altra.'); return}
+      if(r===OBBL[i]){ok++; righe.push('verso '+(i+1)+': «'+esc(w)+'» fa rima in -'+r+'. ✓')}
+      else righe.push('verso '+(i+1)+': «'+esc(w)+'» finisce in -'+r+', ma serve -'+OBBL[i]+'.');
+    });
+    es.className='risultato '+(ok===4?'ok':'ko');
+    es.innerHTML=(ok===4?'<b>Perfetto: hai risposto per le rime!</b><br>':'Rime giuste: '+ok+' su 4.<br>')+righe.join('<br>');
+  };
+  document.getElementById('ri-biglietto').onclick=function(){var vs=versiDi('ri'); if(vs.filter(Boolean).length<4){alert('Scrivi prima tutti e quattro i versi.'); return}
+    biglietto(document.getElementById('ri-card'),document.getElementById('ri-da').value.trim(),document.getElementById('ri-a').value.trim(),'Risposta per le rime',vs)};
+})();
+</script>
+<script>
+(function(){
+  var d=document.getElementById('indice'), mq=window.matchMedia('(min-width: 60.01rem)');
+  d.open=mq.matches;
+  if(mq.addEventListener) mq.addEventListener('change',function(){d.open=mq.matches});
+  var links=[].slice.call(document.querySelectorAll('.side a')), map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){ if(!mq.matches) d.open=false; })});
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){ links.forEach(function(a){a.classList.remove('on')}); map[e.target.id].classList.add('on'); }})},
+    {rootMargin:'-10% 0px -75% 0px'});
+  Object.keys(map).forEach(function(id){var t=document.getElementById(id); if(t) io.observe(t)});
+})();
+</script>
+<script src="../../../../assets/barra.js"></script>
+</body>
+</html>

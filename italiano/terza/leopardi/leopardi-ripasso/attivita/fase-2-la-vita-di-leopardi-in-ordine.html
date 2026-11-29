@@ -302,6 +302,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pl.lim .pr-card{width:min(760px,100%)}.pl.lim .pr-word{font-size:clamp(3rem,9vw,5rem)}
 
 body{margin:0}.wrap{padding:24px 16px 48px}</style>
+<script src="../opere.js"></script>
 </head>
 <body>
 <div class="wrap"><div id="play"></div></div>
@@ -458,7 +459,7 @@ window.GAME = {
   }
 };
 </script>
-<script>mountPlayer(document.getElementById('play'), {"kind": "sequenza", "title": "La vita di Leopardi in ordine", "time": 0, "shuffleQ": true, "items": [{"t": "Nasce a Recanati, nelle Marche, in una famiglia nobile"}, {"t": "Passa sette anni di «studio matto e disperatissimo» nella biblioteca del padre"}, {"t": "Scrive «L'infinito»"}, {"t": "Va per la prima volta a Roma, ma la grande città lo delude"}, {"t": "Scrive gran parte delle «Operette morali»"}, {"t": "A Pisa torna alla poesia e scrive «A Silvia»"}, {"t": "Torna a Recanati e scrive «Il sabato del villaggio»"}, {"t": "A Napoli scrive «La ginestra»"}, {"t": "Muore a Napoli"}], "prompt": "Metti in ordine gli eventi della vita di Giacomo Leopardi, dal primo all'ultimo.", "top": "Prima", "bottom": "Dopo"});</script>
+<script>mountPlayer(document.getElementById('play'), LEO.filtra({"kind": "sequenza", "title": "La vita di Leopardi in ordine", "time": 0, "shuffleQ": true, "items": [{"t": "Nasce a Recanati, nelle Marche, in una famiglia nobile"}, {"t": "Passa sette anni di «studio matto e disperatissimo» nella biblioteca del padre"}, {"t": "Scrive «L'infinito»", "opere": ["infinito"]}, {"t": "Va per la prima volta a Roma, ma la grande città lo delude"}, {"t": "Scrive gran parte delle «Operette morali»"}, {"t": "A Pisa torna alla poesia e scrive «A Silvia»", "opere": ["silvia"]}, {"t": "Torna a Recanati e scrive «Il sabato del villaggio»", "opere": ["sabato"]}, {"t": "A Napoli scrive «La ginestra»", "opere": ["ginestra"]}, {"t": "Muore a Napoli"}], "prompt": "Metti in ordine gli eventi della vita di Giacomo Leopardi, dal primo all'ultimo.", "top": "Prima", "bottom": "Dopo"}));</script>
 <style id="nav-fasi-css">
 .nav-fasi{max-width:1100px;margin:28px auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;box-sizing:border-box}
 .nav-fasi a{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 14px;border:1px solid var(--line,#d6dbe6);border-radius:12px;background:var(--surface,var(--card,#fff));color:var(--ink,#16213a);text-decoration:none;font-weight:700;line-height:1.25}

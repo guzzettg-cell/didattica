@@ -1,0 +1,713 @@
+<!doctype html>
+<!--
+NOTE PER L'INSEGNANTE · DA CONTROLLARE (aggiornate al 26/11/2026)
+Laboratorio di scrittura di prima · Lezione 1 «Le parole sono attrezzi»
+- Pagina NON ancora provata nel browser: provare il gioco «Cambia una lettera»,
+  la «Caccia alle parole tuttofare», i 10 esercizi con «Correggi tutto» e i tasti A-/A+.
+- I numeri sul lessico («più di 250.000 parole» nei grandi dizionari, vocabolario di base
+  di «circa 7000 parole») sono stime generali, non verificate su una fonte precisa.
+- La «Caccia alle parole tuttofare» cerca solo un elenco fisso di parole: può segnalare
+  anche usi corretti (es. «fa» in «tre anni fa») e non vede altre parole generiche.
+- Esempi ed esercizi sono originali; dal libro (Matita verde, Lessico, pp. M86-M99)
+  vengono solo la struttura e i rimandi alle pagine.
+- La parte sulla forma delle parole è passata alla lezione 2 (come-nascono-le-parole.html).
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le parole sono attrezzi. Il lessico: significato e scelta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6f7f4; --paper:#ffffff; --ink:#1d2b33; --muted:#5b6a70; --line:#d9dfdc;
+  --accent:#1f6f78; --hl:#ffe46b; --hl-ink:#3a2f00;
+  --ok:#2e7d4f; --ok-bg:#e3f3e8; --ko:#b23a3a; --ko-bg:#f9e3e1;
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141c20; --paper:#1c262b; --ink:#e7eeee; --muted:#9fb0b4; --line:#2f3d43;
+  --accent:#6cc3cc; --hl:#c9a92a; --hl-ink:#1a1500;
+  --ok:#7fd3a0; --ok-bg:#1c3527; --ko:#f19a92; --ko-bg:#3d2221; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#141c20; --paper:#1c262b; --ink:#e7eeee; --muted:#9fb0b4; --line:#2f3d43;
+  --accent:#6cc3cc; --hl:#c9a92a; --hl-ink:#1a1500;
+  --ok:#7fd3a0; --ok-bg:#1c3527; --ko:#f19a92; --ko-bg:#3d2221; color-scheme:dark }
+
+html{font-size:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:1.5rem 4rem}
+.wrap{max-width:46rem;margin:0 auto;display:flex;flex-direction:column;gap:2.5rem}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+h2{font-size:1.6rem;font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+.mark{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 88%,transparent 88%);color:var(--hl-ink);padding:0 .15em;border-radius:2px}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+header{display:flex;flex-direction:column;gap:.75rem;padding-top:1rem}
+header p{color:var(--muted);max-width:38rem}
+section{display:flex;flex-direction:column;gap:1rem}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.6rem}
+.tipi{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.75rem}
+.tipi.two{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.tipo{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.tipo b{font-family:var(--display);font-size:1.05rem}
+.tipo .q{font-size:.85rem;color:var(--muted)}
+.tipo .es{font-size:.95rem}
+.tipo.hl{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:.9rem;color:var(--accent)}
+tr:last-child td{border-bottom:none}
+.note ul,.note ol{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.3rem}
+.lettura{border-left:4px solid var(--hl)}
+.prova{border-left:4px solid var(--accent)}
+
+/* confronto prima / dopo */
+.confronto{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.75rem}
+.confronto .tipo p{font-size:.98rem}
+.gen{text-decoration:underline wavy var(--ko);text-underline-offset:3px}
+.pre{background:var(--ok-bg);color:var(--ink);border-radius:3px;padding:0 .15em}
+
+/* voce di dizionario */
+.voce{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1rem 1.15rem;font-size:.98rem;display:flex;flex-direction:column;gap:.35rem}
+.voce .lemma{font-family:var(--display);font-size:1.4rem;font-weight:800}
+.lab{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:var(--paper);border-radius:4px;padding:.05rem .4rem;margin-right:.35rem;vertical-align:middle}
+.voce i{color:var(--muted)}
+
+/* scala delle sfumature */
+.scala{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.scala span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.95rem}
+.scala .fr{border:none;background:none;color:var(--muted);padding:0}
+
+/* albero iperonimi */
+.albero{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.albero .su{font-family:var(--display);font-weight:800;font-size:1.15rem;background:var(--hl);color:var(--hl-ink);border-radius:8px;padding:.2rem .9rem}
+.albero .giu{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.albero .giu span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.15rem .7rem}
+.albero .freccia{color:var(--muted);font-size:.85rem}
+
+/* esercizi */
+.ex{display:flex;flex-direction:column;gap:.9rem}
+.ex .consegna{color:var(--muted)}
+.ex > div[id^="e"]{display:flex;flex-direction:column;gap:.6rem}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem}
+.item .frase{flex:1 1 16rem;min-width:0}
+.item.ok{border-color:var(--ok);background:var(--ok-bg)}
+.item.ko{border-color:var(--ko);background:var(--ko-bg)}
+.fb{flex-basis:100%;font-size:.9rem;color:var(--muted)}
+.fb:empty{display:none}
+select,input[type=text]{font:inherit;font-size:1rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}
+input[type=text]{width:13rem}
+textarea{font:inherit;font-size:1rem;line-height:1.6;width:100%;min-height:11rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical;box-sizing:border-box}
+.seg{display:flex;gap:.4rem;flex-wrap:wrap}
+.seg button,.btn{font:inherit;font-size:.95rem;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:.3rem .9rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.btn.main{background:var(--accent);color:var(--paper);font-weight:700}
+.azioni{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.punti{font-weight:700;font-variant-numeric:tabular-nums}
+.anteprima{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;line-height:1.9;white-space:pre-wrap}
+.anteprima:empty{display:none}
+.anteprima mark{background:var(--ko-bg);color:var(--ink);border-bottom:2px solid var(--ko);border-radius:2px;padding:0 .1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* zoom */
+.zoom{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:.3rem;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.3rem;box-shadow:0 4px 14px rgba(0,0,0,.15);z-index:20}
+.zoom button{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--display);font-weight:700;font-size:1rem;cursor:pointer}
+.zoom span{align-self:center;font-size:.8rem;min-width:2.8rem;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.item{transition:background .2s,border-color .2s}}
+
+/* layout con indice laterale */
+.layout{max-width:66rem;margin:0 auto;display:grid;grid-template-columns:13.5rem minmax(0,46rem);gap:2.5rem;justify-content:center;align-items:start}
+.layout > .wrap{margin:0;max-width:none;min-width:0}
+.side{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;font-size:.9rem}
+.side summary{font-family:var(--display);font-weight:700;cursor:pointer;color:var(--accent);list-style:none}
+.side summary::-webkit-details-marker{display:none}
+.side summary::after{content:" \25BE"}
+.side details:not([open]) summary::after{content:" \25B8"}
+.side .gruppo{margin-top:.8rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.side ol{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-direction:column;gap:.1rem}
+.side a{display:block;color:var(--ink);text-decoration:none;padding:.2rem .5rem;border-left:3px solid transparent;border-radius:0 4px 4px 0;line-height:1.3}
+.side a:hover{background:var(--bg)}
+.side a.on{border-left-color:var(--accent);color:var(--accent);font-weight:700;background:var(--bg)}
+section[id],header[id],.parte[id]{scroll-margin-top:1rem}
+@media (max-width:60rem){.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}.side{position:static;max-height:none}}
+.sottotitolo{font-family:var(--display);font-size:1.35rem;font-weight:700;color:var(--accent)}
+.parte{font-family:var(--display);font-weight:800;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border-top:3px solid var(--accent);padding-top:.6rem}
+@media print{.zoom,.side{display:none}.layout{display:block}}
+
+/* aggiunte: libro, quando scrivi, mappa, officina, giochi */
+.libro{align-self:flex-start;font-size:.78rem;font-weight:700;color:#2e6b2e;background:#e6f2e3;border:1px solid #b9d9b1;border-radius:999px;padding:.1rem .65rem}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .libro{color:#a9dc9c;background:#1f3320;border-color:#355a33}}
+:root[data-theme="dark"] .libro{color:#a9dc9c;background:#1f3320;border-color:#355a33}
+.serve{background:var(--paper);border:1px dashed var(--accent);border-radius:10px;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.serve::before{content:"✎ Quando scrivi";font-family:var(--display);font-weight:700;color:var(--accent);font-size:.9rem}
+.mappa{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.mappa .col{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.45rem}
+.mappa .col > b{font-family:var(--display);font-size:1.1rem;color:var(--accent)}
+.mappa .col > span{font-size:.88rem;color:var(--muted)}
+.mappa ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.mappa a{display:inline-block;font-size:.9rem;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.1rem .65rem;background:var(--bg)}
+.mappa a:hover{border-color:var(--accent);color:var(--accent)}
+.radice{font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:.02em}
+.radice .r{color:var(--accent)}
+.radice .d{background:var(--hl);color:var(--hl-ink);border-radius:4px;padding:0 .15em}
+.officina{background:var(--paper);border:2px solid var(--accent);border-radius:12px;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.8rem}
+.banco{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.banco .piu{font-family:var(--display);font-weight:800;color:var(--muted)}
+.risultato{border-radius:8px;padding:.7rem .9rem;background:var(--bg);border:1px solid var(--line);min-height:2.6rem}
+.risultato.ok{background:var(--ok-bg);border-color:var(--ok)}
+.risultato.ko{background:var(--ko-bg);border-color:var(--ko)}
+.risultato b.parola{font-family:var(--display);font-size:1.3rem}
+.trovate{display:flex;flex-wrap:wrap;gap:.35rem}
+.trovate span{font-size:.88rem;background:var(--ok-bg);border:1px solid var(--ok);border-radius:999px;padding:.05rem .6rem}
+.sfide{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.sfida{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--hl);border-radius:10px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.sfida b{font-family:var(--display);font-size:1.05rem}
+.sfida .t{font-size:.8rem;color:var(--muted);font-weight:700}
+.ex h3.gruppo-ex{color:var(--accent)}
+.campi{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem .9rem}
+.campi label{display:flex;flex-direction:column;gap:.2rem;font-size:.85rem;font-weight:700;color:var(--muted)}
+.campi label.largo{grid-column:1/-1}
+.campi input[type=text],.campi select{width:100%;box-sizing:border-box;font-weight:400}
+.voce:empty{display:none}
+@media print{body.stampa-voce *{visibility:hidden}body.stampa-voce #iv-voce,body.stampa-voce #iv-voce *{visibility:visible}body.stampa-voce #iv-voce{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="zoom" role="group" aria-label="Dimensione del testo">
+  <button id="zm" type="button" aria-label="Rimpicciolisci">A−</button>
+  <span id="zv">100%</span>
+  <button id="zp" type="button" aria-label="Ingrandisci">A+</button>
+</div>
+
+<div class="layout">
+<nav class="side" aria-label="Indice della lezione">
+<details id="indice" open>
+<summary>Indice</summary>
+<div class="gruppo">Il tesoro delle parole</div>
+<ol>
+<li><a href="#mappa">La mappa della lezione</a></li>
+<li><a href="#tesoro">Quante parole abbiamo?</a></li>
+<li><a href="#parola">Che cos'è una parola</a></li>
+<li><a href="#dizionario">Il dizionario</a></li>
+</ol>
+<div class="gruppo">Il significato</div>
+<ol>
+<li><a href="#polisemia">Uno o più significati</a></li>
+<li><a href="#figurato">Il senso figurato</a></li>
+<li><a href="#rapporti">Sinonimi, contrari, omonimi</a></li>
+<li><a href="#campi">Campi semantici e parole ombrello</a></li>
+</ol>
+<div class="gruppo">Scegliere le parole</div>
+<ol>
+<li><a href="#tuttofare">Le parole tuttofare</a></li>
+<li><a href="#registro">Parole per ogni occasione</a></li>
+<li><a href="#quaderno">Il quaderno delle parole</a></li>
+</ol>
+<div class="gruppo">Esercizi</div>
+<ol>
+<li><a href="#ex1">Il significato (1–6)</a></li>
+<li><a href="#ex7">Scegliere le parole (7–10)</a></li>
+</ol>
+<div class="gruppo">In laboratorio</div>
+<ol>
+<li><a href="#riscrivi">Riscrivi il testo</a></li>
+<li><a href="#sfide">Sfide di squadra</a></li>
+</ol>
+</details>
+</nav>
+<main class="wrap">
+<header id="inizio">
+  <span class="eyebrow">Laboratorio di scrittura · lezione 1</span>
+  <h1>Le parole sono <span class="mark">attrezzi</span></h1>
+  <p class="sottotitolo">Il lessico: che cosa significano le parole e come sceglierle</p>
+  <p>Un falegname non lavora con un solo attrezzo: ha la sega, la pialla, il martello, la lima, e per ogni lavoro sceglie quello giusto. Prima di prenderli in mano, però, deve sapere come sono fatti e a che cosa servono. Chi scrive fa lo stesso con le parole. In questa lezione apriamo la cassetta degli attrezzi: guardiamo quante parole abbiamo, quanti significati possono avere e come scegliere quella giusta per ogni testo. Nella lezione 2 scopriremo come nascono.</p>
+  <span class="libro">Sul libro: Matita verde, Lessico, unità 2 «La forma e il significato delle parole», pp. M86–M99</span>
+  <p style="font-size:.9rem"><a href="come-nascono-le-parole.html">Lezione 2 · Come nascono le parole →</a></p>
+</header>
+
+<div class="parte">Prima parte · Il tesoro delle parole</div>
+
+<section id="mappa">
+  <h2>La mappa della lezione</h2>
+  <p>Ogni parola ha due facce: una <b>forma</b> (come è costruita) e un <b>significato</b> (che cosa vuol dire). In questa lezione ci occupiamo del significato e di come <b>scegliere</b> le parole quando scriviamo; la forma la scopriremo nella lezione 2, seguendo la storia delle parole. Tocca una voce per andarci.</p>
+  <div class="mappa">
+    <div class="col"><b>La forma</b><span>come nascono le parole · lezione 2</span>
+      <ul><li><a href="come-nascono-le-parole.html#viaggio">dal latino</a></li><li><a href="come-nascono-le-parole.html#struttura">radice e desinenza</a></li><li><a href="come-nascono-le-parole.html#derivate">derivate</a></li><li><a href="come-nascono-le-parole.html#alterate">alterate</a></li><li><a href="come-nascono-le-parole.html#composte">composte</a></li><li><a href="come-nascono-le-parole.html#prestiti">prestiti</a></li></ul></div>
+    <div class="col"><b>Il significato</b><span>che cosa vuol dire la parola</span>
+      <ul><li><a href="#parola">piene e vuote</a></li><li><a href="#polisemia">monosemiche e polisemiche</a></li><li><a href="#figurato">denotativo e connotativo</a></li><li><a href="#figurato">figure retoriche</a></li><li><a href="#rapporti">sinonimi e contrari</a></li><li><a href="#rapporti">omonimi</a></li><li><a href="#campi">campi semantici</a></li><li><a href="#campi">iperonimi e iponimi</a></li></ul></div>
+    <div class="col"><b>Scegliere</b><span>le parole quando scrivo</span>
+      <ul><li><a href="#tuttofare">parole precise</a></li><li><a href="#rapporti">sfumature</a></li><li><a href="#registro">registro</a></li><li><a href="#quaderno">quaderno delle parole</a></li></ul></div>
+  </div>
+  <span class="libro">Sul libro: la mappa e la sintesi alle pp. M100–M101</span>
+</section>
+
+<section id="tesoro">
+  <h2>Quante parole abbiamo?</h2>
+  <p>L'insieme delle parole di una lingua si chiama <span class="mark">lessico</span>. Il lessico dell'italiano è enorme: i dizionari più grandi raccolgono <b>più di 250.000 parole</b>. Nessuno le conosce tutte. Per parlare e capire nella vita di ogni giorno ne bastano alcune migliaia: è il <b>vocabolario di base</b>, circa 7000 parole che quasi tutti conoscono.</p>
+  <div class="tipi two">
+    <div class="tipo"><b>lessico passivo</b><span class="q">le parole che capisco</span><span class="es">Le riconosco quando le leggo o le sento, anche se non le uso mai.</span></div>
+    <div class="tipo hl"><b>lessico attivo</b><span class="q">le parole che uso</span><span class="es">Le uso quando parlo e scrivo. È sempre più piccolo di quello passivo.</span></div>
+  </div>
+  <p>Il lessico non è fisso: cresce ogni volta che leggiamo, ascoltiamo, chiediamo «che cosa vuol dire?». E cambia anche la lingua: ogni anno nascono parole nuove (pensa a <i>spoilerare</i>) e altre cadono in disuso.</p>
+  <div class="note prova">
+    <span class="eyebrow">Prova anche tu · Un minuto di parole</span>
+    <p>L'insegnante dice una parola, per esempio <b>pioggia</b>. Hai <b>un minuto</b>: scrivi tutte le parole che ti vengono in mente collegate a quella parola (cose, azioni, suoni, colori, sensazioni). Poi contale e confrontale con quelle del compagno di banco: quali avete scritto tutti e due? Quali le ha trovate uno solo? Alla fine raccogliete alla lavagna le parole di tutta la classe: insieme ne avete molte di più che da soli.</p>
+  </div>
+</section>
+
+<section id="parola">
+  <h2>Che cos'è una parola</h2>
+  <p>Una parola tiene insieme due cose: il <b>significante</b>, cioè i suoni e le lettere che la compongono, e il <b>significato</b>, cioè l'idea che ci fa venire in mente. Se scrivo <i>c-a-n-e</i> (significante), tu pensi all'animale che abbaia (significato).</p>
+  <div class="officina" id="lettera">
+    <span class="eyebrow">Gioco · Cambia una lettera</span>
+    <p>Basta cambiare <b>una sola lettera</b> del significante perché il significato cambi del tutto. Parti da <b class="radice">CANE</b> e scrivi una parola vera che si ottiene cambiando una lettera.</p>
+    <div class="banco">
+      <input type="text" id="let-in" autocomplete="off" spellcheck="false" aria-label="Nuova parola">
+      <button class="btn main" id="let-ok" type="button">Prova</button>
+    </div>
+    <div class="risultato" id="let-out" aria-live="polite">Ce ne sono almeno dieci. Quante ne trovi?</div>
+    <div class="trovate" id="let-trovate"></div>
+  </div>
+  <h3>Parole piene e parole vuote</h3>
+  <div class="tipi two">
+    <div class="tipo"><b>parole piene</b><span class="q">hanno un significato proprio</span><span class="es">nomi (<i>gatto, Lucia</i>), aggettivi (<i>allegro</i>), verbi (<i>correre</i>), avverbi (<i>velocemente</i>)</span></div>
+    <div class="tipo"><b>parole vuote</b><span class="q">collegano, sostituiscono, mettono in relazione</span><span class="es">articoli (<i>il, una</i>), pronomi (<i>lui, ci</i>), preposizioni (<i>di, con</i>), congiunzioni (<i>e, ma</i>)</span></div>
+  </div>
+  <div class="serve"><p>Le parole piene portano le immagini, quelle vuote sono la colla che tiene insieme il testo. Un pronome usato bene (<i>lo</i>, <i>lei</i>) evita di ripetere sempre lo stesso nome; una congiunzione scelta bene (<i>ma</i>, <i>perché</i>, <i>quindi</i>) fa capire come sono collegati i fatti.</p></div>
+  <span class="libro">Sul libro: p. M86</span>
+</section>
+
+<section id="dizionario">
+  <h2>Il dizionario, la mappa delle parole</h2>
+  <p>Il dizionario ti dice che cosa significa una parola, come si scrive, che tipo di parola è e come si usa. Le parole sono in <b>ordine alfabetico</b> e nella loro <b>forma base</b>: i nomi al singolare (<i>gatto</i>, non <i>gatti</i>), gli aggettivi al maschile singolare (<i>allegro</i>, non <i>allegre</i>), i verbi all'infinito (<i>correre</i>, non <i>corsero</i>).</p>
+  <div class="voce" aria-label="Esempio di voce di dizionario">
+    <p><span class="lab">lemma</span><span class="lemma">campo</span> <span class="lab">categoria</span><i>s.m.</i> (nome maschile) <i>pl. campi</i></p>
+    <p><span class="lab">significati</span><b>1</b> Terreno coltivato: <i>un campo di grano</i>. <b>2</b> Spazio attrezzato per un'attività: <i>campo da calcio</i>; <i>campo estivo</i>. <b>3</b> Argomento, settore di studio o di lavoro: <i>è un esperto nel campo della musica</i>.</p>
+    <p><span class="lab">parole della famiglia</span>campagna, campestre, campeggio, accampamento</p>
+  </div>
+  <div class="note"><p>Quando una parola ha <b>più significati</b>, il dizionario li mette sotto la stessa voce, numerati. Per scegliere quello giusto, rileggi la frase in cui l'hai trovata e prova a sostituire la parola con ciascun significato: quello che funziona è il tuo.</p></div>
+</section>
+
+<div class="parte">Seconda parte · Il significato delle parole</div>
+
+<section id="polisemia">
+  <h2>Uno o più significati</h2>
+  <div class="tipi two">
+    <div class="tipo"><b>parole monosemiche</b><span class="q">un solo significato (<i>mono-</i> = «uno»)</span><span class="es">termometro, contachilometri, fotosintesi: soprattutto parole della scienza e della tecnica, che devono essere precise</span></div>
+    <div class="tipo hl"><b>parole polisemiche</b><span class="q">più significati (<i>poli-</i> = «molti»)</span><span class="es">sono la maggior parte: <i>piano</i> (lo strumento, il livello di un palazzo, un progetto, «lentamente»…)</span></div>
+  </div>
+  <p>Non ci confondiamo quasi mai perché è il <b>contesto</b>, cioè la frase intorno, a dirci quale significato è quello giusto: «abito al terzo <i>piano</i>», «suono il <i>piano</i>», «parla <i>piano</i>».</p>
+  <span class="libro">Sul libro: p. M88</span>
+</section>
+
+<section id="figurato">
+  <h2>Il senso proprio e il senso figurato</h2>
+  <div class="tipi two">
+    <div class="tipo"><b>significato denotativo</b><span class="q">il senso proprio, letterale</span><span class="es">«Sulla montagna è scoppiata una <i>tempesta</i> di neve.»</span></div>
+    <div class="tipo hl"><b>significato connotativo</b><span class="q">il senso figurato, legato al contesto</span><span class="es">«Nella mia testa c'era una <i>tempesta</i> di emozioni.»</span></div>
+  </div>
+  <p>Usare le parole in senso figurato è alla base delle <b>figure retoriche</b>. Non stanno solo nelle poesie: le usiamo tutti i giorni, spesso senza accorgercene.</p>
+  <div class="tipi">
+    <div class="tipo"><b>metafora</b><span class="q">un'immagine al posto di un'altra</span><span class="es">«Quel compito era un <i>labirinto</i>.» «Sei un <i>leone</i>!»</span></div>
+    <div class="tipo"><b>personificazione</b><span class="q">cose e animali che si comportano come persone</span><span class="es">«Il vento <i>sussurrava</i> tra le foglie.» «La città <i>dorme</i>.»</span></div>
+    <div class="tipo"><b>metonimia</b><span class="q">una parola al posto di un'altra vicina</span><span class="es">«Bevo un <i>bicchiere</i>» (il contenitore per il contenuto); «leggo un <i>Calvino</i>» (l'autore per il libro)</span></div>
+    <div class="tipo"><b>antonomasia</b><span class="q">un nome famoso al posto di una qualità</span><span class="es">«Non fare il <i>Pinocchio</i>!» (il bugiardo)</span></div>
+  </div>
+  <div class="note prova">
+    <span class="eyebrow">Gioco · Di tutti i colori (10 minuti)</span>
+    <p>Con i colori diciamo moltissime emozioni: si diventa <i>rossi</i> di vergogna, <i>verdi</i> di rabbia o d'invidia, <i>bianchi</i> per la paura, si passa una notte <i>in bianco</i>, si vede tutto <i>nero</i> o tutto <i>rosa</i>.</p>
+    <ol>
+      <li>Chi conduce il gioco dice un colore, per esempio <b>giallo</b>.</li>
+      <li>Ognuno scrive, da solo o in coppia, tutte le cose di cui si può essere gialli: in senso proprio (<i>giallo come un limone</i>, <i>come il tuorlo di un uovo</i>) e in senso figurato (<i>giallo di gelosia</i>? <i>di sole</i>?).</li>
+      <li>Poi si leggono le proposte e si sceglie la più originale. Chi la ha inventata propone il colore successivo: «Di che cosa si può essere <b>viola</b>? E <b>arancioni</b>?»</li>
+    </ol>
+    <p>Alla fine, scegli il tuo colore-emozione preferito e scrivi una frase in cui un personaggio «diventa» di quel colore.</p>
+  </div>
+  <div class="serve"><p>Una metafora o una personificazione ben scelte fanno <b>vedere</b> e <b>sentire</b> la scena: «la nebbia si mangiava le case» dice molto di più di «c'era molta nebbia». Ma vanno usate con misura: una o due per paragrafo bastano.</p></div>
+  <span class="libro">Sul libro: pp. M89–M90</span>
+</section>
+
+<section id="rapporti">
+  <h2>Sinonimi, contrari, omonimi</h2>
+  <div class="tipi">
+    <div class="tipo"><b>sinonimi</b><span class="q">significato simile</span><span class="es">casa / abitazione; paura / timore</span></div>
+    <div class="tipo"><b>contrari</b><span class="q">significato opposto</span><span class="es">caldo / freddo; salire / scendere</span></div>
+    <div class="tipo"><b>omonimi</b><span class="q">stessa forma, significati diversi</span><span class="es"><i>riso</i> (il cereale) / <i>riso</i> (la risata); <i>venti</i> (il numero) / <i>venti</i> (plurale di vento)</span></div>
+  </div>
+  <h3>I sinonimi hanno sfumature</h3>
+  <p>Due sinonimi non sono quasi mai identici: ognuno ha la sua <span class="mark">sfumatura</span>. Guarda in quanti modi si può avere paura, dal meno forte al più forte:</p>
+  <div class="scala" aria-label="Dal meno forte al più forte">
+    <span class="fr">meno forte</span><span>inquietudine</span><span class="fr">→</span><span>timore</span><span class="fr">→</span><span>paura</span><span class="fr">→</span><span>spavento</span><span class="fr">→</span><span>terrore</span><span class="fr">→</span><span>panico</span><span class="fr">più forte</span>
+  </div>
+  <p>E in quanti modi si può camminare: <i>passeggiare</i> (con calma), <i>marciare</i> (a passo regolare), <i>zoppicare</i> (per un dolore), <i>trascinarsi</i> (stanchissimi), <i>sgattaiolare</i> (di nascosto). Ogni verbo mostra <b>come</b> si cammina.</p>
+  <h3>I contrari</h3>
+  <p>Una parola con più significati può avere <b>più contrari</b>: un palazzo <i>antico</i> → <i>moderno</i>, ma un libro <i>antico</i> → <i>nuovo</i>. Molti contrari si formano con i prefissi <i>in-, im-, dis-, s-</i> (<i>utile → inutile</i>, <i>piacere → dispiacere</i>). E alcune parole un contrario non ce l'hanno proprio: qual è il contrario di <i>rosso</i>, di <i>triangolare</i>, di <i>italiano</i>?</p>
+  <div class="serve"><p>I sinonimi servono a <b>non ripetere</b> sempre la stessa parola, ma soprattutto a scegliere quella con la sfumatura giusta. Prima di sostituire una parola, chiediti: dice proprio la stessa cosa, con la stessa forza?</p></div>
+  <span class="libro">Sul libro: pp. M93–M94</span>
+</section>
+
+<section id="campi">
+  <h2>Campi semantici e parole ombrello</h2>
+  <h3>Il campo semantico</h3>
+  <p>È l'insieme delle parole che riguardano lo stesso argomento, anche se hanno radici diverse. Il campo semantico della <b>scuola</b>: <i>aula, lavagna, zaino, interrogazione, ricreazione, pagella, compagno, spiegare, studiare…</i> È un campo <b>aperto</b>: si possono sempre aggiungere altre parole.</p>
+  <h3>Iperonimi e iponimi</h3>
+  <p>Alcune parole sono come un ombrello: ne coprono molte altre. Si chiamano <b>iperonimi</b> (<i>iper-</i> = «sopra»). Le parole che stanno sotto l'ombrello, più specifiche, si chiamano <b>iponimi</b> (<i>ipo-</i> = «sotto»).</p>
+  <div class="albero">
+    <span class="su">fiore</span>
+    <span class="freccia">↓ comprende ↓</span>
+    <div class="giu"><span>rosa</span><span>tulipano</span><span>margherita</span><span>girasole</span><span>papavero</span></div>
+  </div>
+  <p>I livelli possono essere più di due: <i>essere vivente → animale → uccello → gabbiano</i>.</p>
+  <div class="serve"><p>Quando <b>descrivi</b>, pensa al campo semantico del luogo: ti dà subito tante parole. Quando <b>racconti</b>, preferisci l'iponimo: «sul tavolo c'era un vaso di <i>papaveri</i>» fa vedere molto di più di «un vaso di <i>fiori</i>». Quando <b>riassumi</b>, invece, l'iperonimo ti aiuta a stringere: «comprò mele, pere e banane» diventa «comprò della frutta».</p></div>
+  <span class="libro">Sul libro: pp. M96–M97</span>
+</section>
+
+<div class="parte">Terza parte · Scegliere le parole per scrivere</div>
+
+<section id="tuttofare">
+  <h2>Le parole tuttofare</h2>
+  <p>Alcune parole vanno bene quasi dappertutto: <b>cosa</b>, <b>fare</b>, <b>bello</b>, <b>dire</b>, <b>andare</b>, <b>roba</b>. Sono comode, ma proprio perché vanno bene dappertutto <b>non dicono quasi niente</b>. Nella scrittura conviene sostituirle con parole <span class="mark">precise</span>: è qui che tutto quello che abbiamo visto finora diventa utile.</p>
+  <div class="confronto">
+    <div class="tipo"><span class="q">Prima</span><p>Al parco ho visto una <span class="gen">cosa</span> <span class="gen">bella</span>: un cane <span class="gen">faceva</span> un verso e un bambino gli <span class="gen">diceva</span> di stare zitto.</p></div>
+    <div class="tipo hl"><span class="q">Dopo</span><p>Al parco ho assistito a una <span class="pre">scena buffa</span>: un <span class="pre">cagnolino</span> <span class="pre">abbaiava</span> a un piccione e un bambino gli <span class="pre">gridava</span> di stare zitto.</p></div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Parola tuttofare</th><th>Parole più precise (dipende dalla frase)</th></tr>
+    <tr><td>fare</td><td>preparare una torta, svolgere i compiti, porre una domanda, scattare una foto, commettere un errore</td></tr>
+    <tr><td>dire</td><td>raccontare, spiegare, rispondere, sussurrare, gridare, ordinare, confessare</td></tr>
+    <tr><td>bello</td><td>luminoso, elegante, emozionante, divertente, panoramico, gustoso, sereno</td></tr>
+    <tr><td>cosa</td><td>oggetto, attrezzo, regalo, notizia, idea, avvenimento, problema</td></tr>
+    <tr><td>andare</td><td>correre, salire, scendere, entrare, partire, raggiungere, avviarsi</td></tr>
+  </table></div>
+  <div class="note"><p><b>Attenzione.</b> Le parole tuttofare non sono «sbagliate»: parlando le usiamo tutti. Il problema è quando un testo scritto ne è pieno e il lettore non riesce a vedere che cosa succede.</p></div>
+</section>
+
+<section id="registro">
+  <h2>Parole per ogni occasione</h2>
+  <p>Non parliamo allo stesso modo con un amico e con la dirigente scolastica. Il modo in cui scegliamo le parole a seconda della situazione si chiama <span class="mark">registro</span>.</p>
+  <div class="tipi">
+    <div class="tipo"><b>informale</b><span class="q">con amici e familiari</span><span class="es">«Che figata la gita!»<br>«Mi sono abbuffato.»</span></div>
+    <div class="tipo"><b>medio</b><span class="q">a scuola, nei testi</span><span class="es">«La gita è stata molto bella.»<br>«Ho mangiato tanto.»</span></div>
+    <div class="tipo"><b>formale</b><span class="q">con chi non conosciamo, in documenti ufficiali</span><span class="es">«La visita d'istruzione è stata istruttiva.»<br>«Ho consumato un pasto abbondante.»</span></div>
+  </div>
+  <p>Nei testi del laboratorio useremo soprattutto il <b>registro medio</b>: corretto e chiaro, né troppo «da chat» né troppo pomposo. Il registro informale, però, può servire nei dialoghi di un racconto, per far parlare i personaggi in modo naturale.</p>
+</section>
+
+<section id="quaderno">
+  <h2>Il mio quaderno delle parole</h2>
+  <p>Per tutto l'anno, ogni volta che incontri una parola nuova (in un libro, in una lezione, in un film), la raccogli. Così il tuo lessico cresce e, quando scrivi, hai un posto dove andare a cercare.</p>
+  <div class="note prova">
+    <span class="eyebrow">Come si fa</span>
+    <ol>
+      <li>Dedica le ultime pagine del quaderno di italiano (o una rubrica) alle parole, in ordine alfabetico.</li>
+      <li>Per ogni parola scrivi: <b>la parola</b>, <b>dove l'hai trovata</b>, <b>il significato</b> (con parole tue, dopo aver controllato il dizionario), <b>una parola della sua famiglia</b> e <b>una frase tua</b>.</li>
+      <li>Ogni volta che scrivi un testo, prova a usare almeno <b>due parole</b> del tuo quaderno.</li>
+    </ol>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Parola</th><th>Dove l'ho trovata</th><th>Che cosa significa</th><th>Famiglia</th><th>La mia frase</th></tr>
+    <tr><td>sgattaiolare</td><td>in un racconto dell'antologia</td><td>andare via di nascosto, senza farsi notare</td><td>gatto, gattino</td><td>Durante la festa il gatto è sgattaiolato in giardino.</td></tr>
+  </table></div>
+</section>
+
+<div class="parte" id="esercizi">Quarta parte · Esercizi</div>
+<section class="ex" id="ex1">
+  <span class="eyebrow">Esercizio 1 · Il significato</span>
+  <h2>Una parola, due frasi</h2>
+  <p class="consegna">Trova la parola polisemica che completa tutte e due le frasi.</p>
+  <div id="e1"></div>
+</section>
+<section class="ex" id="ex2">
+  <span class="eyebrow">Esercizio 2 · Il significato</span>
+  <h2>Senso proprio o figurato?</h2>
+  <p class="consegna">La parola in corsivo ha valore denotativo o connotativo?</p>
+  <div id="e2"></div>
+</section>
+<section class="ex" id="ex3">
+  <span class="eyebrow">Esercizio 3 · Il significato</span>
+  <h2>Che figura è?</h2>
+  <p class="consegna">Riconosci la figura retorica.</p>
+  <div id="e3"></div>
+</section>
+<section class="ex" id="ex4">
+  <span class="eyebrow">Esercizio 4 · Il significato</span>
+  <h2>Il contrario</h2>
+  <p class="consegna">Scrivi un contrario della parola.</p>
+  <div id="e4"></div>
+</section>
+<section class="ex" id="ex5">
+  <span class="eyebrow">Esercizio 5 · Il significato</span>
+  <h2>L'intruso</h2>
+  <p class="consegna">Trova la parola che non appartiene al campo semantico.</p>
+  <div id="e5"></div>
+</section>
+<section class="ex" id="ex6">
+  <span class="eyebrow">Esercizio 6 · Il significato</span>
+  <h2>La parola ombrello</h2>
+  <p class="consegna">Scrivi l'iperonimo che comprende tutte le parole del gruppo.</p>
+  <div id="e6"></div>
+</section>
+<section class="ex" id="ex7">
+  <span class="eyebrow">Esercizio 7 · Scegliere</span>
+  <h2>Il modo di camminare</h2>
+  <p class="consegna">Completa la frase con il verbo che ha la sfumatura giusta.</p>
+  <div id="e7"></div>
+</section>
+<section class="ex" id="ex8">
+  <span class="eyebrow">Esercizio 8 · Scegliere</span>
+  <h2>La parola più precisa</h2>
+  <p class="consegna">Scegli la parola che fa vedere meglio la scena.</p>
+  <div id="e8"></div>
+</section>
+<section class="ex" id="ex9">
+  <span class="eyebrow">Esercizio 9 · Scegliere</span>
+  <h2>Al posto di «fare»</h2>
+  <p class="consegna">Sostituisci l'espressione con «fare» con un verbo più preciso (all'infinito).</p>
+  <div id="e9"></div>
+</section>
+<section class="ex" id="ex10">
+  <span class="eyebrow">Esercizio 10 · Scegliere</span>
+  <h2>Formale o informale?</h2>
+  <p class="consegna">Indica il registro della frase.</p>
+  <div id="e10"></div>
+</section>
+<section class="ex">
+  <div class="note">
+    <div class="azioni">
+      <button class="btn main" id="check" type="button">Correggi tutto</button>
+      <button class="btn" id="reset" type="button">Ricomincia</button>
+      <span class="punti" id="score" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<div class="parte">Quinta parte · In laboratorio</div>
+<section id="riscrivi">
+  <h2>Riscrivi il testo</h2>
+  <p>Leggi questo testo. Non ci sono errori di ortografia, ma è pieno di parole tuttofare e il lettore non riesce a «vedere» la giornata.</p>
+  <div class="note lettura">
+    <p id="originale">Domenica sono andato al mare con la mia famiglia. È stata una cosa bella. Abbiamo fatto il bagno e poi abbiamo fatto un castello di sabbia. Il mare era bello e il cielo era bello. Mio fratello ha detto una cosa divertente e abbiamo riso tanto. Poi abbiamo fatto merenda e siamo andati a casa. È stata proprio una bella giornata.</p>
+  </div>
+  <div class="note prova">
+    <span class="eyebrow">La consegna</span>
+    <ul>
+      <li>Sostituisci le parole tuttofare con parole precise.</li>
+      <li>Usa almeno <b>tre parole del campo semantico</b> del mare e almeno <b>un iponimo</b> al posto di una parola generica.</li>
+      <li>Usa almeno <b>una figura retorica</b> (una metafora o una personificazione).</li>
+      <li>Puoi aggiungere particolari: che cosa ha detto il fratello? Com'era il castello? Che merenda avete mangiato?</li>
+    </ul>
+  </div>
+  <label for="testo" class="eyebrow">Il tuo testo</label>
+  <textarea id="testo" spellcheck="true" placeholder="Scrivi qui il tuo testo…"></textarea>
+  <div class="azioni">
+    <button class="btn" id="copia" type="button">Parti dal testo originale</button>
+    <button class="btn main" id="caccia" type="button">Caccia alle parole tuttofare</button>
+    <span class="punti" id="conta" aria-live="polite"></span>
+  </div>
+  <div class="anteprima" id="anteprima"></div>
+  <p style="color:var(--muted);font-size:.9rem">Il controllo cerca solo alcune parole tuttofare (cosa, fare, bello, dire, andare, roba…): non corregge il testo. Alla fine rileggi tu, ad alta voce, e chiediti se il lettore riesce a vedere la scena. Il testo resta salvato in questo dispositivo.</p>
+</section>
+
+<section id="sfide">
+  <h2>Sfide di squadra</h2>
+  <p>Per ripassare tutta la lezione divertendosi. La classe si divide in squadre; l'insegnante tiene il punteggio.</p>
+  <div class="sfide">
+    <div class="sfida"><span class="t">10 minuti · campi semantici</span><b>Trova la tua squadra</b><p>Ognuno riceve un foglietto con una parola. Le parole appartengono a cinque o sei campi semantici diversi (la cucina, lo sport, il bosco, il mare, la scuola…). Senza mostrare il foglietto, ma descrivendo la parola, ognuno deve trovare i compagni del suo campo: così si formano le squadre.</p></div>
+    <div class="sfida"><span class="t">15 minuti · sinonimi</span><b>Ruba bandiera dei sinonimi</b><p>Due squadre, ogni giocatore ha un numero. L'insegnante chiama un numero e una parola (<i>vecchio, paura, gridare, guardare, felice…</i>): i due giocatori corrono, e chi dice per primo un sinonimo giusto prende la bandiera.</p></div>
+            <div class="sfida"><span class="t">15 minuti · polisemia e figure</span><b>Lo slogan della squadra</b><p>Ogni squadra scrive uno slogan che contenga almeno una parola usata in senso figurato (<i>«Abbiamo una marcia in più!»</i>) e spiega alla classe qual è il senso proprio e quale quello figurato.</p></div>
+  </div>
+  <span class="libro">Sul libro: «Una sfida a colpi di… lessico!», pp. M108–M110</span>
+</section>
+
+<div class="note"><p><b>Prossima lezione.</b> Da dove vengono le parole? Come si costruiscono, come cambiano, come se ne inventa una nuova? <a href="come-nascono-le-parole.html">Lezione 2 · Come nascono le parole →</a></p></div>
+</main>
+</div>
+<script>
+(function(){
+  var KEY="lessico-prima", DATA=[  {"type":"input","label":"Parola polisemica","items":[
+    ["Ora suono il ___. · Abito al terzo ___ di un palazzo.",["piano"]],
+    ["La ___ di casa nostra è rossa. · Il portiere ha difeso bene la ___.",["porta"]],
+    ["Il ___ di calcio è bagnato. · Mia zia lavora nel ___ della medicina.",["campo"]],
+    ["Scrivo con la ___ blu. · La gallina ha perso una ___.",["penna"]],
+    ["La ___ della chitarra si è rotta. · Ho legato il pacco con una ___.",["corda"]],
+    ["Ho mal di ___. · Il capitano corre in ___ alla squadra.",["testa"]]
+  ]},
+  {"type":"scelta","opts":["denotativo","connotativo"],"items":[
+    ["Nonna Rita ha un <i>cuore</i> d'oro.","connotativo","il cuore qui indica la bontà, non l'organo."],
+    ["Il <i>cuore</i> pompa il sangue in tutto il corpo.","denotativo"],
+    ["Per il mio compleanno è arrivata una <i>pioggia</i> di regali.","connotativo"],
+    ["Domani è prevista <i>pioggia</i> su tutta la regione.","denotativo"],
+    ["La verifica di matematica è stata una <i>passeggiata</i>.","connotativo","era facilissima."],
+    ["Dopo pranzo facciamo una <i>passeggiata</i> nel parco.","denotativo"]
+  ]},
+  {"type":"select","label":"Figura retorica","opts":["metafora","personificazione","metonimia","antonomasia"],"items":[
+    ["Quel compito era un labirinto.","metafora"],
+    ["Il vento sussurrava tra le foglie.","personificazione"],
+    ["Ho bevuto un bicchiere di aranciata.","metonimia","il contenitore (bicchiere) al posto del contenuto."],
+    ["Non fare il Pinocchio: dimmi la verità!","antonomasia","Pinocchio sta per «il bugiardo»."],
+    ["Di notte la città dorme.","personificazione"],
+    ["In biblioteca ho preso in prestito un Rodari.","metonimia","l'autore al posto del libro."],
+    ["In difesa Marco è un muro.","metafora"]
+  ]},
+  {"type":"input","label":"Contrario","items":[
+    ["possibile",["impossibile"]],
+    ["ordinato",["disordinato"]],
+    ["utile",["inutile"]],
+    ["accendere",["spegnere"]],
+    ["vicino",["lontano"]],
+    ["un palazzo antico",["moderno","nuovo"]],
+    ["un libro antico",["nuovo","moderno","recente"]]
+  ]},
+  {"type":"scelta","items":[
+    ["Campo semantico: <b>la scuola</b>","ombrellone","",["lavagna","zaino","astuccio","ombrellone"]],
+    ["Campo semantico: <b>il mare</b>","abete","",["onda","scoglio","abete","conchiglia"]],
+    ["Campo semantico: <b>la cucina</b>","cuscino","",["pentola","cuscino","mestolo","forno"]],
+    ["Campo semantico: <b>il calcio</b>","racchetta","",["porta","rigore","arbitro","racchetta"]],
+    ["Campo semantico: <b>il bosco</b>","semaforo","",["semaforo","sentiero","muschio","fungo"]]
+  ]},
+  {"type":"input","label":"Iperonimo","items":[
+    ["rosa, tulipano, margherita",["fiore","fiori"]],
+    ["mela, pera, ciliegia",["frutto","frutti","frutta"]],
+    ["aquila, passero, gabbiano",["uccello","uccelli","volatile","volatili"]],
+    ["rosso, giallo, blu",["colore","colori"]],
+    ["chitarra, violino, tromba",["strumento musicale","strumenti musicali","strumento","strumenti"]],
+    ["scarpe, stivali, sandali",["calzature","calzatura","scarpe"]]
+  ]},
+  {"type":"select","label":"Verbo","opts":["passeggiava","marciava","zoppicava","si trascinava","sgattaiolava"],"items":[
+    ["Il soldato ___ al ritmo del tamburo.","marciava"],
+    ["Dopo la caduta, Paolo ___ con la caviglia gonfia.","zoppicava"],
+    ["La domenica il nonno ___ tranquillo nel parco.","passeggiava"],
+    ["Stanchissima dopo la gita, Giulia ___ a fatica verso casa.","si trascinava"],
+    ["Il gatto ___ fuori dalla cucina con la salsiccia in bocca.","sgattaiolava"]
+  ]},
+  {"type":"scelta","items":[
+    ["Il lupo ___ alla luna tutta la notte.","ululava","è il verso del lupo.",["faceva un verso","ululava","parlava"]],
+    ["Il vento ___ tra i rami degli alberi.","sibilava","fa sentire il suono del vento.",["faceva rumore","sibilava","andava"]],
+    ["Il bambino, spaventato dal tuono, ___ sotto il letto.","si rintanò","dice dove e perché si nasconde.",["andò","si rintanò","si mise"]],
+    ["Dopo la corsa, Luca ___ un bicchiere d'acqua tutto d'un fiato.","tracannò","fa capire quanta sete aveva.",["fece","prese","tracannò"]],
+    ["Il cielo era ___: nuvole nere coprivano il sole.","minaccioso","annuncia il temporale.",["brutto","minaccioso","strano"]],
+    ["«Non dirlo a nessuno» ___ Sara all'orecchio dell'amica.","sussurrò","si parla piano, all'orecchio.",["disse","sussurrò","fece"]]
+  ]},
+  {"type":"input","label":"Verbo più preciso","items":[
+    ["fare un disegno",["disegnare"]],
+    ["fare una domanda",["domandare","chiedere","porre","porre una domanda"]],
+    ["fare una passeggiata",["passeggiare"]],
+    ["fare una foto",["fotografare","scattare","scattare una foto"]],
+    ["fare un errore",["sbagliare","commettere","commettere un errore"]],
+    ["fare un viaggio",["viaggiare","compiere un viaggio"]]
+  ]},
+  {"type":"scelta","opts":["formale","informale"],"items":[
+    ["Ciao prof, ci vediamo domani!","informale"],
+    ["Gentile Dirigente, Le scrivo per chiederLe un incontro.","formale"],
+    ["Che figata la gita!","informale"],
+    ["Desidero ringraziarLa per la Sua disponibilità.","formale"],
+    ["Mi sono abbuffato di patatine.","informale"],
+    ["La riunione si terrà nell'aula magna alle ore 15.","formale"]
+  ]}
+  ];
+  var z=100, zv=document.getElementById('zv');
+  try{ z=parseInt(localStorage.getItem(KEY+'-zoom'))||100 }catch(e){}
+  function setZ(v){ z=Math.max(70,Math.min(200,v)); document.documentElement.style.fontSize=z+'%'; zv.textContent=z+'%'; try{localStorage.setItem(KEY+'-zoom',z)}catch(e){} }
+  document.getElementById('zp').onclick=function(){setZ(z+10)};
+  document.getElementById('zm').onclick=function(){setZ(z-10)};
+  setZ(z);
+  function el(t,c,h){var e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e}
+  function norm(s){return String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s*-\s*/g,'-').replace(/\s+/g,' ').replace(/^[\s.]+|[\s.]+$/g,'')}
+
+  var checks=[];
+  DATA.forEach(function(ex,n){
+    var box=document.getElementById('e'+(n+1)), id='e'+(n+1);
+    if(ex.type==='select'){
+      var arr=[];
+      ex.items.forEach(function(d,i){var it=el('div','item'),fr=el('div','frase',d[0]),sel=el('select'),fb=el('div','fb');
+        sel.id=id+'-'+i; sel.setAttribute('aria-label',ex.label||'Risposta'); sel.appendChild(new Option('scegli…',''));
+        (d[3]||ex.opts).forEach(function(o){sel.appendChild(new Option(o,o))});
+        it.append(fr,sel,fb); box.appendChild(it); arr.push([it,sel,d])});
+      checks.push(function(){var ok=0; arr.forEach(function(x){var g=x[1].value===x[2][1]; x[0].className='item '+(g?'ok':'ko'); x[0].querySelector('.fb').innerHTML=(g?'Giusto! ':'Risposta corretta: <b>'+x[2][1]+'</b>. ')+(x[2][2]||''); if(g)ok++}); return [ok,arr.length]});
+    } else if(ex.type==='scelta'){
+      var arr2=[];
+      ex.items.forEach(function(d,i){var it=el('div','item'),fr=el('div','frase',d[0]),seg=el('div','seg'),fb=el('div','fb');
+        (d[3]||ex.opts).forEach(function(o,k){var b=el('button'); b.type='button'; b.id=id+'-'+i+'-'+k; b.textContent=o; b.setAttribute('aria-pressed','false');
+          b.onclick=function(){seg.dataset.v=o; seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}; seg.appendChild(b)});
+        it.append(fr,seg,fb); box.appendChild(it); arr2.push([it,seg,d])});
+      checks.push(function(){var ok=0; arr2.forEach(function(x){var g=x[1].dataset.v===x[2][1]; x[0].className='item '+(g?'ok':'ko'); x[0].querySelector('.fb').innerHTML=(g?'Giusto! ':'Risposta corretta: <b>'+x[2][1]+'</b>. ')+(x[2][2]||''); if(g)ok++}); return [ok,arr2.length]});
+    } else if(ex.type==='input'){
+      var arr3=[];
+      ex.items.forEach(function(d,i){var it=el('div','item'),fr=el('div','frase',d[0]),inp=el('input'),fb=el('div','fb');
+        inp.type='text'; inp.id=id+'-'+i; inp.autocomplete='off'; inp.spellcheck=false; inp.setAttribute('aria-label',ex.label||'Risposta');
+        it.append(fr,inp,fb); box.appendChild(it); arr3.push([it,inp,d])});
+      checks.push(function(){var ok=0; arr3.forEach(function(x){var v=norm(x[1].value), g=x[2][1].some(function(a){return norm(a)===v}); x[0].className='item '+(g?'ok':'ko'); x[0].querySelector('.fb').innerHTML=(g?'Giusto! ':'Una soluzione: <b>'+x[2][1][0]+'</b>. ')+(x[2][2]||''); if(g)ok++}); return [ok,arr3.length]});
+    }
+  });
+
+  var score=document.getElementById('score');
+  document.getElementById('check').onclick=function(){var ok=0,tot=0; checks.forEach(function(c){var r=c(); ok+=r[0]; tot+=r[1]}); score.textContent='Risposte giuste: '+ok+' su '+tot};
+  document.getElementById('reset').onclick=function(){
+    document.querySelectorAll('.ex .item').forEach(function(i){i.className='item'; var f=i.querySelector('.fb'); if(f)f.textContent=''});
+    document.querySelectorAll('.ex select').forEach(function(s){s.value=''});
+    document.querySelectorAll('.ex input[type=text]').forEach(function(s){s.value=''});
+    document.querySelectorAll('.seg').forEach(function(s){delete s.dataset.v; s.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed','false')})});
+    score.textContent=''; document.getElementById('esercizi').scrollIntoView()};
+
+  /* gioco: cambia una lettera */
+  var LET=['pane','rane','sane','tane','vane','lane','cene','case','care','cade','cave','cani'], letOk={};
+  var letIn=document.getElementById('let-in'), letOut=document.getElementById('let-out'), letTr=document.getElementById('let-trovate');
+  function unaLettera(a,b){ if(a.length!==b.length) return false; var d=0; for(var i=0;i<a.length;i++) if(a[i]!==b[i]) d++; return d===1 }
+  function provaLettera(){
+    var w=norm(letIn.value); if(!w) return;
+    if(w==='cane'){ letOut.className='risultato ko'; letOut.textContent='Questa è la parola di partenza: cambiane una lettera!'; return }
+    if(!unaLettera('cane',w)){ letOut.className='risultato ko'; letOut.innerHTML='«'+w.replace(/</g,'')+'» non si ottiene cambiando <b>una sola</b> lettera di CANE (stesse lettere, stesso posto, una sola diversa).'; return }
+    if(LET.indexOf(w)<0){ letOut.className='risultato ko'; letOut.textContent='Hai cambiato una lettera, ma «'+w+'» non è nel nostro elenco. Esiste davvero? Controlla sul dizionario!'; return }
+    letOut.className='risultato ok';
+    if(letOk[w]){ letOut.textContent='«'+w+'» l\'avevi già trovata!'; return }
+    if(w==='cani'){ letOut.innerHTML='<b class="parola">cani</b>: è una parola vera, ma hai cambiato solo la <b>desinenza</b>: il significato di base (la radice <i>can-</i>) è lo stesso! Cerca una parola con un significato del tutto diverso.'; return }
+    letOk[w]=1; var s=el('span'); s.textContent=w; letTr.appendChild(s);
+    var n=Object.keys(letOk).length;
+    letOut.innerHTML='Sì! <b class="parola">'+w+'</b>: stesso numero di lettere, significato completamente diverso. Parole trovate: '+n+(n>=LET.length-1?'. Le hai trovate tutte!':'.');
+    letIn.value=''; letIn.focus();
+  }
+  document.getElementById('let-ok').onclick=provaLettera;
+  letIn.addEventListener('keydown',function(e){if(e.key==='Enter')provaLettera()});
+
+  /* laboratorio: caccia alle parole tuttofare */
+  var ta=document.getElementById('testo'), prev=document.getElementById('anteprima'), conta=document.getElementById('conta');
+  try{ ta.value=localStorage.getItem(KEY+'-testo')||'' }catch(e){}
+  ta.addEventListener('input',function(){ try{localStorage.setItem(KEY+'-testo',ta.value)}catch(e){} prev.textContent=''; conta.textContent='' });
+  document.getElementById('copia').onclick=function(){
+    if(ta.value.trim() && !confirm('Sostituire il tuo testo con quello originale?')) return;
+    ta.value=document.getElementById('originale').textContent; ta.dispatchEvent(new Event('input')); ta.focus()};
+  var TUTTOFARE=['cosa','cose','roba','fare','fatto','fatta','fatti','fatte','faccio','fai','fa','facciamo','fate','fanno','facevo','faceva','facevamo','facevano','feci','fece','facemmo','fecero','farò','farà','bello','bella','belli','belle','bel','dire','detto','detta','dico','dice','diciamo','dicono','diceva','disse','dissero','andare','andato','andata','andati','andate','vado','va','andiamo','vanno','andava','andavamo','andò','andammo','andarono','tipo'];
+  var RE=new RegExp("(^|[^A-Za-zÀ-ÿ])("+TUTTOFARE.join('|')+")(?=[^A-Za-zÀ-ÿ]|$)","gi");
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  document.getElementById('caccia').onclick=function(){
+    var t=ta.value; if(!t.trim()){conta.textContent='Prima scrivi il tuo testo.'; prev.textContent=''; return}
+    var n=0, h=esc(t).replace(RE,function(m,a,w){n++; return a+'<mark>'+w+'</mark>'});
+    prev.innerHTML=h;
+    conta.textContent= n===0 ? 'Nessuna parola tuttofare trovata: ottimo lavoro!' : 'Parole tuttofare trovate: '+n+'. Puoi sostituirne qualcuna?';
+  };
+})();
+</script>
+<script>
+(function(){
+  var d=document.getElementById('indice'), mq=window.matchMedia('(min-width: 60.01rem)');
+  d.open=mq.matches;
+  if(mq.addEventListener) mq.addEventListener('change',function(){d.open=mq.matches});
+  var links=[].slice.call(document.querySelectorAll('.side a')), map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){ if(!mq.matches) d.open=false; })});
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){ links.forEach(function(a){a.classList.remove('on')}); map[e.target.id].classList.add('on'); }})},
+    {rootMargin:'-10% 0px -75% 0px'});
+  Object.keys(map).forEach(function(id){var t=document.getElementById(id); if(t) io.observe(t)});
+})();
+</script>
+<script src="../../../assets/barra.js"></script>
+</body>
+</html>

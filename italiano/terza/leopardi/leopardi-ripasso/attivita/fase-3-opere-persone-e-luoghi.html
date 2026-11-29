@@ -214,6 +214,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mm-t.on{background:var(--accent);color:var(--accent-ink)}
 
 body{margin:0}.wrap{padding:24px 16px 48px}</style>
+<script src="../opere.js"></script>
 </head>
 <body>
 <div class="wrap"><div id="play"></div></div>
@@ -379,7 +380,7 @@ window.GAME = {
   }
 };
 </script>
-<script>mountPlayer(document.getElementById('play'), {"kind": "abbinamenti", "title": "Opere, persone e luoghi di Leopardi", "time": 0, "shuffleQ": true, "items": [{"a": "L'infinito", "b": "Idillio: una siepe nasconde l'orizzonte e il poeta immagina spazi senza fine"}, {"a": "A Silvia", "b": "Canto: il poeta ricorda una ragazza morta giovane e le speranze perdute della giovinezza"}, {"a": "Il sabato del villaggio", "b": "Canto: l'attesa della festa è più felice della festa stessa"}, {"a": "La ginestra", "b": "Canto: il fiore che resiste sulla lava del Vesuvio; gli uomini devono unirsi contro la Natura"}, {"a": "Operette morali", "b": "Prose in forma di dialoghi e racconti che espongono il pensiero di Leopardi"}, {"a": "Canti", "b": "La raccolta di tutte le poesie di Leopardi"}, {"a": "Monaldo", "b": "Il padre di Giacomo, conte e padrone di una grande biblioteca"}, {"a": "Recanati", "b": "Il «natio borgo selvaggio» delle Marche, dove il poeta si sente prigioniero"}]});</script>
+<script>mountPlayer(document.getElementById('play'), LEO.filtra({"kind": "abbinamenti", "title": "Opere, persone e luoghi di Leopardi", "time": 0, "shuffleQ": true, "items": [{"a": "L'infinito", "b": "Idillio: una siepe nasconde l'orizzonte e il poeta immagina spazi senza fine", "opere": ["infinito"]}, {"a": "A Silvia", "b": "Canto: il poeta ricorda una ragazza morta giovane e le speranze perdute della giovinezza", "opere": ["silvia"]}, {"a": "Il sabato del villaggio", "b": "Canto: l'attesa della festa è più felice della festa stessa", "opere": ["sabato"]}, {"a": "La ginestra", "b": "Canto: il fiore che resiste sulla lava del Vesuvio; gli uomini devono unirsi contro la Natura", "opere": ["ginestra"]}, {"a": "Operette morali", "b": "Prose in forma di dialoghi e racconti che espongono il pensiero di Leopardi"}, {"a": "Canti", "b": "La raccolta di tutte le poesie di Leopardi"}, {"a": "Monaldo", "b": "Il padre di Giacomo, conte e padrone di una grande biblioteca"}, {"a": "Recanati", "b": "Il «natio borgo selvaggio» delle Marche, dove il poeta si sente prigioniero"}]}));</script>
 <style id="nav-fasi-css">
 .nav-fasi{max-width:1100px;margin:28px auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;box-sizing:border-box}
 .nav-fasi a{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 14px;border:1px solid var(--line,#d6dbe6);border-radius:12px;background:var(--surface,var(--card,#fff));color:var(--ink,#16213a);text-decoration:none;font-weight:700;line-height:1.25}

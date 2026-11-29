@@ -1,0 +1,753 @@
+<!doctype html>
+<!--
+NOTE PER L'INSEGNANTE · DA CONTROLLARE (aggiornate al 26/11/2026)
+Seconda · Dante · Rubrica «Un neologismo al giorno»
+- Pagina NON ancora provata nel browser: provare la scheda a passi, i pulsanti di navigazione,
+  l'archivio con i filtri, l'officina in- + parola + -arsi, i 3 esercizi, il contatore del messaggio.
+- VERSI: confermati da fonti trasumanare (Par. I 70), imparadisare (Par. XXVIII 3),
+  incinquarsi (Par. IX 40), inleiarsi (Par. XXII 124-127); confermati solo i NUMERI di verso per
+  inluiarsi (IX 73), intuarsi/inmiarsi (IX 81), insemprarsi (X 148), inventrarsi (XXI 84),
+  trasmodarsi (XXX 19), indovarsi (XXXIII 138).
+  DA CONFRONTARE con l'edizione usata in classe (testo e numeri scritti a memoria):
+  indiarsi (Par. IV 28-29), incielare (Par. III 97-98), intrearsi (Par. XIII 55-57),
+  inmillarsi (Par. XXVIII 91-93), insusarsi (Par. XVII 13), infuturarsi (Par. XVII 98-99),
+  inurbarsi (Purg. XXVI 67-69) e tutti i versi delle 15 espressioni dell'Inferno.
+- Contesti e significati sono semplificati per la seconda media.
+- La parola del giorno cambia dal lunedì al venerdì contando dal 5 gennaio 2026: NON tiene
+  conto di vacanze e festività. Per scegliere una scheda: ?n=numero nell'indirizzo.
+- Idea ripresa dall'iniziativa della Crusca «Una parola di Dante fresca di giornata» (2021),
+  citata in pagina.
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un neologismo al giorno. Le parole di Dante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6f7f4; --paper:#ffffff; --ink:#1d2b33; --muted:#5b6a70; --line:#d9dfdc;
+  --accent:#1f6f78; --hl:#ffe46b; --hl-ink:#3a2f00;
+  --ok:#2e7d4f; --ok-bg:#e3f3e8; --ko:#b23a3a; --ko-bg:#f9e3e1;
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141c20; --paper:#1c262b; --ink:#e7eeee; --muted:#9fb0b4; --line:#2f3d43;
+  --accent:#6cc3cc; --hl:#c9a92a; --hl-ink:#1a1500;
+  --ok:#7fd3a0; --ok-bg:#1c3527; --ko:#f19a92; --ko-bg:#3d2221; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#141c20; --paper:#1c262b; --ink:#e7eeee; --muted:#9fb0b4; --line:#2f3d43;
+  --accent:#6cc3cc; --hl:#c9a92a; --hl-ink:#1a1500;
+  --ok:#7fd3a0; --ok-bg:#1c3527; --ko:#f19a92; --ko-bg:#3d2221; color-scheme:dark }
+
+html{font-size:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:1.5rem 4rem}
+.wrap{max-width:46rem;margin:0 auto;display:flex;flex-direction:column;gap:2.5rem}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+h2{font-size:1.6rem;font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+.mark{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 88%,transparent 88%);color:var(--hl-ink);padding:0 .15em;border-radius:2px}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+header{display:flex;flex-direction:column;gap:.75rem;padding-top:1rem}
+header p{color:var(--muted);max-width:38rem}
+section{display:flex;flex-direction:column;gap:1rem}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.6rem}
+.tipi{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.75rem}
+.tipi.two{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.tipo{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.tipo b{font-family:var(--display);font-size:1.05rem}
+.tipo .q{font-size:.85rem;color:var(--muted)}
+.tipo .es{font-size:.95rem}
+.tipo.hl{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:.9rem;color:var(--accent)}
+tr:last-child td{border-bottom:none}
+.note ul,.note ol{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.3rem}
+.lettura{border-left:4px solid var(--hl)}
+.prova{border-left:4px solid var(--accent)}
+
+/* confronto prima / dopo */
+.confronto{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.75rem}
+.confronto .tipo p{font-size:.98rem}
+.gen{text-decoration:underline wavy var(--ko);text-underline-offset:3px}
+.pre{background:var(--ok-bg);color:var(--ink);border-radius:3px;padding:0 .15em}
+
+/* voce di dizionario */
+.voce{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1rem 1.15rem;font-size:.98rem;display:flex;flex-direction:column;gap:.35rem}
+.voce .lemma{font-family:var(--display);font-size:1.4rem;font-weight:800}
+.lab{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:var(--paper);border-radius:4px;padding:.05rem .4rem;margin-right:.35rem;vertical-align:middle}
+.voce i{color:var(--muted)}
+
+/* scala delle sfumature */
+.scala{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.scala span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.95rem}
+.scala .fr{border:none;background:none;color:var(--muted);padding:0}
+
+/* albero iperonimi */
+.albero{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.albero .su{font-family:var(--display);font-weight:800;font-size:1.15rem;background:var(--hl);color:var(--hl-ink);border-radius:8px;padding:.2rem .9rem}
+.albero .giu{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.albero .giu span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.15rem .7rem}
+.albero .freccia{color:var(--muted);font-size:.85rem}
+
+/* esercizi */
+.ex{display:flex;flex-direction:column;gap:.9rem}
+.ex .consegna{color:var(--muted)}
+.ex > div[id^="e"]{display:flex;flex-direction:column;gap:.6rem}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem}
+.item .frase{flex:1 1 16rem;min-width:0}
+.item.ok{border-color:var(--ok);background:var(--ok-bg)}
+.item.ko{border-color:var(--ko);background:var(--ko-bg)}
+.fb{flex-basis:100%;font-size:.9rem;color:var(--muted)}
+.fb:empty{display:none}
+select,input[type=text]{font:inherit;font-size:1rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}
+input[type=text]{width:13rem}
+textarea{font:inherit;font-size:1rem;line-height:1.6;width:100%;min-height:11rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical;box-sizing:border-box}
+.seg{display:flex;gap:.4rem;flex-wrap:wrap}
+.seg button,.btn{font:inherit;font-size:.95rem;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:.3rem .9rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.btn.main{background:var(--accent);color:var(--paper);font-weight:700}
+.azioni{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.punti{font-weight:700;font-variant-numeric:tabular-nums}
+.anteprima{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;line-height:1.9;white-space:pre-wrap}
+.anteprima:empty{display:none}
+.anteprima mark{background:var(--ko-bg);color:var(--ink);border-bottom:2px solid var(--ko);border-radius:2px;padding:0 .1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* zoom */
+.zoom{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:.3rem;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.3rem;box-shadow:0 4px 14px rgba(0,0,0,.15);z-index:20}
+.zoom button{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--display);font-weight:700;font-size:1rem;cursor:pointer}
+.zoom span{align-self:center;font-size:.8rem;min-width:2.8rem;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.item{transition:background .2s,border-color .2s}}
+
+/* layout con indice laterale */
+.layout{max-width:66rem;margin:0 auto;display:grid;grid-template-columns:13.5rem minmax(0,46rem);gap:2.5rem;justify-content:center;align-items:start}
+.layout > .wrap{margin:0;max-width:none;min-width:0}
+.side{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;font-size:.9rem}
+.side summary{font-family:var(--display);font-weight:700;cursor:pointer;color:var(--accent);list-style:none}
+.side summary::-webkit-details-marker{display:none}
+.side summary::after{content:" \25BE"}
+.side details:not([open]) summary::after{content:" \25B8"}
+.side .gruppo{margin-top:.8rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.side ol{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-direction:column;gap:.1rem}
+.side a{display:block;color:var(--ink);text-decoration:none;padding:.2rem .5rem;border-left:3px solid transparent;border-radius:0 4px 4px 0;line-height:1.3}
+.side a:hover{background:var(--bg)}
+.side a.on{border-left-color:var(--accent);color:var(--accent);font-weight:700;background:var(--bg)}
+section[id],header[id],.parte[id]{scroll-margin-top:1rem}
+@media (max-width:60rem){.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}.side{position:static;max-height:none}}
+.sottotitolo{font-family:var(--display);font-size:1.35rem;font-weight:700;color:var(--accent)}
+.parte{font-family:var(--display);font-weight:800;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border-top:3px solid var(--accent);padding-top:.6rem}
+@media print{.zoom,.side{display:none}.layout{display:block}}
+
+/* aggiunte: libro, quando scrivi, mappa, officina, giochi */
+.libro{align-self:flex-start;font-size:.78rem;font-weight:700;color:#2e6b2e;background:#e6f2e3;border:1px solid #b9d9b1;border-radius:999px;padding:.1rem .65rem}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .libro{color:#a9dc9c;background:#1f3320;border-color:#355a33}}
+:root[data-theme="dark"] .libro{color:#a9dc9c;background:#1f3320;border-color:#355a33}
+.serve{background:var(--paper);border:1px dashed var(--accent);border-radius:10px;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.serve::before{content:"✎ Quando scrivi";font-family:var(--display);font-weight:700;color:var(--accent);font-size:.9rem}
+.mappa{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.mappa .col{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.45rem}
+.mappa .col > b{font-family:var(--display);font-size:1.1rem;color:var(--accent)}
+.mappa .col > span{font-size:.88rem;color:var(--muted)}
+.mappa ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.mappa a{display:inline-block;font-size:.9rem;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.1rem .65rem;background:var(--bg)}
+.mappa a:hover{border-color:var(--accent);color:var(--accent)}
+.radice{font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:.02em}
+.radice .r{color:var(--accent)}
+.radice .d{background:var(--hl);color:var(--hl-ink);border-radius:4px;padding:0 .15em}
+.officina{background:var(--paper);border:2px solid var(--accent);border-radius:12px;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.8rem}
+.banco{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.banco .piu{font-family:var(--display);font-weight:800;color:var(--muted)}
+.risultato{border-radius:8px;padding:.7rem .9rem;background:var(--bg);border:1px solid var(--line);min-height:2.6rem}
+.risultato.ok{background:var(--ok-bg);border-color:var(--ok)}
+.risultato.ko{background:var(--ko-bg);border-color:var(--ko)}
+.risultato b.parola{font-family:var(--display);font-size:1.3rem}
+.trovate{display:flex;flex-wrap:wrap;gap:.35rem}
+.trovate span{font-size:.88rem;background:var(--ok-bg);border:1px solid var(--ok);border-radius:999px;padding:.05rem .6rem}
+.sfide{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.sfida{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--hl);border-radius:10px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.sfida b{font-family:var(--display);font-size:1.05rem}
+.sfida .t{font-size:.8rem;color:var(--muted);font-weight:700}
+.ex h3.gruppo-ex{color:var(--accent)}
+.campi{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem .9rem}
+.campi label{display:flex;flex-direction:column;gap:.2rem;font-size:.85rem;font-weight:700;color:var(--muted)}
+.campi label.largo{grid-column:1/-1}
+.campi input[type=text],.campi select{width:100%;box-sizing:border-box;font-weight:400}
+.voce:empty{display:none}
+@media print{body.stampa-voce *{visibility:hidden}body.stampa-voce #iv-voce,body.stampa-voce #iv-voce *{visibility:visible}body.stampa-voce #iv-voce{position:absolute;left:0;top:0;width:100%}}
+
+:root{--accent:#2f4b7c}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--accent:#8fb0e8}}
+:root[data-theme="dark"]{--accent:#8fb0e8}
+.scheda{background:var(--paper);border:2px solid var(--accent);border-radius:14px;padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.9rem;min-height:12rem}
+.testa-scheda{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;align-items:center}
+.testa-scheda .num{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.parola-grande{font-family:var(--display);font-weight:800;font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;color:var(--accent)}
+.dove{color:var(--muted);font-style:italic;margin-top:-.5rem}
+.passo{border-top:1px dashed var(--line);padding-top:.8rem;display:flex;flex-direction:column;gap:.45rem}
+.passo.prova-tu{background:var(--bg);border:1px dashed var(--accent);border-radius:10px;padding:.8rem 1rem}
+.pezzi{font-family:var(--display);font-weight:700;font-size:1.25rem}
+.versi{margin:0;border-left:4px solid var(--hl);padding:.3rem 0 .3rem 1rem;font-style:italic;font-size:1.1rem;line-height:1.7}
+.versi small{display:block;font-style:normal;color:var(--muted);font-size:.82rem;margin-top:.3rem}
+.nav-parole{justify-content:center}
+.archivio{display:grid;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));gap:.5rem}
+.archivio button{font:inherit;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.5rem .75rem;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:.1rem}
+.archivio button b{font-family:var(--display)}
+.archivio button span{font-size:.8rem;color:var(--muted)}
+.archivio button:hover,.archivio button.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.archivio button[data-t="esp"]{border-left:4px solid var(--hl)}
+.archivio button[data-t="neo"]{border-left:4px solid var(--accent)}
+.pezzo{font-family:var(--display);font-weight:800;font-size:1.1rem;background:var(--hl);color:var(--hl-ink);border-radius:6px;padding:.1rem .5rem}
+code{font-size:.9em;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 .25rem}
+</style>
+</head>
+<body>
+<div class="zoom" role="group" aria-label="Dimensione del testo">
+  <button id="zm" type="button" aria-label="Rimpicciolisci">A−</button>
+  <span id="zv">100%</span>
+  <button id="zp" type="button" aria-label="Ingrandisci">A+</button>
+</div>
+
+<div class="layout">
+<nav class="side" aria-label="Indice della pagina">
+<details id="indice" open>
+<summary>Indice</summary>
+<div class="gruppo">La rubrica</div>
+<ol>
+<li><a href="#oggi">La parola di oggi</a></li>
+<li><a href="#archivio">Tutte le parole</a></li>
+<li><a href="#come">Come usarla in classe</a></li>
+</ol>
+<div class="gruppo">Attività</div>
+<ol>
+<li><a href="#officina">Fai come Dante</a></li>
+<li><a href="#ex1">1. L'ha detto Dante?</a></li>
+<li><a href="#ex2">2. I verbi del Paradiso</a></li>
+<li><a href="#ex3">3. Dante oggi</a></li>
+<li><a href="#scrivi">Scrivi con Dante</a></li>
+</ol>
+</details>
+</nav>
+<main class="wrap">
+<header id="inizio">
+  <span class="eyebrow">Storia della letteratura · Dante · rubrica di lessico</span>
+  <h1>Un <span class="mark">neologismo</span> al giorno</h1>
+  <p class="sottotitolo">Le parole che Dante ha inventato e quelle che ha lasciato all'italiano</p>
+  <p>Dante non ha solo scritto la <i>Commedia</i>: per raccontare un viaggio mai fatto da nessuno ha dovuto inventare parole che non esistevano. Moltissimi suoi versi, poi, sono diventati modi di dire che usiamo ancora oggi, spesso senza saperlo. Ogni giorno di scuola, una parola: <b>17 neologismi</b> (parole nuove create da Dante) e <b>15 espressioni</b> passate dalla <i>Commedia</i> all'italiano di tutti i giorni.</p>
+  <p style="font-size:.9rem;color:var(--muted)">L'idea viene dall'Accademia della Crusca, che nel 2021, a 700 anni dalla morte di Dante, ha pubblicato ogni giorno sul suo sito «Una parola di Dante fresca di giornata».</p>
+  <p style="font-size:.9rem"><a href="../stilnovo-ripasso/index.html">← Dante, Cavalcanti e lo Stilnovo</a> · <a href="../messaggi-in-versi/index.html">Rispondimi per le rime! Messaggi in versi →</a></p>
+</header>
+
+<div class="parte">La rubrica</div>
+
+<section id="oggi">
+  <h2>La parola di oggi</h2>
+  <div class="scheda" id="scheda" aria-live="polite"></div>
+  <div class="azioni nav-parole">
+    <button class="btn" id="prec" type="button">◀ Precedente</button>
+    <button class="btn" id="caso" type="button">A caso</button>
+    <button class="btn" id="succ" type="button">Successiva ▶</button>
+    <button class="btn" id="tornaoggi" type="button">Torna a oggi</button>
+  </div>
+</section>
+
+<section id="archivio">
+  <h2>Tutte le parole</h2>
+  <div class="seg" role="group" aria-label="Filtra le parole">
+    <button type="button" data-f="tutte" aria-pressed="true">Tutte</button>
+    <button type="button" data-f="neo" aria-pressed="false">Neologismi</button>
+    <button type="button" data-f="esp" aria-pressed="false">Espressioni</button>
+  </div>
+  <div class="archivio" id="lista"></div>
+</section>
+
+<section id="come">
+  <h2>Come usarla in classe</h2>
+  <div class="note">
+    <ul>
+      <li><b>Cinque minuti all'inizio della lezione.</b> Proiettate la parola di oggi: cambia da sola ogni giorno di scuola, dal lunedì al venerdì. Si può anche scegliere una parola dall'archivio.</li>
+      <li><b>Prima si indovina, poi si scopre.</b> La scheda si apre un passo alla volta: per i neologismi si parte dai «pezzi» della parola e la classe prova a indovinare il significato prima di leggere il verso.</li>
+      <li><b>A turno.</b> Ogni giorno uno studente diverso legge ad alta voce i versi e conduce la scoperta.</li>
+      <li><b>Il quaderno delle parole.</b> Ognuno copia la parola nel suo quaderno delle parole (quello cominciato in prima): parola, dove si trova, che cosa significa, una frase sua.</li>
+    </ul>
+    <p style="font-size:.9rem;color:var(--muted)">Per aprire direttamente una scheda si può aggiungere all'indirizzo della pagina <code>?n=</code> e il numero, per esempio <code>?n=17</code>. I versi seguono il testo delle edizioni scolastiche più diffuse; tra un'edizione e l'altra possono esserci piccole differenze di grafia.</p>
+  </div>
+</section>
+
+<div class="parte">Attività</div>
+
+<section id="officina">
+  <h2>Fai come Dante</h2>
+  <p>Quasi tutti i verbi nuovi del <i>Paradiso</i> sono costruiti nello stesso modo: <b>in-</b> + una parola + <b>-arsi</b>. Dante ci mette dentro di tutto: un pronome (<i>lui, tu</i>), un numero (<i>tre, mille</i>), un avverbio (<i>sempre, dove</i>), un luogo (<i>cielo, città</i>). Prova a montarli tu: alcuni li ha usati Dante, altri sono ancora da inventare.</p>
+  <div class="officina">
+    <span class="eyebrow">L'officina dantesca</span>
+    <div class="banco">
+      <span class="pezzo">in-</span><span class="piu">+</span>
+      <select id="od-b" aria-label="Parola da mettere dentro il verbo"></select><span class="piu">+</span>
+      <span class="pezzo">-arsi</span>
+      <button class="btn main" id="od-ok" type="button">Monta</button>
+    </div>
+    <div class="risultato" id="od-out" aria-live="polite">Dante ne ha inventati quindici con questo schema. Quanti ne trovi?</div>
+    <p class="punti" id="od-conta"></p>
+    <div class="trovate" id="od-trovate"></div>
+  </div>
+  <div class="serve"><p>È lo stesso meccanismo della derivazione con prefissi e suffissi che hai studiato in prima: <i>in-</i> + <i>amore</i> + <i>-arsi</i> = <i>innamorarsi</i>. Dante lo spinge fino all'estremo, per dire cose che nessuna parola esistente poteva dire.</p></div>
+</section>
+
+<section class="ex" id="ex1">
+  <span class="eyebrow">Esercizio 1</span>
+  <h2>L'ha detto Dante?</h2>
+  <p class="consegna">Queste espressioni vengono tutte dalla <i>Commedia</i>? Per ognuna indica sì o no.</p>
+  <div id="e1"></div>
+</section>
+<section class="ex" id="ex2">
+  <span class="eyebrow">Esercizio 2</span>
+  <h2>I verbi del Paradiso</h2>
+  <p class="consegna">Guarda i pezzi di ogni verbo e scegli il suo significato.</p>
+  <div id="e2"></div>
+</section>
+<section class="ex" id="ex3">
+  <span class="eyebrow">Esercizio 3</span>
+  <h2>Dante oggi</h2>
+  <p class="consegna">Che cosa vogliono dire oggi queste espressioni nate dalla <i>Commedia</i>?</p>
+  <div id="e3"></div>
+</section>
+<section class="ex" id="esercizi">
+  <div class="note">
+    <div class="azioni">
+      <button class="btn main" id="check" type="button">Correggi tutto</button>
+      <button class="btn" id="reset" type="button">Ricomincia</button>
+      <span class="punti" id="score" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<section id="scrivi">
+  <h2>Scrivi con Dante</h2>
+  <div class="note prova">
+    <span class="eyebrow">Un messaggio dantesco</span>
+    <p>Scrivi un messaggio a un amico o a un'amica (come in una chat, ma con la punteggiatura giusta) per raccontare una giornata a scuola. Usa almeno <b>tre espressioni di Dante</b> nel loro significato di oggi: <i>le dolenti note, stai fresco, senza infamia e senza lode, galeotto, una bolgia, uscire a riveder le stelle…</i></p>
+  </div>
+  <label for="msg" class="eyebrow">Il tuo messaggio</label>
+  <textarea id="msg" spellcheck="true" placeholder="Ciao! Oggi a scuola…"></textarea>
+  <div class="azioni"><button class="btn main" id="msg-ok" type="button">Conta le espressioni di Dante</button><span class="punti" id="msg-conta" aria-live="polite"></span></div>
+  <div class="anteprima" id="msg-ante"></div>
+  <div class="note prova">
+    <span class="eyebrow">Il neologismo della classe</span>
+    <p>Ogni gruppo inventa un verbo «alla Dante» con l'officina qui sopra (uno che Dante non ha usato), scrive la sua voce di dizionario (che cosa significa, come è fatto) e un breve testo in cui compare. Alla fine la classe sceglie il neologismo più riuscito: per una settimana tutti devono provare a usarlo.</p>
+  </div>
+  <p style="color:var(--muted);font-size:.9rem">Il messaggio resta salvato in questo dispositivo.</p>
+</section>
+</main>
+</div>
+<script>
+(function(){
+var PAROLE=[
+{t:"neo",p:"trasumanare",dove:"Paradiso I, 70-72",
+ v:["Trasumanar significar per verba","non si poria; però l'essemplo basti","a cui esperïenza grazia serba."],
+ c:"Dante sta salendo dal Paradiso terrestre verso il cielo e sente di cambiare dentro: le parole normali non bastano più a dirlo.",
+ pezzi:"tras- «oltre» + umano + -are",
+ s:"andare oltre i limiti dell'essere umano.",
+ oggi:"È nei dizionari come parola letteraria. È il primo dei tanti verbi nuovi del Paradiso.",
+ prova:"Con il prefisso tras- conosci trasportare, trasformare, trasferire. Che cosa vuol dire tras- in tutte queste parole?"},
+{t:"esp",p:"nel mezzo del cammin",dove:"Inferno I, 1-2",
+ v:["Nel mezzo del cammin di nostra vita","mi ritrovai per una selva oscura,"],
+ c:"Il primo verso della Commedia: Dante ha 35 anni, la metà della vita, e si è perso.",
+ s:"a metà della vita; e la «selva oscura» è una situazione confusa, da cui non si sa uscire.",
+ oggi:"«Sono in una selva oscura» si dice per un momento di confusione.",
+ prova:"Descrivi in tre righe una tua «selva oscura»: un momento in cui non sapevi che cosa fare."},
+{t:"neo",p:"indiarsi",dove:"Paradiso IV, 28-29",
+ v:["D'i Serafin colui che più s'india,","Moïsè, Samuel, e quel Giovanni"],
+ c:"Beatrice spiega a Dante dove stanno davvero le anime dei beati, anche le più vicine a Dio.",
+ pezzi:"in- + Dio + -arsi",
+ s:"entrare in Dio, unirsi a lui fino a diventargli simile.",
+ oggi:"È rimasta nei dizionari come parola letteraria.",
+ prova:"Lo schema «in + parola + -are» lo conosci già: innamorarsi (in + amore), imbarcarsi (in + barca), incorniciare (in + cornice). Trovane altri due."},
+{t:"esp",p:"far tremare le vene e i polsi",dove:"Inferno I, 90",
+ v:["ch'ella mi fa tremar le vene e i polsi"],
+ c:"Dante chiede aiuto a Virgilio contro la lupa, che lo spaventa terribilmente.",
+ s:"spaventare moltissimo.",
+ oggi:"Si dice di un compito così difficile da far paura: «un'impresa da far tremare le vene e i polsi».",
+ prova:"Quale impresa ti fa «tremare le vene e i polsi»? Rispondi con una frase."},
+{t:"neo",p:"incielare",dove:"Paradiso III, 97-98",
+ v:["«Perfetta vita e alto merto inciela","donna più sù», mi disse"],
+ c:"Piccarda Donati parla a Dante di santa Chiara, che sta in un cielo più alto del suo.",
+ pezzi:"in- + cielo + -are",
+ s:"mettere in cielo, portare in Paradiso.",
+ oggi:"Non si usa più, ma si capisce subito: è la forza delle parole ben costruite.",
+ prova:"Con lo stesso meccanismo, che cosa potrebbe voler dire inmararsi? E inscuolarsi? Scrivi una frase con una delle due."},
+{t:"esp",p:"lasciate ogni speranza",dove:"Inferno III, 9",
+ v:["Lasciate ogne speranza, voi ch'intrate."],
+ c:"È l'ultima riga della scritta sulla porta dell'Inferno.",
+ s:"chi entra qui non ha più speranza di salvezza.",
+ oggi:"Si dice scherzando di un posto o di una situazione da cui non si esce: un ufficio, una coda, una verifica.",
+ prova:"Scrivi una scritta scherzosa «alla Dante» per la porta di un posto che conosci (senza offendere nessuno)."},
+{t:"neo",p:"inluiarsi",dove:"Paradiso IX, 73-74",
+ v:["«Dio vede tutto, e tuo veder s'inluia»,","diss'io, «beato spirto, sì che nulla"],
+ c:"Dante parla con l'anima del poeta Folchetto di Marsiglia: i beati leggono nel pensiero di Dio.",
+ pezzi:"in- + lui + -arsi",
+ s:"entrare in lui, cioè in Dio, e vedere con i suoi occhi.",
+ oggi:"Dante lo usa una sola volta: è uno dei suoi verbi «impossibili», fatti con un pronome.",
+ prova:"Dante costruisce verbi con lui, lei, tu, me. Che cosa potrebbe significare invoiarsi (in + voi)?"},
+{t:"esp",p:"senza infamia e senza lode",dove:"Inferno III, 34-36",
+ v:["Ed elli a me: «Questo misero modo","tengon l'anime triste di coloro","che visser sanza 'nfamia e sanza lodo."],
+ c:"Gli ignavi: chi in vita non ha mai preso posizione, né nel bene né nel male.",
+ s:"senza fare né cose cattive né cose buone.",
+ oggi:"Si dice di qualcosa di mediocre: «una partita senza infamia e senza lode».",
+ prova:"Scrivi una breve recensione di un film o di un libro «senza infamia e senza lode»."},
+{t:"neo",p:"intuarsi e inmiarsi",dove:"Paradiso IX, 80-81",
+ v:["già non attendere' io tua dimanda,","s'io m'intuassi, come tu t'inmii."],
+ c:"Dante dice a Folchetto: «Se io potessi entrare dentro di te come tu entri dentro di me, non aspetterei la tua domanda».",
+ pezzi:"in- + tu + -arsi; in- + mi + -arsi",
+ s:"entrare nel pensiero dell'altro, capirlo da dentro.",
+ oggi:"Due verbi gemelli nello stesso verso, mai più usati: un piccolo gioco di specchi.",
+ prova:"Prova tu: in + noi + -arsi darebbe innoiarsi… ma attenzione, sembra «annoiarsi»! Inventa un verbo-pronome che non crei equivoci."},
+{t:"esp",p:"guarda e passa",dove:"Inferno III, 51",
+ v:["non ragioniam di lor, ma guarda e passa."],
+ c:"Virgilio dice a Dante di non perdere tempo con gli ignavi.",
+ s:"non parliamo di loro: guarda e vai avanti.",
+ oggi:"Si cita (spesso storpiato in «non ti curar di lor») per dire di ignorare chi non merita attenzione.",
+ prova:"Attenzione alla citazione esatta! Scrivi la forma giusta e la forma sbagliata che si sente in giro."},
+{t:"neo",p:"incinquarsi",dove:"Paradiso IX, 39-40",
+ v:["grande fama rimase; e pria che moia,","questo centesimo anno ancor s'incinqua"],
+ c:"Cunizza da Romano dice che la fama di Folchetto durerà a lungo: prima che muoia, quest'anno (il 1300) si moltiplicherà per cinque, cioè passeranno cinque secoli.",
+ pezzi:"in- + cinque + -arsi",
+ s:"moltiplicarsi per cinque.",
+ oggi:"Non si usa, ma è un'idea geniale: un verbo fatto con un numero.",
+ prova:"Se il 1300 «s'incinqua», arriviamo al 1800. In che anno saremmo se si «indoppiasse»? Inventa una frase con un verbo-numero."},
+{t:"esp",p:"il gran rifiuto",dove:"Inferno III, 59-60",
+ v:["vidi e conobbi l'ombra di colui","che fece per viltade il gran rifiuto."],
+ c:"Tra gli ignavi c'è un'anima che, per paura, ha rinunciato a un compito importante (molti pensano a papa Celestino V).",
+ s:"una rinuncia importante, fatta per viltà.",
+ oggi:"Si dice di qualsiasi rinuncia clamorosa: «il gran rifiuto del campione».",
+ prova:"Racconta in tre righe un «gran rifiuto» inventato: chi rinuncia a che cosa, e perché?"},
+{t:"neo",p:"intrearsi",dove:"Paradiso XIII, 55-57",
+ v:["ché quella viva luce che sì mea","dal suo lucente, che non si disuna","da lui né da l'amor ch'a lor s'intrea"],
+ c:"San Tommaso d'Aquino parla della Trinità: Padre, Figlio e Spirito Santo, tre e uno insieme.",
+ pezzi:"in- + tre + -arsi",
+ s:"unirsi in tre, diventare uno in tre.",
+ oggi:"Si usa solo per parlare di questo verso.",
+ prova:"Nello stesso brano c'è disunarsi (dis- + uno): separarsi. Prova a spiegare con parole tue perché Dante mette vicini un verbo fatto con «uno» e uno fatto con «tre»."},
+{t:"esp",p:"vuolsi così colà dove si puote",dove:"Inferno III, 95-96",
+ v:["vuolsi così colà dove si puote","ciò che si vuole, e più non dimandare."],
+ c:"Virgilio zittisce Caronte: il viaggio di Dante è voluto dal cielo, dove si può tutto ciò che si vuole.",
+ s:"è stato deciso lassù, e non si discute.",
+ oggi:"Si dice scherzando di una decisione presa «dall'alto»: «Perché la gita è stata spostata? Vuolsi così…»",
+ prova:"Scrivi un breve dialogo in cui un personaggio risponde «vuolsi così colà dove si puote» a una domanda."},
+{t:"neo",p:"inmillarsi",dove:"Paradiso XXVIII, 91-93",
+ v:["L'incendio suo seguiva ogne scintilla;","ed eran tante, che 'l numero loro","più che 'l doppiar de li scacchi s'inmilla."],
+ c:"Gli angeli appaiono come scintille: sono così tanti che il loro numero cresce più dei chicchi della scacchiera della leggenda, raddoppiati casella dopo casella.",
+ pezzi:"in- + mille + -arsi",
+ s:"moltiplicarsi a migliaia, diventare infinito.",
+ oggi:"Non si usa, ma «si inmilla» dice in una parola sola che cosa vuol dire «tantissimo».",
+ prova:"La leggenda della scacchiera: 1 chicco sulla prima casella, 2 sulla seconda, 4 sulla terza… Quanti chicchi ci sono sulla decima casella?"},
+{t:"esp",p:"le dolenti note",dove:"Inferno V, 25",
+ v:["Or incomincian le dolenti note"],
+ c:"Dante entra nel cerchio dei lussuriosi e comincia a sentire i lamenti dei dannati.",
+ s:"le voci di dolore.",
+ oggi:"«Ed ecco le dolenti note» si dice quando arriva la parte spiacevole: il conto, la pagella, i compiti.",
+ prova:"In quale momento della tua settimana arrivano «le dolenti note»? Scrivilo in una frase."},
+{t:"neo",p:"insemprarsi",dove:"Paradiso X, 145-148",
+ v:["così vid'ïo la gloriosa rota","muoversi e render voce a voce in tempra","e in dolcezza ch'esser non pò nota","se non colà dove gioir s'insempra."],
+ c:"Gli spiriti sapienti girano in cerchio e cantano con una dolcezza che si può conoscere solo in Paradiso.",
+ pezzi:"in- + sempre + -arsi",
+ s:"diventare eterno, durare per sempre.",
+ oggi:"Non si usa: è un avverbio trasformato in verbo.",
+ prova:"Dante fa un verbo da «sempre». Prova tu con «mai» o con «domani»: che cosa vorrebbe dire inmaiarsi? E indomanarsi?"},
+{t:"esp",p:"galeotto",dove:"Inferno V, 137",
+ v:["Galeotto fu 'l libro e chi lo scrisse"],
+ c:"Francesca racconta che si è innamorata di Paolo leggendo con lui la storia di Lancillotto e Ginevra. Galeotto (Galehaut) è il cavaliere che aiutò quell'amore.",
+ s:"il libro fece da Galeotto, cioè fece nascere l'amore.",
+ oggi:"Si dice di qualcosa o qualcuno che fa incontrare due persone: «galeotta fu la gita».",
+ prova:"Il nome di un personaggio è diventato una parola comune: lo hai visto in prima (cicerone, mecenate). Scrivi una frase con «galeotto»."},
+{t:"neo",p:"insusarsi",dove:"Paradiso XVII, 13",
+ v:["O cara piota mia che sì t'insusi,"],
+ c:"Dante si rivolge al suo trisavolo Cacciaguida, la «radice» (piota) della sua famiglia, che sta così in alto nel Paradiso.",
+ pezzi:"in- + suso («su») + -arsi",
+ s:"salire in alto, innalzarsi.",
+ oggi:"Non si usa più. «Suso» era la forma antica di «su», che si trova spesso nella Commedia.",
+ prova:"Se insusarsi vuol dire «andare su», come diresti «andare giù» con lo stesso meccanismo? Inventa il verbo e scrivi una frase."},
+{t:"esp",p:"fatti non foste a viver come bruti",dove:"Inferno XXVI, 118-120",
+ v:["Considerate la vostra semenza:","fatti non foste a viver come bruti,","ma per seguir virtute e canoscenza»."],
+ c:"Ulisse convince i compagni a superare le colonne d'Ercole per esplorare il mondo sconosciuto.",
+ s:"non siete fatti per vivere come animali, ma per cercare il bene e la conoscenza.",
+ oggi:"Si cita per invitare qualcuno a usare l'intelligenza e la curiosità.",
+ prova:"Quale «canoscenza» (conoscenza) vorresti andare a cercare oltre le tue colonne d'Ercole? Scrivilo in tre righe."},
+{t:"neo",p:"infuturarsi",dove:"Paradiso XVII, 98-99",
+ v:["poscia che s'infutura la tua vita","vie più là che 'l punir di lor perfidie."],
+ c:"Cacciaguida predice a Dante l'esilio, ma lo consola: la sua vita e la sua fama dureranno nel futuro molto più a lungo della punizione dei suoi nemici.",
+ pezzi:"in- + futuro + -arsi",
+ s:"prolungarsi nel futuro.",
+ oggi:"Non si usa. Ma la profezia si è avverata: sette secoli dopo leggiamo ancora Dante.",
+ prova:"Che cosa vorresti che «s'infuturasse» della tua vita? Scrivilo in due righe usando il verbo di Dante."},
+{t:"esp",p:"contrappasso",dove:"Inferno XXVIII, 142",
+ v:["Così s'osserva in me lo contrapasso."],
+ c:"Bertran de Born, che ha diviso un padre dal figlio, porta in mano la propria testa staccata dal corpo.",
+ s:"la pena che corrisponde alla colpa.",
+ oggi:"Dante non ha inventato la parola, ma l'ha resa famosa: «per contrappasso» si dice di una punizione che assomiglia a ciò che si è fatto.",
+ prova:"Inventa un contrappasso scherzoso per chi copia i compiti o per chi non restituisce le penne prestate."},
+{t:"neo",p:"inventrarsi",dove:"Paradiso XXI, 83-84",
+ v:["Luce divina sopra me s'appunta,","penetrando per questa in ch'io m'inventro"],
+ c:"L'anima di san Pier Damiani spiega che la luce di Dio la attraversa e lei ci sta dentro, avvolta.",
+ pezzi:"in- + ventre + -arsi",
+ s:"stare dentro, essere racchiuso nel cuore di qualcosa.",
+ oggi:"Non si usa: è un'immagine forte, quasi fisica.",
+ prova:"Dante usa il corpo (il ventre) per parlare di qualcosa di spirituale. Conosci espressioni simili, come «avere a cuore» o «a capo di»? Elencane tre."},
+{t:"esp",p:"stare freschi",dove:"Inferno XXXII, 117",
+ v:["là dove i peccatori stanno freschi"],
+ c:"Nel lago ghiacciato di Cocito i traditori stanno immersi nel ghiaccio.",
+ s:"stare al freddo, nel ghiaccio.",
+ oggi:"«Stai fresco!» vuol dire «sei nei guai» oppure «te lo puoi scordare».",
+ prova:"Scrivi un breve dialogo tra due amici in cui uno risponde «Stai fresco!»."},
+{t:"neo",p:"inleiarsi",dove:"Paradiso XXII, 124-127",
+ v:["«Tu se' sì presso a l'ultima salute»,","cominciò Bëatrice, «che tu dei","aver le luci tue chiare e acute;","e però, prima che tu più t'inlei,"],
+ c:"Beatrice invita Dante a guardare giù, verso la Terra, prima di avvicinarsi ancora alla salvezza.",
+ pezzi:"in- + lei + -arsi",
+ s:"entrare in lei, cioè nella salvezza.",
+ oggi:"È il fratello di inluiarsi: un altro verbo fatto con un pronome.",
+ prova:"Riassumi la famiglia dei verbi-pronome: inluiarsi, inleiarsi, intuarsi, inmiarsi. Disegnali come una piccola famiglia di parole."},
+{t:"esp",p:"il bel paese",dove:"Inferno XXXIII, 80",
+ v:["del bel paese là dove 'l sì suona"],
+ c:"Dante, indignato contro Pisa, la chiama «vergogna» dell'Italia, il paese dove si dice «sì».",
+ s:"l'Italia, la terra dove si parla la lingua del «sì».",
+ oggi:"«Il Bel Paese» è un modo affettuoso per dire Italia, ripreso anche da Petrarca.",
+ prova:"Dante chiama le lingue dal modo di dire «sì». Come si dice «sì» nelle lingue che studi a scuola?"},
+{t:"neo",p:"imparadisare",dove:"Paradiso XXVIII, 1-3",
+ v:["Poscia che 'ncontro a la vita presente","d'i miseri mortali aperse 'l vero","quella che 'mparadisa la mia mente,"],
+ c:"Beatrice, che rende la mente di Dante felice come in Paradiso, gli ha appena spiegato la verità.",
+ pezzi:"in- + paradiso + -are",
+ s:"rendere felice come in Paradiso.",
+ oggi:"È nei dizionari come parola letteraria. Si sente anche oggi, in testi poetici o scherzosi.",
+ prova:"Che cosa ti «imparadisa»? Scrivi tre cose, ognuna in una frase con il verbo di Dante."},
+{t:"esp",p:"uscire a riveder le stelle",dove:"Inferno XXXIV, 139",
+ v:["E quindi uscimmo a riveder le stelle."],
+ c:"È l'ultimo verso dell'Inferno: Dante e Virgilio escono dal buio e rivedono il cielo.",
+ s:"uscire dall'Inferno e tornare alla luce.",
+ oggi:"Si dice quando si esce da un periodo difficile.",
+ prova:"Racconta un momento in cui sei «uscito a riveder le stelle» dopo una difficoltà."},
+{t:"neo",p:"trasmodarsi",dove:"Paradiso XXX, 19-20",
+ v:["La bellezza ch'io vidi si trasmoda","non pur di là da noi"],
+ c:"Dante vede Beatrice nell'Empireo: la sua bellezza è così grande che va oltre ogni misura umana.",
+ pezzi:"tras- «oltre» + modo «misura» + -arsi",
+ s:"andare oltre ogni misura.",
+ oggi:"Esiste «trasmodare» (esagerare), ma la forma con -si è di Dante.",
+ prova:"Trasmodarsi e trasumanare hanno lo stesso prefisso: che cosa hanno in comune? Scrivi una frase su qualcosa di così bello da «trasmodarsi»."},
+{t:"esp",p:"bolgia",dove:"Inferno XVIII, 1",
+ v:["Luogo è in inferno detto Malebolge"],
+ c:"Malebolge è l'ottavo cerchio, diviso in dieci fossati chiamati bolge, dove sono puniti i fraudolenti.",
+ s:"la bolgia era una borsa, una sacca; Dante la usa per i fossati dell'Inferno.",
+ oggi:"Una bolgia è un luogo caotico e rumoroso: «la mensa era una bolgia infernale».",
+ prova:"Descrivi in tre righe una «bolgia» che conosci (il corridoio all'intervallo? lo stadio?)."},
+{t:"neo",p:"indovarsi",dove:"Paradiso XXXIII, 137-138",
+ v:["veder voleva come si convenne","l'imago al cerchio e come vi s'indova"],
+ c:"Nell'ultimo canto della Commedia Dante prova a capire come l'immagine umana trovi posto dentro Dio.",
+ pezzi:"in- + dove + -arsi",
+ s:"trovare il proprio posto, collocarsi.",
+ oggi:"Non si usa. Ed è uno degli ultimi verbi nuovi del poema.",
+ prova:"Dove ti «indovi» quando vuoi stare tranquillo? Descrivi il tuo posto in tre righe."},
+{t:"neo",p:"inurbarsi",dove:"Purgatorio XXVI, 67-69",
+ v:["Non altrimenti stupido si turba","lo montanaro, e rimirando ammuta,","quando rozzo e salvatico s'inurba,"],
+ c:"Le anime guardano Dante stupite, come un montanaro che arriva per la prima volta in città e resta a bocca aperta.",
+ pezzi:"in- + urbe (dal latino urbs, «città») + -arsi",
+ s:"entrare in città, andare a vivere in città.",
+ oggi:"Si usa ancora! In geografia si parla di inurbamento: lo spostamento delle persone dalle campagne alle città.",
+ prova:"Collegamento con geografia: cerca sul libro o in rete che cosa significa «inurbamento» e scrivi una frase che lo spieghi."},
+/* ---------- ESPRESSIONI ---------- */
+];
+
+  var KEY="parole-di-dante", DATA=[
+  {"type":"scelta","opts":["sì","no"],"items":[
+    ["«Stai fresco!»","sì","viene dall'Inferno, dove i traditori «stanno freschi» nel ghiaccio."],
+    ["«Chi va piano va sano e va lontano»","no","è un proverbio popolare."],
+    ["«Galeotto fu…»","sì","sono le parole di Francesca nel V canto dell'Inferno."],
+    ["«Il dolce far niente»","no","è un modo di dire, ma non viene da Dante."],
+    ["«Senza infamia e senza lode»","sì","sono gli ignavi del III canto dell'Inferno."],
+    ["«Tutte le strade portano a Roma»","no","è un proverbio."],
+    ["«Le dolenti note»","sì","Inferno, canto V."],
+    ["«La fortuna aiuta gli audaci»","no","viene dal latino: è un verso di Virgilio, proprio la guida di Dante, nell'Eneide."],
+    ["«Essere o non essere»","no","è di Shakespeare, nell'Amleto."],
+    ["«Uscimmo a riveder le stelle»","sì","è l'ultimo verso dell'Inferno."]
+  ]},
+  {"type":"select","label":"Significato","opts":["andare oltre l'umano","entrare in città","moltiplicarsi per mille","rendere felice come in Paradiso","durare per sempre","entrare nel pensiero dell'altro","moltiplicarsi per cinque"],"items":[
+    ["<b>trasumanare</b> · tras- + umano + -are","andare oltre l'umano"],
+    ["<b>inurbarsi</b> · in- + urbe + -arsi","entrare in città"],
+    ["<b>inmillarsi</b> · in- + mille + -arsi","moltiplicarsi per mille"],
+    ["<b>imparadisare</b> · in- + paradiso + -are","rendere felice come in Paradiso"],
+    ["<b>insemprarsi</b> · in- + sempre + -arsi","durare per sempre"],
+    ["<b>intuarsi</b> · in- + tu + -arsi","entrare nel pensiero dell'altro"],
+    ["<b>incinquarsi</b> · in- + cinque + -arsi","moltiplicarsi per cinque"]
+  ]},
+  {"type":"select","label":"Significato oggi","opts":["essere nei guai","qualcosa di mediocre","arriva la parte spiacevole","chi fa nascere un amore","un luogo caotico e rumoroso","uscire da un periodo difficile","una situazione confusa"],"items":[
+    ["«Stai fresco!»","essere nei guai"],
+    ["«Una partita senza infamia e senza lode»","qualcosa di mediocre"],
+    ["«Ed ecco le dolenti note…»","arriva la parte spiacevole"],
+    ["«Galeotta fu la gita»","chi fa nascere un amore"],
+    ["«La mensa era una bolgia»","un luogo caotico e rumoroso"],
+    ["«Finalmente siamo usciti a riveder le stelle»","uscire da un periodo difficile"],
+    ["«Mi sono perso in una selva oscura»","una situazione confusa"]
+  ]}
+  ];
+  var z=100, zv=document.getElementById('zv');
+  try{ z=parseInt(localStorage.getItem(KEY+'-zoom'))||100 }catch(e){}
+  function setZ(v){ z=Math.max(70,Math.min(200,v)); document.documentElement.style.fontSize=z+'%'; zv.textContent=z+'%'; try{localStorage.setItem(KEY+'-zoom',z)}catch(e){} }
+  document.getElementById('zp').onclick=function(){setZ(z+10)};
+  document.getElementById('zm').onclick=function(){setZ(z-10)};
+  setZ(z);
+  function el(t,c,h){var e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e}
+  function norm(s){return String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s*-\s*/g,'-').replace(/\s+/g,' ').replace(/^[\s.]+|[\s.]+$/g,'')}
+
+  var checks=[];
+  DATA.forEach(function(ex,n){
+    var box=document.getElementById('e'+(n+1)), id='e'+(n+1);
+    if(ex.type==='select'){
+      var arr=[];
+      ex.items.forEach(function(d,i){var it=el('div','item'),fr=el('div','frase',d[0]),sel=el('select'),fb=el('div','fb');
+        sel.id=id+'-'+i; sel.setAttribute('aria-label',ex.label||'Risposta'); sel.appendChild(new Option('scegli…',''));
+        (d[3]||ex.opts).forEach(function(o){sel.appendChild(new Option(o,o))});
+        it.append(fr,sel,fb); box.appendChild(it); arr.push([it,sel,d])});
+      checks.push(function(){var ok=0; arr.forEach(function(x){var g=x[1].value===x[2][1]; x[0].className='item '+(g?'ok':'ko'); x[0].querySelector('.fb').innerHTML=(g?'Giusto! ':'Risposta corretta: <b>'+x[2][1]+'</b>. ')+(x[2][2]||''); if(g)ok++}); return [ok,arr.length]});
+    } else if(ex.type==='scelta'){
+      var arr2=[];
+      ex.items.forEach(function(d,i){var it=el('div','item'),fr=el('div','frase',d[0]),seg=el('div','seg'),fb=el('div','fb');
+        (d[3]||ex.opts).forEach(function(o,k){var b=el('button'); b.type='button'; b.id=id+'-'+i+'-'+k; b.textContent=o; b.setAttribute('aria-pressed','false');
+          b.onclick=function(){seg.dataset.v=o; seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}; seg.appendChild(b)});
+        it.append(fr,seg,fb); box.appendChild(it); arr2.push([it,seg,d])});
+      checks.push(function(){var ok=0; arr2.forEach(function(x){var g=x[1].dataset.v===x[2][1]; x[0].className='item '+(g?'ok':'ko'); x[0].querySelector('.fb').innerHTML=(g?'Giusto! ':'Risposta corretta: <b>'+x[2][1]+'</b>. ')+(x[2][2]||''); if(g)ok++}); return [ok,arr2.length]});
+    } else if(ex.type==='input'){
+      var arr3=[];
+      ex.items.forEach(function(d,i){var it=el('div','item'),fr=el('div','frase',d[0]),inp=el('input'),fb=el('div','fb');
+        inp.type='text'; inp.id=id+'-'+i; inp.autocomplete='off'; inp.spellcheck=false; inp.setAttribute('aria-label',ex.label||'Risposta');
+        it.append(fr,inp,fb); box.appendChild(it); arr3.push([it,inp,d])});
+      checks.push(function(){var ok=0; arr3.forEach(function(x){var v=norm(x[1].value), g=x[2][1].some(function(a){return norm(a)===v}); x[0].className='item '+(g?'ok':'ko'); x[0].querySelector('.fb').innerHTML=(g?'Giusto! ':'Una soluzione: <b>'+x[2][1][0]+'</b>. ')+(x[2][2]||''); if(g)ok++}); return [ok,arr3.length]});
+    }
+  });
+
+  var score=document.getElementById('score');
+  document.getElementById('check').onclick=function(){var ok=0,tot=0; checks.forEach(function(c){var r=c(); ok+=r[0]; tot+=r[1]}); score.textContent='Risposte giuste: '+ok+' su '+tot};
+  document.getElementById('reset').onclick=function(){
+    document.querySelectorAll('.ex .item').forEach(function(i){i.className='item'; var f=i.querySelector('.fb'); if(f)f.textContent=''});
+    document.querySelectorAll('.ex select').forEach(function(s){s.value=''});
+    document.querySelectorAll('.ex input[type=text]').forEach(function(s){s.value=''});
+    document.querySelectorAll('.seg').forEach(function(s){delete s.dataset.v; s.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed','false')})});
+    score.textContent=''; document.getElementById('esercizi').scrollIntoView()};
+
+  /* ---------- la rubrica ---------- */
+  var N=PAROLE.length, scheda=document.getElementById('scheda');
+  function giornoDiScuola(){
+    var d=new Date(), epoca=new Date(2026,0,5); d.setHours(12,0,0,0); epoca.setHours(12,0,0,0);
+    var giorni=Math.round((d-epoca)/86400000), sett=Math.floor(giorni/7), resto=giorni%7;
+    if(resto<0){resto+=7}
+    var feriali=sett*5+Math.min(resto,4);
+    return ((feriali%N)+N)%N;
+  }
+  var OGGI=giornoDiScuola(), cur=OGGI;
+  try{ var q=parseInt(new URLSearchParams(location.search).get('n')); if(q>=1&&q<=N) cur=q-1 }catch(e){}
+  function blocco(titolo,html,cls){return '<div class="passo'+(cls?' '+cls:'')+'" hidden><span class="eyebrow">'+titolo+'</span>'+html+'</div>'}
+  function mostra(i){
+    cur=(i+N)%N; var w=PAROLE[cur], neo=w.t==='neo';
+    var h='<div class="testa-scheda"><span class="lab">'+(neo?'Neologismo di Dante':'Dante nell\'italiano di oggi')+'</span><span class="num">'+(cur+1)+' di '+N+(cur===OGGI?' · la parola di oggi':'')+'</span></div>'+
+      '<p class="parola-grande">'+w.p+'</p><p class="dove">'+w.dove+'</p>';
+    var passi=[];
+    if(neo){
+      passi.push(blocco('1 · Guarda i pezzi','<p class="pezzi">'+w.pezzi+'</p><p>Che cosa potrà voler dire? Prova a indovinarlo prima di andare avanti.</p>'));
+      passi.push(blocco('2 · Leggi i versi','<blockquote class="versi">'+w.v.join('<br>')+'<small>'+w.dove+'</small></blockquote><p>'+w.c+'</p>'));
+      passi.push(blocco('3 · Che cosa significa','<p><b>'+w.p+'</b>: '+w.s+'</p><p><b>E oggi?</b> '+w.oggi+'</p>'));
+    } else {
+      passi.push(blocco('1 · Leggi i versi','<blockquote class="versi">'+w.v.join('<br>')+'<small>'+w.dove+'</small></blockquote><p>'+w.c+'</p>'));
+      passi.push(blocco('2 · Che cosa voleva dire Dante','<p>'+w.s.charAt(0).toUpperCase()+w.s.slice(1)+'</p><p>Secondo te, come si usa oggi questa espressione?</p>'));
+      passi.push(blocco('3 · E oggi?','<p>'+w.oggi+'</p>'));
+    }
+    passi.push(blocco('Prova tu','<p>'+w.prova+'</p>','prova-tu'));
+    h+=passi.join('')+'<div class="azioni"><button class="btn main" id="avanti" type="button">'+(neo?'Guarda i pezzi':'Leggi i versi')+'</button><button class="btn" id="tutto" type="button">Mostra tutto</button></div>';
+    scheda.innerHTML=h;
+    var ps=scheda.querySelectorAll('.passo'), k=0, av=document.getElementById('avanti');
+    var etichette=neo?['Leggi i versi','Scopri il significato','Prova tu']:['Che cosa voleva dire?','E oggi?','Prova tu'];
+    function apri(){ if(k<ps.length){ ps[k].hidden=false; k++; } if(k>=ps.length){ av.hidden=true; document.getElementById('tutto').hidden=true } else av.textContent=etichette[k-1] }
+    av.onclick=apri;
+    document.getElementById('tutto').onclick=function(){ while(k<ps.length) apri() };
+    document.querySelectorAll('#lista button').forEach(function(b){b.classList.toggle('on',+b.dataset.i===cur)});
+  }
+  document.getElementById('prec').onclick=function(){mostra(cur-1)};
+  document.getElementById('succ').onclick=function(){mostra(cur+1)};
+  document.getElementById('caso').onclick=function(){var r; do{r=Math.floor(Math.random()*N)}while(r===cur&&N>1); mostra(r)};
+  document.getElementById('tornaoggi').onclick=function(){mostra(OGGI)};
+
+  /* archivio */
+  var lista=document.getElementById('lista');
+  PAROLE.forEach(function(w,i){var b=el('button'); b.type='button'; b.dataset.i=i; b.dataset.t=w.t;
+    b.innerHTML='<b>'+w.p+'</b><span>'+w.dove+'</span>';
+    b.onclick=function(){mostra(i); document.getElementById('oggi').scrollIntoView({behavior:'smooth'})}; lista.appendChild(b)});
+  document.querySelectorAll('#archivio .seg button').forEach(function(f){f.onclick=function(){
+    document.querySelectorAll('#archivio .seg button').forEach(function(x){x.setAttribute('aria-pressed',x===f?'true':'false')});
+    lista.querySelectorAll('button').forEach(function(b){b.hidden=!(f.dataset.f==='tutte'||b.dataset.t===f.dataset.f)})}});
+  mostra(cur);
+
+  /* ---------- l'officina dantesca ---------- */
+  var OD=[
+    ['lui','inluiarsi',6],['lei','inleiarsi',24],['tu','intuarsi',8],['me','inmiarsi',8],['Dio','indiarsi',2],
+    ['cielo','incielarsi',4,'Dante usa la forma senza -si: «alto merto inciela donna più sù».'],['paradiso','imparadisarsi',26,'Dante usa la forma senza -si: «quella che \'mparadisa la mia mente».'],
+    ['futuro','infuturarsi',20],['sempre','insemprarsi',16],['dove','indovarsi',30],['suso (su)','insusarsi',18],
+    ['ventre','inventrarsi',22],['urbe (città)','inurbarsi',31],['tre','intrearsi',12],['cinque','incinquarsi',10],['mille','inmillarsi',14],
+    ['noi','innoiarsi',-1,'Dante non l\'ha usato. Attenzione: suona quasi come «annoiarsi»! Come lo spiegheresti per non creare equivoci?'],
+    ['voi','invoiarsi',-1],['mare','inmararsi',-1],['scuola','inscuolarsi',-1],['domani','indomanarsi',-1],['luna','inlunarsi',-1],
+    ['sole','insolarsi',-1,'Quasi! Esiste già il verbo insolare, «esporre al sole», da cui insolazione. Ma la forma con -si e il significato «alla Dante» sono tutti da inventare.']
+  ];
+  var DANTE_TOT=OD.filter(function(x){return x[2]>=0}).length, odOk={};
+  var ob=document.getElementById('od-b'), oo=document.getElementById('od-out'), oc=document.getElementById('od-conta'), ot=document.getElementById('od-trovate');
+  oo.textContent='Nell\'officina sono nascosti '+DANTE_TOT+' verbi usati da Dante. Quanti ne trovi?';
+  ob.appendChild(new Option('scegli…',''));
+  OD.forEach(function(x,i){ob.appendChild(new Option(x[0],i))});
+  document.getElementById('od-ok').onclick=function(){
+    if(ob.value===''){oo.className='risultato'; oo.textContent='Scegli prima la parola da mettere dentro il verbo.'; return}
+    var x=OD[+ob.value];
+    if(x[2]>=0){
+      var w=PAROLE[x[2]];
+      oo.className='risultato ok';
+      oo.innerHTML='in + '+x[0]+' + -arsi → <b class="parola">'+x[1]+'</b><br>Sì, l\'ha usato Dante! <i>'+w.dove+'</i>. '+(x[3]?x[3]+' ':'')+'<button class="btn" type="button" id="od-vai">Apri la scheda</button>';
+      document.getElementById('od-vai').onclick=function(){mostra(x[2]); document.getElementById('oggi').scrollIntoView({behavior:'smooth'})};
+      if(!odOk[x[1]]){odOk[x[1]]=1; var t=el('span'); t.textContent=x[1]; ot.appendChild(t)}
+      var n=Object.keys(odOk).length; oc.textContent='Verbi di Dante trovati: '+n+' su '+DANTE_TOT+(n===DANTE_TOT?'. Officina completata!':'');
+    } else {
+      oo.className='risultato ko';
+      oo.innerHTML='in + '+x[0]+' + -arsi → <b class="parola">'+x[1]+'</b><br>'+(x[3]||'Dante non l\'ha usato: è tutto da inventare! Che cosa potrebbe voler dire? Scrivi la sua definizione e una frase.');
+    }
+  };
+
+  /* ---------- scrivi con Dante ---------- */
+  var ESPR=[['selva oscura',/selv[ae] oscur[ae]/],['tremare le vene e i polsi',/tremar\w* le vene/],['lasciate ogni speranza',/lasciate ogn[ie] speranza/],['senza infamia e senza lode',/senza infamia/],['guarda e passa',/guarda e passa/],['il gran rifiuto',/gran rifiuto/],['vuolsi così',/vuolsi cos/],['le dolenti note',/dolenti note/],['galeotto',/galeott[oaie]/],['fatti non foste',/fatti non foste/],['contrappasso',/contrap+ass/],['stare freschi',/\b(sta|stai|stiamo|state|stanno|sto|stare|stava|stavi|stavamo|staremo|starai|starà)\s+fresc/],['il bel paese',/bel paese/],['riveder le stelle',/riveder\w* le stelle/],['bolgia',/bolg[ei]/],['nel mezzo del cammin',/mezzo del cammin/]];
+  var msg=document.getElementById('msg'), mc=document.getElementById('msg-conta'), ma=document.getElementById('msg-ante');
+  try{msg.value=localStorage.getItem(KEY+'-msg')||''}catch(e){}
+  msg.addEventListener('input',function(){try{localStorage.setItem(KEY+'-msg',msg.value)}catch(e){} mc.textContent=''; ma.textContent=''});
+  document.getElementById('msg-ok').onclick=function(){
+    var t=msg.value.toLowerCase(); if(!t.trim()){mc.textContent='Prima scrivi il tuo messaggio.'; ma.textContent=''; return}
+    var trovate=ESPR.filter(function(e){return e[1].test(t)}).map(function(e){return e[0]});
+    mc.textContent= trovate.length>=3 ? 'Espressioni di Dante trovate: '+trovate.length+'. Ottimo!' : 'Espressioni di Dante trovate: '+trovate.length+'. Te ne servono almeno tre.';
+    ma.innerHTML= trovate.length ? 'Ho riconosciuto: <b>'+trovate.join('</b>, <b>')+'</b>. Ora rileggi: le hai usate con il significato di oggi?' : '';
+  };
+})();
+</script>
+<script>
+(function(){
+  var d=document.getElementById('indice'), mq=window.matchMedia('(min-width: 60.01rem)');
+  d.open=mq.matches;
+  if(mq.addEventListener) mq.addEventListener('change',function(){d.open=mq.matches});
+  var links=[].slice.call(document.querySelectorAll('.side a')), map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){ if(!mq.matches) d.open=false; })});
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){ links.forEach(function(a){a.classList.remove('on')}); map[e.target.id].classList.add('on'); }})},
+    {rootMargin:'-10% 0px -75% 0px'});
+  Object.keys(map).forEach(function(id){var t=document.getElementById(id); if(t) io.observe(t)});
+})();
+</script>
+<script src="../../../../assets/barra.js"></script>
+</body>
+</html>
