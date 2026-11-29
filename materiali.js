@@ -305,6 +305,7 @@ var MODULI = [
           { tipo: "Tappa 5 · Lezione 2", titolo: "L'Emilia-Romagna: chi ci vive, che cosa fa", descrizione: "Elementi umani e confronto finale tra le regioni del Nord (B142, B144–B145).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/emilia-romagna-2.html", data: "2026-11-04" },
           { tipo: "Tappa 5 · Da soli", titolo: "La Liguria", descrizione: "I dieci elementi con il libro (B132–B133).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/liguria.html", data: "2026-11-04" },
           { tipo: "Gioco", titolo: "Quale regione? Il Nord visto dallo spazio", descrizione: "Ripasso: Lombardia, Trentino-Alto Adige, Veneto ed Emilia-Romagna nelle foto del satellite Envisat (ESA). Con i link alle pagine dell'ESA.", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/regioni-dallo-spazio.html", data: "2026-11-09" },
+          { tipo: "Gioco", titolo: "Escape region: fuga dal Piemonte", descrizione: "La squadra si è persa in Piemonte: tappe libere sulla carta, prove con il libro, poi la scelta della via d'uscita. Primo giro (circa 40 minuti); con ?docente soluzioni e scelta delle tappe.", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/fuga-dal-piemonte.html", data: "2026-11-29" },
           { tipo: "Schede", titolo: "Schede delle regioni per il cartellone", descrizione: "Una scheda per regione, dieci sezioni.", link: "geografia/prima/regioni-italiane/italia-settentrionale/index.html#schede", data: "2026-11-03" }
         ]
       },

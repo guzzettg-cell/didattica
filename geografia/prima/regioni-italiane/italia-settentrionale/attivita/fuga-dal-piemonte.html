@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Escape region: la squadra si è persa in Piemonte e deve uscirne superando le prove nei luoghi della regione. Gioco a tappe libere sul libro, pp. B122-B125.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<title>Escape region: fuga dal Piemonte</title>
+<style>
+  /* Colori: tema chiaro come il resto del sito, tema scuro automatico (o scelto con data-theme). */
+  :root{
+    --bg:#EEF1EE; --pannello:#FAFBF9; --pannello2:#E9EEEA; --bordo:#C9D2CE; --testo:#1D2A30; --tenue:#5B6B70;
+    --oro:#E8B04A; --su-oro:#1D2A30; --accento:#B3412F; --verde:#2E7D4F; --rosso:#B3412F; --blu:#2C5872; --raggio:12px;
+    --campo:#FFFFFF; --nav:#E4E9E5; --info-bg:#E6EEF4; --info-bordo:#9DB8CB; --indizio-bg:#FBF1DA; --ok-bg:#E2F0E6;
+    --sel-bg:#D3E3EE; --cella:#D3DBD7; --cella-blocco:#EAD7AE; --cella-acqua:#9CC3DA; --cella-qui:#F6E2A9;
+    --viola-bg:#EEE9F6; --viola-bordo:#9A88C4; --errore-bg:#F6E2DD;
+    --mare:#DCE8EE; --terra:#E9E3C9; --confine:#8A5A3C; --acqua:#2F7FB5; --etichetta:#1D2A30; --alone:#FAFBF9;
+    --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  }
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){ --bg:#141C1F; --pannello:#1B2529; --pannello2:#222E33; --bordo:#2F3C40; --testo:#E4EAE7; --tenue:#9AAAA9; --oro:#E8B04A; --su-oro:#1D2A30; --accento:#EF8A73; --verde:#6FC08F; --rosso:#EF8A73; --blu:#80B1CC; --campo:#10181B; --nav:#172024; --info-bg:#1C2A3F; --info-bordo:#33507A; --indizio-bg:#2D2A1C; --ok-bg:#1D3326; --sel-bg:#24406B; --cella:#2F3C40; --cella-blocco:#4A3A1F; --cella-acqua:#2F6A92; --cella-qui:#5B5030; --viola-bg:#2B2440; --viola-bordo:#6B5AA6; --errore-bg:#3A1F22; --mare:#10202B; --terra:#2D3D2F; --confine:#E9D8A6; --acqua:#5FA8D3; --etichetta:#FFFFFF; --alone:#10202B; color-scheme:dark; } }
+  :root[data-theme="dark"]{ --bg:#141C1F; --pannello:#1B2529; --pannello2:#222E33; --bordo:#2F3C40; --testo:#E4EAE7; --tenue:#9AAAA9; --oro:#E8B04A; --su-oro:#1D2A30; --accento:#EF8A73; --verde:#6FC08F; --rosso:#EF8A73; --blu:#80B1CC; --campo:#10181B; --nav:#172024; --info-bg:#1C2A3F; --info-bordo:#33507A; --indizio-bg:#2D2A1C; --ok-bg:#1D3326; --sel-bg:#24406B; --cella:#2F3C40; --cella-blocco:#4A3A1F; --cella-acqua:#2F6A92; --cella-qui:#5B5030; --viola-bg:#2B2440; --viola-bordo:#6B5AA6; --errore-bg:#3A1F22; --mare:#10202B; --terra:#2D3D2F; --confine:#E9D8A6; --acqua:#5FA8D3; --etichetta:#FFFFFF; --alone:#10202B; color-scheme:dark; }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--testo);
+    font-family:var(--serif);font-size:18px;line-height:1.5}
+  button{font:inherit;cursor:pointer}
+  input,select{font:inherit}
+
+  header{display:flex;align-items:center;gap:16px;padding:10px 20px;background:var(--campo);border-bottom:1px solid var(--bordo);position:sticky;top:0;z-index:5}
+  header h1{font-size:20px;margin:0;flex:1}
+  header h1 span{color:var(--oro)}
+  .badge{background:var(--pannello2);border:1px solid var(--bordo);border-radius:999px;padding:4px 14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .badge.scaduto{background:var(--errore-bg);border-color:var(--rosso);color:var(--testo)}
+
+  .layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 54px)}
+  #indice{background:var(--nav);border-right:1px solid var(--bordo);padding:16px 12px;display:flex;flex-direction:column;gap:8px}
+  #indice .etichetta{color:var(--tenue);font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin:8px 6px 2px}
+  .btn-stanza{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--pannello);color:var(--testo);
+    border:1px solid var(--bordo);border-radius:10px;padding:9px 12px}
+  .btn-stanza:hover:not(:disabled){border-color:var(--blu)}
+  .btn-stanza:disabled{opacity:.45;cursor:default}
+  .btn-stanza.attuale{border-color:var(--oro);box-shadow:0 0 0 2px rgba(242,193,78,.25)}
+  .btn-stanza .ico{font-size:21px;width:28px;text-align:center}
+  .btn-stanza .nome{flex:1;font-size:16px}
+  .btn-stanza .stato{font-weight:700;color:var(--oro);min-width:22px;text-align:center}
+  .btn-stanza.risolta .stato{color:var(--verde)}
+  main{padding:28px clamp(16px,4vw,48px);max-width:1040px;width:100%}
+
+  .scheda{background:var(--pannello);border:1px solid var(--bordo);border-radius:var(--raggio);padding:22px 24px;margin-bottom:20px}
+  .scheda h2{margin:0 0 6px;font-size:28px}
+  .scheda h3{margin:0 0 12px;font-size:21px}
+  .intro{color:var(--testo);font-style:italic;border-left:4px solid var(--oro);padding-left:14px;margin:12px 0 4px}
+  .promemoria{background:var(--info-bg);border:1px solid var(--info-bordo);border-radius:10px;padding:12px 16px;margin-top:14px;font-size:16px}
+  .promemoria b{color:var(--blu)}
+  .consegna{margin:0 0 14px}
+  .pagina{color:var(--tenue);font-size:15px}
+  .chiave{background:var(--viola-bg);border:1px solid var(--viola-bordo);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+
+  .azioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+  .btn{border:none;border-radius:10px;padding:10px 18px;font-weight:600}
+  .btn.primario{background:var(--oro);color:var(--su-oro)}
+  .btn.secondario{background:var(--pannello2);color:var(--testo);border:1px solid var(--bordo)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .esito{font-weight:600}
+  .esito.ok{color:var(--verde)} .esito.no{color:var(--rosso)} .esito.info{color:var(--oro)}
+  .indizio{background:var(--indizio-bg);border:1px dashed var(--oro);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:16px}
+  .soluzione-docente{background:var(--ok-bg);border:1px solid var(--verde);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}
+
+  .quiz-domanda{margin-bottom:14px}
+  .quiz-domanda p{margin:0 0 6px;font-weight:600}
+  .opzioni{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--pannello2);color:var(--testo);border:2px solid var(--bordo);border-radius:999px;padding:8px 16px}
+  .chip:hover{border-color:var(--blu)}
+  .chip.sel{background:var(--sel-bg);border-color:var(--blu)}
+  .lista-ordina{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .lista-ordina li{display:flex;align-items:center;gap:10px;background:var(--pannello2);border:1px solid var(--bordo);border-radius:10px;padding:8px 12px}
+  .lista-ordina .num{color:var(--oro);font-weight:700;width:24px}
+  .lista-ordina .txt{flex:1}
+  .freccia{background:var(--pannello);color:var(--testo);border:1px solid var(--bordo);border-radius:8px;width:40px;height:36px}
+  .estremo{color:var(--tenue);font-size:15px;margin:6px 0}
+  .riga{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 0;border-bottom:1px solid var(--bordo)}
+  .riga:last-child{border-bottom:none}
+  .riga .voce{flex:1 1 260px}
+  .riga select{background:var(--pannello2);color:var(--testo);border:1px solid var(--bordo);border-radius:8px;padding:8px 10px;min-width:220px}
+  .lucchetto{display:flex;flex-wrap:wrap;gap:18px}
+  .ghiera{background:var(--pannello2);border:1px solid var(--bordo);border-radius:12px;padding:12px 14px}
+  .ghiera label{display:block;font-size:16px;color:var(--tenue);margin-bottom:6px}
+  .ghiera input,.campo-testo{width:120px;background:var(--campo);color:var(--oro);border:2px solid var(--bordo);border-radius:8px;padding:8px;font-size:24px;text-align:center;font-variant-numeric:tabular-nums}
+  .ghiera.larga{flex:1 1 100%}
+  .ghiera.larga input,.campo-testo{width:min(100%,340px);text-transform:uppercase;letter-spacing:.08em;text-align:left;font-size:22px}
+  .prova{border-top:1px solid var(--bordo);padding-top:18px;margin-top:18px}
+  .prova:first-of-type{border-top:none;padding-top:0;margin-top:0}
+  .prova.fatta{opacity:.75}
+
+  /* Labirinto */
+  .lab{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+  .griglia{display:grid;gap:4px;width:min(100%,430px)}
+  .cella{aspect-ratio:1;background:var(--cella);border-radius:6px;display:grid;place-items:center;font-size:clamp(16px,3.4vw,26px);position:relative}
+  .cella.bloccata{background:var(--cella-blocco)}
+  .cella.acqua{background:var(--cella-acqua)}
+  .cella.qui{outline:3px solid var(--oro);outline-offset:-3px;background:var(--cella-qui)}
+  .cella .pedina{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(18px,3.8vw,30px)}
+  .cella.qui .luogo{opacity:.25}
+  .legenda{list-style:none;margin:0;padding:0;font-size:16px}
+  .legenda li{margin-bottom:4px}
+  .indicazioni{margin:0 0 12px;padding-left:22px;font-weight:600}
+  .rosa{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,48px);gap:6px}
+  .rosa button{background:var(--pannello2);color:var(--testo);border:2px solid var(--bordo);border-radius:10px;font-weight:700}
+  .rosa button:hover{border-color:var(--blu)}
+  .rosa button.sel{background:var(--sel-bg);border-color:var(--blu)}
+  .rosa .centro{display:grid;place-items:center;color:var(--tenue);font-size:22px}
+  .rosa.piccola{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,38px);gap:4px}
+  .rosa.piccola button{font-size:15px;padding:0}
+
+  /* Cifrario e anagrammi */
+  .messaggio-cifrato{font-family:"Courier New",monospace;font-size:28px;letter-spacing:.18em;background:#f3ead2;color:#2a2418;border-radius:8px;padding:14px 18px;margin-bottom:14px;word-break:break-word}
+  .ruota{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .ruota input{width:70px;text-align:center;background:var(--campo);color:var(--oro);border:2px solid var(--bordo);border-radius:8px;padding:6px;font-size:22px}
+  .tab-cifra{overflow-x:auto;margin-bottom:12px}
+  .tab-cifra table{border-collapse:collapse;font-family:"Courier New",monospace;font-size:18px}
+  .tab-cifra td,.tab-cifra th{border:1px solid var(--bordo);padding:4px 6px;text-align:center;min-width:28px}
+  .tab-cifra th{color:var(--tenue);font-family:inherit;font-size:14px;text-align:left;white-space:nowrap}
+  .tab-cifra tr.vere td{color:var(--oro);font-weight:700}
+  .tessere{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+  .tessera{display:inline-grid;place-items:center;width:38px;height:44px;border-radius:7px;background:var(--oro);color:var(--su-oro);font-size:22px;font-weight:800}
+  .anagramma{padding:10px 0;border-bottom:1px solid var(--bordo)}
+  .anagramma:last-child{border-bottom:none}
+
+  /* Carta */
+  .carta-box{display:grid;grid-template-columns:minmax(280px,1.7fr) minmax(240px,1fr);gap:20px;align-items:start}
+  .carta{width:100%;height:auto;background:var(--mare);border:1px solid var(--bordo);border-radius:var(--raggio);display:block}
+  .carta.muta{cursor:crosshair;max-width:620px}
+  .carta .regione{fill:var(--terra);stroke:var(--confine);stroke-width:2.5;stroke-linejoin:round}
+  .carta .fiume{fill:none;stroke:var(--acqua);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .carta .lago{fill:var(--acqua);stroke:none}
+  .carta .percorso{fill:none;stroke:var(--accento);stroke-width:3;stroke-dasharray:8 7;opacity:.85}
+  .carta .tappa{cursor:pointer}
+  .carta .tappa circle{fill:var(--pannello);stroke:var(--testo);stroke-width:3}
+  .carta .tappa.risolta circle{fill:var(--verde)}
+  .carta .tappa.attuale circle{fill:var(--oro)}
+  .carta text{fill:var(--etichetta);font-size:20px;font-weight:600;paint-order:stroke;stroke:var(--mare);stroke-width:4px}
+  .carta .tappa:hover circle{stroke:var(--blu)}
+  .carta .tappa.bloccata{cursor:default;opacity:.7}
+  .carta .bussola text{fill:var(--tenue);font-size:18px;stroke:none}
+  .carta .scala line{stroke:var(--etichetta);stroke-width:3}
+  .carta .scala text{font-size:16px}
+  .carta .riferimento{fill:var(--oro);stroke:var(--alone);stroke-width:2}
+  .carta .clic{stroke:var(--alone);stroke-width:2}
+  .carta .clic.mancato{fill:var(--rosso)}
+  .carta .clic.preso{fill:var(--verde)}
+  .carta .uscita-freccia{stroke:var(--oro);stroke-width:6;fill:none;marker-end:url(#punta)}
+  .passaporto{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+  .timbro{border:2px dashed var(--bordo);border-radius:12px;padding:10px;text-align:center;font-size:15px;color:var(--tenue);background:var(--pannello2)}
+  button.timbro:hover{border-color:var(--blu)}
+  .timbro.ok{border:2px solid var(--verde);color:var(--testo);transform:rotate(-2deg);background:var(--ok-bg)}
+  .timbro .ic{font-size:28px;display:block}
+  .diario{margin:0;padding-left:20px}
+  .diario li{margin-bottom:8px}
+  .diario li b{color:var(--oro)}
+  .festa{font-size:64px;text-align:center}
+  .riepilogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+  .riepilogo div{background:var(--pannello2);border-radius:10px;padding:12px;text-align:center}
+  .riepilogo b{display:block;font-size:28px;color:var(--oro)}
+  input[type=text].nome-squadra,.link-docente{background:var(--campo);color:var(--testo);border:2px solid var(--bordo);border-radius:10px;padding:10px 14px;width:min(100%,380px)}
+  .link-docente{width:100%;font-size:14px}
+  .uscita-opz{display:flex;flex-direction:column;gap:10px}
+  .uscita-opz button{text-align:left;background:var(--pannello2);color:var(--testo);border:2px solid var(--bordo);border-radius:12px;padding:12px 16px}
+  .uscita-opz button:hover{border-color:var(--blu)}
+  .uscita-opz button.no{border-color:var(--rosso);opacity:.6}
+  .spiegazione{background:var(--errore-bg);border:1px solid var(--rosso);border-radius:10px;padding:10px 14px;margin-top:12px}
+  .scelta-tappa{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bordo)}
+  .scelta-tappa input{width:22px;height:22px;margin-top:3px}
+  .scelta-tappa .nota{display:block;color:var(--oro);font-size:15px}
+
+  @media (max-width:900px){ .carta-box{grid-template-columns:1fr} }
+  @media (max-width:800px){
+    .layout{grid-template-columns:1fr}
+    #indice{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid var(--bordo)}
+    #indice .etichetta{display:none}
+    .btn-stanza{min-width:170px}
+  }
+  @media print{ #indice,.lnav,header,.azioni{display:none} body{background:#fff;color:#000} .scheda{border-color:#999;background:#fff} .intro{color:#000} }
+
+  h1,h2,h3,.btn,.btn-stanza,.chip,.badge,#indice .etichetta,.carta text,.timbro,.estremo,.esito,.rosa button,.uscita-opz button,.lnav{font-family:var(--cond)}
+  .scheda h2{font-size:32px} .scheda h3{font-size:24px} .btn,.chip{font-size:19px}
+  .lnav{font-weight:600;font-size:19px;margin:0;padding:6px 20px 10px} .lnav a{color:var(--blu)}
+  header h1 span,.lista-ordina .num,.btn-stanza .stato,.ghiera input,.campo-testo,.ruota input,.riepilogo b,.diario li b,.tab-cifra tr.vere td{color:var(--accento)}
+  .tessera,.btn.primario{color:var(--su-oro)}
+  .intro{color:var(--testo)}
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) header h1 span{color:var(--oro)} }
+</style>
+</head>
+<body>
+
+<nav class="lnav" aria-label="Percorso"><a href="../index.html">← L'Italia settentrionale</a></nav>
+
+<header>
+  <h1>🧭 Fuga dal <span id="titolo-regione"></span></h1>
+  <div class="badge" id="badge-squadra" title="Squadra"></div>
+  <div class="badge" id="badge-timer" title="Tempo">⏱ --:--</div>
+  <div class="badge" id="badge-indizi" title="Indizi usati">💡 0</div>
+</header>
+
+<div class="layout">
+  <nav id="indice" aria-label="Percorso"></nav>
+  <main id="contenuto"></main>
+</div>
+
+<script>
+/* =====================================================================
+   DATI DELLA REGIONE
+   Per un'altra regione: copia il file e cambia SOLO l'oggetto FUGA.
+   - confine, fiumi, laghi: coordinate [longitudine, latitudine] semplificate
+     (la carta è schematica e volutamente diversa da quella del libro).
+   - tappe: luogo, posizione [lon, lat], prove, frase per il diario.
+       attiva: false      → la tappa non entra nel gioco (resta in «banca»).
+       nascosta: true     → «tappa misteriosa»: non compare sulla carta finché
+                            non viene risolta (di solito inizia con una prova «trova»).
+       etichetta: "sinistra" | "destra" | "sotto" | "sopra" → dove scrivere il nome.
+       nota: testo che vede solo l'insegnante nel pannello di scelta.
+       giro: 1 | 2        → primo giro (ciò che sanno + rilievi e orientamento)
+                            o secondo giro (clima, economia, dati, storia).
+       alternativaDi: id  → nella fuga completa viene sostituita da quella tappa.
+   - uscita: prima prova + vie d'uscita (più di una può essere giusta).
+   Tipi di prova: quiz, seleziona, ordina, abbina, classifica, lucchetto
+   (numeri o parole), anagramma, labirinto, direzioni, cifrario, trova.
+   Con ?docente nell'indirizzo: soluzioni visibili + pannello «Scegli le tappe»,
+   che crea un link con le sole tappe scelte (es. ?tappe=cuneo,torino&minuti=30).
+   ===================================================================== */
+const FUGA = {
+  regione: "Piemonte",
+  libro: "Paesaggi vicini e lontani, pp. B122-B125",
+  minuti: 40,
+  storia: [
+    "Durante una gita scolastica in Piemonte, la vostra squadra si è persa. Il pullman è ripartito senza di voi e i telefoni sono scarichi!",
+    "Avete in mano solo una vecchia carta della regione e il libro di geografia. Su ogni luogo segnato sulla carta qualcuno ha lasciato una prova: solo chi le supera tutte avrà il timbro sul passaporto e il diritto di uscire dal Piemonte.",
+    "Potete visitare i luoghi nell'ordine che preferite. Quando il passaporto sarà pieno di timbri, dovrete scegliere da dove uscire… attenzione: non tutte le strade portano fuori! Avete {minuti} minuti."
+  ],
+
+  carta: {
+    confine: [[8.43,46.46],[8.47,46.30],[8.58,46.20],[8.72,46.12],[8.66,45.95],[8.60,45.75],[8.70,45.55],[8.80,45.40],[8.70,45.28],
+      [8.55,45.17],[8.65,45.05],[8.90,45.05],[9.05,44.95],[9.20,44.75],[9.10,44.62],[8.90,44.55],[8.65,44.50],[8.35,44.42],[8.10,44.28],
+      [7.95,44.12],[7.72,44.10],[7.55,44.14],[7.30,44.13],[7.00,44.23],[6.88,44.40],[6.95,44.62],[7.05,44.72],[6.75,44.90],[6.63,45.10],
+      [6.85,45.15],[7.05,45.22],[7.12,45.35],[7.15,45.45],[7.40,45.58],[7.70,45.55],[7.90,45.62],[7.88,45.92],[8.05,46.05],[8.10,46.20],
+      [8.20,46.30],[8.43,46.46]],
+    fiumi: [
+      [[7.10,44.70],[7.40,44.78],[7.55,44.95],[7.69,45.07],[7.89,45.19],[8.20,45.17],[8.45,45.13],[8.64,45.03],[8.90,45.06]],
+      [[7.88,44.25],[7.95,44.50],[8.03,44.70],[8.20,44.85],[8.62,44.92],[8.70,45.03]]
+    ],
+    laghi: [
+      [[8.71,46.11],[8.69,46.02],[8.64,45.92],[8.61,45.80],[8.59,45.75],[8.56,45.82],[8.58,45.92],[8.62,46.02]],
+      [[8.40,45.86],[8.42,45.80],[8.40,45.73],[8.38,45.80]]
+    ]
+  },
+
+  tappe: [
+    /* ---------------- TAPPE DI BASE ---------------- */
+    {
+      id: "cuneo", luogo: "Cuneo", icona: "🏘️", pos: [7.55, 44.39], attiva: true, giro: 1,
+      intro: "Siete scesi dal pullman qui, in una città costruita su un pianoro lungo e stretto, fra due fiumi. Prima di tutto: dove vi trovate?",
+      diario: "A Cuneo abbiamo capito dove siamo: nell'Italia del Nord, continentale. «Piemonte» vuol dire «ai piedi delle montagne» e la regione non ha il mare.",
+      prove: [
+        { tipo: "quiz", consegna: "Rispondete a tutte le domande.", pagina: "p. B122 e foto F p. B124",
+          domande: [
+            { testo: "In quale parte d'Italia si trova il Piemonte?", opzioni: ["Nord", "Centro", "Sud e isole"], giusta: 0 },
+            { testo: "A quale parte d'Italia appartiene?", opzioni: ["Italia continentale", "Italia peninsulare", "Italia insulare"], giusta: 0 },
+            { testo: "Che cosa significa il nome «Piemonte»?", opzioni: ["Terra dei Savoia", "Ai piedi delle montagne", "Paese del fiume Po", "Monte di pietra"], giusta: 1 },
+            { testo: "Il Piemonte è bagnato dal mare?", opzioni: ["Sì, dal Mar Ligure", "No, non ha coste"], giusta: 1 }
+          ],
+          indizio: "Guardate il riquadro «Perché si chiama così?» e la cartina: il mare c'è, ma appartiene a un'altra regione.",
+          soluzione: "Nord · Italia continentale · Ai piedi delle montagne · No"
+        }
+      ]
+    },
+    {
+      id: "monviso", luogo: "Monviso", icona: "🏔️", pos: [7.09, 44.67], attiva: true, giro: 1,
+      intro: "Siete saliti ai piedi del Monviso. Da quassù si vede tutto l'arco delle montagne che chiude la regione.",
+      diario: "Sul Monviso (3841 m, Alpi Cozie) abbiamo visto l'arco di montagne che circonda il Piemonte: da sud a nord Appennino Ligure, Alpi Marittime, Cozie, Graie, Pennine e Lepontine. La cima più alta è il Monte Rosa.",
+      prove: [
+        { tipo: "ordina", consegna: "Mettete in ordine le catene montuose che circondano il Piemonte, da SUD a NORD.", pagina: "p. B123",
+          inizio: "⬇️ Sud", fine: "⬆️ Nord",
+          elementi: ["Appennino Ligure", "Alpi Marittime", "Alpi Cozie", "Alpi Graie", "Alpi Pennine", "Alpi Lepontine"],
+          indizio: "Il libro le elenca in quest'ordine nel paragrafo «Quali sono le caratteristiche fisiche del territorio?». Si parte dagli Appennini.",
+          soluzione: "Appennino Ligure → Marittime → Cozie → Graie → Pennine → Lepontine"
+        },
+        { tipo: "abbina", consegna: "Abbinate ogni cima alla sua catena e alla sua altezza.", pagina: "p. B123",
+          coppie: [
+            { a: "Monviso", b: "Alpi Cozie – 3841 m" },
+            { a: "Gran Paradiso", b: "Alpi Graie – 4061 m" },
+            { a: "Monte Rosa", b: "Alpi Pennine – 4634 m" }
+          ],
+          indizio: "La cima più alta del Piemonte è il Monte Rosa. Il Monviso è nella foto B.",
+          soluzione: "Monviso: Cozie 3841 · Gran Paradiso: Graie 4061 · Monte Rosa: Pennine 4634"
+        }
+      ]
+    },
+    {
+      id: "langhe", luogo: "Langhe", icona: "🍇", pos: [8.03, 44.62], attiva: false, giro: 2,
+      intro: "Colline a perdita d'occhio, coperte di filari. Un vecchio vignaiolo vi aspetta con un lucchetto sulla cantina.",
+      diario: "Nelle Langhe abbiamo scoperto che il territorio è per il 43% montagna, per il 30% collina e per il 27% pianura. Le colline sono le Langhe e il Monferrato, famose per la vite e per i vini.",
+      prove: [
+        { tipo: "lucchetto", consegna: "Il lucchetto della cantina ha tre ghiere: quanta parte del territorio è montagna, collina e pianura?", pagina: "grafico p. B122",
+          campi: [
+            { etichetta: "Montagna", valore: "43", suffisso: "%" },
+            { etichetta: "Collina", valore: "30", suffisso: "%" },
+            { etichetta: "Pianura", valore: "27", suffisso: "%" }
+          ],
+          indizio: "Cercate il grafico a torta. La montagna occupa quasi metà del territorio. La somma deve fare 100.",
+          soluzione: "43 · 30 · 27"
+        },
+        { tipo: "quiz", consegna: "Il vignaiolo vi fa due domande.", pagina: "pp. B123-B124",
+          domande: [
+            { testo: "Quali sono le colline del Piemonte?", opzioni: ["Langhe e Monferrato", "Euganei e Berici", "Chianti e Crete senesi"], giusta: 0 },
+            { testo: "Che cosa si coltiva soprattutto sulle colline delle Langhe e dell'Astigiano?", opzioni: ["Il riso", "La vite", "Gli agrumi"], giusta: 1 }
+          ],
+          indizio: "Le colline sono nominate nel paragrafo sul territorio; la coltivazione in quello sulle attività economiche.",
+          soluzione: "Langhe e Monferrato · La vite"
+        }
+      ]
+    },
+    {
+      id: "paradiso", luogo: "Gran Paradiso", icona: "🦌", pos: [7.30, 45.47], attiva: false, giro: 2, etichetta: "sotto",
+      intro: "Siete nel parco più antico d'Italia, al confine con un'altra regione. Fa freddo e il guardaparco vuole sapere se conoscete il clima della zona.",
+      promemoria: "<b>Ricorda:</b> l'<b>escursione termica annua</b> è la differenza fra la temperatura dell'estate e quella dell'inverno.",
+      diario: "Al Gran Paradiso abbiamo conosciuto il clima alpino (estati brevi e fresche, inverni rigidi e nevosi) e lo abbiamo confrontato con quello padano della pianura (estati calde, inverni freddi). I parchi nazionali sono due: Gran Paradiso e Val Grande.",
+      prove: [
+        { tipo: "classifica", consegna: "A quale clima (o ambiente) si riferisce ciascuna caratteristica?", pagina: "p. B123",
+          categorie: ["Montagna – clima alpino", "Pianura – clima padano"],
+          elementi: [
+            { testo: "Estati brevi e fresche", cat: 0 },
+            { testo: "Inverni rigidi con abbondanti nevicate", cat: 0 },
+            { testo: "Foreste di conifere, rocce nude e ghiacciai", cat: 0 },
+            { testo: "Forte escursione termica annua", cat: 1 },
+            { testo: "Estati calde e inverni freddi", cat: 1 },
+            { testo: "Coltivazioni intensive di cereali, viti e alberi da frutto", cat: 1 }
+          ],
+          indizio: "Paragrafo «Come sono il clima e la vegetazione?»: la prima parte parla della montagna, la seconda della pianura.",
+          soluzione: "Alpino: estati fresche, inverni nevosi, conifere e ghiacciai · Padano: escursione termica, estati calde, coltivazioni"
+        },
+        { tipo: "seleziona", consegna: "Quali sono i due Parchi Nazionali del Piemonte?", pagina: "p. B123",
+          elementi: [
+            { testo: "Gran Paradiso", giusto: true }, { testo: "Val Grande", giusto: true },
+            { testo: "Stelvio", giusto: false }, { testo: "Cinque Terre", giusto: false }, { testo: "Abruzzo, Lazio e Molise", giusto: false }
+          ],
+          indizio: "Uno è proprio qui, al confine con la Valle d'Aosta; l'altro è a nord di Verbania.",
+          soluzione: "Gran Paradiso e Val Grande"
+        }
+      ]
+    },
+    {
+      id: "vercelli", luogo: "Vercelli", icona: "🌾", pos: [8.42, 45.32], attiva: false, giro: 2,
+      intro: "Intorno a voi i campi sono… allagati! Siete nella pianura delle risaie. Per proseguire dovete capire da dove arriva tutta quest'acqua.",
+      promemoria: "<b>Ricorda:</b> la riva <b>destra</b> e la riva <b>sinistra</b> di un fiume si riconoscono guardando verso dove scorre l'acqua, con le spalle alla sorgente.",
+      diario: "A Vercelli abbiamo visto le risaie: il riso cresce bene in pianura grazie all'acqua abbondante. Il Po riceve affluenti di sinistra dalle Alpi (Dora Riparia, Dora Baltea, Ticino) e di destra da sud (Tanaro, Bormida, Scrivia).",
+      prove: [
+        { tipo: "classifica", consegna: "Il Po ha affluenti di destra e di sinistra. Mettete ogni fiume dalla parte giusta.", pagina: "p. B123",
+          categorie: ["Affluente di destra (da sud)", "Affluente di sinistra (dalle Alpi)"],
+          elementi: [
+            { testo: "Tanaro", cat: 0 }, { testo: "Bormida", cat: 0 }, { testo: "Scrivia", cat: 0 },
+            { testo: "Dora Riparia", cat: 1 }, { testo: "Dora Baltea", cat: 1 }, { testo: "Ticino", cat: 1 }
+          ],
+          indizio: "Il libro li elenca fra parentesi: prima quelli di destra, poi quelli di sinistra.",
+          soluzione: "Destra: Tanaro, Bormida, Scrivia · Sinistra: Dora Riparia, Dora Baltea, Ticino"
+        },
+        { tipo: "quiz", consegna: "Una domanda sulle risaie.", pagina: "p. B124 e foto D",
+          domande: [
+            { testo: "In quali province si coltiva soprattutto il riso?", opzioni: ["Cuneo e Asti", "Novara e Vercelli", "Torino e Biella"], giusta: 1 },
+            { testo: "Perché in questa zona l'agricoltura è così sviluppata?", opzioni: ["Perché c'è molta acqua a disposizione", "Perché il clima è caldo tutto l'anno", "Perché è vicina al mare"], giusta: 0 }
+          ],
+          indizio: "Leggete l'inizio del paragrafo «Quali sono le attività economiche più importanti?».",
+          soluzione: "Novara e Vercelli · Molta acqua"
+        }
+      ]
+    },
+    {
+      id: "torino", luogo: "Torino", icona: "🏭", pos: [7.69, 45.07], attiva: false, giro: 2,
+      nota: "Stesso punto della tappa «Centro di Torino» (primo giro): sceglietene una sola.",
+      intro: "Eccovi nel capoluogo! Alla stazione il tabellone delle partenze è impazzito, e per chiedere aiuto dovete prima dimostrare di conoscere la città del lavoro.",
+      promemoria: "<b>I tre settori dell'economia.</b> <b>Primario</b>: si prende ciò che dà la natura (agricoltura, allevamento, pesca). <b>Secondario</b>: si trasformano le materie prime in prodotti (industria). <b>Terziario</b>: si offrono servizi (commercio, trasporti, turismo, banche, fiere…).",
+      diario: "A Torino, la città dell'automobile (FIAT, oggi Stellantis), abbiamo distinto i tre settori dell'economia: oggi il terziario dà più lavoro dell'industria. Da Torino a Milano con l'Alta Velocità bastano 45 minuti.",
+      prove: [
+        { tipo: "classifica", consegna: "A quale settore appartiene ciascuna attività?", pagina: "p. B124",
+          categorie: ["Primario", "Secondario", "Terziario"],
+          elementi: [
+            { testo: "Coltivazione del riso", cat: 0 },
+            { testo: "Allevamento di bovini", cat: 0 },
+            { testo: "Fabbrica di automobili", cat: 1 },
+            { testo: "Produzione di cioccolato e caffè", cat: 1 },
+            { testo: "Industria tessile", cat: 1 },
+            { testo: "Salone internazionale del libro", cat: 2 },
+            { testo: "Turismo e finanza", cat: 2 }
+          ],
+          indizio: "Il cioccolato non cresce sugli alberi: viene prodotto in fabbrica. Le fiere sono un servizio.",
+          soluzione: "Primario: riso, bovini · Secondario: automobili, cioccolato e caffè, tessile · Terziario: Salone del libro, turismo e finanza"
+        },
+        { tipo: "abbina", consegna: "Rimettete a posto il tabellone: abbinate ogni capoluogo alla sua sigla.", pagina: "tabella p. B122",
+          coppie: [
+            { a: "Torino", b: "TO" }, { a: "Novara", b: "NO" }, { a: "Alessandria", b: "AL" }, { a: "Asti", b: "AT" },
+            { a: "Cuneo", b: "CN" }, { a: "Vercelli", b: "VC" }, { a: "Biella", b: "BI" }, { a: "Verbania", b: "VB" }
+          ],
+          indizio: "Le sigle sono nella tabella «La regione in cifre».",
+          soluzione: "TO, NO, AL, AT, CN, VC, BI, VB"
+        },
+        { tipo: "lucchetto", consegna: "Il treno più veloce: in quanti minuti si va da Torino a Milano con l'Alta Velocità?", pagina: "p. B124",
+          campi: [ { etichetta: "Minuti", valore: "45", suffisso: "min" } ],
+          indizio: "Paragrafo «Quali sono le infrastrutture?», la rete ferroviaria.",
+          soluzione: "45"
+        }
+      ]
+    },
+    {
+      id: "sacra", luogo: "Sacra di San Michele", icona: "⛪", pos: [7.34, 45.10], attiva: false, giro: 2, etichetta: "sotto",
+      intro: "Un'antica abbazia arroccata su un monte, all'inizio della Val Susa. Il monaco custode ha scritto alcune frasi sui muri: alcune sono false!",
+      diario: "Alla Sacra di San Michele abbiamo ripassato la storia: Torino fu la prima capitale d'Italia e nel 1861 vi si riunì il primo Parlamento. Sono Patrimonio UNESCO le Residenze sabaude e la città di Ivrea; la Mole, simbolo di Torino, fu terminata nel 1889.",
+      prove: [
+        { tipo: "classifica", consegna: "Vero o falso?", pagina: "pp. B122 e B125",
+          categorie: ["Vero", "Falso"],
+          elementi: [
+            { testo: "Torino è stata la prima capitale del Regno d'Italia.", cat: 0 },
+            { testo: "La Mole Antonelliana ospita il Museo Egizio.", cat: 1 },
+            { testo: "La Mole fu ideata come sinagoga.", cat: 0 },
+            { testo: "La Sacra di San Michele si trova in Valle d'Aosta.", cat: 1 },
+            { testo: "Ivrea è Patrimonio UNESCO grazie alla città progettata per l'azienda Olivetti.", cat: 0 },
+            { testo: "Le Residenze sabaude sono Patrimonio dell'Umanità.", cat: 0 },
+            { testo: "La Basilica di Superga ospita le tombe dei Savoia.", cat: 0 }
+          ],
+          indizio: "Nella Mole c'è il Museo del Cinema. E voi adesso siete in Val Susa…",
+          soluzione: "V, F (Museo del Cinema), V, F (Val Susa), V, V, V"
+        },
+        { tipo: "lucchetto", consegna: "La porta dell'abbazia si apre con due date.", pagina: "pp. B122 e B125",
+          campi: [
+            { etichetta: "Anno del primo Parlamento d'Italia a Torino", valore: "1861", suffisso: "" },
+            { etichetta: "Anno in cui fu terminata la Mole", valore: "1889", suffisso: "" }
+          ],
+          indizio: "La prima data è nel testo introduttivo, la seconda nell'ultimo paragrafo sui beni culturali.",
+          soluzione: "1861 · 1889"
+        }
+      ]
+    },
+    {
+      id: "biella", luogo: "Biella", icona: "🧵", pos: [8.05, 45.56], attiva: false, giro: 2,
+      intro: "Ai piedi delle Alpi, in una città di antiche fabbriche di stoffe. Un mercante vi chiede di aiutarlo a ritrovare l'origine delle sue merci.",
+      diario: "A Biella, città del tessile, abbiamo collegato i prodotti ai luoghi: riso a Novara e Vercelli, vino nelle Langhe e nell'Astigiano, tessuti a Biella, automobili a Torino.",
+      prove: [
+        { tipo: "abbina", consegna: "Da dove viene ciascuna merce?", pagina: "p. B124",
+          coppie: [
+            { a: "🍚 Riso", b: "Province di Novara e Vercelli" },
+            { a: "🍷 Vino", b: "Colline delle Langhe e dell'Astigiano" },
+            { a: "🧵 Tessuti", b: "Biella" },
+            { a: "🚗 Automobili", b: "Torino" }
+          ],
+          indizio: "Il riso ha bisogno di tanta acqua e di pianura; la vite cresce bene in collina.",
+          soluzione: "Riso: Novara e Vercelli · Vino: Langhe e Astigiano · Tessuti: Biella · Automobili: Torino"
+        }
+      ]
+    },
+    {
+      id: "lago", luogo: "Lago Maggiore", icona: "⛵", pos: [8.55, 45.93], attiva: true, giro: 1, etichetta: "sopra",
+      intro: "Siete sulla sponda del Lago Maggiore, davanti alle isole Borromee. Il battelliere vi porterà avanti solo se sapete quali laghi appartengono al Piemonte.",
+      diario: "Sul Lago Maggiore abbiamo scoperto che il Piemonte ne possiede solo la sponda occidentale (quella orientale è lombarda) e che ha anche il Lago d'Orta.",
+      prove: [
+        { tipo: "seleziona", consegna: "Quali laghi (o parti di lago) appartengono al Piemonte?", pagina: "p. B123 e foto C",
+          elementi: [
+            { testo: "Lago d'Orta", giusto: true }, { testo: "Lago Maggiore (sponda occidentale)", giusto: true },
+            { testo: "Lago di Garda", giusto: false }, { testo: "Lago di Como", giusto: false }, { testo: "Lago d'Iseo", giusto: false }
+          ],
+          indizio: "Sono due; uno dei due il Piemonte lo divide con la Lombardia.",
+          soluzione: "Lago d'Orta e sponda occidentale del Lago Maggiore"
+        }
+      ]
+    },
+
+    /* ---------------- NUOVE TAPPE (banca) ---------------- */
+    {
+      id: "novara", luogo: "Novara", icona: "🔤", pos: [8.62, 45.45], attiva: true, giro: 1,
+      intro: "Alla stazione di Novara un guasto ha mescolato tutte le lettere del tabellone delle partenze. Il capostazione vi chiede aiuto: rimettete in ordine i nomi delle città!",
+      diario: "A Novara abbiamo ricomposto i nomi degli otto capoluoghi di provincia del Piemonte: Torino (capoluogo di regione), Novara, Alessandria, Asti, Cuneo, Vercelli, Biella e Verbania.",
+      prove: [
+        { tipo: "anagramma", consegna: "Ogni riga del tabellone è l'anagramma di un capoluogo di provincia del Piemonte. Scrivete il nome giusto.", pagina: "tabella p. B122",
+          parole: [
+            { parola: "TORINO", aiuto: "Capoluogo di regione" },
+            { parola: "ALESSANDRIA", aiuto: "A sud-est, sulla strada verso l'Emilia" },
+            { parola: "VERCELLI", aiuto: "In pianura, a est di Torino" },
+            { parola: "CUNEO", aiuto: "Costruita su un pianoro, a sud" },
+            { parola: "BIELLA", aiuto: "Ai piedi delle Alpi, a nord" },
+            { parola: "VERBANIA", aiuto: "Sul Lago Maggiore" }
+          ],
+          indizio: "Guardate l'elenco dei capoluoghi nella tabella «La regione in cifre» e contate le lettere.",
+          soluzione: "Torino, Alessandria, Vercelli, Cuneo, Biella, Verbania"
+        },
+        { tipo: "anagramma", consegna: "Sul retro del tabellone ci sono altri due anagrammi: questa volta sono luoghi della geografia fisica.", pagina: "p. B123",
+          parole: [
+            { parola: "MONFERRATO", aiuto: "Colline, insieme alle Langhe" },
+            { parola: "MONVISO", aiuto: "Cima delle Alpi Cozie" }
+          ],
+          indizio: "Uno è un gruppo di colline, l'altro la montagna della foto B.",
+          soluzione: "Monferrato, Monviso"
+        }
+      ]
+    },
+    {
+      id: "centro", luogo: "Centro di Torino", icona: "🗼", pos: [7.69, 45.07], attiva: true, giro: 1,
+      alternativaDi: "torino", nota: "Alternativa alla tappa «Torino» (secondo giro): stesso punto sulla carta, sceglietene una sola. Allena i punti cardinali.",
+      intro: "Siete davanti alla stazione di Porta Nuova. Sul muro qualcuno ha lasciato delle indicazioni: «Seguitele con precisione e arriverete all'edificio simbolo della città».",
+      promemoria: "<b>Ricorda:</b> sulla pianta il <b>Nord</b> è in alto, il <b>Sud</b> in basso, l'<b>Est</b> a destra e l'<b>Ovest</b> a sinistra.",
+      diario: "Nel centro di Torino, seguendo i punti cardinali da Porta Nuova, siamo arrivati alla Mole Antonelliana, simbolo della città. Abbiamo anche messo in ordine la storia: i Savoia portano la capitale a Torino, poi il primo Parlamento d'Italia (1861), la Mole (1889) e l'azienda Olivetti a Ivrea.",
+      prove: [
+        { tipo: "labirinto", consegna: "Muovete la pedina con la rosa dei venti, seguendo ESATTAMENTE le indicazioni. Dove arrivate?", pagina: "pianta schematica",
+          colonne: 7, righe: 7, partenza: [2, 6],
+          indicazioni: [ { n: 2, d: "N" }, { n: 1, d: "E" }, { n: 2, d: "N" }, { n: 1, d: "E" } ],
+          luoghi: [
+            { c: 2, r: 6, icona: "🚉", nome: "Stazione di Porta Nuova (partenza)" },
+            { c: 2, r: 4, icona: "⛲", nome: "Piazza San Carlo" },
+            { c: 3, r: 4, icona: "🏺", nome: "Museo Egizio" },
+            { c: 2, r: 2, icona: "🏰", nome: "Piazza Castello" },
+            { c: 2, r: 1, icona: "👑", nome: "Palazzo Reale" },
+            { c: 4, r: 2, icona: "🗼", nome: "Mole Antonelliana" },
+            { c: 4, r: 5, icona: "🌳", nome: "Parco del Valentino" }
+          ],
+          bloccate: [[2, 3], [3, 1], [1, 5]],
+          acqua: [[6, 0], [6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [6, 6]],
+          indizio: "Se sbagliate premete «Ricomincia dalla partenza». L'Est è a destra, il Nord in alto.",
+          soluzione: "N, N, E, N, N, E → Mole Antonelliana"
+        },
+        { tipo: "ordina", consegna: "Davanti alla Mole, mettete in ordine questi fatti della storia del Piemonte, dal più antico al più recente.", pagina: "pp. B122 e B125",
+          inizio: "🕰️ Più antico", fine: "🆕 Più recente",
+          elementi: [
+            "I Savoia portano la loro capitale a Torino",
+            "A Torino si riunisce il primo Parlamento del Regno d'Italia",
+            "Viene terminata la Mole Antonelliana",
+            "Camillo Olivetti fonda la sua azienda a Ivrea"
+          ],
+          indizio: "Le date sono: Quattrocento, 1861, 1889, 1908.",
+          soluzione: "Savoia (Quattrocento) → Parlamento (1861) → Mole (1889) → Olivetti (1908)"
+        }
+      ]
+    },
+    {
+      id: "ivrea", luogo: "Ivrea", icona: "⌨️", pos: [7.88, 45.47], attiva: true, giro: 1, nascosta: true, etichetta: "sinistra",
+      intro: "Questa tappa è segreta: non è segnata sulla carta! Dovete trovarla voi, seguendo le indicazioni.",
+      diario: "La tappa misteriosa era Ivrea, Patrimonio UNESCO: la sua parte moderna fu voluta da Camillo Olivetti, la cui azienda fu la prima in Italia a produrre macchine da scrivere e computer.",
+      prove: [
+        { tipo: "trova", consegna: "Partite da Torino (il quadratino giallo) e andate verso NORD-NORD-EST per circa 45 km. Cliccate sulla carta il punto in cui arrivate.", pagina: "usate la scala e la bussola",
+          bersaglio: [7.88, 45.47], raggio: 15,
+          riferimenti: [ { nome: "Torino", pos: [7.69, 45.07] } ],
+          indizio: "La barretta della scala misura 50 km: la distanza è poco meno. Nord-nord-est vuol dire quasi a nord, un po' verso destra.",
+          soluzione: "Ivrea, a nord-nord-est di Torino, sulla strada verso la Valle d'Aosta"
+        },
+        { tipo: "cifrario", consegna: "Avete trovato Ivrea! In una vecchia macchina da scrivere c'è un foglio con un messaggio in codice: ogni lettera è stata spostata in avanti nell'alfabeto.", pagina: "riquadro «Patrimoni UNESCO» p. B125",
+          messaggio: "SCRIVETE IL COGNOME DEL FONDATORE", chiave: 8,
+          chiaveIndizio: "La chiave (di quanti posti sono spostate le lettere) è il numero dei capoluoghi di provincia del Piemonte.",
+          risposta: ["OLIVETTI"],
+          indizio: "I capoluoghi sono 8: mettete la ruota su 8 e leggete la lettera vera sotto ogni lettera del messaggio. Il fondatore è nel riquadro UNESCO.",
+          soluzione: "Chiave 8 → «Scrivete il cognome del fondatore» → OLIVETTI"
+        }
+      ]
+    },
+    {
+      id: "valichi", luogo: "Bardonecchia", icona: "🚇", pos: [6.71, 45.08], attiva: true, giro: 1, etichetta: "sopra",
+      intro: "Siete in alta Val di Susa, quasi al confine con la Francia. Una guida alpina vi insegna a orientarvi verso i valichi e le grandi vie di comunicazione.",
+      promemoria: "<b>La rosa dei venti</b> ha 4 punti cardinali (Nord, Est, Sud, Ovest) e 4 direzioni intermedie: Nord-Est, Sud-Est, Sud-Ovest, Nord-Ovest.",
+      diario: "A Bardonecchia abbiamo imparato a orientarci: guardando da Torino, il Frejus è a ovest, il Sempione a nord, il passo dei Giovi a sud-est. Poiché i valichi sono molto alti, sono stati costruiti trafori stradali e ferroviari, come quello del Frejus verso la Francia.",
+      prove: [
+        { tipo: "direzioni", consegna: "Guardando da Torino, in quale direzione si trova ciascun luogo? Usate la carta del libro.", pagina: "cartina p. B122",
+          domande: [
+            { testo: "Il traforo del Frejus", giusta: "O" },
+            { testo: "Il passo del Sempione", giusta: "N" },
+            { testo: "Il passo dei Giovi", giusta: "SE" },
+            { testo: "Cuneo", giusta: "S" },
+            { testo: "Verbania", giusta: "NE" }
+          ],
+          indizio: "Mettete il dito su Torino nella carta del libro: in alto è Nord. Il Frejus è verso la Francia, Verbania sul Lago Maggiore.",
+          soluzione: "Frejus O · Sempione N · Giovi SE · Cuneo S · Verbania NE"
+        },
+        { tipo: "quiz", consegna: "La guida vi interroga sulle vie di comunicazione.", pagina: "p. B124",
+          domande: [
+            { testo: "Perché in Piemonte sono stati costruiti molti trafori?", opzioni: ["Perché i valichi alpini sono molto alti", "Perché in montagna piove troppo", "Per portare l'acqua alle città"], giusta: 0 },
+            { testo: "Quale linea ferroviaria usa la maggior parte dei treni diretti in Francia?", opzioni: ["Torino-Milano", "Torino-Modane", "Torino-Genova"], giusta: 1 },
+            { testo: "Fino a dove arriva l'autostrada che da Torino va verso Aosta?", opzioni: ["Fino al traforo del Monte Bianco", "Fino al Lago Maggiore", "Fino al passo del Brennero"], giusta: 0 }
+          ],
+          indizio: "Tutto nel paragrafo «Quali sono le infrastrutture?».",
+          soluzione: "Valichi alti · Torino-Modane · Traforo del Monte Bianco"
+        }
+      ]
+    },
+    {
+      id: "alessandria", luogo: "Alessandria", icona: "📊", pos: [8.61, 44.91], attiva: false, giro: 2,
+      intro: "In municipio vi aspetta un impiegato dell'ufficio statistica, sommerso di tabelle. Vi lascerà passare solo se sapete leggere i numeri della regione.",
+      promemoria: "<b>Densità di popolazione</b>: quante persone vivono, in media, in 1 km² (abitanti ÷ superficie). <b>PIL pro capite</b>: la ricchezza prodotta in un anno, divisa per il numero degli abitanti.",
+      diario: "Ad Alessandria abbiamo letto i numeri della regione: circa 4 milioni e 250 mila abitanti su 25 387 km². La densità è più bassa della media italiana, mentre il PIL pro capite è un po' più alto. Il capoluogo più popoloso è Torino, il meno popoloso Verbania.",
+      prove: [
+        { tipo: "quiz", consegna: "Leggete la tabella e rispondete.", pagina: "«La regione in cifre» p. B122",
+          domande: [
+            { testo: "Quanti abitanti ha, più o meno, il Piemonte?", opzioni: ["Circa 1 milione", "Circa 4 milioni e 250 mila", "Circa 10 milioni"], giusta: 1 },
+            { testo: "La densità del Piemonte, rispetto alla media italiana, è…", opzioni: ["più bassa", "più alta", "uguale"], giusta: 0 },
+            { testo: "Il PIL pro capite del Piemonte, rispetto alla media italiana, è…", opzioni: ["molto più basso", "uguale", "un po' più alto"], giusta: 2 }
+          ],
+          indizio: "Confrontate il numero del Piemonte con quello fra parentesi (la media nazionale).",
+          soluzione: "4 milioni e 250 mila · più bassa · un po' più alto"
+        },
+        { tipo: "ordina", consegna: "Mettete in ordine i capoluoghi dal più popoloso al meno popoloso.", pagina: "«La regione in cifre» p. B122",
+          inizio: "👥 Più abitanti", fine: "👤 Meno abitanti",
+          elementi: ["Torino", "Novara", "Alessandria", "Asti", "Cuneo", "Vercelli", "Biella", "Verbania"],
+          indizio: "Accanto a ogni capoluogo la tabella riporta il numero di abitanti.",
+          soluzione: "Torino, Novara, Alessandria, Asti, Cuneo, Vercelli, Biella, Verbania"
+        },
+        { tipo: "lucchetto", consegna: "La cassaforte dell'ufficio si apre con la superficie del Piemonte.", pagina: "p. B122",
+          campi: [ { etichetta: "Superficie", valore: "25387", suffisso: "km²" } ],
+          indizio: "È il primo numero della tabella. Scrivetelo senza punti né spazi.",
+          soluzione: "25387"
+        }
+      ]
+    },
+    {
+      id: "rosa", luogo: "Monte Rosa", icona: "🧗", pos: [7.87, 45.92], attiva: true, giro: 1, etichetta: "sinistra",
+      intro: "Siete al rifugio sotto la cima più alta del Piemonte. Il rifugista è un tipo strano: parla solo per indovinelli. Rispondete con il nome giusto.",
+      diario: "Al Monte Rosa (4634 m), la cima più alta del Piemonte, abbiamo risolto gli indovinelli del rifugista: il Po, il Lago d'Orta, il Monferrato, il Frejus e il Parco della Val Grande.",
+      prove: [
+        { tipo: "lucchetto", consegna: "Chi sono? Scrivete la risposta sotto ogni indovinello.", pagina: "pp. B122-B124",
+          campi: [
+            { etichetta: "Sono il fiume più lungo d'Italia e attraverso Torino.", valore: ["PO", "FIUME PO"], testo: true },
+            { etichetta: "Sono un piccolo lago tutto piemontese, vicino al Lago Maggiore.", valore: ["ORTA", "LAGO D'ORTA", "D'ORTA"], testo: true },
+            { etichetta: "Insieme alle Langhe, siamo le colline del vino.", valore: ["MONFERRATO"], testo: true },
+            { etichetta: "Sono il traforo che vi porta in Francia.", valore: ["FREJUS", "FRÉJUS", "TRAFORO DEL FREJUS"], testo: true },
+            { etichetta: "Sono un parco nazionale a nord di Verbania.", valore: ["VAL GRANDE", "VALGRANDE", "PARCO DELLA VAL GRANDE"], testo: true }
+          ],
+          indizio: "Fiumi, laghi e colline sono a p. B123; il traforo a p. B124; il parco nel paragrafo sul clima.",
+          soluzione: "Po · Orta · Monferrato · Frejus · Val Grande"
+        }
+      ]
+    }
+  ],
+
+  uscita: {
+    intro: "Il passaporto è pieno di timbri! Ora dovete uscire dal Piemonte. Prima, però, guardatevi intorno: chi sono i vostri vicini?",
+    prova: { tipo: "seleziona", consegna: "Selezionate TUTTE le regioni e gli Stati che confinano con il Piemonte (e solo quelli).", pagina: "cartina p. B122",
+      elementi: [
+        { testo: "Francia", giusto: true }, { testo: "Svizzera", giusto: true },
+        { testo: "Valle d'Aosta", giusto: true }, { testo: "Lombardia", giusto: true },
+        { testo: "Liguria", giusto: true }, { testo: "Emilia-Romagna", giusto: true },
+        { testo: "Austria", giusto: false }, { testo: "Veneto", giusto: false },
+        { testo: "Toscana", giusto: false }, { testo: "Trentino-Alto Adige", giusto: false },
+        { testo: "Mar Ligure", giusto: false }
+      ],
+      indizio: "I confinanti sono 6: due Stati e quattro regioni. L'Emilia-Romagna tocca il Piemonte solo per un piccolo tratto a sud-est, vicino ad Alessandria.",
+      soluzione: "Francia, Svizzera, Valle d'Aosta, Lombardia, Liguria, Emilia-Romagna"
+    },
+    domanda: "Da dove uscite? Scegliete una via: attenzione, alcune non sono possibili!",
+    vie: [
+      { testo: "🚇 In auto, attraverso il traforo del Frejus", ok: true, da: [6.72, 45.16], verso: [6.25, 45.16],
+        finale: "Avete attraversato le Alpi Cozie nel traforo del Frejus e siete arrivati in Francia! Proprio grazie ai valichi alpini il Piemonte è da sempre collegato alla Francia." },
+      { testo: "⛰️ In treno, attraverso il passo del Sempione", ok: true, da: [8.10, 46.18], verso: [8.05, 46.62],
+        finale: "Avete superato il passo del Sempione e siete entrati in Svizzera. I valichi alpini collegano il Piemonte anche alla Svizzera." },
+      { testo: "🚄 Con l'Alta Velocità Torino-Milano", ok: true, da: [8.70, 45.40], verso: [9.25, 45.45],
+        finale: "In 45 minuti siete arrivati a Milano, in Lombardia! La Torino-Milano è una delle linee ferroviarie più importanti della regione." },
+      { testo: "🛣️ In autostrada verso Genova, dal passo dei Giovi", ok: true, da: [8.95, 44.58], verso: [8.95, 44.18],
+        finale: "Avete superato l'Appennino Ligure al passo dei Giovi e siete scesi a Genova, in Liguria. Da Torino partono autostrade anche verso il mare… ma il mare non è piemontese!" },
+      { testo: "🚢 In nave, dal porto piemontese sul Mar Ligure", ok: false,
+        perche: "Il Piemonte non ha porti sul mare: non è bagnato da nessun mare. Il Mar Ligure appartiene alla Liguria." },
+      { testo: "🏔️ In auto, attraverso il traforo del Monte Bianco", ok: false,
+        perche: "Il traforo del Monte Bianco si trova in Valle d'Aosta, non in Piemonte: prima dovreste uscire dal Piemonte!" },
+      { testo: "🚂 In treno, attraverso il passo del Brennero verso l'Austria", ok: false,
+        perche: "Il Brennero è in Trentino-Alto Adige, lontanissimo da qui. E il Piemonte non confina con l'Austria." }
+    ]
+  }
+};
+
+/* =====================================================================
+   MOTORE (non serve modificarlo)
+   ===================================================================== */
+const PARAM = new URLSearchParams(location.search);
+const DOCENTE = PARAM.has("docente");
+if (PARAM.get("tappe")) { const scelte = PARAM.get("tappe").split(","); FUGA.tappe.forEach(t => t.attiva = scelte.includes(t.id)); }
+if (+PARAM.get("minuti") > 0) FUGA.minuti = +PARAM.get("minuti");
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const mescola = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pulisci = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const accetta = (dato, valore) => [].concat(valore).map(pulisci).includes(pulisci(dato || ""));
+const ALFA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const cifra = (testo, k) => testo.toUpperCase().replace(/[A-Z]/g, ch => ALFA[(ALFA.indexOf(ch) + k) % 26]);
+const NOMI_DIR = { N: "Nord", NE: "Nord-Est", E: "Est", SE: "Sud-Est", S: "Sud", SO: "Sud-Ovest", O: "Ovest", NO: "Nord-Ovest" };
+const PASSO = { N: [0, -1], S: [0, 1], E: [1, 0], O: [-1, 0] };
+const NOMI_TIPI = { quiz: "quiz", seleziona: "selezione", ordina: "riordino", abbina: "abbinamento", classifica: "classificazione",
+  lucchetto: "lucchetto", anagramma: "anagrammi", labirinto: "labirinto", direzioni: "rosa dei venti", cifrario: "messaggio cifrato", trova: "caccia sulla carta" };
+
+const tappe = FUGA.tappe;
+const attive = () => tappe.filter(t => t.attiva !== false);
+const CHIAVE = "fuga-" + FUGA.regione.toLowerCase().replace(/\W+/g, "-") + "-" + attive().map(t => t.id).join(".");
+const chiaveProva = (t, i) => t.id + "#" + i;
+const tappaFatta = t => t.attiva === false || !!S.risolte[t.id];
+const tutteFatte = () => tappe.every(tappaFatta);
+const nomeVisibile = t => t.nascosta && !S.risolte[t.id] ? "Tappa misteriosa" : t.luogo;
+const iconaVisibile = t => t.nascosta && !S.risolte[t.id] ? "❓" : t.icona;
+const KU = "uscita#0";
+
+let S = nuovoStato();
+function nuovoStato() {
+  return { squadra: "", inizio: null, fine: null, attuale: "inizio", risolte: {}, ordineVisite: [], prove: {}, risposte: {}, ordini: {},
+           indizi: 0, errori: 0, indiziVisti: {}, viaScelta: null, vieScartate: [] };
+}
+function salva() { try { localStorage.setItem(CHIAVE, JSON.stringify(S)); } catch (e) {} }
+function carica() { try { const t = localStorage.getItem(CHIAVE); if (t) S = Object.assign(nuovoStato(), JSON.parse(t)); } catch (e) {} }
+
+/* ---------- Carta ---------- */
+const C = FUGA.carta;
+const lons = C.confine.map(p => p[0]), lats = C.confine.map(p => p[1]);
+const B = { minLon: Math.min(...lons) - .5, maxLon: Math.max(...lons) + .5, minLat: Math.min(...lats) - .25, maxLat: Math.max(...lats) + .25 };
+const KX = Math.cos((B.minLat + B.maxLat) / 2 * Math.PI / 180), SCALA = 300;
+const W = (B.maxLon - B.minLon) * KX * SCALA, H = (B.maxLat - B.minLat) * SCALA;
+const proj = ([lon, lat]) => [+((lon - B.minLon) * KX * SCALA).toFixed(1), +((B.maxLat - lat) * SCALA).toFixed(1)];
+const inv = (x, y) => [x / (KX * SCALA) + B.minLon, B.maxLat - y / SCALA];
+const km = (a, b) => Math.hypot((a[0] - b[0]) * 111.2 * Math.cos((a[1] + b[1]) / 2 * Math.PI / 180), (a[1] - b[1]) * 111.2);
+const punti = arr => arr.map(p => proj(p).join(",")).join(" ");
+
+function svgCarta(opz = {}) {
+  let s = `<svg class="carta${opz.muta ? " muta" : ""}" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="img" aria-label="Carta schematica del ${esc(FUGA.regione)}">
+    <defs><marker id="punta" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8B04A"/></marker></defs>
+    <polygon class="regione" points="${punti(C.confine)}"/>`;
+  (C.fiumi || []).forEach(f => s += `<polyline class="fiume" points="${punti(f)}"/>`);
+  (C.laghi || []).forEach(l => s += `<polygon class="lago" points="${punti(l)}"/>`);
+  s += `<g class="bussola" transform="translate(${(W - 40).toFixed(0)},44)"><text x="0" y="-16" text-anchor="middle">N</text><path d="M0,-10 L7,12 L0,6 L-7,12 z" fill="currentColor" style="color:var(--tenue)"/></g>`;
+  const px50 = 50 / 111.2 * SCALA, sy = H - 26;
+  s += `<g class="scala"><line x1="20" y1="${sy}" x2="${(20 + px50).toFixed(1)}" y2="${sy}"/><line x1="20" y1="${sy - 7}" x2="20" y2="${sy + 7}"/>
+        <line x1="${(20 + px50).toFixed(1)}" y1="${sy - 7}" x2="${(20 + px50).toFixed(1)}" y2="${sy + 7}"/><text x="${(20 + px50 / 2).toFixed(1)}" y="${sy - 10}" text-anchor="middle">50 km</text></g>`;
+  if (!opz.muta) {
+    const giro = S.ordineVisite.map(id => tappe.find(t => t.id === id)).filter(t => t && t.attiva !== false);
+    if (giro.length > 1) s += `<polyline class="percorso" points="${punti(giro.map(t => t.pos))}"/>`;
+    attive().forEach(t => {
+      if (t.nascosta && !S.risolte[t.id]) return;
+      const [x, y] = proj(t.pos);
+      const cls = (S.risolte[t.id] ? " risolta" : "") + (S.attuale === t.id ? " attuale" : "") + (!S.inizio ? " bloccata" : "");
+      const lato = t.etichetta || (x > W * 0.62 ? "sinistra" : "destra");
+      const pos = { sinistra: [x - 21, y + 7, "end"], destra: [x + 21, y + 7, "start"], sotto: [x, y + 38, "middle"], sopra: [x, y - 22, "middle"] }[lato];
+      s += `<g class="tappa${cls}" data-id="${t.id}" tabindex="0" role="button" aria-label="${esc(t.luogo)}">
+        <circle cx="${x}" cy="${y}" r="15"/>
+        <text x="${pos[0].toFixed(1)}" y="${pos[1].toFixed(1)}" text-anchor="${pos[2]}">${esc(t.luogo)}${S.risolte[t.id] ? " ✓" : ""}</text></g>`;
+    });
+  }
+  (opz.riferimenti || []).forEach(r => { const [x, y] = proj(r.pos); s += `<rect class="riferimento" x="${x - 9}" y="${y - 9}" width="18" height="18"/><text x="${x + 16}" y="${y + 7}">${esc(r.nome)}</text>`; });
+  (opz.clic || []).forEach((c, i, a) => { const [x, y] = proj(c); s += `<circle class="clic mancato" cx="${x}" cy="${y}" r="${i === a.length - 1 ? 9 : 6}"/>`; });
+  if (opz.trovato) { const [x, y] = proj(opz.trovato.pos); s += `<circle class="clic preso" cx="${x}" cy="${y}" r="13"/><text x="${x + 20}" y="${y + 7}">${esc(opz.trovato.nome)}</text>`; }
+  if (opz.via) { const a = proj(opz.via.da), b = proj(opz.via.verso); s += `<line class="uscita-freccia" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; }
+  return s + `</svg>`;
+}
+function collegaCarta() {
+  if (!S.inizio) return;
+  document.querySelectorAll(".carta .tappa").forEach(g => {
+    g.onclick = () => vai(g.dataset.id);
+    g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vai(g.dataset.id); } };
+  });
+}
+
+/* ---------- Indice laterale ---------- */
+function disegnaIndice() {
+  let h = "";
+  if (DOCENTE) h += '<div class="etichetta">Docente</div>' + bot("scelta", "⚙️", "Scegli le tappe", "", "");
+  h += '<div class="etichetta">Viaggio</div>';
+  h += bot("inizio", "📜", "La storia", S.inizio ? "✓" : "", S.inizio ? "risolta" : "");
+  h += bot("mappa", "🗺️", "Carta e passaporto", "", "");
+  h += '<div class="etichetta">Tappe</div>';
+  attive().forEach(t => h += bot(t.id, iconaVisibile(t), nomeVisibile(t), S.risolte[t.id] ? "✓" : "?", S.risolte[t.id] ? "risolta" : ""));
+  h += '<div class="etichetta">Fuga</div>';
+  h += bot("uscita", "🚪", "L'uscita", S.fine ? "✓" : (tutteFatte() ? "!" : "🔒"), S.fine ? "risolta" : "");
+  $("#indice").innerHTML = h;
+  document.querySelectorAll(".btn-stanza").forEach(b => b.onclick = () => vai(b.dataset.id));
+}
+function bot(id, ico, nome, stato, cls) {
+  const att = S.attuale === id ? " attuale" : "";
+  const dis = (!S.inizio && id !== "inizio" && id !== "scelta") ? " disabled" : "";
+  return `<button class="btn-stanza ${cls}${att}" data-id="${id}"${dis}><span class="ico">${ico}</span><span class="nome">${esc(nome)}</span><span class="stato">${esc(stato)}</span></button>`;
+}
+function vai(id) { S.attuale = id; salva(); disegna(); window.scrollTo(0, 0); }
+
+/* ---------- Barra in alto ---------- */
+function aggiornaBarra() {
+  $("#titolo-regione").textContent = FUGA.regione;
+  $("#badge-squadra").textContent = "👥 " + (S.squadra || "—");
+  $("#badge-indizi").textContent = "💡 " + S.indizi;
+  const t = $("#badge-timer");
+  if (!S.inizio) { t.textContent = "⏱ " + FUGA.minuti + ":00"; return; }
+  const restano = FUGA.minuti * 60 - Math.floor(((S.fine || Date.now()) - S.inizio) / 1000);
+  const abs = Math.abs(restano);
+  t.textContent = (restano < 0 ? "⏱ +" : "⏱ ") + String(Math.floor(abs / 60)).padStart(2, "0") + ":" + String(abs % 60).padStart(2, "0");
+  t.classList.toggle("scaduto", restano < 0);
+}
+setInterval(aggiornaBarra, 1000);
+
+/* ---------- Pagine ---------- */
+function disegna() {
+  disegnaIndice(); aggiornaBarra();
+  if (S.attuale === "scelta" && DOCENTE) return paginaScelta();
+  if (S.attuale === "inizio" || (!S.inizio && S.attuale !== "scelta")) { S.attuale = "inizio"; disegnaIndice(); return paginaInizio(); }
+  if (S.attuale === "mappa") return paginaMappa();
+  if (S.attuale === "uscita") return paginaUscita();
+  const t = tappe.find(x => x.id === S.attuale);
+  if (!t || t.attiva === false) return vai("mappa");
+  paginaTappa(t);
+}
+
+function paginaInizio() {
+  const storia = FUGA.storia.map(p => `<p>${esc(p.replace("{minuti}", FUGA.minuti))}</p>`).join("");
+  $("#contenuto").innerHTML = `
+    <div class="scheda">
+      <h2>📜 Fuga dal ${esc(FUGA.regione)}</h2>
+      <div class="intro">${storia}</div>
+      <p class="pagina">📖 ${esc(FUGA.libro)} · ${attive().length} tappe + l'uscita</p>
+    </div>
+    <div class="scheda">
+      <h3>Come si gioca</h3>
+      <p>Sulla carta ci sono dei luoghi da raggiungere: cliccateli nell'ordine che volete. In ogni luogo ci sono una o più prove; quando le superate ricevete un <b>timbro</b> sul passaporto e una pagina del <b>diario di viaggio</b>.</p>
+      ${attive().some(t => t.nascosta) ? `<p>Attenzione: alcune tappe sono <b>misteriose</b> ❓ e non sono segnate sulla carta. Dovrete trovarle voi!</p>` : ""}
+      <p>Con tutti i timbri si sblocca <b>l'uscita</b>. Se siete bloccati chiedete un <b>indizio</b> 💡 (vengono contati!).</p>
+      ${S.inizio ? `<div class="azioni"><button class="btn primario" id="continua">Torna alla carta →</button>
+        <button class="btn secondario" id="ricomincia">Ricomincia da capo</button></div>` : `
+        <p><label for="squadra"><b>Nome della squadra</b></label><br>
+        <input type="text" class="nome-squadra" id="squadra" placeholder="Es. I Viaggiatori del Po" maxlength="40"></p>
+        <div class="azioni"><button class="btn primario" id="parti">Partite! ▶</button></div>`}
+    </div>`;
+  if (S.inizio) {
+    $("#continua").onclick = () => vai("mappa");
+    $("#ricomincia").onclick = ricomincia;
+  } else {
+    $("#parti").onclick = () => { S.squadra = $("#squadra").value.trim() || "Squadra senza nome"; S.inizio = Date.now(); salva(); vai("mappa"); };
+  }
+}
+function ricomincia() { if (confirm("Cancellare tutti i progressi e ricominciare?")) { S = nuovoStato(); salva(); disegna(); } }
+
+function htmlPassaporto(cliccabile) {
+  return `<div class="passaporto">` + attive().map(t => {
+    const tag = cliccabile ? "button" : "div";
+    return `<${tag} class="timbro${S.risolte[t.id] ? " ok" : ""}" data-id="${t.id}"><span class="ic">${S.risolte[t.id] ? t.icona : (t.nascosta ? "❓" : "⬜")}</span>${esc(nomeVisibile(t))}</${tag}>`;
+  }).join("") + `</div>`;
+}
+function htmlDiario() {
+  const giro = S.ordineVisite.map(id => tappe.find(t => t.id === id)).filter(t => t && t.attiva !== false);
+  if (!giro.length) return `<p class="pagina">Il diario è ancora vuoto.</p>`;
+  return `<ol class="diario">` + giro.map(t => `<li><b>${esc(t.luogo)}.</b> ${esc(t.diario)}</li>`).join("") + `</ol>`;
+}
+
+function paginaMappa() {
+  const fatte = attive().filter(t => S.risolte[t.id]).length;
+  $("#contenuto").innerHTML = `
+    <div class="carta-box">
+      <div>${svgCarta()}</div>
+      <div>
+        <div class="scheda"><h3>🛂 Passaporto · ${fatte}/${attive().length}</h3>${htmlPassaporto(true)}
+          <div class="azioni">${tutteFatte() ? `<button class="btn primario" id="a-uscita">Verso l'uscita 🚪</button>` : `<span class="pagina">Cliccate un luogo sulla carta o sul passaporto.</span>`}</div>
+        </div>
+      </div>
+    </div>
+    <div class="scheda"><h3>📓 Diario di viaggio</h3>${htmlDiario()}</div>`;
+  collegaCarta();
+  document.querySelectorAll("button.timbro").forEach(b => b.onclick = () => vai(b.dataset.id));
+  const b = $("#a-uscita"); if (b) b.onclick = () => vai("uscita");
+}
+
+function paginaTappa(t) {
+  let h = `<div class="scheda"><h2>${iconaVisibile(t)} ${esc(nomeVisibile(t))}</h2>
+    <p class="intro">${esc(t.intro)}</p>
+    ${t.promemoria ? `<div class="promemoria">${t.promemoria}</div>` : ""}</div><div class="scheda">`;
+  t.prove.forEach((p, i) => h += htmlProva(chiaveProva(t, i), p, i, t));
+  h += `</div>`;
+  if (S.risolte[t.id]) {
+    h += `<div class="scheda" style="border-color:var(--verde)"><h3>🛂 Timbro ottenuto! ${t.icona}</h3>
+      <p><b>Dal diario di viaggio:</b> ${esc(t.diario)}</p>
+      <div class="azioni"><button class="btn primario" id="torna">${tutteFatte() ? "Verso l'uscita 🚪" : "Torna alla carta 🗺️"}</button></div></div>`;
+  } else {
+    h += `<div class="azioni"><button class="btn secondario" id="torna">🗺️ Torna alla carta</button></div>`;
+  }
+  $("#contenuto").innerHTML = h;
+  t.prove.forEach((p, i) => collegaProva(chiaveProva(t, i), p, () => {
+    if (t.prove.every((_, j) => S.prove[chiaveProva(t, j)]) && !S.risolte[t.id]) { S.risolte[t.id] = true; S.ordineVisite.push(t.id); }
+  }, () => paginaTappa(t)));
+  $("#torna").onclick = () => vai(S.risolte[t.id] && tutteFatte() ? "uscita" : "mappa");
+}
+
+/* ---------- Prove: HTML ---------- */
+function htmlProva(k, p, i, tappa) {
+  const fatta = !!S.prove[k];
+  let r = S.risposte[k];
+  let corpo = "", conVerifica = true, extra = "";
+  if (p.tipo === "quiz") {
+    corpo = p.domande.map((d, di) => `<div class="quiz-domanda"><p>${di + 1}. ${esc(d.testo)}</p><div class="opzioni">` +
+      d.opzioni.map((o, oi) => `<button class="chip${r && r[di] === oi ? " sel" : ""}" data-d="${di}" data-o="${oi}">${esc(o)}</button>`).join("") + `</div></div>`).join("");
+  } else if (p.tipo === "seleziona") {
+    corpo = `<div class="opzioni">` + ordineDi(k, p.elementi.length).map(ei => `<button class="chip${r && r[ei] ? " sel" : ""}" data-e="${ei}">${esc(p.elementi[ei].testo)}</button>`).join("") + `</div>`;
+  } else if (p.tipo === "ordina") {
+    const ord = (Array.isArray(r) && r.length === p.elementi.length) ? r : ordineDi(k, p.elementi.length, true).slice();
+    S.risposte[k] = ord;
+    corpo = (p.inizio ? `<div class="estremo">${esc(p.inizio)}</div>` : "") + `<ol class="lista-ordina">` +
+      ord.map((ei, pos) => `<li><span class="num">${pos + 1}</span><span class="txt">${esc(p.elementi[ei])}</span>
+        <button class="freccia" data-su="${pos}" aria-label="Sposta su"${pos === 0 ? " disabled" : ""}>▲</button>
+        <button class="freccia" data-giu="${pos}" aria-label="Sposta giù"${pos === ord.length - 1 ? " disabled" : ""}>▼</button></li>`).join("") +
+      `</ol>` + (p.fine ? `<div class="estremo">${esc(p.fine)}</div>` : "");
+  } else if (p.tipo === "abbina") {
+    const ordB = ordineDi(k + "b", p.coppie.length);
+    corpo = ordineDi(k, p.coppie.length).map(ai => `<div class="riga"><span class="voce"><b>${esc(p.coppie[ai].a)}</b></span>
+      <select data-a="${ai}"><option value="">— scegli —</option>` +
+      ordB.map(bi => `<option value="${bi}"${r && String(r[ai]) === String(bi) ? " selected" : ""}>${esc(p.coppie[bi].b)}</option>`).join("") + `</select></div>`).join("");
+  } else if (p.tipo === "classifica") {
+    corpo = ordineDi(k, p.elementi.length).map(ei => `<div class="riga"><span class="voce">${esc(p.elementi[ei].testo)}</span><span class="opzioni">` +
+      p.categorie.map((c, ci) => `<button class="chip${r && r[ei] === ci ? " sel" : ""}" data-e="${ei}" data-c="${ci}">${esc(c)}</button>`).join("") + `</span></div>`).join("");
+  } else if (p.tipo === "lucchetto") {
+    corpo = `<div class="lucchetto">` + p.campi.map((c, ci) => `<div class="ghiera${c.testo ? " larga" : ""}"><label for="${esc(k)}-${ci}">${esc(c.etichetta)}</label>
+      <input id="${esc(k)}-${ci}" data-c="${ci}" ${c.testo ? 'autocapitalize="characters"' : 'inputmode="numeric"'} autocomplete="off" spellcheck="false" value="${r && r[ci] != null ? esc(r[ci]) : ""}"> ${esc(c.suffisso || "")}</div>`).join("") + `</div>`;
+  } else if (p.tipo === "anagramma") {
+    corpo = ordineDi(k, p.parole.length).map(wi => {
+      const w = p.parole[wi], lettere = mescolaParola(k + "~" + wi, w.parola);
+      return `<div class="anagramma"><div class="tessere">${lettere.map(l => `<span class="tessera">${esc(l)}</span>`).join("")}</div>
+        ${w.aiuto ? `<div class="pagina">${esc(w.aiuto)} · ${w.parola.replace(/[^A-Za-z]/g, "").length} lettere</div>` : ""}
+        <input class="campo-testo" data-w="${wi}" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${r && r[wi] != null ? esc(r[wi]) : ""}" aria-label="Risposta"></div>`;
+    }).join("");
+  } else if (p.tipo === "direzioni") {
+    const GRIGLIA = ["NO", "N", "NE", "O", "", "E", "SO", "S", "SE"];
+    corpo = ordineDi(k, p.domande.length).map(di => `<div class="riga"><span class="voce"><b>${esc(p.domande[di].testo)}</b>
+      ${r && r[di] ? `<br><span class="pagina">Avete scelto: ${NOMI_DIR[r[di]]}</span>` : ""}</span><div class="rosa piccola">` +
+      GRIGLIA.map(g => g ? `<button class="${r && r[di] === g ? "sel" : ""}" data-e="${di}" data-dir="${g}" title="${NOMI_DIR[g]}">${g}</button>` : `<span class="centro">✛</span>`).join("") + `</div></div>`).join("");
+  } else if (p.tipo === "labirinto") {
+    if (!r || !r.pos) { r = { pos: p.partenza.slice(), percorso: "", msg: "" }; S.risposte[k] = r; }
+    const isIn = (lista, c, rr) => (lista || []).some(([a, b]) => a === c && b === rr);
+    let celle = "";
+    for (let rr = 0; rr < p.righe; rr++) for (let c = 0; c < p.colonne; c++) {
+      const luogo = p.luoghi.find(l => l.c === c && l.r === rr);
+      const qui = r.pos[0] === c && r.pos[1] === rr;
+      const cls = isIn(p.bloccate, c, rr) ? " bloccata" : isIn(p.acqua, c, rr) ? " acqua" : "";
+      const ico = isIn(p.bloccate, c, rr) ? "🚧" : isIn(p.acqua, c, rr) ? "🌊" : luogo ? luogo.icona : "";
+      celle += `<div class="cella${cls}${qui ? " qui" : ""}" title="${luogo ? esc(luogo.nome) : ""}"><span class="luogo">${ico}</span>${qui ? '<span class="pedina">🧒</span>' : ""}</div>`;
+    }
+    const passi = n => n === 1 ? "1 casella" : n + " caselle";
+    corpo = `<ol class="indicazioni">${p.indicazioni.map(x => `<li>${passi(x.n)} verso ${NOMI_DIR[x.d]}</li>`).join("")}</ol>
+      <div class="lab"><div class="griglia" style="grid-template-columns:repeat(${p.colonne},1fr)">${celle}</div>
+      <div><div class="rosa"><span></span><button data-mossa="N">N</button><span></span>
+        <button data-mossa="O">O</button><span class="centro">🧭</span><button data-mossa="E">E</button>
+        <span></span><button data-mossa="S">S</button><span></span></div>
+        <p class="pagina">Mosse: ${r.percorso.length ? r.percorso.split("").join(" ") : "nessuna"}</p>
+        <button class="btn secondario" data-riparti>↺ Ricomincia dalla partenza</button>
+        ${r.msg ? `<p class="esito no">${esc(r.msg)}</p>` : ""}
+        <ul class="legenda">${p.luoghi.map(l => `<li>${l.icona} ${esc(l.nome)}</li>`).join("")}${(p.bloccate || []).length ? "<li>🚧 Lavori in corso</li>" : ""}${(p.acqua || []).length ? "<li>🌊 Fiume Po</li>" : ""}</ul>
+      </div></div>`;
+  } else if (p.tipo === "cifrario") {
+    if (!r || r.spost == null) { r = { spost: 0, ans: (r && r.ans) || "" }; S.risposte[k] = r; }
+    const sp = r.spost;
+    corpo = `<div class="chiave">🔑 ${esc(p.chiaveIndizio)}</div>
+      <div class="messaggio-cifrato">${esc(cifra(p.messaggio, p.chiave))}</div>
+      <div class="ruota"><b>Ruota:</b> <button class="btn secondario" data-spost="-1">−</button>
+        <input type="number" min="0" max="25" value="${sp}" data-ruota aria-label="Spostamento"> <button class="btn secondario" data-spost="1">+</button>
+        <span class="pagina">di quanti posti sono spostate le lettere</span></div>
+      <div class="tab-cifra"><table><tr><th>Nel messaggio</th>${[...ALFA].map(ch => `<td>${ch}</td>`).join("")}</tr>
+        <tr class="vere"><th>Lettera vera</th>${[...ALFA].map((ch, i) => `<td>${ALFA[(i - sp + 26) % 26]}</td>`).join("")}</tr></table></div>
+      <label><b>Risposta:</b><br><input class="campo-testo" data-ans autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(r.ans || "")}"></label>`;
+  } else if (p.tipo === "trova") {
+    conVerifica = false;
+    if (!r || !r.clic) { r = { clic: [], msg: "" }; S.risposte[k] = r; }
+    corpo = svgCarta({ muta: true, riferimenti: p.riferimenti, clic: fatta ? [] : r.clic.slice(-6), trovato: fatta ? { pos: p.bersaglio, nome: tappa ? tappa.luogo : "Trovato!" } : null });
+    extra = !fatta && r.msg ? `<p class="esito info" style="font-size:22px">${esc(r.msg)}</p>` : "";
+  }
+  return `<section class="prova${fatta ? " fatta" : ""}" id="p-${esc(k)}">
+    <h3>Prova ${i + 1}${fatta ? " ✅" : ""}</h3>
+    <p class="consegna">${esc(p.consegna)} ${p.pagina ? `<span class="pagina">📖 ${esc(p.pagina)}</span>` : ""}</p>
+    <fieldset style="border:none;padding:0;margin:0;min-width:0"${fatta ? " disabled" : ""}>${corpo}</fieldset>${extra}
+    <div class="azioni">${fatta ? `<span class="esito ok">Prova superata!</span>` : `${conVerifica ? `<button class="btn primario" data-verifica>Verifica</button>` : ""}
+      ${p.indizio ? `<button class="btn secondario" data-indizio>💡 Indizio</button>` : ""}<span class="esito" data-esito></span>`}</div>
+    ${S.indiziVisti[k] && !fatta ? `<div class="indizio">💡 ${esc(p.indizio)}</div>` : ""}
+    ${DOCENTE ? `<div class="soluzione-docente">🔑 Soluzione: ${esc(p.soluzione || "")}</div>` : ""}
+  </section>`;
+}
+function ordineDi(k, n, diversoDaGiusto) {
+  if (!S.ordini[k] || S.ordini[k].length !== n) {
+    let o = mescola([...Array(n).keys()]);
+    if (diversoDaGiusto && n > 1) while (o.every((v, i) => v === i)) o = mescola(o);
+    S.ordini[k] = o; salva();
+  }
+  return S.ordini[k];
+}
+function mescolaParola(k, parola) {
+  const lettere = parola.toUpperCase().replace(/[^A-Z]/g, "").split("");
+  if (!S.ordini[k] || S.ordini[k].length !== lettere.length) {
+    let o = mescola([...lettere.keys()]), prove = 0;
+    while (o.map(i => lettere[i]).join("") === lettere.join("") && prove++ < 20) o = mescola(o);
+    S.ordini[k] = o; salva();
+  }
+  return S.ordini[k].map(i => lettere[i]);
+}
+
+/* ---------- Prove: interazione ---------- */
+function collegaProva(k, p, quandoGiusta, ridisegna) {
+  const box = document.getElementById("p-" + k);
+  if (!box || S.prove[k]) return;
+  const rid = () => { salva(); ridisegna(); };
+  const set = (key, val) => { const r = S.risposte[k] || {}; r[key] = val; S.risposte[k] = r; };
+  const supera = () => { S.prove[k] = true; quandoGiusta(); rid(); };
+  if (p.tipo === "quiz") box.querySelectorAll(".chip").forEach(b => b.onclick = () => { set(b.dataset.d, +b.dataset.o); rid(); });
+  else if (p.tipo === "seleziona") box.querySelectorAll(".chip").forEach(b => b.onclick = () => { const r = S.risposte[k] || {}; set(b.dataset.e, !r[b.dataset.e]); rid(); });
+  else if (p.tipo === "classifica") box.querySelectorAll(".chip").forEach(b => b.onclick = () => { set(b.dataset.e, +b.dataset.c); rid(); });
+  else if (p.tipo === "direzioni") box.querySelectorAll("[data-dir]").forEach(b => b.onclick = () => { set(b.dataset.e, b.dataset.dir); rid(); });
+  else if (p.tipo === "abbina") box.querySelectorAll("select").forEach(s => s.onchange = () => { set(s.dataset.a, s.value); salva(); });
+  else if (p.tipo === "lucchetto") box.querySelectorAll("input").forEach(inp => inp.oninput = () => { set(inp.dataset.c, inp.value); salva(); });
+  else if (p.tipo === "anagramma") box.querySelectorAll("input").forEach(inp => inp.oninput = () => { set(inp.dataset.w, inp.value); salva(); });
+  else if (p.tipo === "ordina") {
+    box.querySelectorAll("[data-su]").forEach(b => b.onclick = () => { const o = S.risposte[k], x = +b.dataset.su; [o[x - 1], o[x]] = [o[x], o[x - 1]]; rid(); });
+    box.querySelectorAll("[data-giu]").forEach(b => b.onclick = () => { const o = S.risposte[k], x = +b.dataset.giu; [o[x + 1], o[x]] = [o[x], o[x + 1]]; rid(); });
+  } else if (p.tipo === "labirinto") {
+    const r = S.risposte[k];
+    const isIn = (lista, c, rr) => (lista || []).some(([a, b]) => a === c && b === rr);
+    box.querySelectorAll("[data-mossa]").forEach(b => b.onclick = () => {
+      const d = b.dataset.mossa, [dx, dy] = PASSO[d], nx = r.pos[0] + dx, ny = r.pos[1] + dy;
+      if (nx < 0 || ny < 0 || nx >= p.colonne || ny >= p.righe) r.msg = "Siete al bordo della pianta: di lì non si va.";
+      else if (isIn(p.bloccate, nx, ny)) r.msg = "🚧 Strada chiusa per lavori! Avete sbagliato direzione?";
+      else if (isIn(p.acqua, nx, ny)) r.msg = "🌊 Lì c'è il fiume: non si passa!";
+      else { r.pos = [nx, ny]; r.percorso += d; r.msg = ""; }
+      rid();
+    });
+    box.querySelector("[data-riparti]").onclick = () => { r.pos = p.partenza.slice(); r.percorso = ""; r.msg = ""; rid(); };
+  } else if (p.tipo === "cifrario") {
+    const r = S.risposte[k];
+    box.querySelectorAll("[data-spost]").forEach(b => b.onclick = () => { r.spost = (r.spost + +b.dataset.spost + 26) % 26; rid(); });
+    box.querySelector("[data-ruota]").onchange = e => { r.spost = ((parseInt(e.target.value, 10) || 0) % 26 + 26) % 26; rid(); };
+    box.querySelector("[data-ans]").oninput = e => { r.ans = e.target.value; salva(); };
+  } else if (p.tipo === "trova") {
+    const svg = box.querySelector("svg.carta"), r = S.risposte[k];
+    svg.addEventListener("click", e => {
+      const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const ll = inv(q.x, q.y), d = km(ll, p.bersaglio), rg = p.raggio || 15;
+      if (d <= rg) { r.msg = ""; supera(); return; }
+      r.clic.push([+ll[0].toFixed(3), +ll[1].toFixed(3)]);
+      r.msg = d <= rg * 2 ? "🔥 Fuoco! Ci siete quasi!" : d <= rg * 4 ? "♨️ Fuochino…" : d <= rg * 7 ? "💧 Acqua…" : "🌊 Acqua profonda!";
+      rid();
+    });
+  }
+  const bi = box.querySelector("[data-indizio]");
+  if (bi) bi.onclick = () => { if (!S.indiziVisti[k]) { S.indiziVisti[k] = true; S.indizi++; } rid(); };
+  const bv = box.querySelector("[data-verifica]");
+  if (bv) bv.onclick = () => {
+    const { ok, msg } = verifica(p, S.risposte[k]);
+    if (ok) supera();
+    else { S.errori++; salva(); const e = box.querySelector("[data-esito]"); e.className = "esito no"; e.textContent = "❌ " + msg; }
+  };
+}
+
+function verifica(p, r) {
+  r = r || {};
+  const conta = (g, tot, sing, plur) => `${g} su ${tot} ${g === 1 ? sing : plur}.`;
+  if (p.tipo === "quiz") {
+    if (p.domande.some((_, i) => r[i] == null)) return { ok: false, msg: "Rispondete a tutte le domande." };
+    const s = p.domande.filter((d, i) => r[i] !== d.giusta).length;
+    return s ? { ok: false, msg: s === 1 ? "1 risposta non è giusta. Ricontrollate!" : `${s} risposte non sono giuste. Ricontrollate!` } : { ok: true };
+  }
+  if (p.tipo === "seleziona") {
+    const s = p.elementi.filter((e, i) => !!r[i] !== e.giusto).length;
+    return s ? { ok: false, msg: "La selezione non è ancora giusta: controllate cosa avete scelto e cosa manca." } : { ok: true };
+  }
+  if (p.tipo === "ordina") {
+    const n = (Array.isArray(r) ? r : []).filter((v, i) => v === i).length, tot = p.elementi.length;
+    return n === tot ? { ok: true } : { ok: false, msg: conta(n, tot, "è al posto giusto", "sono al posto giusto") };
+  }
+  if (p.tipo === "abbina" || p.tipo === "classifica" || p.tipo === "direzioni") {
+    const lista = p.tipo === "abbina" ? p.coppie : p.tipo === "classifica" ? p.elementi : p.domande;
+    if (lista.some((_, i) => r[i] == null || r[i] === "")) return { ok: false, msg: "Completate tutte le righe." };
+    const g = lista.filter((e, i) => p.tipo === "abbina" ? String(r[i]) === String(i) : p.tipo === "classifica" ? r[i] === e.cat : r[i] === e.giusta).length;
+    return g === lista.length ? { ok: true } : { ok: false, msg: conta(g, lista.length, "è giusto", "sono giusti") };
+  }
+  if (p.tipo === "lucchetto") {
+    const g = p.campi.filter((c, i) => accetta(r[i], c.valore)).length;
+    if (g === p.campi.length) return { ok: true };
+    return { ok: false, msg: p.campi.length > 2 ? "Il lucchetto non si apre… " + conta(g, p.campi.length, "risposta è giusta", "risposte sono giuste") : "Il lucchetto non si apre…" };
+  }
+  if (p.tipo === "anagramma") {
+    if (p.parole.some((_, i) => !r[i])) return { ok: false, msg: "Scrivete tutte le parole." };
+    const g = p.parole.filter((w, i) => accetta(r[i], w.parola)).length;
+    return g === p.parole.length ? { ok: true } : { ok: false, msg: conta(g, p.parole.length, "parola è giusta", "parole sono giuste") };
+  }
+  if (p.tipo === "labirinto") {
+    const atteso = p.indicazioni.map(x => x.d.repeat(x.n)).join(""), fatto = r.percorso || "";
+    if (fatto === atteso) return { ok: true };
+    if (atteso.startsWith(fatto)) return { ok: false, msg: "Non avete ancora finito il percorso: continuate!" };
+    return { ok: false, msg: "Avete sbagliato strada: premete «Ricomincia dalla partenza» e riprovate." };
+  }
+  if (p.tipo === "cifrario") return accetta(r.ans, p.risposta) ? { ok: true } : { ok: false, msg: "Il lucchetto non si apre… avete decifrato bene il messaggio?" };
+  return { ok: false, msg: "Tipo di prova sconosciuto." };
+}
+
+/* ---------- Pannello del docente ---------- */
+function paginaScelta() {
+  $("#contenuto").innerHTML = `
+    <div class="scheda"><h2>⚙️ Scegli le tappe</h2>
+      <p>Selezionate le tappe da usare con la classe. Il gioco crea un link con solo quelle tappe: le altre restano in «banca» per un'altra volta o per un'altra regione.</p>
+      <div class="azioni" style="margin-bottom:10px">
+        <button class="btn secondario" data-pre="1">1️⃣ Primo giro</button>
+        <button class="btn secondario" data-pre="2">2️⃣ Fuga completa (secondo giro)</button>
+        <button class="btn secondario" data-pre="0">Nessuna</button></div>
+      ${tappe.map(t => `<label class="scelta-tappa"><input type="checkbox" data-t="${t.id}"${t.attiva !== false ? " checked" : ""}>
+        <span>${t.icona} <b>${esc(t.luogo)}</b>${t.nascosta ? " (misteriosa ❓)" : ""}${t.giro ? ` <span class="badge" style="font-size:13px;padding:1px 8px">giro ${t.giro}</span>` : ""} <span class="pagina">· ${t.prove.map(p => NOMI_TIPI[p.tipo]).join(", ")}</span>
+        ${t.nota ? `<span class="nota">⚠️ ${esc(t.nota)}</span>` : ""}</span></label>`).join("")}
+      <p style="margin-top:16px"><label><b>Minuti a disposizione:</b> <input type="number" id="minuti" min="5" max="180" value="${FUGA.minuti}" style="width:90px" class="link-docente"></label>
+        <span class="pagina" id="consiglio"></span></p>
+      <div class="azioni"><button class="btn primario" id="crea">Crea il link per la classe</button></div>
+      <div id="risultato"></div>
+    </div>`;
+  const aggiornaConsiglio = () => {
+    const n = document.querySelectorAll("[data-t]:checked").length;
+    $("#consiglio").textContent = `${n} tappe selezionate · tempo consigliato: circa ${n * 5 + 5} minuti`;
+  };
+  document.querySelectorAll("[data-t]").forEach(c => c.onchange = aggiornaConsiglio);
+  document.querySelectorAll("[data-pre]").forEach(btn => btn.onclick = () => {
+    const g = +btn.dataset.pre;
+    document.querySelectorAll("[data-t]").forEach(c => {
+      const t = tappe.find(x => x.id === c.dataset.t);
+      c.checked = g === 1 ? t.giro === 1 : g === 2 ? !t.alternativaDi : false;
+    });
+    $("#minuti").value = g === 1 ? 40 : g === 2 ? 75 : $("#minuti").value;
+    aggiornaConsiglio();
+  });
+  aggiornaConsiglio();
+  $("#crea").onclick = () => {
+    const scelte = [...document.querySelectorAll("[data-t]:checked")].map(c => c.dataset.t);
+    if (!scelte.length) { $("#risultato").innerHTML = `<p class="esito no">Scegliete almeno una tappa.</p>`; return; }
+    const base = location.href.split("?")[0].split("#")[0];
+    const q = "?tappe=" + scelte.join(",") + "&minuti=" + (+$("#minuti").value || FUGA.minuti);
+    $("#risultato").innerHTML = `<p><b>Link per la classe:</b></p><input class="link-docente" readonly value="${esc(base + q)}">
+      <div class="azioni"><button class="btn secondario" id="copia">📋 Copia</button>
+      <a class="btn secondario" href="${esc(base + q)}" target="_blank" rel="noopener" style="text-decoration:none">▶ Apri il gioco</a>
+      <a class="btn secondario" href="${esc(base + q + "&docente")}" target="_blank" rel="noopener" style="text-decoration:none">🔑 Apri con le soluzioni</a></div>`;
+    $("#copia").onclick = () => {
+      const inp = document.querySelector("#risultato input"); inp.select();
+      try { navigator.clipboard.writeText(inp.value).then(() => $("#copia").textContent = "✅ Copiato", () => document.execCommand("copy")); }
+      catch (e) { try { document.execCommand("copy"); $("#copia").textContent = "✅ Copiato"; } catch (e2) {} }
+    };
+  };
+}
+
+/* ---------- Uscita ---------- */
+function paginaUscita() {
+  const U = FUGA.uscita;
+  if (S.fine) return paginaVittoria();
+  if (!tutteFatte()) {
+    const mancano = attive().filter(t => !S.risolte[t.id]);
+    $("#contenuto").innerHTML = `<div class="scheda"><h2>🚪 L'uscita è chiusa</h2>
+      <p>Vi mancano ancora ${mancano.length} timbr${mancano.length === 1 ? "o" : "i"}: ${mancano.map(t => esc(nomeVisibile(t))).join(", ")}.</p>
+      <div class="azioni"><button class="btn primario" id="torna">🗺️ Torna alla carta</button></div></div>`;
+    $("#torna").onclick = () => vai("mappa");
+    return;
+  }
+  let h = `<div class="scheda"><h2>🚪 L'uscita</h2><p class="intro">${esc(U.intro)}</p></div>
+    <div class="scheda">${htmlProva(KU, U.prova, 0)}</div>`;
+  if (S.prove[KU]) {
+    const scartata = S.vieScartate.length ? U.vie[S.vieScartate[S.vieScartate.length - 1]] : null;
+    h += `<div class="scheda"><h3>${esc(U.domanda)}</h3><div class="uscita-opz">` +
+      U.vie.map((v, i) => `<button data-via="${i}" class="${S.vieScartate.includes(i) ? "no" : ""}"${S.vieScartate.includes(i) ? " disabled" : ""}>${esc(v.testo)}</button>`).join("") +
+      `</div>${scartata ? `<div class="spiegazione">❌ <b>Strada sbarrata!</b> ${esc(scartata.perche)}</div>` : ""}
+      ${DOCENTE ? `<div class="soluzione-docente">🔑 Giuste: ${U.vie.filter(v => v.ok).map(v => esc(v.testo)).join(" · ")}</div>` : ""}</div>`;
+  }
+  $("#contenuto").innerHTML = h;
+  collegaProva(KU, U.prova, () => {}, paginaUscita);
+  document.querySelectorAll("[data-via]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.via, v = U.vie[i];
+    if (v.ok) { S.viaScelta = i; S.fine = Date.now(); salva(); disegna(); }
+    else { S.errori++; if (!S.vieScartate.includes(i)) S.vieScartate.push(i); salva(); paginaUscita(); }
+  });
+}
+
+function paginaVittoria() {
+  const via = FUGA.uscita.vie[S.viaScelta];
+  const sec = Math.floor((S.fine - S.inizio) / 1000);
+  const tempo = Math.floor(sec / 60) + " min " + String(sec % 60).padStart(2, "0") + " s";
+  $("#contenuto").innerHTML = `
+    <div class="scheda"><div class="festa">🎉</div>
+      <h2 style="text-align:center">Ce l'avete fatta, ${esc(S.squadra)}!</h2>
+      <p class="intro">${esc(via.finale)}</p>
+      <div class="riepilogo">
+        <div><b>${tempo}</b>${sec <= FUGA.minuti * 60 ? "✅ nel tempo" : "⏰ oltre il tempo"}</div>
+        <div><b>${S.indizi}</b>indizi usati</div>
+        <div><b>${S.errori}</b>tentativi sbagliati</div>
+      </div>
+    </div>
+    <div class="carta-box">
+      <div>${svgCarta({ via })}</div>
+      <div class="scheda"><h3>🛂 Passaporto completo</h3>${htmlPassaporto(false)}</div>
+    </div>
+    <div class="scheda"><h3>📓 Il vostro diario di viaggio</h3>${htmlDiario()}
+      <p><b>Uscita:</b> ${esc(via.testo)}</p>
+      <div class="azioni"><button class="btn secondario" onclick="window.print()">🖨 Stampa il diario</button>
+      <button class="btn secondario" id="ricomincia2">Ricomincia</button></div></div>`;
+  $("#ricomincia2").onclick = ricomincia;
+}
+
+carica();
+disegna();
+</script>
+<script src="../../../../../assets/barra.js"></script>
+</body>
+</html>
