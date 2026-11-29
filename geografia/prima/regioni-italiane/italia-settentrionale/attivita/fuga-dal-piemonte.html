@@ -118,6 +118,13 @@
   .rosa .centro{display:grid;place-items:center;color:var(--tenue);font-size:22px}
   .rosa.piccola{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,38px);gap:4px}
   .rosa.piccola button{font-size:15px;padding:0}
+  button.cella{border:none;padding:0;margin:0;color:inherit;font-family:inherit;cursor:pointer;width:100%}
+  button.cella:hover{outline:3px solid var(--blu);outline-offset:-3px}
+  .cella .num-sosta,.legenda .num-sosta{position:absolute;top:2px;left:3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--blu);color:#fff;font:700 12px/18px var(--cond,sans-serif);place-items:center;z-index:1}
+  .rosa.fissa{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:0;border:2px dashed var(--bordo);border-radius:50%;padding:8px;width:max-content;margin-bottom:8px}
+  .rosa.fissa .punto{display:grid;place-items:center;font-weight:700;font-size:22px;font-family:var(--cond,inherit);color:var(--testo);cursor:default}
+  .lab .opzioni{margin:6px 0 10px}
+
 
   /* Cifrario e anagrammi */
   .messaggio-cifrato{font-family:"Courier New",monospace;font-size:28px;letter-spacing:.18em;background:#f3ead2;color:#2a2418;border-radius:8px;padding:14px 18px;margin-bottom:14px;word-break:break-word}
@@ -511,7 +518,7 @@ const FUGA = {
       intro: "Siete davanti alla stazione di Porta Nuova. Sul muro qualcuno ha lasciato delle indicazioni: «Seguitele con precisione e arriverete all'edificio simbolo della città».",
       diario: "Nel centro di Torino, seguendo i punti cardinali da Porta Nuova, siamo arrivati alla Mole Antonelliana, simbolo della città. Abbiamo anche messo in ordine la storia: i Savoia portano la capitale a Torino, poi il primo Parlamento d'Italia (1861), la Mole (1889) e l'azienda Olivetti a Ivrea.",
       prove: [
-        { tipo: "labirinto", consegna: "Muovete la pedina con la rosa dei venti, seguendo ESATTAMENTE le indicazioni. Dove arrivate?", pagina: "pianta schematica",
+        { tipo: "labirinto", consegna: "Seguite ESATTAMENTE le indicazioni, cliccando ogni volta la casella dove arrivate. Dove vi portano?", pagina: "pianta schematica",
           colonne: 7, righe: 7, partenza: [2, 6],
           indicazioni: [ { n: 2, d: "N" }, { n: 1, d: "E" }, { n: 2, d: "N" }, { n: 1, d: "E" } ],
           luoghi: [
@@ -525,7 +532,7 @@ const FUGA = {
           ],
           bloccate: [[2, 3], [3, 1], [1, 5]],
           acqua: [[6, 0], [6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [6, 6]],
-          indizio: "Se sbagliate premete «Ricomincia dalla partenza». L'Est è a destra, il Nord in alto.",
+          indizio: "Contate le caselle partendo sempre da dove si trova la pedina. Guardate la rosa dei venti: dice dove sono il Nord e l'Est sulla pianta.",
           soluzione: "N, N, E, N, N, E → Mole Antonelliana"
         },
         { tipo: "ordina", consegna: "Davanti alla Mole, mettete in ordine questi fatti della storia del Piemonte, dal più antico al più recente.", pagina: "pp. B122 e B125",
@@ -924,37 +931,37 @@ function htmlProva(k, p, i, tappa) {
       ${r && r[di] ? `<br><span class="pagina">Avete scelto: ${NOMI_DIR[r[di]]}</span>` : ""}</span><div class="rosa piccola">` +
       GRIGLIA.map(g => g ? `<button class="${r && r[di] === g ? "sel" : ""}" data-e="${di}" data-dir="${g}" title="${NOMI_DIR[g]}">${g}</button>` : `<span class="centro">✛</span>`).join("") + `</div></div>`).join("");
   } else if (p.tipo === "labirinto") {
-    if (!r || !r.pos) { r = { pos: p.partenza.slice(), percorso: "", msg: "" }; S.risposte[k] = r; }
+    if (!r || !Array.isArray(r.celle)) { r = { celle: [], msg: "" }; S.risposte[k] = r; }
     const isIn = (lista, c, rr) => (lista || []).some(([a, b]) => a === c && b === rr);
+    const pos = r.celle.length ? r.celle[r.celle.length - 1] : p.partenza;
     let celle = "";
     for (let rr = 0; rr < p.righe; rr++) for (let c = 0; c < p.colonne; c++) {
       const luogo = p.luoghi.find(l => l.c === c && l.r === rr);
-      const qui = r.pos[0] === c && r.pos[1] === rr;
-      const cls = isIn(p.bloccate, c, rr) ? " bloccata" : isIn(p.acqua, c, rr) ? " acqua" : "";
-      const ico = isIn(p.bloccate, c, rr) ? "🚧" : isIn(p.acqua, c, rr) ? "🌊" : luogo ? luogo.icona : "";
-      const start = p.partenza[0] === c && p.partenza[1] === rr;
-      celle += `<div class="cella${cls}${qui ? " qui" : ""}${start ? " partenza" : ""}" title="${luogo ? esc(luogo.nome) : ""}"><span class="luogo">${ico}</span>${qui ? '<span class="pedina">🧒</span>' : ""}${start ? '<span class="tag">PARTENZA</span>' : ""}</div>`;
+      const blocco = isIn(p.bloccate, c, rr), acqua = isIn(p.acqua, c, rr);
+      const qui = pos[0] === c && pos[1] === rr, start = p.partenza[0] === c && p.partenza[1] === rr;
+      const soste = r.celle.map((x, i) => x[0] === c && x[1] === rr ? i + 1 : 0).filter(Boolean);
+      const ico = blocco ? "🚧" : acqua ? "🌊" : luogo ? luogo.icona : "";
+      const nome = luogo ? luogo.nome : blocco ? "Lavori in corso" : acqua ? "Fiume" : "Casella vuota";
+      celle += `<button type="button" class="cella${blocco ? " bloccata" : acqua ? " acqua" : ""}${qui ? " qui" : ""}${start ? " partenza" : ""}" data-cella="${c},${rr}" aria-label="${esc(nome)}" title="${luogo ? esc(luogo.nome) : ""}"><span class="luogo">${ico}</span>${qui ? '<span class="pedina">🧒</span>' : ""}${start ? '<span class="tag">PARTENZA</span>' : ""}${soste.length && !qui ? `<span class="num-sosta">${soste.join(",")}</span>` : ""}</button>`;
     }
     const passi = n => n === 1 ? "1 casella" : n + " caselle";
-    const fatte = r.percorso.length; let somma = 0;
-    const righe = p.indicazioni.map(x => { const da = somma; somma += x.n;
-      const st = fatte >= somma ? "fatta" : fatte >= da ? "ora" : "";
-      return `<li class="${st}">${st === "ora" ? "▶ " : ""}${passi(x.n)} verso ${NOMI_DIR[x.d]}</li>`; }).join("");
+    const fatte = r.celle.length;
+    const righe = p.indicazioni.map((x, i) => `<li class="${i < fatte ? "fatta" : i === fatte ? "ora" : ""}">${i === fatte ? "▶ " : ""}${passi(x.n)} verso ${NOMI_DIR[x.d]}</li>`).join("");
     const lPart = p.luoghi.find(l => l.c === p.partenza[0] && l.r === p.partenza[1]);
     corpo = `<div class="come-si-gioca"><b>Come si gioca</b><ol>
         <li>La vostra pedina 🧒 parte dalla casella con la scritta <b>PARTENZA</b>${lPart ? ` (${lPart.icona} ${esc(lPart.nome.replace(/\s*\(partenza\)/i, ""))})` : ""}.</li>
-        <li>Per spostarla di <b>una casella</b> premete una lettera della rosa dei venti: <b>N</b> = Nord, <b>E</b> = Est, <b>S</b> = Sud, <b>O</b> = Ovest.</li>
-        <li>Seguite le indicazioni una alla volta: per «2 caselle verso Nord» premete <b>N</b> due volte.</li>
-        <li>Alla fine premete <b>Verifica</b>. Se sbagliate strada, premete «Ricomincia dalla partenza».</li></ol></div>
+        <li>Leggete la prima indicazione e <b>cliccate la casella dove arrivate</b>: per «2 caselle verso Nord», la casella che si trova 2 caselle a Nord della pedina. La pedina si sposta lì.</li>
+        <li>Fate lo stesso con le altre indicazioni, partendo ogni volta da dove si trova la pedina. Per orientarvi guardate la rosa dei venti accanto alla pianta.</li>
+        <li>Alla fine premete <b>Verifica</b>. Se sbagliate, potete annullare l'ultima mossa o ricominciare.</li></ol></div>
       <p style="margin:0 0 4px"><b>Le indicazioni:</b></p><ol class="indicazioni">${righe}</ol>
       <div class="lab"><div class="griglia" style="grid-template-columns:repeat(${p.colonne},1fr)">${celle}</div>
-      <div><div class="rosa"><span></span><button data-mossa="N">N</button><span></span>
-        <button data-mossa="O">O</button><span class="centro">🧭</span><button data-mossa="E">E</button>
-        <span></span><button data-mossa="S">S</button><span></span></div>
-        <p class="pagina">Mosse fatte (${r.percorso.length}): ${r.percorso.length ? r.percorso.split("").join(" ") : "nessuna"}</p>
-        <button class="btn secondario" data-riparti>↺ Ricomincia dalla partenza</button>
+      <div><div class="rosa fissa" role="img" aria-label="Rosa dei venti della pianta"><span></span><span class="punto">N</span><span></span>
+        <span class="punto">O</span><span class="centro">🧭</span><span class="punto">E</span><span></span><span class="punto">S</span><span></span></div>
+        <p class="pagina">Indicazioni seguite: ${fatte} su ${p.indicazioni.length}</p>
+        <div class="opzioni"><button type="button" class="btn secondario" data-annulla${fatte ? "" : " disabled"}>↶ Annulla l'ultima mossa</button>
+        <button type="button" class="btn secondario" data-riparti${fatte ? "" : " disabled"}>↺ Ricomincia</button></div>
         ${r.msg ? `<p class="esito no">${esc(r.msg)}</p>` : ""}
-        <ul class="legenda">${p.luoghi.map(l => `<li>${l.icona} ${esc(l.nome)}</li>`).join("")}${(p.bloccate || []).length ? "<li>🚧 Lavori in corso</li>" : ""}${(p.acqua || []).length ? "<li>🌊 Fiume Po</li>" : ""}</ul>
+        <ul class="legenda">${p.luoghi.map(l => `<li>${l.icona} ${esc(l.nome)}</li>`).join("")}${(p.bloccate || []).length ? "<li>🚧 Lavori in corso</li>" : ""}${(p.acqua || []).length ? "<li>🌊 Fiume Po</li>" : ""}<li><span class="num-sosta" style="position:static;display:inline-grid">1</span> le caselle dove vi siete fermati</li></ul>
       </div></div>`;
   } else if (p.tipo === "cifrario") {
     if (!r || r.spost == null) { r = { spost: 0, ans: (r && r.ans) || "" }; S.risposte[k] = r; }
@@ -1021,15 +1028,18 @@ function collegaProva(k, p, quandoGiusta, ridisegna) {
   } else if (p.tipo === "labirinto") {
     const r = S.risposte[k];
     const isIn = (lista, c, rr) => (lista || []).some(([a, b]) => a === c && b === rr);
-    box.querySelectorAll("[data-mossa]").forEach(b => b.onclick = () => {
-      const d = b.dataset.mossa, [dx, dy] = PASSO[d], nx = r.pos[0] + dx, ny = r.pos[1] + dy;
-      if (nx < 0 || ny < 0 || nx >= p.colonne || ny >= p.righe) r.msg = "Siete al bordo della pianta: di lì non si va.";
-      else if (isIn(p.bloccate, nx, ny)) r.msg = "🚧 Strada chiusa per lavori! Avete sbagliato direzione?";
-      else if (isIn(p.acqua, nx, ny)) r.msg = "🌊 Lì c'è il fiume: non si passa!";
-      else { r.pos = [nx, ny]; r.percorso += d; r.msg = ""; }
+    box.querySelectorAll("[data-cella]").forEach(b => b.onclick = () => {
+      const [c, rr] = b.dataset.cella.split(",").map(Number);
+      const pos = r.celle.length ? r.celle[r.celle.length - 1] : p.partenza;
+      if (r.celle.length >= p.indicazioni.length) r.msg = "Avete già seguito tutte le indicazioni: premete «Verifica» oppure annullate l'ultima mossa.";
+      else if (pos[0] === c && pos[1] === rr) r.msg = "La pedina è già qui: cliccate la casella dove arrivate seguendo l'indicazione.";
+      else if (isIn(p.bloccate, c, rr)) r.msg = "🚧 Lì ci sono i lavori in corso: non ci si può fermare. Ricontate le caselle!";
+      else if (isIn(p.acqua, c, rr)) r.msg = "🌊 Lì c'è il fiume: non ci si può fermare!";
+      else { r.celle.push([c, rr]); r.msg = ""; }
       rid();
     });
-    box.querySelector("[data-riparti]").onclick = () => { r.pos = p.partenza.slice(); r.percorso = ""; r.msg = ""; rid(); };
+    box.querySelector("[data-annulla]").onclick = () => { r.celle.pop(); r.msg = ""; rid(); };
+    box.querySelector("[data-riparti]").onclick = () => { r.celle = []; r.msg = ""; rid(); };
   } else if (p.tipo === "cifrario") {
     const r = S.risposte[k];
     box.querySelectorAll("[data-spost]").forEach(b => b.onclick = () => { r.spost = (r.spost + +b.dataset.spost + 26) % 26; rid(); });
@@ -1090,10 +1100,12 @@ function verifica(p, r) {
     return g === p.parole.length ? { ok: true } : { ok: false, msg: conta(g, p.parole.length, "parola è giusta", "parole sono giuste") };
   }
   if (p.tipo === "labirinto") {
-    const atteso = p.indicazioni.map(x => x.d.repeat(x.n)).join(""), fatto = r.percorso || "";
-    if (fatto === atteso) return { ok: true };
-    if (atteso.startsWith(fatto)) return { ok: false, msg: "Non avete ancora finito il percorso: continuate!" };
-    return { ok: false, msg: "Avete sbagliato strada: premete «Ricomincia dalla partenza» e riprovate." };
+    const attese = []; let [x, y] = p.partenza;
+    p.indicazioni.forEach(i => { const [dx, dy] = PASSO[i.d]; x += dx * i.n; y += dy * i.n; attese.push([x, y]); });
+    const fatte = Array.isArray(r.celle) ? r.celle : [];
+    if (fatte.length < attese.length) return { ok: false, msg: `Avete seguito ${fatte.length} indicazioni su ${attese.length}: continuate!` };
+    const sbagliata = attese.findIndex((a, i) => a[0] !== fatte[i][0] || a[1] !== fatte[i][1]);
+    return sbagliata < 0 ? { ok: true } : { ok: false, msg: `Con l'indicazione n. ${sbagliata + 1} non si arriva lì: annullate le mosse fino a quella e riprovate.` };
   }
   if (p.tipo === "cifrario") return accetta(r.ans, p.risposta) ? { ok: true } : { ok: false, msg: "Il lucchetto non si apre… avete decifrato bene il messaggio?" };
   return { ok: false, msg: "Tipo di prova sconosciuto." };
