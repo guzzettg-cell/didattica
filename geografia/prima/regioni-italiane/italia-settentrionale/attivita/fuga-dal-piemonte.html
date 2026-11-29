@@ -105,6 +105,12 @@
   .legenda{list-style:none;margin:0;padding:0;font-size:16px}
   .legenda li{margin-bottom:4px}
   .indicazioni{margin:0 0 12px;padding-left:22px;font-weight:600}
+  .indicazioni li.fatta{color:var(--tenue);font-weight:400;text-decoration:line-through}
+  .indicazioni li.ora{color:var(--accento,var(--oro))}
+  .come-si-gioca{background:var(--info-bg,#1c2a3f);border:1px solid var(--info-bordo,#33507a);border-radius:10px;padding:10px 16px;margin:0 0 14px;font-size:16px}
+  .come-si-gioca ol{margin:6px 0 0;padding-left:22px}
+  .cella.partenza{box-shadow:inset 0 0 0 3px var(--verde)}
+  .cella .tag{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-family:var(--cond,inherit);font-weight:700;font-size:clamp(8px,1.3vw,11px);letter-spacing:.04em;color:var(--verde);z-index:1}
   .rosa{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,48px);gap:6px}
   .rosa button{background:var(--pannello2);color:var(--testo);border:2px solid var(--bordo);border-radius:10px;font-weight:700}
   .rosa button:hover{border-color:var(--blu)}
@@ -926,15 +932,26 @@ function htmlProva(k, p, i, tappa) {
       const qui = r.pos[0] === c && r.pos[1] === rr;
       const cls = isIn(p.bloccate, c, rr) ? " bloccata" : isIn(p.acqua, c, rr) ? " acqua" : "";
       const ico = isIn(p.bloccate, c, rr) ? "🚧" : isIn(p.acqua, c, rr) ? "🌊" : luogo ? luogo.icona : "";
-      celle += `<div class="cella${cls}${qui ? " qui" : ""}" title="${luogo ? esc(luogo.nome) : ""}"><span class="luogo">${ico}</span>${qui ? '<span class="pedina">🧒</span>' : ""}</div>`;
+      const start = p.partenza[0] === c && p.partenza[1] === rr;
+      celle += `<div class="cella${cls}${qui ? " qui" : ""}${start ? " partenza" : ""}" title="${luogo ? esc(luogo.nome) : ""}"><span class="luogo">${ico}</span>${qui ? '<span class="pedina">🧒</span>' : ""}${start ? '<span class="tag">PARTENZA</span>' : ""}</div>`;
     }
     const passi = n => n === 1 ? "1 casella" : n + " caselle";
-    corpo = `<ol class="indicazioni">${p.indicazioni.map(x => `<li>${passi(x.n)} verso ${NOMI_DIR[x.d]}</li>`).join("")}</ol>
+    const fatte = r.percorso.length; let somma = 0;
+    const righe = p.indicazioni.map(x => { const da = somma; somma += x.n;
+      const st = fatte >= somma ? "fatta" : fatte >= da ? "ora" : "";
+      return `<li class="${st}">${st === "ora" ? "▶ " : ""}${passi(x.n)} verso ${NOMI_DIR[x.d]}</li>`; }).join("");
+    const lPart = p.luoghi.find(l => l.c === p.partenza[0] && l.r === p.partenza[1]);
+    corpo = `<div class="come-si-gioca"><b>Come si gioca</b><ol>
+        <li>La vostra pedina 🧒 parte dalla casella con la scritta <b>PARTENZA</b>${lPart ? ` (${lPart.icona} ${esc(lPart.nome.replace(/\s*\(partenza\)/i, ""))})` : ""}.</li>
+        <li>Per spostarla di <b>una casella</b> premete una lettera della rosa dei venti: <b>N</b> = Nord, <b>E</b> = Est, <b>S</b> = Sud, <b>O</b> = Ovest.</li>
+        <li>Seguite le indicazioni una alla volta: per «2 caselle verso Nord» premete <b>N</b> due volte.</li>
+        <li>Alla fine premete <b>Verifica</b>. Se sbagliate strada, premete «Ricomincia dalla partenza».</li></ol></div>
+      <p style="margin:0 0 4px"><b>Le indicazioni:</b></p><ol class="indicazioni">${righe}</ol>
       <div class="lab"><div class="griglia" style="grid-template-columns:repeat(${p.colonne},1fr)">${celle}</div>
       <div><div class="rosa"><span></span><button data-mossa="N">N</button><span></span>
         <button data-mossa="O">O</button><span class="centro">🧭</span><button data-mossa="E">E</button>
         <span></span><button data-mossa="S">S</button><span></span></div>
-        <p class="pagina">Mosse: ${r.percorso.length ? r.percorso.split("").join(" ") : "nessuna"}</p>
+        <p class="pagina">Mosse fatte (${r.percorso.length}): ${r.percorso.length ? r.percorso.split("").join(" ") : "nessuna"}</p>
         <button class="btn secondario" data-riparti>↺ Ricomincia dalla partenza</button>
         ${r.msg ? `<p class="esito no">${esc(r.msg)}</p>` : ""}
         <ul class="legenda">${p.luoghi.map(l => `<li>${l.icona} ${esc(l.nome)}</li>`).join("")}${(p.bloccate || []).length ? "<li>🚧 Lavori in corso</li>" : ""}${(p.acqua || []).length ? "<li>🌊 Fiume Po</li>" : ""}</ul>
