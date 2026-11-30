@@ -106,7 +106,12 @@
     } else {
       if (!C.yt){ $("pl").innerHTML = '<div class="err">Manca l\'indirizzo del video YouTube.</div>'; return; }
       window.onYouTubeIframeAPIReady = function(){
-        pl = new YT.Player("pl", {videoId: C.yt, playerVars: {start: C.start || 0, end: C.end || undefined, rel: 0, modestbranding: 1, playsinline: 1, disablekb: C.opt.noSkip ? 1 : 0},
+        var u = "https://www.youtube.com/embed/" + C.yt + "?enablejsapi=1&rel=0&modestbranding=1&playsinline=1&start=" + (C.start || 0) + (C.end ? "&end=" + C.end : "") + (C.opt.noSkip ? "&disablekb=1" : "") + (/^https?:$/.test(location.protocol) ? "&origin=" + encodeURIComponent(location.origin) : "");
+        /* l'iframe lo creiamo noi: senza «picture-in-picture», così il video non si stacca dalla pagina (le parole chiave resterebbero indietro) */
+        var ifr = document.createElement("iframe"); ifr.id = "pl"; ifr.src = u; ifr.title = C.title || "Video";
+        ifr.setAttribute("allow", "autoplay; encrypted-media; fullscreen"); ifr.setAttribute("allowfullscreen", ""); ifr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        $("pl").replaceWith(ifr);
+        pl = new YT.Player(ifr, {
           events: {onReady: function(){ pronto(); }, onStateChange: function(e){ if (e.data === 0) riepilogo(); },
             onError: function(){ document.querySelector(".frame").insertAdjacentHTML("beforeend", '<div class="err" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#111">YouTube non permette di vedere questo video qui. Succede quando la pagina è aperta come file dal computer: mettila sul sito, oppure usa un file video.<br><a href="https://www.youtube.com/watch?v=' + C.yt + '" target="_blank" rel="noopener">Apri il video su YouTube</a></div>'); }}});
       };
