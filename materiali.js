@@ -170,7 +170,8 @@ var MODULI = [
       { titolo: "Il GIS: che cos'è un Sistema Informativo Geografico?", libri: ["paesaggi"], pagine: "A141", descrizione: "Esplorare, mappare, condividere.", attivita: [] }
     ],
     attivita: [
-      { tipo: "Ripasso di gruppo", titolo: "Esercitazione di gruppo prima della verifica", descrizione: "Quattro tappe (orientamento, reticolato e coordinate, carte e scala, dati e grafici), una sfida Vero/Falso tra gruppi e l'autovalutazione. Da stampare.", link: "geografia/prima/strumenti/attivita/esercitazione-di-gruppo.html", data: "2026-11-30" }
+      { tipo: "Ripasso di gruppo", titolo: "Esercitazione di gruppo prima della verifica", descrizione: "Quattro tappe (orientamento, reticolato e coordinate, carte e scala, dati e grafici), una sfida Vero/Falso tra gruppi e l'autovalutazione. Da stampare.", link: "geografia/prima/strumenti/attivita/esercitazione-di-gruppo.html", data: "2026-11-30" },
+      { tipo: "Escape room", titolo: "Fuga dalla carta", descrizione: "La squadra è finita dentro la carta d'Italia: per uscire deve orientarsi, usare il reticolato, la scala e le carte e leggere un grafico. Sei tappe e l'uscita, su schermo, circa 45 minuti. Con ?docente le soluzioni e la scelta delle tappe.", link: "geografia/prima/strumenti/attivita/fuga-dalla-carta.html", data: "2026-11-30" }
     ]
   },
   /* Moduli II–VI: i capitoli 3–7 di Geografia facile (Erickson), Modulo 2 «Geografia d'Europa e d'Italia».
