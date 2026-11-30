@@ -82,6 +82,10 @@
       try { var p = r.call(fr); if (p && p.catch) p.catch(function(){ fr.classList.add("pieno"); }); } catch(e){ fr.classList.add("pieno"); }
     };
     $("esci").onclick = esciPieno;
+    /* se va a schermo intero solo il video di YouTube (doppio clic), le parole resterebbero nascoste: si passa alla pagina a tutto schermo */
+    function soloVideo(){ var el = document.fullscreenElement || document.webkitFullscreenElement;
+      if (el && el !== fr && fr.contains(el)){ var x = document.exitFullscreen || document.webkitExitFullscreen; try { var p = x.call(document); if (p && p.then) p.then(function(){ fr.classList.add("pieno"); }); else fr.classList.add("pieno"); } catch(e){ fr.classList.add("pieno"); } } }
+    document.addEventListener("fullscreenchange", soloVideo); document.addEventListener("webkitfullscreenchange", soloVideo);
     if (C.opt.askName){
       $("nome").innerHTML = '<div class="nome"><b>Come ti chiami?</b><input id="nm" placeholder="Nome e cognome"><button id="nmok">Inizia</button></div>';
       $("nmok").onclick = function(){ nome = $("nm").value.trim(); if (!nome) return; $("nome").innerHTML = ""; play(); };
