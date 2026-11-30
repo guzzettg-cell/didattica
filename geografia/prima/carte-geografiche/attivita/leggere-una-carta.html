@@ -135,9 +135,16 @@ details > :not(summary){margin-top:8px}
 .lg svg{width:34px;height:18px;display:block}
 .tinte{display:grid;grid-template-columns:22px 1fr;gap:2px 8px;font-size:.82rem;align-items:center}
 .tinte i{display:block;height:13px;border-radius:2px;border:1px solid #0002}
-.legend.hidden .lg,.legend.hidden .tinte,.legend.hidden h3{filter:blur(6px);opacity:.5;pointer-events:none}
+.legend.hidden .lg,.legend.hidden .tinte,.legend.hidden h3,.legend.hidden .lg-nav{filter:blur(6px);opacity:.5;pointer-events:none}
 .legend .veil{display:none;position:absolute;inset:44px 10px 10px;align-items:center;justify-content:center;text-align:center;font-family:var(--f-display);font-weight:600;font-size:1.1rem;padding:16px}
 .legend.hidden .veil{display:flex}
+.sett[hidden]{display:none}
+.lg-nav{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+.lg-pos{font-size:.8rem;color:var(--muted)}
+.lg-btn{display:flex;gap:6px;flex-wrap:wrap}
+.lg-btn button{font-size:.88rem;padding:6px 10px;line-height:1.25}
+.lg-btn button:disabled{opacity:.35;cursor:default}
+.lg-btn .go{flex:1;text-align:left}
 .bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
 @media (max-width:900px){.bottom{grid-template-columns:minmax(0,1fr)}}
 .props{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -164,14 +171,11 @@ details > :not(summary){margin-top:8px}
     <aside class="legend" id="legend" aria-label="Legenda">
       <h2>Legenda</h2>
       <div class="veil">Senza legenda, che cosa vogliono dire questi simboli?</div>
-      <h3>Città</h3>
-      <div class="lg" id="lgCities"></div>
-      <h3>Vie di comunicazione e confini</h3>
-      <div class="lg" id="lgLines"></div>
-      <h3>Altri simboli</h3>
-      <div class="lg" id="lgOther"></div>
-      <h3>Altitudini e profondità</h3>
-      <div class="tinte" id="lgTinte"></div>
+      <div class="sett" data-i="0"><h3>Città</h3><div class="lg" id="lgCities"></div></div>
+      <div class="sett" data-i="1" hidden><h3>Vie di comunicazione e confini</h3><div class="lg" id="lgLines"></div></div>
+      <div class="sett" data-i="2" hidden><h3>Altri simboli</h3><div class="lg" id="lgOther"></div></div>
+      <div class="sett" data-i="3" hidden><h3>Altitudini e profondità</h3><div class="tinte" id="lgTinte"></div></div>
+      <div class="lg-nav"><span class="lg-pos" id="lgPos">1 di 4</span><div class="lg-btn"><button type="button" id="lgPrev">← Indietro</button><button type="button" class="go" id="lgNext">Avanti</button></div></div>
     </aside>
   </div>
 
@@ -587,6 +591,19 @@ const T = (function(){
     }
   }
   $('lgTinte').innerHTML = T.TINTE.slice().reverse().map(t => '<i style="background:' + t[2] + '"></i><span>' + t[3] + '</span>').join('');
+  /* la legenda si guarda un settore alla volta, così non va oltre il fondo della carta */
+  const SETT = [...document.querySelectorAll('.sett')], NOMI = SETT.map(x => x.querySelector('h3').textContent);
+  let sett = 0;
+  function mostraSett(i){
+    sett = (i + SETT.length) % SETT.length;
+    SETT.forEach((x, j) => { x.hidden = j !== sett; });
+    $('lgPos').textContent = (sett + 1) + ' di ' + SETT.length;
+    $('lgPrev').disabled = sett === 0;
+    $('lgNext').textContent = sett < SETT.length - 1 ? 'Avanti: ' + NOMI[sett + 1] + ' →' : '↺ Torna a ' + NOMI[0];
+  }
+  $('lgPrev').addEventListener('click', () => mostraSett(sett - 1));
+  $('lgNext').addEventListener('click', () => mostraSett(sett + 1));
+  mostraSett(0);
   function syncLegend(){ document.querySelectorAll('.lg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === st.highlight))); }
 
   /* ---------- tre proprietà ---------- */
