@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Battaglia navale geografica: si spara con latitudine e longitudine sui mari intorno all'Italia. Da giocare a squadre alla LIM o a coppie su carta.">
+<title>Battaglia navale geografica · Gli strumenti della geografia</title>
+<style>
+:root{--ink:#252923;--accent:#99401f;--line:#deded5;--soft:#e8eef6;--teal:#14606a;--ok:#2e6b3a;--okbg:#e7f3e9;--ko:#a4552a;--kobg:#fbece3;--blu:#3b5b92;--A:#c0392b;--B:#2f5fd6}
+*{box-sizing:border-box}body{margin:0;background:#f3f3ef;color:var(--ink);font:1.1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 50px}
+.lnav{padding:14px 0;font-size:.95rem}.lnav a{color:var(--accent)}
+header.top{background:var(--soft);border-top:9px solid var(--blu);padding:26px 30px;border-radius:0 0 10px 10px;margin-bottom:18px}
+.eyebrow{margin:0 0 8px;font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;color:#3d4a63}
+h1{font:700 clamp(1.8rem,4vw,2.6rem)/1.15 Georgia,serif;margin:0 0 10px}
+h2{font:700 1.3rem/1.25 Georgia,serif;margin:0 0 10px}
+.lede{max-width:72ch;margin:0}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:0 0 16px}
+.gioco{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:18px;align-items:start}
+@media(max-width:900px){.gioco{grid-template-columns:1fr}}
+svg.carta{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #9fb6c3;background:#cfe6ef}
+.carta .mare{fill:#cfe6ef}.carta .italia{fill:#f1e6c9;stroke:#8a6a3f;stroke-width:1.4;stroke-linejoin:round}.carta .estero{fill:#e2e0d8;stroke:#a6a399;stroke-width:1}
+.carta .ret line{stroke:#1d3557;stroke-opacity:.4;stroke-width:1.1}.carta .ret-t{font:700 12px system-ui,sans-serif;fill:#1d3557;paint-order:stroke;stroke:#ffffffcc;stroke-width:3px}
+.carta .nord{fill:#252923;font:700 14px system-ui,sans-serif}
+.carta .inc{fill:#1d3557;opacity:.35}
+.carta .mira{fill:none;stroke:#ffd23f;stroke-width:4}
+.carta .acqua{fill:#fff;stroke:#2f5fd6;stroke-width:2.5}
+.carta .terra{stroke:#7a4b1f;stroke-width:3.5;stroke-linecap:round}
+.carta .colpo{fill:#e5533c;stroke:#7d2316;stroke-width:2}
+.carta .nave{stroke:#252923;stroke-width:16;stroke-linecap:round;opacity:.35}
+.carta .nave.affondata{stroke:#7d2316;opacity:.55}
+.punti{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.sqd{border:3px solid var(--c);border-radius:10px;padding:8px 12px;background:#fff}
+.sqd b{color:var(--c);font:700 1.1rem/1.2 Georgia,serif}.sqd.turno{background:#fffbe6;box-shadow:0 0 0 3px #ffd23f}
+.sqd .n{font-size:.9rem;color:#5a5d55}
+.fuoco{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:6px 0}
+.fuoco label{font-weight:700;font-size:.95rem;display:flex;flex-direction:column;gap:3px}
+.fuoco select{font:inherit;font-size:1.15rem;padding:8px 10px;border:2px solid #9aa3ad;border-radius:8px;background:#fff;min-width:6.5em}
+.btn{border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:7px;padding:8px 14px;font:700 .95rem/1.2 system-ui,sans-serif;cursor:pointer;min-height:44px}
+.btn.solid{background:var(--accent);color:#fff}.btn.big{font-size:1.15rem;padding:10px 22px}.btn:disabled{opacity:.4;cursor:default}
+.fb{margin:12px 0 0;padding:12px 14px;border-radius:8px;font-size:1.05rem}
+.fb.ok{background:var(--okbg);border-left:5px solid var(--ok)}.fb.ko{background:#e7f0fb;border-left:5px solid #2f5fd6}.fb.terra{background:var(--kobg);border-left:5px solid var(--ko)}.fb.info{background:#fff8e1;border-left:5px solid #e0b100}
+.flotta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem;margin:8px 0 0}
+.flotta span.giu{text-decoration:line-through;color:#888}
+.registro{max-height:220px;overflow:auto;font-size:.9rem;margin:8px 0 0;padding-left:1.4em}
+.registro li{margin:2px 0}
+.azioni{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.modo{display:flex;gap:8px;flex-wrap:wrap}
+.modo button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stampa{display:none}
+.griglia-carta{border-collapse:collapse;margin:6px 0 14px}.griglia-carta th,.griglia-carta td{border:1px solid #555;width:3.1em;height:2.15em;text-align:center;font-size:10pt;padding:0}
+.griglia-carta th{background:#eee}.griglia-carta td.terra-c{background:#cbbf9f;-webkit-print-color-adjust:exact;print-color-adjust:exact}.griglia-carta th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:10.5pt}
+  .lnav,header.top,.gioco,.noprint{display:none!important}
+  .stampa{display:block}
+  .stampa .due{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="lnav" aria-label="Percorso"><a href="../index.html">← Gli strumenti della geografia</a> · <a href="ripasso-guidato.html">Ripasso guidato</a></nav>
+<header class="top">
+  <p class="eyebrow">Geografia · Classe prima · Modulo I · Gioco a squadre</p>
+  <h1>⚓ Battaglia navale geografica</h1>
+  <p class="lede">La flotta dei pirati si nasconde negli incroci tra <b>paralleli</b> e <b>meridiani</b>, nei mari intorno all'Italia. Per sparare bisogna dire le <b>coordinate</b>: prima la latitudine (il parallelo, numeri a sinistra), poi la longitudine (il meridiano, numeri in basso). Attenti: le navi stanno solo in mare!</p>
+</header>
+
+<section class="gioco">
+  <div><svg class="carta" id="carta" role="img" aria-label="Carta d'Italia con il reticolato: i colpi sono segnati sugli incroci tra paralleli e meridiani"></svg></div>
+  <div>
+    <div class="box">
+      <div class="modo noprint" role="group" aria-label="Come si gioca"><button type="button" class="btn" data-modo="2" aria-pressed="true">👥 Due squadre</button><button type="button" class="btn" data-modo="1" aria-pressed="false">🙋 Da soli</button></div>
+      <div class="punti" id="punti" style="margin-top:12px"></div>
+      <div class="fuoco">
+        <label for="lat">Latitudine<select id="lat"><option value="">— °N —</option></select></label>
+        <label for="lon">Longitudine<select id="lon"><option value="">— °E —</option></select></label>
+        <button type="button" class="btn solid big" id="spara">🎯 Fuoco!</button>
+      </div>
+      <div id="esito" aria-live="polite"></div>
+      <p style="margin:12px 0 0;font-weight:700">La flotta dei pirati</p>
+      <div class="flotta" id="flotta"></div>
+      <div class="azioni noprint"><button type="button" class="btn" id="nuova">↺ Nuova partita</button><button type="button" class="btn" id="mostra">👀 Mostra la flotta</button><button type="button" class="btn" onclick="window.print()">🖨 Griglie per giocare a coppie</button></div>
+    </div>
+    <div class="box">
+      <b>Colpi sparati</b>
+      <ol class="registro" id="registro"></ol>
+    </div>
+    <div class="box" style="font-size:.95rem">
+      <b>Regole</b>
+      <ul style="margin:6px 0 0;padding-left:1.2em">
+        <li>Le squadre sparano a turno. Chi <b>colpisce</b> una nave spara ancora.</li>
+        <li>💧 <b>Acqua</b>: niente nave. 🏔 <b>Terra</b>: avete sparato sulla terraferma, dove le navi non ci sono!</li>
+        <li>Le navi sono dritte, lungo un parallelo o lungo un meridiano: 1 nave da 3 incroci, 2 navi da 2, 2 barche da 1.</li>
+        <li>Vince la squadra che affonda più navi. 📖 Ripassate il reticolato a pp. A6–A7.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="stampa" id="stampa"></section>
+</div>
+<script>
+/* Carta schematica d'Italia con il reticolato (coordinate semplificate). Usata da Caccia al tesoro e Battaglia navale. */
+var ITALIA = {
+  terra: [
+    [[7.53,43.79],[8.20,43.90],[8.93,44.41],[9.83,44.10],[10.30,43.55],[10.50,42.95],[11.20,42.45],[11.80,42.09],[12.30,41.73],[12.62,41.45],[13.57,41.21],[14.05,40.82],[14.25,40.84],[14.35,40.62],[14.77,40.68],[15.28,40.03],[15.70,39.99],[15.84,38.68],[15.65,38.11],[16.06,37.92],[16.55,38.40],[17.13,39.08],[16.50,39.75],[17.24,40.47],[17.99,40.06],[18.36,39.80],[18.49,40.15],[17.94,40.64],[16.87,41.13],[15.92,41.63],[16.18,41.88],[15.00,42.00],[14.22,42.47],[13.52,43.62],[12.57,44.06],[12.28,44.42],[12.28,45.22],[12.40,45.45],[13.10,45.75],[13.77,45.65],[13.70,46.20],[13.60,46.52],[12.40,46.70],[11.50,47.00],[10.50,46.85],[10.40,46.50],[10.10,46.30],[9.40,46.45],[8.70,46.10],[8.10,46.25],[7.86,45.93],[6.87,45.83],[7.10,45.25],[6.65,45.10],[7.00,44.70],[6.95,44.25],[7.50,44.15]],
+    [[15.65,38.27],[15.28,37.85],[15.09,37.50],[15.29,37.07],[15.13,36.68],[14.25,37.06],[13.58,37.28],[12.59,37.65],[12.43,37.80],[12.50,38.02],[13.36,38.12],[14.02,38.04],[15.24,38.23]],
+    [[9.19,41.24],[9.50,40.92],[9.75,40.50],[9.70,39.93],[9.55,39.15],[9.10,39.20],[8.65,38.87],[8.40,39.05],[8.50,39.90],[8.47,40.30],[8.30,40.56],[8.20,40.95],[8.40,40.84],[8.70,40.92]]
+  ],
+  esteri: [
+    [[4.5,43.3],[5.4,43.2],[6.0,43.1],[7.0,43.55],[7.53,43.79],[7.50,44.15],[6.95,44.25],[7.00,44.70],[6.65,45.10],[7.10,45.25],[6.87,45.83],[7.86,45.93],[8.10,46.25],[8.70,46.10],[9.40,46.45],[10.10,46.30],[10.40,46.50],[10.50,46.85],[11.50,47.00],[12.40,46.70],[13.60,46.52],[13.70,46.20],[13.77,45.65],[13.6,45.45],[13.5,45.1],[13.85,44.87],[13.9,44.77],[14.17,45.0],[14.3,45.33],[14.9,44.9],[15.5,44.2],[15.9,43.7],[16.4,43.5],[17.4,43.0],[18.1,42.65],[18.6,42.4],[19.3,41.9],[20.5,41.9],[20.5,48],[4.5,48]],
+    [[9.4,43.0],[9.5,42.6],[9.55,42.1],[9.4,41.6],[9.2,41.37],[8.8,41.6],[8.6,41.9],[8.6,42.3],[8.7,42.6],[9.1,42.75],[9.3,42.95]],
+    [[6.5,36.92],[7.77,36.9],[8.6,36.95],[9.8,37.3],[10.3,37.15],[11.05,37.08],[10.6,36.4],[10.4,35.5],[6.5,35.5]],
+    [[19.4,41.9],[19.45,41.0],[19.3,40.4],[19.8,40.0],[20.5,39.6],[20.5,42.0]]
+  ],
+  bordi: {minLon: 6.0, maxLon: 19.2, minLat: 36.4, maxLat: 47.2},
+  capoluoghi: {"Aosta":[45.74,7.32],"Torino":[45.07,7.69],"Genova":[44.41,8.93],"Milano":[45.46,9.19],"Trento":[46.07,11.12],"Venezia":[45.44,12.33],"Trieste":[45.65,13.78],"Bologna":[44.49,11.34],"Firenze":[43.77,11.25],"Perugia":[43.11,12.39],"Ancona":[43.62,13.52],"Roma":[41.90,12.50],"L'Aquila":[42.35,13.40],"Campobasso":[41.56,14.66],"Napoli":[40.85,14.27],"Bari":[41.12,16.87],"Potenza":[40.64,15.80],"Catanzaro":[38.91,16.59],"Palermo":[38.12,13.36],"Cagliari":[39.22,9.12]}
+};
+function cartaItalia(scala){
+  var B = ITALIA.bordi, S = scala || 60, KX = Math.cos((B.minLat + B.maxLat) / 2 * Math.PI / 180);
+  var W = (B.maxLon - B.minLon) * KX * S, H = (B.maxLat - B.minLat) * S;
+  function proj(lat, lon){ return [(lon - B.minLon) * KX * S, (B.maxLat - lat) * S]; }
+  function inv(x, y){ return [B.maxLat - y / S, x / (KX * S) + B.minLon]; }
+  function km(a, b){ var dx = (b[1] - a[1]) * 111.2 * Math.cos((a[0] + b[0]) / 2 * Math.PI / 180), dy = (b[0] - a[0]) * 111.2; return Math.hypot(dx, dy); }
+  function poly(p){ return p.map(function(q){ var r = proj(q[1], q[0]); return r[0].toFixed(1) + ',' + r[1].toFixed(1); }).join(' '); }
+  function dentro(lat, lon, P){ var x = lon, y = lat, c = false; for (var i = 0, j = P.length - 1; i < P.length; j = i++){ var xi = P[i][0], yi = P[i][1], xj = P[j][0], yj = P[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; }
+  function base(opz){
+    opz = opz || {};
+    var s = '<rect width="' + W.toFixed(0) + '" height="' + H.toFixed(0) + '" class="mare"/>';
+    ITALIA.esteri.forEach(function(p){ s += '<polygon class="estero" points="' + poly(p) + '"/>'; });
+    ITALIA.terra.forEach(function(p){ s += '<polygon class="italia" points="' + poly(p) + '"/>'; });
+    s += '<g class="ret">';
+    for (var la = Math.ceil(B.minLat); la <= B.maxLat; la++){ var y = proj(la, B.minLon)[1]; s += '<line x1="0" x2="' + W.toFixed(0) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/><text class="ret-t" x="4" y="' + (y - 3).toFixed(1) + '">' + la + '° N</text>'; }
+    for (var lo = Math.ceil(B.minLon); lo <= B.maxLon; lo++){ var x = proj(B.maxLat, lo)[0]; s += '<line y1="0" y2="' + H.toFixed(0) + '" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '"/><text class="ret-t" x="' + x.toFixed(1) + '" y="' + (H - 5).toFixed(0) + '" text-anchor="middle">' + lo + '° E</text>'; }
+    s += '</g>';
+    var nx = W - 34; s += '<g class="nord" transform="translate(' + nx.toFixed(0) + ',40)"><text x="0" y="-14" text-anchor="middle">N</text><path d="M0,-9 L7,12 L0,6 L-7,12 z"/></g>';
+    if (opz.scalaKm){ var px = opz.scalaKm / 111.2 * S, sx = W - px - 26, sy = H - 34; s += '<g class="scala"><rect x="' + sx.toFixed(1) + '" y="' + (sy - 3) + '" width="' + (px / 2).toFixed(1) + '" height="6" fill="#252923"/><rect x="' + (sx + px / 2).toFixed(1) + '" y="' + (sy - 3) + '" width="' + (px / 2).toFixed(1) + '" height="6" fill="#fff" stroke="#252923"/><text x="' + sx.toFixed(1) + '" y="' + (sy - 8) + '" text-anchor="middle">0</text><text x="' + (sx + px).toFixed(1) + '" y="' + (sy - 8) + '" text-anchor="middle">' + opz.scalaKm + ' km</text></g>'; }
+    return s;
+  }
+  function terraferma(lat, lon){
+    if (ITALIA.terra.some(function(p){ return dentro(lat, lon, p); })) return 'italia';
+    if (ITALIA.esteri.some(function(p){ return dentro(lat, lon, p); })) return 'estero';
+    return '';
+  }
+  return {W: W, H: H, proj: proj, inv: inv, km: km, base: base, terraferma: terraferma, S: S};
+}
+
+function nomeMare(lat, lon){
+  var costaEst = {40:17.5, 41:16.2, 42:14.9, 43:13.9, 44:12.6, 45:12.35, 46:13.5};
+  if (lat >= 40.5 && lon > (costaEst[Math.round(lat)] || 99)) return 'Mar Adriatico';
+  if (lat <= 40.2 && lon >= 16.2) return 'Mar Ionio';
+  if (lat <= 38.2 && lon >= 15.3) return 'Mar Ionio';
+  if (lon <= 8.6 && lat <= 42.5) return 'Mar di Sardegna';
+  if (lat >= 42.9 && lon <= 10.3) return 'Mar Ligure';
+  if (lat <= 39.2 && lon <= 10.5) return 'Canale di Sardegna';
+  if (lat < 38.3 && lon < 12.4) return 'Canale di Sicilia';
+  if (lat <= 37.6 && lon < 15.3) return 'Canale di Sicilia';
+  return 'Mar Tirreno';
+}
+
+(function(){
+  var LAT = [], LON = [];
+  for (var a = 46; a >= 37; a--) LAT.push(a);
+  for (var o = 7; o <= 18; o++) LON.push(o);
+  var M = cartaItalia(58), svg = document.getElementById('carta');
+  svg.setAttribute('viewBox', '0 0 ' + M.W.toFixed(0) + ' ' + M.H.toFixed(0));
+  var $ = function(id){ return document.getElementById(id); };
+  var NOMI = [['Nave dei pirati', 3, 'la nave dei pirati'], ['Galeone', 2, 'il galeone'], ['Brigantino', 2, 'il brigantino'], ['Scialuppa', 1, 'una scialuppa'], ['Scialuppa', 1, 'una scialuppa']];
+  var MARE = [];
+  LAT.forEach(function(la){ LON.forEach(function(lo){ if (!M.terraferma(la, lo)) MARE.push(la + ',' + lo); }); });
+  var G;
+  function piazza(){
+    for (var tentativo = 0; tentativo < 500; tentativo++){
+      var usate = {}, navi = [], ok = true;
+      for (var n = 0; n < NOMI.length && ok; n++){
+        var L = NOMI[n][1], posto = null;
+        for (var t = 0; t < 300 && !posto; t++){
+          var p = MARE[Math.floor(Math.random() * MARE.length)].split(',').map(Number), oriz = Math.random() < 0.5, celle = [];
+          for (var k = 0; k < L; k++){ var c = oriz ? [p[0], p[1] + k] : [p[0] - k, p[1]]; celle.push(c[0] + ',' + c[1]); }
+          var libere = celle.every(function(c){
+            if (MARE.indexOf(c) < 0 || usate[c]) return false;
+            var q = c.split(',').map(Number);
+            return [[1,0],[-1,0],[0,1],[0,-1]].every(function(d){ return !usate[(q[0] + d[0]) + ',' + (q[1] + d[1])]; });
+          });
+          if (libere) posto = celle;
+        }
+        if (!posto) ok = false; else { posto.forEach(function(c){ usate[c] = true; }); navi.push({nome: NOMI[n][0], art: NOMI[n][2], celle: posto, colpite: []}); }
+      }
+      if (ok) return navi;
+    }
+    return [];
+  }
+  function nuova(){
+    G = {navi: piazza(), colpi: {}, registro: [], turno: 0, modo: G ? G.modo : 2, punti: [{colpi: 0, affondate: 0}, {colpi: 0, affondate: 0}], mostra: false, msg: null, fine: false};
+    disegna();
+  }
+  function fmt(c){ var q = c.split(','); return q[0] + '° N, ' + q[1] + '° E'; }
+  function disegna(){
+    var s = M.base({});
+    LAT.forEach(function(la){ LON.forEach(function(lo){ var p = M.proj(la, lo); s += '<circle class="inc" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.6"/>'; }); });
+    G.navi.forEach(function(n){
+      var aff = n.colpite.length === n.celle.length;
+      if (!(aff || G.mostra)) return;
+      var a = n.celle[0].split(',').map(Number), b = n.celle[n.celle.length - 1].split(',').map(Number), pa = M.proj(a[0], a[1]), pb = M.proj(b[0], b[1]);
+      s += '<line class="nave' + (aff ? ' affondata' : '') + '" x1="' + pa[0].toFixed(1) + '" y1="' + pa[1].toFixed(1) + '" x2="' + pb[0].toFixed(1) + '" y2="' + pb[1].toFixed(1) + '"/>';
+    });
+    Object.keys(G.colpi).forEach(function(c){
+      var q = c.split(',').map(Number), p = M.proj(q[0], q[1]), x = p[0].toFixed(1), y = p[1].toFixed(1), r = G.colpi[c];
+      if (r === 'colpito') s += '<circle class="colpo" cx="' + x + '" cy="' + y + '" r="9"/>';
+      else if (r === 'terra') s += '<path class="terra" d="M' + (p[0] - 7) + ' ' + (p[1] - 7) + 'L' + (p[0] + 7) + ' ' + (p[1] + 7) + 'M' + (p[0] + 7) + ' ' + (p[1] - 7) + 'L' + (p[0] - 7) + ' ' + (p[1] + 7) + '"/>';
+      else s += '<circle class="acqua" cx="' + x + '" cy="' + y + '" r="7"/>';
+    });
+    var ul = G.registro[G.registro.length - 1];
+    if (ul){ var q = ul.c.split(',').map(Number), p = M.proj(q[0], q[1]); s += '<circle class="mira" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="15"/>'; }
+    svg.innerHTML = s;
+    var nomiSq = G.modo === 2 ? ['Squadra Rossa', 'Squadra Blu'] : ['La vostra squadra'];
+    $('punti').style.gridTemplateColumns = G.modo === 2 ? '1fr 1fr' : '1fr';
+    $('punti').innerHTML = nomiSq.map(function(nm, i){ return '<div class="sqd' + (G.modo === 2 && G.turno === i && !G.fine ? ' turno' : '') + '" style="--c:' + (i ? 'var(--B)' : 'var(--A)') + '"><b>' + nm + '</b>' + (G.modo === 2 && G.turno === i && !G.fine ? ' · tocca a voi' : '') + '<div class="n">🔥 colpi a segno: ' + G.punti[i].colpi + ' · 💥 navi affondate: ' + G.punti[i].affondate + '</div></div>'; }).join('');
+    $('flotta').innerHTML = G.navi.map(function(n){ var aff = n.colpite.length === n.celle.length; return '<span class="' + (aff ? 'giu' : '') + '">' + (aff ? '💥 ' : '🚢 ') + n.nome + ' (' + n.celle.length + ')</span>'; }).join('');
+    $('registro').innerHTML = G.registro.map(function(r){ return '<li>' + (G.modo === 2 ? '<b style="color:' + (r.sq ? 'var(--B)' : 'var(--A)') + '">' + (r.sq ? 'Blu' : 'Rossa') + '</b> · ' : '') + fmt(r.c) + ' → ' + r.t + '</li>'; }).reverse().join('');
+    $('esito').innerHTML = G.msg ? '<div class="fb ' + G.msg.cls + '">' + G.msg.html + '</div>' : '<div class="fb info">Scegliete la latitudine e la longitudine, poi premete «Fuoco!».</div>';
+    $('spara').disabled = G.fine;
+    $('mostra').textContent = G.mostra ? '🙈 Nascondi la flotta' : '👀 Mostra la flotta';
+  }
+  function spara(){
+    var la = $('lat').value, lo = $('lon').value;
+    if (!la || !lo){ G.msg = {cls: 'info', html: 'Scegliete sia la <b>latitudine</b> sia la <b>longitudine</b>.'}; disegna(); return; }
+    var c = la + ',' + lo, sq = G.modo === 2 ? G.turno : 0;
+    if (G.colpi[c]){ G.msg = {cls: 'info', html: 'Avete già sparato a <b>' + fmt(c) + '</b>: scegliete un altro incrocio.'}; disegna(); return; }
+    var tf = M.terraferma(+la, +lo), nave = G.navi.filter(function(n){ return n.celle.indexOf(c) >= 0; })[0], risultato, cambia = true;
+    if (nave){
+      nave.colpite.push(c); G.colpi[c] = 'colpito'; G.punti[sq].colpi++; cambia = false;
+      if (nave.colpite.length === nave.celle.length){ G.punti[sq].affondate++; risultato = 'affondato: ' + nave.art; G.msg = {cls: 'ok', html: '💥 <b>Affondato!</b> A ' + fmt(c) + ', nel ' + nomeMare(+la, +lo) + ', c\'era <b>' + nave.art + '</b> (' + nave.celle.length + (nave.celle.length === 1 ? ' incrocio' : ' incroci') + '). Sparate ancora!'}; }
+      else { risultato = 'colpito'; G.msg = {cls: 'ok', html: '🔥 <b>Colpito!</b> A ' + fmt(c) + ' c\'è una nave. Sparate ancora: le navi sono dritte, lungo un parallelo o un meridiano.'}; }
+    } else if (tf){
+      G.colpi[c] = 'terra'; risultato = 'terra';
+      G.msg = {cls: 'terra', html: '🏔 <b>Terra!</b> ' + fmt(c) + ' è sulla terraferma' + (tf === 'italia' ? ', in Italia' : ', fuori dall\'Italia') + ': le navi non possono stare lì. Guardate bene la carta prima di sparare.'};
+    } else {
+      G.colpi[c] = 'acqua'; risultato = 'acqua';
+      G.msg = {cls: 'ko', html: '💧 <b>Acqua!</b> ' + fmt(c) + ' è nel <b>' + nomeMare(+la, +lo) + '</b>, ma lì non c\'è nessuna nave.'};
+    }
+    G.registro.push({c: c, t: risultato, sq: sq});
+    if (G.navi.every(function(n){ return n.colpite.length === n.celle.length; })){
+      G.fine = true;
+      var vince = G.modo === 2 ? (G.punti[0].affondate === G.punti[1].affondate ? 'Pareggio!' : 'Vince la squadra ' + (G.punti[0].affondate > G.punti[1].affondate ? 'Rossa' : 'Blu') + '!') : 'Flotta affondata in ' + G.registro.length + ' colpi!';
+      G.msg = {cls: 'ok', html: '🏆 <b>Tutta la flotta dei pirati è affondata!</b> ' + vince};
+    } else if (G.modo === 2 && cambia){ G.turno = 1 - G.turno; G.msg.html += ' <br>Ora tocca alla squadra <b>' + (G.turno ? 'Blu' : 'Rossa') + '</b>.'; }
+    $('lat').value = ''; $('lon').value = '';
+    disegna();
+  }
+  $('lat').innerHTML += LAT.map(function(v){ return '<option value="' + v + '">' + v + '° N</option>'; }).join('');
+  $('lon').innerHTML += LON.map(function(v){ return '<option value="' + v + '">' + v + '° E</option>'; }).join('');
+  $('spara').onclick = spara;
+  $('nuova').onclick = function(){ if (!G.registro.length || confirm('Iniziare una nuova partita? La flotta cambierà posto.')) nuova(); };
+  $('mostra').onclick = function(){ G.mostra = !G.mostra; disegna(); };
+  document.querySelectorAll('[data-modo]').forEach(function(b){ b.onclick = function(){
+    document.querySelectorAll('[data-modo]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    G.modo = +b.dataset.modo; nuova(); }; });
+
+  /* griglie da stampare per giocare a coppie */
+  function griglia(tit){
+    return '<div><b>' + tit + '</b><table class="griglia-carta"><tr><th></th>' + LON.map(function(o){ return '<th>' + o + '°E</th>'; }).join('') + '</tr>' +
+      LAT.map(function(a){ return '<tr><th>' + a + '°N</th>' + LON.map(function(o){ return '<td' + (M.terraferma(a, o) ? ' class="terra-c" title="terra"' : '') + '></td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+  }
+  $('stampa').innerHTML = '<h2>⚓ Battaglia navale geografica · a coppie</h2><p>Ogni casella è un incrocio tra un parallelo (riga) e un meridiano (colonna). Le caselle scure sono <b>terra</b>: lì le navi non possono stare. Disegna nella tua griglia 1 nave da 3 caselle, 2 da 2 e 2 da 1, dritte, senza toccarsi. Per sparare dite le coordinate: «42° N, 10° E». L\'avversario risponde «acqua», «colpito» o «affondato».</p>' +
+    '<div class="due">' + griglia('La mia flotta') + griglia('I miei colpi') + '</div><p style="font-size:.9em">Nome: ____________________ &nbsp; Avversario: ____________________</p>';
+  G = null; nuova();
+})();
+</script>
+<script src="../../../../assets/barra.js"></script>
+</body>
+</html>

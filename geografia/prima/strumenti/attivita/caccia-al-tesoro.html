@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Caccia al tesoro a squadre sulla carta d'Italia: coordinate geografiche, punti cardinali e scala per trovare i capoluoghi e scoprire la parola segreta.">
+<title>Caccia al tesoro con le coordinate · Gli strumenti della geografia</title>
+<style>
+:root{--ink:#252923;--accent:#99401f;--line:#deded5;--soft:#f7eee8;--teal:#14606a;--ok:#2e6b3a;--okbg:#e7f3e9;--ko:#a4552a;--kobg:#fbece3;--oro:#b8860b}
+*{box-sizing:border-box}body{margin:0;background:#f3f3ef;color:var(--ink);font:1.1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 50px}
+.lnav{padding:14px 0;font-size:.95rem}.lnav a{color:var(--accent)}
+header.top{background:var(--soft);border-top:9px solid var(--oro);padding:26px 30px;border-radius:0 0 10px 10px;margin-bottom:18px}
+.eyebrow{margin:0 0 8px;font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;color:#654637}
+h1{font:700 clamp(1.8rem,4vw,2.6rem)/1.15 Georgia,serif;margin:0 0 10px}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:0 0 10px}
+.lede{max-width:70ch;margin:0}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:0 0 16px}
+.squadre{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sq{border:3px solid var(--c);background:#fff;border-radius:12px;padding:16px;font:inherit;text-align:left;cursor:pointer}
+.sq b{display:block;font:700 1.3rem/1.2 Georgia,serif;color:var(--c)}.sq span{font-size:.92rem;color:#5a5d55}
+.sq:hover{background:#faf7f3}
+.gioco{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:18px;align-items:start}
+@media(max-width:900px){.gioco{grid-template-columns:1fr}}
+svg.carta{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #9fb6c3;background:#cfe6ef}
+.carta .mare{fill:#cfe6ef}.carta .italia{fill:#f1e6c9;stroke:#8a6a3f;stroke-width:1.4;stroke-linejoin:round}.carta .estero{fill:#e2e0d8;stroke:#a6a399;stroke-width:1}
+.carta .ret line{stroke:#1d3557;stroke-opacity:.3;stroke-width:1}.carta .ret-t{font:700 11px system-ui,sans-serif;fill:#1d3557;paint-order:stroke;stroke:#ffffffcc;stroke-width:3px}
+.carta .nord{fill:#252923;font:700 14px system-ui,sans-serif}.carta .scala text{font:700 11px system-ui,sans-serif;fill:#252923;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.carta .cap{cursor:pointer}.carta .cap circle{fill:#fff;stroke:#252923;stroke-width:2.2}
+.carta .cap:hover circle,.carta .cap:focus circle{fill:#ffd23f}
+.carta .cap.vista circle{fill:var(--ok)}.carta .cap.qui circle{fill:#ffd23f;stroke-width:3}
+.carta .cap text{font:700 13px system-ui,sans-serif;fill:#252923;paint-order:stroke;stroke:#fff;stroke-width:3.5px;pointer-events:none}
+.carta .anello{fill:none;stroke:var(--accent);stroke-width:3}
+@media (prefers-reduced-motion:no-preference){.carta .anello{animation:pulsa 1.4s ease-in-out infinite}}
+@keyframes pulsa{50%{stroke-opacity:.25}}
+.carta .giro{fill:none;stroke:var(--c,#99401f);stroke-width:3;stroke-dasharray:7 6;opacity:.8}
+.carta .sbaglio circle{fill:var(--ko)}
+.pannello{position:sticky;top:12px}
+.squadra-tit{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.squadra-tit b{font:700 1.3rem/1.2 Georgia,serif;color:var(--c)}
+.parola{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.parola span{width:40px;height:48px;border:2px solid var(--c);border-radius:8px;display:grid;place-items:center;font:700 1.5rem/1 Georgia,serif;background:#fff}
+.parola span.vuota{border-style:dashed;color:transparent}
+.indizio-carta{border:3px solid var(--c);border-radius:12px;padding:16px 18px;background:#fffdf7}
+.indizio-carta .k{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--c)}
+.indizio-carta .t{font-size:1.2rem;font-weight:600;margin:6px 0 0}
+.stato{display:flex;gap:16px;flex-wrap:wrap;font-size:.92rem;color:#5a5d55;margin:10px 0}
+.btn{border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:7px;padding:8px 14px;font:700 .95rem/1.2 system-ui,sans-serif;cursor:pointer;min-height:42px}
+.btn.solid{background:var(--accent);color:#fff}.btn:disabled{opacity:.4;cursor:default}
+.azioni{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fb{margin-top:12px;padding:10px 14px;border-radius:8px}.fb.ok{background:var(--okbg);border-left:5px solid var(--ok)}.fb.ko{background:var(--kobg);border-left:5px solid var(--ko)}.fb.info{background:#fff8e1;border-left:5px solid #e0b100}
+.vittoria{text-align:center}.vittoria .grande{font-size:3rem}
+.docente{border:2px dashed var(--teal);background:#eef6f3}
+.docente table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0 16px}.docente th,.docente td{border:1px solid #bfd6cf;padding:5px 8px;text-align:left;vertical-align:top}
+.carte-stampa{display:none}
+.cartina{border:2px dashed #888;border-radius:10px;padding:12px 14px;break-inside:avoid;margin:0 0 10px}
+.cartina .k{font-size:.75rem;text-transform:uppercase;font-weight:700}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:11pt}
+  .lnav,header.top,#scelta,#gioco,.noprint,.docente .noprint{display:none!important}
+  .docente{border:0;background:#fff;padding:0}
+  .carte-stampa{display:block}
+  .carte-stampa .griglia{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .carte-stampa h3{break-before:page;margin:0 0 8px}.carte-stampa h3:first-child{break-before:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="lnav" aria-label="Percorso"><a href="../index.html">← Gli strumenti della geografia</a> · <a href="ripasso-guidato.html">Ripasso guidato</a></nav>
+<header class="top">
+  <p class="eyebrow">Geografia · Classe prima · Modulo I · Gioco a squadre</p>
+  <h1>🗝️ Caccia al tesoro con le coordinate</h1>
+  <p class="lede">Ogni squadra parte da Roma e deve raggiungere, uno dopo l'altro, alcuni capoluoghi di regione. A volte l'indizio dà le <b>coordinate</b>, a volte la <b>direzione e i chilometri</b>: servono il reticolato, la rosa dei venti e la scala. In ogni città si trova una lettera della <b>parola segreta</b>.</p>
+</header>
+
+<section class="box" id="scelta">
+  <h2>Scegliete la vostra squadra</h2>
+  <p>Ogni squadra ha un percorso diverso. Giocate su un computer o un tablet per squadra, oppure a turno alla LIM.</p>
+  <div class="squadre" id="squadre"></div>
+  <p style="font-size:.92rem;color:#5a5d55;margin:14px 0 0">📖 Ripassate prima: il reticolato e le coordinate (pp. A6–A7), la rosa dei venti (pp. A4–A5), la scala (pp. A10–A11).</p>
+</section>
+
+<section id="gioco" hidden>
+  <div class="gioco">
+    <div><svg class="carta" id="carta" role="img" aria-label="Carta d'Italia con meridiani, paralleli e capoluoghi di regione"></svg></div>
+    <div class="pannello">
+      <div class="box">
+        <div class="squadra-tit"><b id="nomeSq"></b><span id="tempo" style="margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700"></span></div>
+        <div class="parola" id="parola" aria-label="Lettere trovate"></div>
+        <div id="area"></div>
+        <div class="stato"><span id="statoErr"></span><span id="statoInd"></span></div>
+        <div class="azioni noprint"><button type="button" class="btn" id="cambia">↩ Cambia squadra</button><button type="button" class="btn" id="ricomincia">↺ Ricomincia questa squadra</button></div>
+      </div>
+      <div class="box" style="font-size:.95rem">
+        <b>Come si gioca</b>
+        <ol style="margin:6px 0 0;padding-left:1.2em">
+          <li>Leggete l'indizio. Con le <b>coordinate</b>: cercate il parallelo (numeri a sinistra) e il meridiano (numeri in basso).</li>
+          <li>Con <b>direzione e km</b>: partite dalla città dove siete (cerchio rosso), seguite la direzione (il Nord è in alto) e misurate con la scala in basso a destra.</li>
+          <li>Cliccate il pallino del capoluogo dove arrivate.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="box docente" id="docente" hidden></section>
+</div>
+<script>
+/* Carta schematica d'Italia con il reticolato (coordinate semplificate). Usata da Caccia al tesoro e Battaglia navale. */
+var ITALIA = {
+  terra: [
+    [[7.53,43.79],[8.20,43.90],[8.93,44.41],[9.83,44.10],[10.30,43.55],[10.50,42.95],[11.20,42.45],[11.80,42.09],[12.30,41.73],[12.62,41.45],[13.57,41.21],[14.05,40.82],[14.25,40.84],[14.35,40.62],[14.77,40.68],[15.28,40.03],[15.70,39.99],[15.84,38.68],[15.65,38.11],[16.06,37.92],[16.55,38.40],[17.13,39.08],[16.50,39.75],[17.24,40.47],[17.99,40.06],[18.36,39.80],[18.49,40.15],[17.94,40.64],[16.87,41.13],[15.92,41.63],[16.18,41.88],[15.00,42.00],[14.22,42.47],[13.52,43.62],[12.57,44.06],[12.28,44.42],[12.28,45.22],[12.40,45.45],[13.10,45.75],[13.77,45.65],[13.70,46.20],[13.60,46.52],[12.40,46.70],[11.50,47.00],[10.50,46.85],[10.40,46.50],[10.10,46.30],[9.40,46.45],[8.70,46.10],[8.10,46.25],[7.86,45.93],[6.87,45.83],[7.10,45.25],[6.65,45.10],[7.00,44.70],[6.95,44.25],[7.50,44.15]],
+    [[15.65,38.27],[15.28,37.85],[15.09,37.50],[15.29,37.07],[15.13,36.68],[14.25,37.06],[13.58,37.28],[12.59,37.65],[12.43,37.80],[12.50,38.02],[13.36,38.12],[14.02,38.04],[15.24,38.23]],
+    [[9.19,41.24],[9.50,40.92],[9.75,40.50],[9.70,39.93],[9.55,39.15],[9.10,39.20],[8.65,38.87],[8.40,39.05],[8.50,39.90],[8.47,40.30],[8.30,40.56],[8.20,40.95],[8.40,40.84],[8.70,40.92]]
+  ],
+  esteri: [
+    [[4.5,43.3],[5.4,43.2],[6.0,43.1],[7.0,43.55],[7.53,43.79],[7.50,44.15],[6.95,44.25],[7.00,44.70],[6.65,45.10],[7.10,45.25],[6.87,45.83],[7.86,45.93],[8.10,46.25],[8.70,46.10],[9.40,46.45],[10.10,46.30],[10.40,46.50],[10.50,46.85],[11.50,47.00],[12.40,46.70],[13.60,46.52],[13.70,46.20],[13.77,45.65],[13.6,45.45],[13.5,45.1],[13.85,44.87],[13.9,44.77],[14.17,45.0],[14.3,45.33],[14.9,44.9],[15.5,44.2],[15.9,43.7],[16.4,43.5],[17.4,43.0],[18.1,42.65],[18.6,42.4],[19.3,41.9],[20.5,41.9],[20.5,48],[4.5,48]],
+    [[9.4,43.0],[9.5,42.6],[9.55,42.1],[9.4,41.6],[9.2,41.37],[8.8,41.6],[8.6,41.9],[8.6,42.3],[8.7,42.6],[9.1,42.75],[9.3,42.95]],
+    [[6.5,36.92],[7.77,36.9],[8.6,36.95],[9.8,37.3],[10.3,37.15],[11.05,37.08],[10.6,36.4],[10.4,35.5],[6.5,35.5]],
+    [[19.4,41.9],[19.45,41.0],[19.3,40.4],[19.8,40.0],[20.5,39.6],[20.5,42.0]]
+  ],
+  bordi: {minLon: 6.0, maxLon: 19.2, minLat: 36.4, maxLat: 47.2},
+  capoluoghi: {"Aosta":[45.74,7.32],"Torino":[45.07,7.69],"Genova":[44.41,8.93],"Milano":[45.46,9.19],"Trento":[46.07,11.12],"Venezia":[45.44,12.33],"Trieste":[45.65,13.78],"Bologna":[44.49,11.34],"Firenze":[43.77,11.25],"Perugia":[43.11,12.39],"Ancona":[43.62,13.52],"Roma":[41.90,12.50],"L'Aquila":[42.35,13.40],"Campobasso":[41.56,14.66],"Napoli":[40.85,14.27],"Bari":[41.12,16.87],"Potenza":[40.64,15.80],"Catanzaro":[38.91,16.59],"Palermo":[38.12,13.36],"Cagliari":[39.22,9.12]}
+};
+function cartaItalia(scala){
+  var B = ITALIA.bordi, S = scala || 60, KX = Math.cos((B.minLat + B.maxLat) / 2 * Math.PI / 180);
+  var W = (B.maxLon - B.minLon) * KX * S, H = (B.maxLat - B.minLat) * S;
+  function proj(lat, lon){ return [(lon - B.minLon) * KX * S, (B.maxLat - lat) * S]; }
+  function inv(x, y){ return [B.maxLat - y / S, x / (KX * S) + B.minLon]; }
+  function km(a, b){ var dx = (b[1] - a[1]) * 111.2 * Math.cos((a[0] + b[0]) / 2 * Math.PI / 180), dy = (b[0] - a[0]) * 111.2; return Math.hypot(dx, dy); }
+  function poly(p){ return p.map(function(q){ var r = proj(q[1], q[0]); return r[0].toFixed(1) + ',' + r[1].toFixed(1); }).join(' '); }
+  function dentro(lat, lon, P){ var x = lon, y = lat, c = false; for (var i = 0, j = P.length - 1; i < P.length; j = i++){ var xi = P[i][0], yi = P[i][1], xj = P[j][0], yj = P[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; }
+  function base(opz){
+    opz = opz || {};
+    var s = '<rect width="' + W.toFixed(0) + '" height="' + H.toFixed(0) + '" class="mare"/>';
+    ITALIA.esteri.forEach(function(p){ s += '<polygon class="estero" points="' + poly(p) + '"/>'; });
+    ITALIA.terra.forEach(function(p){ s += '<polygon class="italia" points="' + poly(p) + '"/>'; });
+    s += '<g class="ret">';
+    for (var la = Math.ceil(B.minLat); la <= B.maxLat; la++){ var y = proj(la, B.minLon)[1]; s += '<line x1="0" x2="' + W.toFixed(0) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/><text class="ret-t" x="4" y="' + (y - 3).toFixed(1) + '">' + la + '° N</text>'; }
+    for (var lo = Math.ceil(B.minLon); lo <= B.maxLon; lo++){ var x = proj(B.maxLat, lo)[0]; s += '<line y1="0" y2="' + H.toFixed(0) + '" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '"/><text class="ret-t" x="' + x.toFixed(1) + '" y="' + (H - 5).toFixed(0) + '" text-anchor="middle">' + lo + '° E</text>'; }
+    s += '</g>';
+    var nx = W - 34; s += '<g class="nord" transform="translate(' + nx.toFixed(0) + ',40)"><text x="0" y="-14" text-anchor="middle">N</text><path d="M0,-9 L7,12 L0,6 L-7,12 z"/></g>';
+    if (opz.scalaKm){ var px = opz.scalaKm / 111.2 * S, sx = W - px - 26, sy = H - 34; s += '<g class="scala"><rect x="' + sx.toFixed(1) + '" y="' + (sy - 3) + '" width="' + (px / 2).toFixed(1) + '" height="6" fill="#252923"/><rect x="' + (sx + px / 2).toFixed(1) + '" y="' + (sy - 3) + '" width="' + (px / 2).toFixed(1) + '" height="6" fill="#fff" stroke="#252923"/><text x="' + sx.toFixed(1) + '" y="' + (sy - 8) + '" text-anchor="middle">0</text><text x="' + (sx + px).toFixed(1) + '" y="' + (sy - 8) + '" text-anchor="middle">' + opz.scalaKm + ' km</text></g>'; }
+    return s;
+  }
+  function terraferma(lat, lon){
+    if (ITALIA.terra.some(function(p){ return dentro(lat, lon, p); })) return 'italia';
+    if (ITALIA.esteri.some(function(p){ return dentro(lat, lon, p); })) return 'estero';
+    return '';
+  }
+  return {W: W, H: H, proj: proj, inv: inv, km: km, base: base, terraferma: terraferma, S: S};
+}
+
+var DATI = {"squadre": {"Rossa": {"parola": "BUSSOLA", "partenza": "Roma", "tappe": [{"da": "Roma", "a": "Firenze", "tipo": "coord", "dir": "Nord-Ovest", "km": 230, "lat": 43.8, "lon": 11.2, "lettera": "B"}, {"da": "Firenze", "a": "Bologna", "tipo": "dir", "dir": "Nord", "km": 80, "lat": 44.5, "lon": 11.3, "lettera": "U"}, {"da": "Bologna", "a": "Venezia", "tipo": "coord", "dir": "Nord-Est", "km": 130, "lat": 45.4, "lon": 12.3, "lettera": "S"}, {"da": "Venezia", "a": "Trento", "tipo": "dir", "dir": "Nord-Ovest", "km": 120, "lat": 46.1, "lon": 11.1, "lettera": "S"}, {"da": "Trento", "a": "Milano", "tipo": "coord", "dir": "Sud-Ovest", "km": 160, "lat": 45.5, "lon": 9.2, "lettera": "O"}, {"da": "Milano", "a": "Torino", "tipo": "coord", "dir": "Ovest", "km": 130, "lat": 45.1, "lon": 7.7, "lettera": "L"}, {"da": "Torino", "a": "Genova", "tipo": "dir", "dir": "Sud-Est", "km": 120, "lat": 44.4, "lon": 8.9, "lettera": "A"}]}, "Blu": {"parola": "LEGENDA", "partenza": "Roma", "tappe": [{"da": "Roma", "a": "Napoli", "tipo": "coord", "dir": "Sud-Est", "km": 190, "lat": 40.9, "lon": 14.3, "lettera": "L"}, {"da": "Napoli", "a": "Bari", "tipo": "dir", "dir": "Est", "km": 220, "lat": 41.1, "lon": 16.9, "lettera": "E"}, {"da": "Bari", "a": "Potenza", "tipo": "coord", "dir": "Sud-Ovest", "km": 100, "lat": 40.6, "lon": 15.8, "lettera": "G"}, {"da": "Potenza", "a": "Catanzaro", "tipo": "dir", "dir": "Sud", "km": 200, "lat": 38.9, "lon": 16.6, "lettera": "E"}, {"da": "Catanzaro", "a": "Palermo", "tipo": "coord", "dir": "Ovest", "km": 290, "lat": 38.1, "lon": 13.4, "lettera": "N"}, {"da": "Palermo", "a": "Cagliari", "tipo": "dir", "dir": "Ovest", "km": 390, "lat": 39.2, "lon": 9.1, "lettera": "D"}, {"da": "Cagliari", "a": "Genova", "tipo": "coord", "dir": "Nord", "km": 580, "lat": 44.4, "lon": 8.9, "lettera": "A"}]}, "Verde": {"parola": "TROPICO", "partenza": "Roma", "tappe": [{"da": "Roma", "a": "Perugia", "tipo": "coord", "dir": "Nord", "km": 130, "lat": 43.1, "lon": 12.4, "lettera": "T"}, {"da": "Perugia", "a": "Ancona", "tipo": "dir", "dir": "Nord-Est", "km": 110, "lat": 43.6, "lon": 13.5, "lettera": "R"}, {"da": "Ancona", "a": "L'Aquila", "tipo": "coord", "dir": "Sud", "km": 140, "lat": 42.4, "lon": 13.4, "lettera": "O"}, {"da": "L'Aquila", "a": "Campobasso", "tipo": "dir", "dir": "Sud-Est", "km": 140, "lat": 41.6, "lon": 14.7, "lettera": "P"}, {"da": "Campobasso", "a": "Napoli", "tipo": "coord", "dir": "Sud", "km": 90, "lat": 40.9, "lon": 14.3, "lettera": "I"}, {"da": "Napoli", "a": "Potenza", "tipo": "dir", "dir": "Est", "km": 130, "lat": 40.6, "lon": 15.8, "lettera": "C"}, {"da": "Potenza", "a": "Bari", "tipo": "coord", "dir": "Nord-Est", "km": 100, "lat": 41.1, "lon": 16.9, "lettera": "O"}]}, "Gialla": {"parola": "RETICOLO", "partenza": "Roma", "tappe": [{"da": "Roma", "a": "L'Aquila", "tipo": "coord", "dir": "Nord-Est", "km": 90, "lat": 42.4, "lon": 13.4, "lettera": "R"}, {"da": "L'Aquila", "a": "Ancona", "tipo": "dir", "dir": "Nord", "km": 140, "lat": 43.6, "lon": 13.5, "lettera": "E"}, {"da": "Ancona", "a": "Bologna", "tipo": "coord", "dir": "Nord-Ovest", "km": 200, "lat": 44.5, "lon": 11.3, "lettera": "T"}, {"da": "Bologna", "a": "Trento", "tipo": "dir", "dir": "Nord", "km": 180, "lat": 46.1, "lon": 11.1, "lettera": "I"}, {"da": "Trento", "a": "Trieste", "tipo": "coord", "dir": "Est", "km": 210, "lat": 45.6, "lon": 13.8, "lettera": "C"}, {"da": "Trieste", "a": "Venezia", "tipo": "dir", "dir": "Ovest", "km": 120, "lat": 45.4, "lon": 12.3, "lettera": "O"}, {"da": "Venezia", "a": "Milano", "tipo": "coord", "dir": "Ovest", "km": 240, "lat": 45.5, "lon": 9.2, "lettera": "L"}, {"da": "Milano", "a": "Aosta", "tipo": "coord", "dir": "Ovest", "km": 150, "lat": 45.7, "lon": 7.3, "lettera": "O"}]}}};
+(function(){
+  var COLORI = {Rossa:'#c0392b', Blu:'#2f5fd6', Verde:'#2e7d4f', Gialla:'#b8860b'};
+  var DOC = new URLSearchParams(location.search).has('docente');
+  var M = cartaItalia(58), svg = document.getElementById('carta');
+  svg.setAttribute('viewBox', '0 0 ' + M.W.toFixed(0) + ' ' + M.H.toFixed(0));
+  var CAP = ITALIA.capoluoghi, sq = null, S = null, t0 = null, tick = null;
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var num = function(x){ return String(x).replace('.', ','); };
+  function testo(t){
+    return t.tipo === 'coord'
+      ? 'Andate al capoluogo di regione che si trova a circa <b>' + num(t.lat) + '° N</b> e <b>' + num(t.lon) + '° E</b>.'
+      : 'Dalla città dove siete, andate verso <b>' + t.dir + '</b> per circa <b>' + t.km + ' km</b>. In quale capoluogo arrivate?';
+  }
+  function aiuto(t){
+    if (t.tipo === 'coord'){
+      var la = Math.floor(t.lat), lo = Math.floor(t.lon), dla = t.lat - la, dlo = t.lon - lo;
+      var a = dla < 0.35 ? 'poco sopra il parallelo ' + la + '°' : dla < 0.65 ? 'a metà strada tra il parallelo ' + la + '° e il ' + (la + 1) + '°' : 'appena sotto il parallelo ' + (la + 1) + '°';
+      var b = dlo < 0.35 ? 'poco a destra del meridiano ' + lo + '°' : dlo < 0.65 ? 'a metà strada tra il meridiano ' + lo + '° e il ' + (lo + 1) + '°' : 'appena a sinistra del meridiano ' + (lo + 1) + '°';
+      return 'I paralleli hanno i numeri a sinistra, i meridiani in basso. Cercate un capoluogo ' + a + ' e ' + b + '.';
+    }
+    return 'Il Nord è in alto, l\'Est a destra. La scala in basso a destra misura 100 km: il viaggio è lungo circa ' + num(Math.round(t.km / 10) / 10) + ' volte la barretta.';
+  }
+  function chiave(){ return 'caccia-coordinate-' + sq; }
+  function salva(){ try{ localStorage.setItem(chiave(), JSON.stringify(S)); }catch(e){} }
+  function carica(){ try{ return JSON.parse(localStorage.getItem(chiave())); }catch(e){ return null; } }
+  function nuovo(){ return {passo: 0, errori: 0, indizi: 0, aiutoVisto: false, msg: null, inizio: Date.now(), fine: null}; }
+
+  /* scelta della squadra */
+  $('squadre').innerHTML = Object.keys(DATI.squadre).map(function(k){
+    var d = DATI.squadre[k];
+    return '<button type="button" class="sq" data-sq="' + k + '" style="--c:' + COLORI[k] + '"><b>Squadra ' + k + '</b><span>' + d.tappe.length + ' tappe · parola di ' + d.parola.length + ' lettere</span></button>';
+  }).join('');
+  document.querySelectorAll('.sq').forEach(function(b){ b.onclick = function(){ apri(b.dataset.sq); }; });
+
+  function apri(k){
+    sq = k; S = carica() || nuovo();
+    document.documentElement.style.setProperty('--c', COLORI[k]);
+    document.querySelectorAll('.gioco, .pannello').forEach(function(e){ e.style.setProperty('--c', COLORI[k]); });
+    $('scelta').hidden = true; $('gioco').hidden = false; $('nomeSq').textContent = 'Squadra ' + k;
+    clearInterval(tick); tick = setInterval(orologio, 1000); orologio();
+    disegna(); window.scrollTo(0, 0);
+  }
+  function orologio(){
+    if (!S) return; var s = Math.floor(((S.fine || Date.now()) - S.inizio) / 1000);
+    $('tempo').textContent = '⏱ ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  function dove(){ var d = DATI.squadre[sq]; return S.passo === 0 ? d.partenza : d.tappe[S.passo - 1].a; }
+  function disegna(){
+    var d = DATI.squadre[sq], viste = [d.partenza].concat(d.tappe.slice(0, S.passo).map(function(t){ return t.a; }));
+    var s = M.base({scalaKm: 100});
+    var pts = viste.map(function(c){ return M.proj(CAP[c][0], CAP[c][1]).map(function(v){ return v.toFixed(1); }).join(','); }).join(' ');
+    if (viste.length > 1) s += '<polyline class="giro" points="' + pts + '" style="stroke:' + COLORI[sq] + '"/>';
+    Object.keys(CAP).forEach(function(c){
+      var p = M.proj(CAP[c][0], CAP[c][1]), vista = viste.indexOf(c) >= 0, qui = c === dove(), sb = S.msg && S.msg.sbagliata === c;
+      s += '<g class="cap' + (vista ? ' vista' : '') + (qui ? ' qui' : '') + (sb ? ' sbaglio' : '') + '" data-c="' + esc(c) + '" tabindex="0" role="button" aria-label="' + (vista || sb ? esc(c) : 'Capoluogo') + '">' +
+        (qui ? '<circle class="anello" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="15"/>' : '') +
+        '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="7.5"/>' +
+        (vista || sb || DOC ? '<text x="' + (p[0] + 11).toFixed(1) + '" y="' + (p[1] + 4.5).toFixed(1) + '">' + esc(c) + '</text>' : '') + '</g>';
+    });
+    svg.innerHTML = s;
+    svg.querySelectorAll('.cap').forEach(function(g){
+      g.onclick = function(){ scegli(g.dataset.c); };
+      g.onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); scegli(g.dataset.c); } };
+    });
+    $('parola').innerHTML = d.parola.split('').map(function(l, i){ return '<span class="' + (i < S.passo ? '' : 'vuota') + '">' + (i < S.passo ? l : '?') + '</span>'; }).join('');
+    $('statoErr').textContent = '❌ Errori: ' + S.errori; $('statoInd').textContent = '💡 Aiuti: ' + S.indizi;
+    if (S.passo >= d.tappe.length) return vittoria();
+    var t = d.tappe[S.passo];
+    var h = '<div class="indizio-carta"><div class="k">Tappa ' + (S.passo + 1) + ' di ' + d.tappe.length + ' · siete a ' + esc(dove()) + '</div><p class="t">' + testo(t) + '</p></div>';
+    if (S.aiutoVisto) h += '<div class="fb info">💡 ' + esc(aiuto(t)) + '</div>';
+    if (S.msg) h += '<div class="fb ' + (S.msg.ok ? 'ok' : 'ko') + '">' + S.msg.html + '</div>';
+    h += '<div class="azioni"><button type="button" class="btn" id="aiuto"' + (S.aiutoVisto ? ' disabled' : '') + '>💡 Aiuto</button></div>';
+    $('area').innerHTML = h;
+    $('aiuto').onclick = function(){ if (!S.aiutoVisto){ S.aiutoVisto = true; S.indizi++; salva(); disegna(); } };
+  }
+  function scegli(c){
+    var d = DATI.squadre[sq]; if (S.passo >= d.tappe.length) return;
+    var t = d.tappe[S.passo];
+    if (c === dove()){ S.msg = {ok: false, html: 'Siete già a <b>' + esc(c) + '</b>: cercate la prossima città.'}; disegna(); return; }
+    if (c === t.a){
+      S.passo++; S.aiutoVisto = false;
+      S.msg = {ok: true, html: '✅ Giusto: siete a <b>' + esc(c) + '</b>! La lettera è <b>' + t.lettera + '</b>.'};
+      if (S.passo >= d.tappe.length) S.fine = Date.now();
+    } else {
+      S.errori++;
+      S.msg = {ok: false, sbagliata: c, html: '❌ Questa è <b>' + esc(c) + '</b>, non è la città giusta. ' + (t.tipo === 'coord' ? 'Ricontrollate il parallelo e il meridiano.' : 'Ricontrollate la direzione e misurate di nuovo con la scala.')};
+    }
+    salva(); disegna();
+  }
+  function vittoria(){
+    var d = DATI.squadre[sq], s = Math.floor((S.fine - S.inizio) / 1000);
+    $('area').innerHTML = '<div class="vittoria"><div class="grande">🎉</div><h2>La parola segreta è ' + d.parola + '!</h2><p>Tempo: <b>' + Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0') + ' s</b> · errori: <b>' + S.errori + '</b> · aiuti: <b>' + S.indizi + '</b></p><p>Sapete spiegare che cosa vuol dire <b>' + d.parola.toLowerCase() + '</b>? Ditelo alla classe!</p></div>';
+    orologio(); clearInterval(tick);
+  }
+  $('cambia').onclick = function(){ clearInterval(tick); $('gioco').hidden = true; $('scelta').hidden = false; };
+  $('ricomincia').onclick = function(){ if (confirm('Ricominciare il percorso della squadra ' + sq + '?')){ S = nuovo(); salva(); clearInterval(tick); tick = setInterval(orologio, 1000); disegna(); } };
+
+  /* pannello per l'insegnante (?docente) */
+  if (DOC){
+    var h = '<h2>🔑 Per l\'insegnante: soluzioni e carte da stampare</h2><p class="noprint">I nomi dei capoluoghi sono visibili sulla carta solo in questa modalità. Per una versione su carta: stampate le carte (una pagina per squadra), ritagliatele e consegnate la carta successiva quando la squadra dice la città giusta.</p><div class="azioni noprint"><button type="button" class="btn solid" onclick="window.print()">🖨 Stampa le carte</button></div>';
+    var cards = '';
+    Object.keys(DATI.squadre).forEach(function(k){
+      var d = DATI.squadre[k];
+      h += '<h3 class="noprint" style="color:' + COLORI[k] + '">Squadra ' + k + ' · ' + d.parola + '</h3><table class="noprint"><tr><th>#</th><th>Indizio</th><th>Città</th><th>Lettera</th></tr>' +
+        d.tappe.map(function(t, i){ return '<tr><td>' + (i + 1) + '</td><td>' + (i === 0 ? 'Partenza: Roma. ' : '') + testo(t) + '</td><td><b>' + esc(t.a) + '</b></td><td>' + t.lettera + '</td></tr>'; }).join('') + '</table>';
+      cards += '<h3 style="color:' + COLORI[k] + '">Squadra ' + k + ' — si parte da Roma</h3><div class="griglia">' +
+        d.tappe.map(function(t, i){ return '<div class="cartina" style="border-color:' + COLORI[k] + '"><div class="k">Squadra ' + k + ' · carta ' + (i + 1) + ' di ' + d.tappe.length + '</div><p>' + testo(t) + '</p><p style="font-size:.85em;color:#555">Quando pensate di aver trovato la città, ditela all\'insegnante: se è giusta, riceverete la lettera e la carta successiva.</p></div>'; }).join('') + '</div>';
+    });
+    $('docente').innerHTML = h + '<div class="carte-stampa">' + cards + '</div>';
+    $('docente').hidden = false;
+  }
+})();
+</script>
+<script src="../../../../assets/barra.js"></script>
+</body>
+</html>
