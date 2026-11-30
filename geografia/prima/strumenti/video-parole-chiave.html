@@ -84,7 +84,11 @@
     $("esci").onclick = esciPieno;
     /* se va a schermo intero solo il video di YouTube (doppio clic), le parole resterebbero nascoste: si passa alla pagina a tutto schermo */
     function soloVideo(){ var el = document.fullscreenElement || document.webkitFullscreenElement;
-      if (el && el !== fr && fr.contains(el)){ var x = document.exitFullscreen || document.webkitExitFullscreen; try { var p = x.call(document); if (p && p.then) p.then(function(){ fr.classList.add("pieno"); }); else fr.classList.add("pieno"); } catch(e){ fr.classList.add("pieno"); } } }
+      if (!el || el === fr || !fr.contains(el)) return;
+      function ripiego(){ var x = document.exitFullscreen || document.webkitExitFullscreen; try { var p = x.call(document); if (p && p.then) p.then(function(){ fr.classList.add("pieno"); }, function(){ fr.classList.add("pieno"); }); else fr.classList.add("pieno"); } catch(e){ fr.classList.add("pieno"); } }
+      var r = fr.requestFullscreen || fr.webkitRequestFullscreen;
+      if (!r) return ripiego();
+      try { var p = r.call(fr); if (p && p.catch) p.catch(ripiego); } catch(e){ ripiego(); } }
     document.addEventListener("fullscreenchange", soloVideo); document.addEventListener("webkitfullscreenchange", soloVideo);
     if (C.opt.askName){
       $("nome").innerHTML = '<div class="nome"><b>Come ti chiami?</b><input id="nm" placeholder="Nome e cognome"><button id="nmok">Inizia</button></div>';
@@ -102,7 +106,7 @@
     } else {
       if (!C.yt){ $("pl").innerHTML = '<div class="err">Manca l\'indirizzo del video YouTube.</div>'; return; }
       window.onYouTubeIframeAPIReady = function(){
-        pl = new YT.Player("pl", {videoId: C.yt, playerVars: {start: C.start || 0, end: C.end || undefined, rel: 0, modestbranding: 1, playsinline: 1, fs: 0, disablekb: C.opt.noSkip ? 1 : 0},
+        pl = new YT.Player("pl", {videoId: C.yt, playerVars: {start: C.start || 0, end: C.end || undefined, rel: 0, modestbranding: 1, playsinline: 1, disablekb: C.opt.noSkip ? 1 : 0},
           events: {onReady: function(){ pronto(); }, onStateChange: function(e){ if (e.data === 0) riepilogo(); },
             onError: function(){ document.querySelector(".frame").insertAdjacentHTML("beforeend", '<div class="err" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#111">YouTube non permette di vedere questo video qui. Succede quando la pagina è aperta come file dal computer: mettila sul sito, oppure usa un file video.<br><a href="https://www.youtube.com/watch?v=' + C.yt + '" target="_blank" rel="noopener">Apri il video su YouTube</a></div>'); }}});
       };
