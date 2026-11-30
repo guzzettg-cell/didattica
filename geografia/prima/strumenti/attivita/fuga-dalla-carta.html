@@ -276,9 +276,9 @@ const FUGA = {
   tappe: [
     {
       id: "genova", luogo: "Lanterna di Genova", icona: "🧭", pos: [8.90, 44.41], attiva: true, giro: 1, etichetta: "sopra",
-      intro: "Siete atterrati in cima alla Lanterna, il faro di Genova. Il guardiano vi farà scendere solo se sapete orientarvi anche senza bussola.",
-      promemoria: '<b>Per ripassare:</b> <a href="../../orientamento/attivita/il-cammino-del-sole.html" target="_blank" rel="noopener">guardate «Il cammino del Sole» ↗</a> (si apre in un\'altra scheda).',
-      diario: "Sulla Lanterna di Genova abbiamo seguito il cammino del Sole: sorge a Est, a mezzogiorno è a Sud, tramonta a Ovest. Il suo movimento è solo apparente: è la Terra che ruota su se stessa, da Ovest verso Est. Poi, seguendo i punti cardinali sulla pianta, abbiamo trovato la chiave del faro in Piazza De Ferrari. La punta colorata dell'ago della bussola indica il Nord.",
+      intro: "Siete atterrati in cima alla Lanterna, il faro di Genova. Il guardiano vi farà scendere solo se sapete orientarvi senza bussola, di giorno e di notte, e non solo nel nostro emisfero.",
+      promemoria: '<b>Per ripassare:</b> <a href="../../orientamento/attivita/il-cammino-del-sole.html" target="_blank" rel="noopener">«Il cammino del Sole» ↗</a> e <a href="../../orientamento/attivita/orientarsi-con-le-stelle.html" target="_blank" rel="noopener">«Orientarsi con le stelle» ↗</a> (si aprono in un\'altra scheda).',
+      diario: "Sulla Lanterna di Genova abbiamo seguito il cammino del Sole: sorge a Est, a mezzogiorno è a Sud, tramonta a Ovest. Il suo movimento è solo apparente: è la Terra che ruota su se stessa, da Ovest verso Est. Poi, seguendo i punti cardinali sulla pianta, abbiamo trovato la chiave del faro in Piazza De Ferrari. Di notte, nel nostro emisfero, il Nord si trova con la Stella polare (aiutandosi con il Grande Carro); nell'emisfero Sud la Polare non si vede e si usa la Croce del Sud, e a mezzogiorno il Sole è verso Nord. La bussola indica il Nord dappertutto.",
       prove: [
         { tipo: "ordina", consegna: "Il cammino del Sole: mettete in ordine le posizioni del Sole durante la giornata, dall'alba al tramonto.", pagina: "«Il cammino del Sole»",
           inizio: "🌅 Alba", fine: "🌇 Tramonto",
@@ -310,10 +310,26 @@ const FUGA = {
           domande: [
             { testo: "Un compagno guarda il Sole a mezzogiorno. Che cosa ha alla sua sinistra?", opzioni: ["Nord", "Sud", "Est", "Ovest"], giusta: 2 },
             { testo: "Perché durante la giornata il Sole sembra spostarsi da Est a Ovest?", opzioni: ["Perché la Terra ruota su se stessa intorno al suo asse, da Ovest verso Est", "Perché il Sole gira intorno alla Terra", "Perché la Terra gira intorno al Sole in un giorno"], giusta: 0 },
-            { testo: "Che cosa indica la punta colorata dell'ago della bussola?", opzioni: ["Il Sud", "Il Nord", "Il punto dove sorge il Sole"], giusta: 1 }
+            { testo: "Che cosa indica la punta colorata dell'ago della bussola?", opzioni: ["Il Sud", "Il Nord", "Il punto dove sorge il Sole"], giusta: 1 },
+            { testo: "Di notte, quale gruppo di stelle ci aiuta a trovare la Stella polare?", opzioni: ["Il Grande Carro (Orsa maggiore)", "La Croce del Sud", "Le Tre Marie"], giusta: 0 }
           ],
           indizio: "Alzatevi e provate: a mezzogiorno il Sole è a Sud; guardandolo, l'Est è a sinistra. Il movimento del Sole è «apparente»: siamo noi a muoverci, con la Terra che ruota.",
-          soluzione: "Est · La Terra ruota su se stessa · Il Nord"
+          soluzione: "Est · La Terra ruota su se stessa · Il Nord · Il Grande Carro"
+        },
+        { tipo: "classifica", consegna: "Di notte il guardiano accende il faro e vi parla di un collega che lavora in un faro a Sydney, in Australia. Dove succede ciascuna cosa?", pagina: "«Orientarsi con le stelle»",
+          categorie: ["Emisfero Nord (Genova)", "Emisfero Sud (Sydney)", "In tutti e due"],
+          elementi: [
+            { testo: "Di notte la Stella polare indica il Nord", cat: 0 },
+            { testo: "Di notte la Stella polare non si vede", cat: 1 },
+            { testo: "Di notte il Sud si trova con la Croce del Sud", cat: 1 },
+            { testo: "A mezzogiorno il Sole è verso Sud", cat: 0 },
+            { testo: "A mezzogiorno il Sole è verso Nord", cat: 1 },
+            { testo: "Il Sole sorge a Est e tramonta a Ovest", cat: 2 },
+            { testo: "La bussola indica il Nord", cat: 2 }
+          ],
+          indizio: "La Stella polare sta sopra il Polo Nord: dall'emisfero Sud non si vede, e lì si usa la Croce del Sud. Il Sole sorge a Est in tutta la Terra, ma a mezzogiorno, visto dall'emisfero Sud, è verso Nord.",
+          indizioLink: { testo: "Aprite «Orientarsi con le stelle» e provate Roma e Sydney (in un'altra scheda)", href: "../../orientamento/attivita/orientarsi-con-le-stelle.html" },
+          soluzione: "Nord: Stella polare indica il Nord, Sole a Sud a mezzogiorno · Sud: Polare non si vede, Croce del Sud, Sole a Nord a mezzogiorno · Tutti e due: Sole sorge a Est e tramonta a Ovest, bussola"
         }
       ]
     },
