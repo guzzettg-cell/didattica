@@ -204,6 +204,8 @@
   .tessera,.btn.primario{color:var(--su-oro)}
   .intro{color:var(--testo)}
   @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) header h1 span{color:var(--oro)} }
+  .indizio .rimandi{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--bordo);font-size:.95em}
+  .indizio .rimandi a{font-weight:600}
 </style>
 </head>
 <body>
@@ -280,14 +282,14 @@ const FUGA = {
       promemoria: '<b>Per ripassare:</b> <a href="../../orientamento/attivita/il-cammino-del-sole.html" target="_blank" rel="noopener">«Il cammino del Sole» ↗</a> e <a href="../../orientamento/attivita/orientarsi-con-le-stelle.html" target="_blank" rel="noopener">«Orientarsi con le stelle» ↗</a> (si aprono in un\'altra scheda).',
       diario: "Sulla Lanterna di Genova abbiamo seguito il cammino del Sole: sorge a Est, a mezzogiorno è a Sud, tramonta a Ovest. Il suo movimento è solo apparente: è la Terra che ruota su se stessa, da Ovest verso Est. Poi, seguendo i punti cardinali sulla pianta, abbiamo trovato la chiave del faro in Piazza De Ferrari. Di notte, nel nostro emisfero, il Nord si trova con la Stella polare (aiutandosi con il Grande Carro); nell'emisfero Sud la Polare non si vede e si usa la Croce del Sud, e a mezzogiorno il Sole è verso Nord. La bussola indica il Nord dappertutto.",
       prove: [
-        { tipo: "ordina", consegna: "Il cammino del Sole: mettete in ordine le posizioni del Sole durante la giornata, dall'alba al tramonto.", pagina: "«Il cammino del Sole»",
+        { tipo: "ordina", consegna: "Il cammino del Sole: mettete in ordine le posizioni del Sole durante la giornata, dall'alba al tramonto.", pagina: "pp. A4–A5",
           inizio: "🌅 Alba", fine: "🌇 Tramonto",
           elementi: ["Est", "Sud-Est", "Sud", "Sud-Ovest", "Ovest"],
+          libro: "pp. A4–A5", sito: [ { testo: "Il cammino del Sole", href: "../../orientamento/attivita/il-cammino-del-sole.html" } ],
           indizio: "Il Sole sorge a Est, a mezzogiorno è nel punto più alto, verso Sud, e tramonta a Ovest. A metà mattina e a metà pomeriggio è a metà strada.",
-          indizioLink: { testo: "Aprite «Il cammino del Sole» (in un'altra scheda)", href: "../../orientamento/attivita/il-cammino-del-sole.html" },
           soluzione: "Est → Sud-Est → Sud → Sud-Ovest → Ovest"
         },
-        { tipo: "labirinto", consegna: "Il guardiano ha nascosto la chiave del faro in città. Partite dalla Lanterna e seguite ESATTAMENTE le indicazioni, cliccando ogni volta la casella dove arrivate. Dove si trova la chiave?", pagina: "pianta schematica di Genova",
+        { tipo: "labirinto", consegna: "Il guardiano ha nascosto la chiave del faro in città. Partite dalla Lanterna e seguite ESATTAMENTE le indicazioni, cliccando ogni volta la casella dove arrivate. Dove si trova la chiave?", pagina: "pp. A4–A5",
           colonne: 7, righe: 6, partenza: [0, 3],
           indicazioni: [ { n: 3, d: "E" }, { n: 2, d: "N" }, { n: 2, d: "E" }, { n: 1, d: "S" } ],
           luoghi: [
@@ -303,20 +305,22 @@ const FUGA = {
           bloccate: [[2, 2], [4, 3], [6, 1]],
           acqua: [[0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [6, 4], [0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [5, 5], [6, 5]],
           acquaNome: "il mare", acquaLegenda: "Mar Ligure",
+          libro: "pp. A4–A5", sito: [ { testo: "Il paese delle indicazioni", href: "../../orientamento/attivita/il-paese-delle-indicazioni.html" } ],
           indizio: "Contate le caselle partendo sempre da dove si trova la pedina. Est è a destra, Nord è in alto, Sud è in basso.",
           soluzione: "3 E (Acquario) → 2 N (San Lorenzo) → 2 E (Palazzo Ducale) → 1 S → Piazza De Ferrari"
         },
-        { tipo: "quiz", consegna: "Il guardiano vi consegna la chiave solo dopo tre domande.", pagina: "lezione «Orientarsi»",
+        { tipo: "quiz", consegna: "Il guardiano vi consegna la chiave solo dopo tre domande.", pagina: "pp. A4–A5",
           domande: [
             { testo: "Un compagno guarda il Sole a mezzogiorno. Che cosa ha alla sua sinistra?", opzioni: ["Nord", "Sud", "Est", "Ovest"], giusta: 2 },
             { testo: "Perché durante la giornata il Sole sembra spostarsi da Est a Ovest?", opzioni: ["Perché la Terra ruota su se stessa intorno al suo asse, da Ovest verso Est", "Perché la Terra ruota su se stessa intorno al suo asse, da Est verso Ovest", "Perché il Sole gira intorno alla Terra", "Perché la Terra gira intorno al Sole in un giorno"], giusta: 0 },
             { testo: "Che cosa indica la punta colorata dell'ago della bussola?", opzioni: ["Il Sud", "Il Nord", "Il punto dove sorge il Sole"], giusta: 1 },
             { testo: "Di notte, quale gruppo di stelle ci aiuta a trovare la Stella polare?", opzioni: ["Il Grande Carro (Orsa maggiore)", "La Croce del Sud", "Le Tre Marie"], giusta: 0 }
           ],
+          libro: "pp. A4–A5", sito: [ { testo: "La Terra che gira", href: "../../orientamento/attivita/la-terra-che-gira.html" }, { testo: "Orientarsi con le stelle", href: "../../orientamento/attivita/orientarsi-con-le-stelle.html" } ],
           indizio: "Alzatevi e provate: a mezzogiorno il Sole è a Sud; guardandolo, l'Est è a sinistra. Il movimento del Sole è «apparente»: siamo noi a muoverci, con la Terra che ruota. Attenzione al verso: il Sole sembra andare da Est a Ovest proprio perché la Terra gira al contrario.",
           soluzione: "Est · La Terra ruota su se stessa · Il Nord · Il Grande Carro"
         },
-        { tipo: "classifica", consegna: "Di notte il guardiano accende il faro e vi parla di un collega che lavora in un faro a Sydney, in Australia. Dove succede ciascuna cosa?", pagina: "«Orientarsi con le stelle»",
+        { tipo: "classifica", consegna: "Di notte il guardiano accende il faro e vi parla di un collega che lavora in un faro a Sydney, in Australia. Dove succede ciascuna cosa?", pagina: "pp. A4–A5",
           categorie: ["Emisfero Nord (Genova)", "Emisfero Sud (Sydney)", "In tutti e due"],
           elementi: [
             { testo: "Di notte la Stella polare indica il Nord", cat: 0 },
@@ -327,8 +331,8 @@ const FUGA = {
             { testo: "Il Sole sorge a Est e tramonta a Ovest", cat: 2 },
             { testo: "La bussola indica il Nord", cat: 2 }
           ],
+          libro: "pp. A4–A5", sito: [ { testo: "Orientarsi con le stelle", href: "../../orientamento/attivita/orientarsi-con-le-stelle.html" } ],
           indizio: "La Stella polare sta sopra il Polo Nord: dall'emisfero Sud non si vede, e lì si usa la Croce del Sud. Il Sole sorge a Est in tutta la Terra, ma a mezzogiorno, visto dall'emisfero Sud, è verso Nord.",
-          indizioLink: { testo: "Aprite «Orientarsi con le stelle» e provate Roma e Sydney (in un'altra scheda)", href: "../../orientamento/attivita/orientarsi-con-le-stelle.html" },
           soluzione: "Nord: Stella polare indica il Nord, Sole a Sud a mezzogiorno · Sud: Polare non si vede, Croce del Sud, Sole a Nord a mezzogiorno · Tutti e due: Sole sorge a Est e tramonta a Ovest, bussola"
         }
       ]
@@ -339,7 +343,7 @@ const FUGA = {
       promemoria: "<b>La rosa dei venti</b> ha 4 punti cardinali (Nord, Est, Sud, Ovest) e 4 direzioni intermedie: Nord-Est, Sud-Est, Sud-Ovest, Nord-Ovest. Sulle carte il <b>Nord è in alto</b>.",
       diario: "A Roma abbiamo usato la rosa dei venti sulla carta: da Roma, Milano è a Nord-Ovest, Venezia a Nord, Bari a Est, Napoli a Sud-Est, Palermo a Sud e Cagliari a Sud-Ovest.",
       prove: [
-        { tipo: "direzioni", consegna: "Guardando da Roma, in quale direzione si trova ciascuna città? Mettete il dito su Roma nella carta del gioco o nell'atlante: in alto è Nord.", pagina: "carta d'Italia",
+        { tipo: "direzioni", consegna: "Guardando da Roma, in quale direzione si trova ciascuna città? Mettete il dito su Roma nella carta del gioco o nell'atlante: in alto è Nord.", pagina: "pp. A4–A5",
           domande: [
             { testo: "Milano", giusta: "NO" },
             { testo: "Venezia", giusta: "N" },
@@ -348,6 +352,7 @@ const FUGA = {
             { testo: "Palermo", giusta: "S" },
             { testo: "Cagliari", giusta: "SO" }
           ],
+          libro: "pp. A4–A5", sito: [ { testo: "Il paese delle indicazioni", href: "../../orientamento/attivita/il-paese-delle-indicazioni.html" } ],
           indizio: "Milano è in alto e un po' a sinistra di Roma; Cagliari, in Sardegna, è in basso a sinistra; Bari, in Puglia, è quasi alla stessa altezza di Roma, verso destra.",
           soluzione: "Milano NO · Venezia N · Bari E · Napoli SE · Palermo S · Cagliari SO"
         }
@@ -359,7 +364,7 @@ const FUGA = {
       promemoria: "<b>Ricorda:</b> i <b>paralleli</b> danno la <b>latitudine</b>: la distanza dall'Equatore, da 0° a 90° Nord o Sud. I <b>meridiani</b> danno la <b>longitudine</b>: la distanza dal meridiano di Greenwich, da 0° a 180° Est o Ovest.",
       diario: "A Brera abbiamo distinto i meridiani (semicirconferenze tutte uguali, danno la longitudine e si contano da Greenwich) dai paralleli (circonferenze sempre più piccole verso i poli, danno la latitudine e si contano dall'Equatore). Con le coordinate abbiamo trovato i luoghi sulla carta. I fusi orari sono 24 perché la Terra fa un giro di 360° in 24 ore: 15° per ogni ora.",
       prove: [
-        { tipo: "classifica", consegna: "Meridiano o parallelo? Mettete ogni caratteristica nella colonna giusta.", pagina: "lezione «Il reticolato geografico»",
+        { tipo: "classifica", consegna: "Meridiano o parallelo? Mettete ogni caratteristica nella colonna giusta.", pagina: "pp. A6–A7",
           categorie: ["Meridiani", "Paralleli"],
           elementi: [
             { testo: "Sono semicirconferenze che vanno da un polo all'altro", cat: 0 },
@@ -371,25 +376,28 @@ const FUGA = {
             { testo: "Indicano la longitudine", cat: 0 },
             { testo: "Indicano la latitudine", cat: 1 }
           ],
+          libro: "pp. A6–A7", sito: [ { testo: "Il reticolato geografico", href: "../../metodo-e-strumenti/lezioni/reticolato.html" }, { testo: "Scheda: meridiani e paralleli", href: "../../metodo-e-strumenti/attivita/scheda-1-2-reticolato.html" } ],
           indizio: "«Paralleli» vuol dire che non si incontrano mai, come le righe di un quaderno: girano intorno alla Terra. I meridiani invece si incontrano tutti ai poli.",
           soluzione: "Meridiani: semicirconferenze, tutti uguali, da Greenwich, longitudine · Paralleli: circonferenze, più piccoli verso i poli, dall'Equatore, latitudine"
         },
-        { tipo: "abbina", consegna: "Dove siamo finiti? Cercate ogni punto sulla carta del gioco (in «Carta e passaporto») o sull'atlante, poi dite che cosa c'è.", pagina: "carta con il reticolato",
+        { tipo: "abbina", consegna: "Dove siamo finiti? Cercate ogni punto sulla carta del gioco (in «Carta e passaporto») o sull'atlante, poi dite che cosa c'è.", pagina: "pp. A6–A7",
           coppie: [
             { a: "40° N, 10° E", b: "Mar Tirreno" },
             { a: "42,5° N, 12,5° E", b: "Italia centrale (Umbria e Lazio)" },
             { a: "45° N, 8° E", b: "Piemonte" },
             { a: "37,5° N, 14° E", b: "Sicilia" }
           ],
+          libro: "pp. A6–A7", sito: [ { testo: "Il reticolato geografico", href: "../../metodo-e-strumenti/lezioni/reticolato.html" } ],
           indizio: "Prima il parallelo (N), poi il meridiano (E). 40° N, 10° E è a destra della Sardegna; 37,5° N è a metà tra il parallelo 37 e il 38.",
           soluzione: "40N 10E Mar Tirreno · 42,5N 12,5E Italia centrale · 45N 8E Piemonte · 37,5N 14E Sicilia"
         },
-        { tipo: "lucchetto", consegna: "Il cassetto con le carte del tempo ha tre ghiere: perché i fusi orari sono 24 e non 360?", pagina: "lezione «I fusi orari»",
+        { tipo: "lucchetto", consegna: "Il cassetto con le carte del tempo ha tre ghiere: perché i fusi orari sono 24 e non 360?", pagina: "pp. A6–A7",
           campi: [
             { etichetta: "Quanti gradi misura un giro completo?", valore: "360", suffisso: "°" },
             { etichetta: "In quante ore la Terra fa un giro su se stessa?", valore: "24", suffisso: "ore" },
             { etichetta: "Quanti gradi di longitudine ha ogni fuso?", valore: "15", suffisso: "°" }
           ],
+          libro: "pp. A6–A7", sito: [ { testo: "Guardiamo il planisfero", href: "../../carte-geografiche/attivita/guardiamo-il-planisfero.html" } ],
           indizio: "Un giro completo è un angolo giro. Un giorno dura 24 ore. Dividete il primo numero per il secondo.",
           soluzione: "360° · 24 ore · 360 : 24 = 15°"
         }
@@ -401,22 +409,24 @@ const FUGA = {
       promemoria: "<b>Scala 1 : 100 000</b> vuol dire che 1 cm sulla carta corrisponde a 100 000 cm, cioè <b>1 km</b>, nella realtà. Una carta a <b>grande scala</b> mostra un territorio piccolo con molti dettagli; una carta a <b>piccola scala</b> un territorio grande con pochi dettagli.",
       diario: "All'Istituto Geografico Militare di Firenze abbiamo messo in ordine le carte dalla più dettagliata (pianta della scuola) alla meno dettagliata (planisfero), calcolato le distanze con la scala e distinto le carte fisiche, politiche e tematiche.",
       prove: [
-        { tipo: "ordina", consegna: "Mettete in ordine le carte dalla più dettagliata (scala più grande) alla meno dettagliata (scala più piccola).", pagina: "lezione «La scala»",
+        { tipo: "ordina", consegna: "Mettete in ordine le carte dalla più dettagliata (scala più grande) alla meno dettagliata (scala più piccola).", pagina: "pp. A10–A11",
           inizio: "🔍 Più dettagli", fine: "🌍 Meno dettagli",
           elementi: ["Pianta della scuola", "Pianta della città", "Carta dell'Italia", "Carta dell'Europa", "Planisfero"],
+          libro: "pp. A10–A11", sito: [ { testo: "La riduzione in scala", href: "../../metodo-e-strumenti/lezioni/la-riduzione-in-scala.html" } ],
           indizio: "Più il territorio rappresentato è piccolo, più dettagli si vedono. Nella pianta della scuola si vedono perfino i banchi.",
           soluzione: "Scuola → città → Italia → Europa → planisfero"
         },
-        { tipo: "lucchetto", consegna: "Il cartografo ha chiuso il righello in una cassetta con tre ghiere. Calcolate con la scala.", pagina: "lezione «La scala»",
+        { tipo: "lucchetto", consegna: "Il cartografo ha chiuso il righello in una cassetta con tre ghiere. Calcolate con la scala.", pagina: "pp. A10–A11",
           campi: [
             { etichetta: "Su una carta 1 : 100 000 due paesi distano 7 cm. Quanti km nella realtà?", valore: "7", suffisso: "km" },
             { etichetta: "Su una carta 1 : 1 000 000 Roma e Napoli distano 19 cm. Quanti km in linea d'aria?", valore: "190", suffisso: "km" },
             { etichetta: "Sulla pianta della scuola in scala 1 : 100 l'aula è lunga 8 cm. Quanti metri nella realtà?", valore: "8", suffisso: "m" }
           ],
+          libro: "pp. A10–A11", sito: [ { testo: "La riduzione in scala", href: "../../metodo-e-strumenti/lezioni/la-riduzione-in-scala.html" } ],
           indizio: "1 : 100 000 → 1 cm = 1 km. 1 : 1 000 000 → 1 cm = 10 km. 1 : 100 → 1 cm = 100 cm = 1 m.",
           soluzione: "7 km · 190 km · 8 m"
         },
-        { tipo: "classifica", consegna: "Che tipo di carta è? Mettete ogni descrizione nella colonna giusta.", pagina: "lezione «I tipi di carte»",
+        { tipo: "classifica", consegna: "Che tipo di carta è? Mettete ogni descrizione nella colonna giusta.", pagina: "pp. A12–A13",
           categorie: ["Carta fisica", "Carta politica", "Carta tematica"],
           elementi: [
             { testo: "Mostra monti, pianure, fiumi e laghi", cat: 0 },
@@ -426,6 +436,7 @@ const FUGA = {
             { testo: "Mostra quanta pioggia cade nelle diverse zone", cat: 2 },
             { testo: "Mostra dove si coltiva il riso", cat: 2 }
           ],
+          libro: "pp. A12–A13", sito: [ { testo: "Fisica, politica o tematica?", href: "../../carte-geografiche/attivita/fisica-politica-o-tematica.html" } ],
           indizio: "La carta tematica parla di un solo argomento (un «tema»): la pioggia, le coltivazioni, la popolazione…",
           soluzione: "Fisica: monti e fiumi, colori del rilievo · Politica: confini, regioni colorate e capoluoghi · Tematica: pioggia, riso"
         }
@@ -446,26 +457,29 @@ const FUGA = {
         'Ogni riga orizzontale vale <b>1 studente</b>.',
       diario: "A Bologna abbiamo letto un diagramma a barre: la risposta più frequente era «a piedi» (9 studenti), la meno frequente «in bici» (3). Sull'asse verticale c'è il numero di studenti, su quello orizzontale le risposte. Abbiamo anche messo in ordine i passi per costruire un grafico.",
       prove: [
-        { tipo: "lucchetto", consegna: "Leggete il grafico e aprite il lucchetto.", pagina: "grafico qui sopra",
+        { tipo: "lucchetto", consegna: "Leggete il grafico e aprite il lucchetto.", pagina: "grafico qui sopra · pp. A18–A21",
           campi: [
             { etichetta: "Quanti studenti vengono a piedi?", valore: "9", suffisso: "" },
             { etichetta: "Quanti studenti in più vengono a piedi rispetto a chi viene in bici?", valore: "6", suffisso: "" },
             { etichetta: "Quanti studenti hanno risposto in tutto?", valore: "24", suffisso: "" }
           ],
+          libro: "pp. A18–A21", sito: [ { testo: "Dalle risposte ai grafici", href: "../../strumenti/attivita/dalle-risposte-ai-grafici.html" } ],
           indizio: "Seguite con il dito la cima di ogni barra fino ai numeri a sinistra: a piedi 9, in auto 7, in autobus 5, in bici 3. Per il totale sommate tutte le barre.",
           soluzione: "9 · 9 − 3 = 6 · 9 + 7 + 5 + 3 = 24"
         },
-        { tipo: "quiz", consegna: "Due domande sul grafico.", pagina: "grafico qui sopra",
+        { tipo: "quiz", consegna: "Due domande sul grafico.", pagina: "grafico qui sopra · pp. A18–A21",
           domande: [
             { testo: "Qual è la risposta meno frequente?", opzioni: ["A piedi", "In auto", "In autobus", "In bici"], giusta: 3 },
             { testo: "Che cosa c'è sull'asse verticale?", opzioni: ["Il numero di studenti", "I mezzi di trasporto", "Le classi della scuola"], giusta: 0 }
           ],
+          libro: "pp. A18–A21", sito: [ { testo: "Dalle risposte ai grafici", href: "../../strumenti/attivita/dalle-risposte-ai-grafici.html" } ],
           indizio: "La risposta meno frequente è la barra più bassa. L'asse verticale è quello in piedi, a sinistra.",
           soluzione: "In bici · Il numero di studenti"
         },
-        { tipo: "ordina", consegna: "Mettete in ordine i passi per costruire un diagramma a barre.", pagina: "lezione «Dati e grafici»",
+        { tipo: "ordina", consegna: "Mettete in ordine i passi per costruire un diagramma a barre.", pagina: "pp. A18–A21",
           inizio: "1️⃣ Si comincia", fine: "🏁 Fine",
           elementi: ["Fare la domanda e raccogliere le risposte", "Contare le risposte in una tabella", "Tracciare i due assi e scegliere la scala", "Disegnare le barre tutte della stessa larghezza", "Colorare le barre e scrivere il titolo"],
+          libro: "pp. A18–A21", sito: [ { testo: "Dalle risposte ai grafici", href: "../../strumenti/attivita/dalle-risposte-ai-grafici.html" } ],
           indizio: "Prima servono i dati, poi la tabella, poi il disegno. Il titolo si scrive alla fine.",
           soluzione: "Domanda → tabella → assi e scala → barre → colori e titolo"
         }
@@ -476,16 +490,18 @@ const FUGA = {
       intro: "Questa tappa è segreta: non è segnata sulla carta! Si trova nel centro geografico d'Italia e la potete trovare solo con le coordinate.",
       diario: "La tappa misteriosa era Narni, in Umbria: lì vicino c'è il punto che si considera il centro geografico d'Italia, a circa 42,5° N e 12,5° E. Abbiamo decifrato un messaggio: il meridiano zero è quello di Greenwich.",
       prove: [
-        { tipo: "trova", consegna: "Cliccate sulla carta il punto con latitudine 42,5° N e longitudine 12,5° E. Usate i meridiani e i paralleli: i numeri sono sui bordi.", pagina: "reticolato della carta",
+        { tipo: "trova", consegna: "Cliccate sulla carta il punto con latitudine 42,5° N e longitudine 12,5° E. Usate i meridiani e i paralleli: i numeri sono sui bordi.", pagina: "pp. A6–A7",
           bersaglio: [12.52, 42.52], raggio: 30,
           riferimenti: [ { nome: "Roma", pos: [12.50, 41.90] } ],
+          libro: "pp. A6–A7", sito: [ { testo: "Il reticolato geografico", href: "../../metodo-e-strumenti/lezioni/reticolato.html" } ],
           indizio: "Cercate a metà tra il parallelo 42 e il 43 e a metà tra il meridiano 12 e il 13. È poco sopra Roma.",
           soluzione: "Narni, in Umbria, poco a nord di Roma"
         },
-        { tipo: "cifrario", consegna: "A Narni c'è una pietra con un messaggio in codice: ogni lettera è stata spostata in avanti nell'alfabeto.", pagina: "lezione «I fusi orari»",
+        { tipo: "cifrario", consegna: "A Narni c'è una pietra con un messaggio in codice: ogni lettera è stata spostata in avanti nell'alfabeto.", pagina: "pp. A6–A7",
           messaggio: "SCRIVETE IL NOME DEL MERIDIANO ZERO", chiave: 15,
           chiaveIndizio: "La chiave (di quanti posti sono spostate le lettere) è il numero di gradi di longitudine di ogni fuso orario.",
           risposta: ["GREENWICH"],
+          libro: "pp. A6–A7", sito: [ { testo: "Il reticolato geografico", href: "../../metodo-e-strumenti/lezioni/reticolato.html" }, { testo: "Guardiamo il planisfero", href: "../../carte-geografiche/attivita/guardiamo-il-planisfero.html" } ],
           indizio: "Ogni fuso è largo 15°: mettete la ruota su 15 e leggete la lettera vera sotto ogni lettera del messaggio.",
           soluzione: "Chiave 15 → «Scrivete il nome del meridiano zero» → GREENWICH"
         }
@@ -495,7 +511,7 @@ const FUGA = {
 
   uscita: {
     intro: "Il passaporto è pieno di timbri! Per uscire dalla carta dovete superare l'ultima prova del cartografo: dieci affermazioni… ma alcune sono false.",
-    prova: { tipo: "classifica", consegna: "Vero o falso?", pagina: "tutto il modulo",
+    prova: { tipo: "classifica", consegna: "Vero o falso?", pagina: "pp. A6–A13",
       categorie: ["Vero", "Falso"],
       elementi: [
         { testo: "I meridiani si contano a partire dall'Equatore.", cat: 1 },
@@ -509,6 +525,7 @@ const FUGA = {
         { testo: "Una carta a piccola scala mostra molti dettagli.", cat: 1 },
         { testo: "In una carta politica si vedono i confini degli Stati.", cat: 0 }
       ],
+      libro: "pp. A6–A13", sito: [ { testo: "Il reticolato geografico", href: "../../metodo-e-strumenti/lezioni/reticolato.html" }, { testo: "Guardiamo il planisfero", href: "../../carte-geografiche/attivita/guardiamo-il-planisfero.html" }, { testo: "Leggere una carta", href: "../../carte-geografiche/attivita/leggere-una-carta.html" }, { testo: "La riduzione in scala", href: "../../metodo-e-strumenti/lezioni/la-riduzione-in-scala.html" }, { testo: "Fisica, politica o tematica?", href: "../../carte-geografiche/attivita/fisica-politica-o-tematica.html" } ],
       indizio: "Le false sono 5. Ripensate alle tappe: Brera (meridiani e paralleli, fusi orari), Roma (il Nord) e Firenze (la scala).",
       soluzione: "F (dal meridiano di Greenwich) · F (più piccoli verso i poli) · V · F (sono 24) · V · V · F (è in alto) · V · F (pochi dettagli) · V"
     },
@@ -846,7 +863,7 @@ function htmlProva(k, p, i, tappa) {
     <fieldset style="border:none;padding:0;margin:0;min-width:0"${fatta ? " disabled" : ""}>${corpo}</fieldset>${extra}
     <div class="azioni">${fatta ? `<span class="esito ok">Prova superata!</span>` : `${conVerifica ? `<button class="btn primario" data-verifica>Verifica</button>` : ""}
       ${p.indizio ? `<button class="btn secondario" data-indizio>💡 Indizio</button>` : ""}<span class="esito" data-esito></span>`}</div>
-    ${S.indiziVisti[k] && !fatta ? `<div class="indizio">💡 ${esc(p.indizio)}${p.indizioLink ? ` <a href="${esc(p.indizioLink.href)}" target="_blank" rel="noopener">${esc(p.indizioLink.testo)} ↗</a>` : ""}</div>` : ""}
+    ${S.indiziVisti[k] && !fatta ? `<div class="indizio">💡 ${esc(p.indizio)}${p.libro || (p.sito || []).length ? `<div class="rimandi">${p.libro ? `<span>📖 Sul libro: <b>${esc(p.libro)}</b></span>` : ""}${(p.sito || []).map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">🔗 ${esc(l.testo)} ↗</a>`).join("")}</div>` : ""}</div>` : ""}
     ${DOCENTE ? `<div class="soluzione-docente">🔑 Soluzione: ${esc(p.soluzione || "")}</div>` : ""}
   </section>`;
 }
