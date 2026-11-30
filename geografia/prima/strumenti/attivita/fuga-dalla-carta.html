@@ -278,36 +278,42 @@ const FUGA = {
       id: "genova", luogo: "Lanterna di Genova", icona: "🧭", pos: [8.90, 44.41], attiva: true, giro: 1, etichetta: "sopra",
       intro: "Siete atterrati in cima alla Lanterna, il faro di Genova. Il guardiano vi farà scendere solo se sapete orientarvi anche senza bussola.",
       promemoria: '<b>Per ripassare:</b> <a href="../../orientamento/attivita/il-cammino-del-sole.html" target="_blank" rel="noopener">guardate «Il cammino del Sole» ↗</a> (si apre in un\'altra scheda).',
-      diario: "Sulla Lanterna di Genova abbiamo imparato a orientarci con il Sole: sorge a Est, a mezzogiorno è a Sud, tramonta a Ovest e a Nord non splende mai. Il suo movimento è solo apparente: è la Terra che ruota su se stessa, da Ovest verso Est. La punta colorata dell'ago della bussola indica il Nord.",
+      diario: "Sulla Lanterna di Genova abbiamo seguito il cammino del Sole: sorge a Est, a mezzogiorno è a Sud, tramonta a Ovest. Il suo movimento è solo apparente: è la Terra che ruota su se stessa, da Ovest verso Est. Poi, seguendo i punti cardinali sulla pianta, abbiamo trovato la chiave del faro in Piazza De Ferrari. La punta colorata dell'ago della bussola indica il Nord.",
       prove: [
-        { tipo: "quiz", consegna: "L'uomo-bussola: alzatevi in piedi e provate davvero, poi rispondete.", pagina: "provate in classe",
-          domande: [
-            { testo: "Un compagno guarda il Sole a mezzogiorno. Verso quale punto cardinale sta guardando?", opzioni: ["Nord", "Sud", "Est", "Ovest"], giusta: 1 },
-            { testo: "Che cosa ha alle spalle?", opzioni: ["Nord", "Sud", "Est", "Ovest"], giusta: 0 },
-            { testo: "Che cosa ha alla sua sinistra?", opzioni: ["Nord", "Sud", "Est", "Ovest"], giusta: 2 },
-            { testo: "Ora si gira verso il punto dove sorge il Sole. Che cosa ha alla sua destra?", opzioni: ["Nord", "Sud", "Est", "Ovest"], giusta: 1 }
-          ],
-          indizio: "A mezzogiorno il Sole è a Sud. Se guardate verso Sud, l'Est è alla vostra sinistra e l'Ovest alla vostra destra. Se guardate verso Est, alla vostra destra c'è il Sud.",
-          soluzione: "Sud · Nord · Est · Sud"
-        },
-        { tipo: "lucchetto", consegna: "La porta del faro si apre con l'indovinello cardinale: «Il Sole sorge a …, a mezzogiorno splende a …, tramonta a … e non splende mai a …».", pagina: "rosa dei venti",
-          campi: [
-            { etichetta: "Sorge a", valore: ["Est", "E", "Levante"], testo: true },
-            { etichetta: "A mezzogiorno splende a", valore: ["Sud", "S", "Mezzogiorno", "Meridione"], testo: true },
-            { etichetta: "Tramonta a", valore: ["Ovest", "O", "Ponente", "W"], testo: true },
-            { etichetta: "Non splende mai a", valore: ["Nord", "N", "Settentrione", "Mezzanotte"], testo: true }
-          ],
-          indizio: "Guardate dove si trova il Sole all'alba, a mezzogiorno e al tramonto, e scrivete i punti cardinali per intero: Nord, Sud, Est, Ovest.",
+        { tipo: "ordina", consegna: "Il cammino del Sole: mettete in ordine le posizioni del Sole durante la giornata, dall'alba al tramonto.", pagina: "«Il cammino del Sole»",
+          inizio: "🌅 Alba", fine: "🌇 Tramonto",
+          elementi: ["Est", "Sud-Est", "Sud", "Sud-Ovest", "Ovest"],
+          indizio: "Il Sole sorge a Est, a mezzogiorno è nel punto più alto, verso Sud, e tramonta a Ovest. A metà mattina e a metà pomeriggio è a metà strada.",
           indizioLink: { testo: "Aprite «Il cammino del Sole» (in un'altra scheda)", href: "../../orientamento/attivita/il-cammino-del-sole.html" },
-          soluzione: "Est · Sud · Ovest · Nord"
+          soluzione: "Est → Sud-Est → Sud → Sud-Ovest → Ovest"
         },
-        { tipo: "quiz", consegna: "Il guardiano vi fa due ultime domande.", pagina: "lezione «Orientarsi»",
+        { tipo: "labirinto", consegna: "Il guardiano ha nascosto la chiave del faro in città. Partite dalla Lanterna e seguite ESATTAMENTE le indicazioni, cliccando ogni volta la casella dove arrivate. Dove si trova la chiave?", pagina: "pianta schematica di Genova",
+          colonne: 7, righe: 6, partenza: [0, 3],
+          indicazioni: [ { n: 3, d: "E" }, { n: 2, d: "N" }, { n: 2, d: "E" }, { n: 1, d: "S" } ],
+          luoghi: [
+            { c: 0, r: 3, icona: "🗼", nome: "Lanterna (partenza)" },
+            { c: 1, r: 1, icona: "🚉", nome: "Stazione Principe" },
+            { c: 3, r: 3, icona: "🐠", nome: "Acquario" },
+            { c: 3, r: 1, icona: "⛪", nome: "Cattedrale di San Lorenzo" },
+            { c: 4, r: 0, icona: "🔭", nome: "Belvedere di Castelletto" },
+            { c: 5, r: 1, icona: "🏛️", nome: "Palazzo Ducale" },
+            { c: 5, r: 2, icona: "⛲", nome: "Piazza De Ferrari" },
+            { c: 5, r: 4, icona: "🚢", nome: "Molo dei traghetti" }
+          ],
+          bloccate: [[2, 2], [4, 3], [6, 1]],
+          acqua: [[0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [6, 4], [0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [5, 5], [6, 5]],
+          acquaNome: "il mare", acquaLegenda: "Mar Ligure",
+          indizio: "Contate le caselle partendo sempre da dove si trova la pedina. Est è a destra, Nord è in alto, Sud è in basso.",
+          soluzione: "3 E (Acquario) → 2 N (San Lorenzo) → 2 E (Palazzo Ducale) → 1 S → Piazza De Ferrari"
+        },
+        { tipo: "quiz", consegna: "Il guardiano vi consegna la chiave solo dopo tre domande.", pagina: "lezione «Orientarsi»",
           domande: [
+            { testo: "Un compagno guarda il Sole a mezzogiorno. Che cosa ha alla sua sinistra?", opzioni: ["Nord", "Sud", "Est", "Ovest"], giusta: 2 },
             { testo: "Perché durante la giornata il Sole sembra spostarsi da Est a Ovest?", opzioni: ["Perché la Terra ruota su se stessa intorno al suo asse, da Ovest verso Est", "Perché il Sole gira intorno alla Terra", "Perché la Terra gira intorno al Sole in un giorno"], giusta: 0 },
             { testo: "Che cosa indica la punta colorata dell'ago della bussola?", opzioni: ["Il Sud", "Il Nord", "Il punto dove sorge il Sole"], giusta: 1 }
           ],
-          indizio: "Il movimento del Sole è «apparente»: in realtà siamo noi a muoverci, insieme alla Terra che ruota.",
-          soluzione: "La Terra ruota su se stessa · Il Nord"
+          indizio: "Alzatevi e provate: a mezzogiorno il Sole è a Sud; guardandolo, l'Est è a sinistra. Il movimento del Sole è «apparente»: siamo noi a muoverci, con la Terra che ruota.",
+          soluzione: "Est · La Terra ruota su se stessa · Il Nord"
         }
       ]
     },
@@ -779,7 +785,7 @@ function htmlProva(k, p, i, tappa) {
       const qui = pos[0] === c && pos[1] === rr, start = p.partenza[0] === c && p.partenza[1] === rr;
       const soste = r.celle.map((x, i) => x[0] === c && x[1] === rr ? i + 1 : 0).filter(Boolean);
       const ico = blocco ? "🚧" : acqua ? "🌊" : luogo ? luogo.icona : "";
-      const nome = luogo ? luogo.nome : blocco ? "Lavori in corso" : acqua ? "Fiume" : "Casella vuota";
+      const nome = luogo ? luogo.nome : blocco ? "Lavori in corso" : acqua ? (p.acquaLegenda || "Fiume") : "Casella vuota";
       celle += `<button type="button" class="cella${blocco ? " bloccata" : acqua ? " acqua" : ""}${qui ? " qui" : ""}${start ? " partenza" : ""}" data-cella="${c},${rr}" aria-label="${esc(nome)}" title="${luogo ? esc(luogo.nome) : ""}"><span class="luogo">${ico}</span>${qui ? '<span class="pedina">🧒</span>' : ""}${start ? '<span class="tag">PARTENZA</span>' : ""}${soste.length && !qui ? `<span class="num-sosta">${soste.join(",")}</span>` : ""}</button>`;
     }
     const passi = n => n === 1 ? "1 casella" : n + " caselle";
@@ -799,7 +805,7 @@ function htmlProva(k, p, i, tappa) {
         <div class="opzioni"><button type="button" class="btn secondario" data-annulla${fatte ? "" : " disabled"}>↶ Annulla l'ultima mossa</button>
         <button type="button" class="btn secondario" data-riparti${fatte ? "" : " disabled"}>↺ Ricomincia</button></div>
         ${r.msg ? `<p class="esito no">${esc(r.msg)}</p>` : ""}
-        <ul class="legenda">${p.luoghi.map(l => `<li>${l.icona} ${esc(l.nome)}</li>`).join("")}${(p.bloccate || []).length ? "<li>🚧 Lavori in corso</li>" : ""}${(p.acqua || []).length ? "<li>🌊 Fiume Po</li>" : ""}<li><span class="num-sosta" style="position:static;display:inline-grid">1</span> le caselle dove vi siete fermati</li></ul>
+        <ul class="legenda">${p.luoghi.map(l => `<li>${l.icona} ${esc(l.nome)}</li>`).join("")}${(p.bloccate || []).length ? "<li>🚧 Lavori in corso</li>" : ""}${(p.acqua || []).length ? `<li>🌊 ${esc(p.acquaLegenda || "Fiume Po")}</li>` : ""}<li><span class="num-sosta" style="position:static;display:inline-grid">1</span> le caselle dove vi siete fermati</li></ul>
       </div></div>`;
   } else if (p.tipo === "cifrario") {
     if (!r || r.spost == null) { r = { spost: 0, ans: (r && r.ans) || "" }; S.risposte[k] = r; }
@@ -872,7 +878,7 @@ function collegaProva(k, p, quandoGiusta, ridisegna) {
       if (r.celle.length >= p.indicazioni.length) r.msg = "Avete già seguito tutte le indicazioni: premete «Verifica» oppure annullate l'ultima mossa.";
       else if (pos[0] === c && pos[1] === rr) r.msg = "La pedina è già qui: cliccate la casella dove arrivate seguendo l'indicazione.";
       else if (isIn(p.bloccate, c, rr)) r.msg = "🚧 Lì ci sono i lavori in corso: non ci si può fermare. Ricontate le caselle!";
-      else if (isIn(p.acqua, c, rr)) r.msg = "🌊 Lì c'è il fiume: non ci si può fermare!";
+      else if (isIn(p.acqua, c, rr)) r.msg = "🌊 Lì c'è " + (p.acquaNome || "il fiume") + ": non ci si può fermare!";
       else { r.celle.push([c, rr]); r.msg = ""; }
       rid();
     });
