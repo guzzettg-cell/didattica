@@ -231,3 +231,24 @@ man mano che le attivi. Qui ci sono due aggiunte in `assets/barra.js`:
   - in tutte le altre pagine c'è il pulsante **＋ Aggiungi a una classe** in basso a destra.
   Il pulsante apre la pagina docente del sito delle classi, dove si scelgono le classi, l'unità e le parti.
   L'indirizzo del sito delle classi è nella riga `var CLASSI` della sezione 4.
+
+## Usare il sito senza internet (tablet e computer)
+
+Nella pagina principale c'è il riquadro **«Usare il sito senza internet»** con il pulsante
+**📥 Salva il sito sul dispositivo**: scarica sul tablet (o sul computer) tutte le pagine, le immagini,
+gli stili e i programmi del sito (circa 40 MB). Da quel momento il sito si apre anche senza connessione.
+Dopo il salvataggio compare **📲 Installa come app** (Chrome su Android): il sito va tra le app del tablet,
+con la sua icona. Se il pulsante non compare: menu ⋮ di Chrome → «Aggiungi a schermata Home» / «Installa app».
+
+- **Aggiornamenti:** quando c'è internet, il dispositivo controlla da solo (al massimo ogni mezz'ora)
+  e scarica solo i file cambiati. Si può anche toccare «⟳ Aggiorna ora».
+- **Che cosa non funziona senza internet:** video di YouTube, mappe interattive (le «tessere» della mappa
+  vengono dalla rete), link a siti esterni.
+- **Non serve fare niente quando si caricano materiali nuovi**: l'elenco dei file da salvare,
+  `elenco-offline.json`, si aggiorna da solo con l'azione *Indice della ricerca*
+  (a mano: `python3 strumenti/crea-elenco-offline.py`). Non va modificato a mano.
+- Non si salvano: `privati/`, i video `.mp4`, i file Word e ZIP, `strumenti/`.
+- I file sono `sw.js` (nella cartella principale: deve stare lì), `assets/offline.js`, `manifest.webmanifest`
+  e le icone in `assets/icone/`. Nelle altre pagine non c'è niente da aggiungere: se il sito è salvato,
+  `assets/barra.js` carica da solo `assets/offline.js`.
+- Sul computer o sulla chiavetta per la LIM (pagine aperte come file) il riquadro non compare: lì non serve.

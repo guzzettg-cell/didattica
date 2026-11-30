@@ -6,6 +6,10 @@
 <title>Scuola facile · Amnesia Creativa</title>
 <meta name="description" content="Lezioni, attività, ripassi ed esercizi per le materie umanistiche, che accompagnano il lavoro sul libro.">
 <link rel="stylesheet" href="assets/stile.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f6eee9">
+<link rel="icon" href="assets/icone/icona-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icone/apple-touch-icon.png">
 </head>
 <body>
 <div class="pagina">
@@ -24,6 +28,14 @@
         <article class="materia" style="--c: var(--storia)"><h3>Storia</h3><p>Come vivevano le persone nel passato? Come è cambiato il mondo e perché?</p><nav class="materia-classi" aria-label="Anni di Storia"><a href="storia/index.html?classe=prima" aria-label="Storia: classe prima">Prima</a><a href="storia/index.html?classe=seconda" aria-label="Storia: classe seconda">Seconda</a><a href="storia/index.html?classe=terza" aria-label="Storia: classe terza">Terza</a></nav></article>
         <article class="materia" style="--c: var(--italiano)"><h3>Italiano</h3><p>Come possiamo capire e raccontare storie, idee ed emozioni? Come scegliamo le parole per farci capire?</p><nav class="materia-classi" aria-label="Anni di Italiano"><a href="italiano/index.html?classe=prima" aria-label="Italiano: classe prima">Prima</a><a href="italiano/index.html?classe=seconda" aria-label="Italiano: classe seconda">Seconda</a><a href="italiano/index.html?classe=terza" aria-label="Italiano: classe terza">Terza</a></nav></article>
         <article class="materia" style="--c: var(--educazione-civica)"><h3>Educazione civica</h3><p>Come possiamo vivere bene insieme? Quali diritti e responsabilità abbiamo?</p><nav class="materia-classi" aria-label="Anni di Educazione civica"><a href="educazione-civica/index.html?classe=prima" aria-label="Educazione civica: classe prima">Prima</a><a href="educazione-civica/index.html?classe=seconda" aria-label="Educazione civica: classe seconda">Seconda</a><a href="educazione-civica/index.html?classe=terza" aria-label="Educazione civica: classe terza">Terza</a></nav></article>
+      </div>
+    </section>
+
+    <!-- Salva il sito sul tablet o sul computer per usarlo senza internet (assets/offline.js) -->
+    <section id="offline" class="offline" hidden>
+      <h2>Usare il sito senza internet</h2>
+      <div class="offline-box">
+        <p class="offline-nota">Lezioni e attività restano sul dispositivo e si aprono anche senza connessione; quando c'è internet si aggiornano da sole. Video di YouTube, mappe interattive e siti esterni hanno sempre bisogno di internet.</p>
       </div>
     </section>
 
@@ -50,5 +62,6 @@
 <script>document.write('<script src="materiali.js?v=' + Date.now() + '"><\/script>');</script>
 <script src="assets/sito.js"></script>
 <script src="assets/barra.js"></script>
+<script src="assets/offline.js"></script>
 </body>
 </html>

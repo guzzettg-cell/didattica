@@ -578,3 +578,19 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", avvia); else avvia();
 })();
+
+/* =============================================================
+   5. SITO SENZA INTERNET: se su questo dispositivo il sito è salvato
+   (pulsante «Salva il sito sul dispositivo» nella pagina principale),
+   carica assets/offline.js, che lo tiene aggiornato quando c'è internet.
+   ============================================================= */
+(function () {
+  "use strict";
+  if (window.self !== window.top || window.__sitoOffline || !/^https?:$/.test(location.protocol)) return;
+  try { if (localStorage.getItem("scuolafacile-offline") !== "1") return; } catch (e) { return; }
+  var me = document.currentScript || (function () { var s = document.getElementsByTagName("script"); return s[s.length - 1]; })();
+  var s = document.createElement("script");
+  s.src = String(me.src).replace(/barra\.js(\?.*)?$/, "offline.js");
+  s.async = true;
+  document.head.appendChild(s);
+})();

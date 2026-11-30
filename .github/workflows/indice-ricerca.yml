@@ -1,5 +1,6 @@
 # Aggiorna da solo l'indice della ricerca (assets/indice-ricerca.js)
-# ogni volta che si caricano pagine nuove o modificate.
+# ogni volta che si caricano pagine nuove o modificate,
+# e l'elenco dei file da salvare per usare il sito senza internet (elenco-offline.json).
 name: Indice della ricerca
 
 on:
@@ -7,7 +8,18 @@ on:
     branches: [main]
     paths:
       - "**.html"
+      - "**.js"
+      - "**.css"
+      - "**.json"
+      - "**.jpg"
+      - "**.jpeg"
+      - "**.png"
+      - "**.gif"
+      - "**.svg"
+      - "**.webp"
+      - "**.kml"
       - "strumenti/crea-indice-ricerca.py"
+      - "strumenti/crea-elenco-offline.py"
       - "strumenti/crea-indice-parti.py"
   workflow_dispatch:   # si può lanciare anche a mano: Actions → Indice della ricerca → Run workflow
 
@@ -30,15 +42,17 @@ jobs:
         run: python3 strumenti/crea-indice-ricerca.py
       - name: Crea l'indice delle parti (per il sito delle classi)
         run: python3 strumenti/crea-indice-parti.py
+      - name: Crea l'elenco dei file per il sito senza internet
+        run: python3 strumenti/crea-elenco-offline.py
       - name: Salva l'indice se è cambiato
         run: |
           # lo script riscrive il file solo se qualche pagina è cambiata
-          if git diff --quiet -- assets/indice-ricerca.js assets/indice-parti.js && [ -z "$(git ls-files --others -- assets/indice-ricerca.js assets/indice-parti.js)" ]; then
+          if git diff --quiet -- assets/indice-ricerca.js assets/indice-parti.js elenco-offline.json && [ -z "$(git ls-files --others -- assets/indice-ricerca.js assets/indice-parti.js elenco-offline.json)" ]; then
             echo "Indice invariato"; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add assets/indice-ricerca.js assets/indice-parti.js
+          git add assets/indice-ricerca.js assets/indice-parti.js elenco-offline.json
           git commit -m "Aggiorna l'indice della ricerca"
           git pull --rebase
           git push

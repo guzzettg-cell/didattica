@@ -430,3 +430,27 @@ a.titolo-modulo:hover { color: var(--accento); }
 /* Percorsi sospesi: visibili come le UDA in revisione, senza collegamenti. */
 .percorso-in-standby { filter: grayscale(1); opacity: .45; }
 .modulo-sospeso { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; padding: 20px 24px; border-left: 6px solid var(--accento); border-radius: 6px; }
+
+/* Home: «Usare il sito senza internet» (assets/offline.js) */
+.offline-box {
+  padding: 20px 24px; border: 1px solid var(--filo); border-left: 6px solid var(--storia);
+  border-radius: 6px; background: var(--carta); max-width: 52rem;
+}
+.offline-stato { margin: 0 0 14px; font-weight: 700; }
+.offline-stato.salvato { color: #2f6b3a; }
+.offline-pulsanti { display: flex; flex-wrap: wrap; gap: 10px; }
+.offline-btn {
+  min-height: 44px; padding: 10px 18px; border-radius: 999px;
+  border: 1px solid var(--storia); background: #fff; color: var(--storia);
+  font: 700 16px/1.2 var(--sans); cursor: pointer;
+}
+.offline-btn.principale { background: var(--storia); color: #fff; }
+.offline-btn.leggero { border-color: var(--filo); color: var(--tenue); font-weight: 600; }
+.offline-btn:hover:not(:disabled) { filter: brightness(.92); }
+.offline-btn:disabled { opacity: .5; cursor: default; }
+.offline-btn[hidden], .offline-box [hidden] { display: none; }
+.offline-box progress { display: block; width: 100%; height: 12px; margin: 14px 0 0; accent-color: var(--storia); }
+.offline-nota { margin: 14px 0 0; color: var(--tenue); font-size: 15px; }
+@media (max-width: 700px) { .offline-box { padding: 16px; } .offline-btn { width: 100%; } }
+@media print { .offline { display: none !important; } }
+
