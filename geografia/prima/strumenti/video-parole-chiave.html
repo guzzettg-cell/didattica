@@ -10,8 +10,8 @@
     function pausa(){ try { if (tipo === "file") pl.pause(); else pl.pauseVideo(); } catch(e){} }
     function inPausa(){ try { return tipo === "file" ? pl.paused : pl.getPlayerState() !== 1; } catch(e){ return true; } }
     function lista(){
-      var viste = Q.filter(function(q){ return stato[q.id] || attiva === q; }); $("lista").innerHTML = viste.length ? viste.map(function(q, i){ var s = stato[q.id];
-        return '<li class="' + (attiva === q ? 'att' : '') + '"><b>' + mmss(q.t) + '</b><span>' + esc(q.text || (q.type === 'nota' ? 'Pausa' : 'Domanda')) + '</span><span class="es">' + (s ? (s.ok === true ? '✅' : s.ok === false ? '❌' : '✔︎') : '') + '</span></li>'; }).join('') : '<li>Le parole chiave compariranno qui, una alla volta, quando il video si ferma.</li>';
+      var viste = []; $("lista").innerHTML = viste.length ? viste.map(function(q, i){ var s = stato[q.id];
+        return '<li class="' + (attiva === q ? 'att' : '') + '"><b>' + mmss(q.t) + '</b><span>' + esc(q.text || (q.type === 'nota' ? 'Pausa' : 'Domanda')) + '</span><span class="es">' + (s ? (s.ok === true ? '✅' : s.ok === false ? '❌' : '✔︎') : '') + '</span></li>'; }).join('') : (attiva ? '' : '<li>La parola chiave comparirà qui quando il video si ferma.</li>');
       var d = durata(); $("bar").querySelectorAll(".mk").forEach(function(m){ m.remove(); });
       if (d) Q.forEach(function(q){ var m = document.createElement("span"), s = stato[q.id]; m.className = "mk" + (s ? (s.ok === false ? " no" : " ok") : "") + (attiva === q ? " att" : ""); m.style.left = (100 * (q.t - (C.start || 0)) / (d - (C.start || 0))) + "%"; m.title = mmss(q.t); $("bar").appendChild(m); });
     }
