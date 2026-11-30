@@ -297,7 +297,8 @@ const FUGA = {
             { etichetta: "Tramonta a", valore: ["Ovest", "O", "Ponente", "W"], testo: true },
             { etichetta: "Non splende mai a", valore: ["Nord", "N", "Settentrione", "Mezzanotte"], testo: true }
           ],
-          indizio: "Aprite «Il cammino del Sole» dal riquadro qui sopra e guardate dove si trova il Sole all'alba, a mezzogiorno e al tramonto. Scrivete i punti cardinali per intero: Nord, Sud, Est, Ovest.",
+          indizio: "Guardate dove si trova il Sole all'alba, a mezzogiorno e al tramonto, e scrivete i punti cardinali per intero: Nord, Sud, Est, Ovest.",
+          indizioLink: { testo: "Aprite «Il cammino del Sole» (in un'altra scheda)", href: "../../orientamento/attivita/il-cammino-del-sole.html" },
           soluzione: "Est · Sud · Ovest · Nord"
         },
         { tipo: "quiz", consegna: "Il guardiano vi fa due ultime domande.", pagina: "lezione «Orientarsi»",
@@ -823,7 +824,7 @@ function htmlProva(k, p, i, tappa) {
     <fieldset style="border:none;padding:0;margin:0;min-width:0"${fatta ? " disabled" : ""}>${corpo}</fieldset>${extra}
     <div class="azioni">${fatta ? `<span class="esito ok">Prova superata!</span>` : `${conVerifica ? `<button class="btn primario" data-verifica>Verifica</button>` : ""}
       ${p.indizio ? `<button class="btn secondario" data-indizio>💡 Indizio</button>` : ""}<span class="esito" data-esito></span>`}</div>
-    ${S.indiziVisti[k] && !fatta ? `<div class="indizio">💡 ${esc(p.indizio)}</div>` : ""}
+    ${S.indiziVisti[k] && !fatta ? `<div class="indizio">💡 ${esc(p.indizio)}${p.indizioLink ? ` <a href="${esc(p.indizioLink.href)}" target="_blank" rel="noopener">${esc(p.indizioLink.testo)} ↗</a>` : ""}</div>` : ""}
     ${DOCENTE ? `<div class="soluzione-docente">🔑 Soluzione: ${esc(p.soluzione || "")}</div>` : ""}
   </section>`;
 }
