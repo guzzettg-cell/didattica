@@ -1005,7 +1005,16 @@ var MODULI = [
           { tipo: "Fase 7", titolo: "Dove si abbandona l'imperfetto?", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-07-cambio.html", data: "2026-11-10" },
           { tipo: "Fase 8", titolo: "Tappa 4: «Accadde» (p. 30)", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-08-tappa-4-accadde.html", data: "2026-11-10" },
           { tipo: "Fase 9", titolo: "Accadde… che cosa?", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-09-suspense.html", data: "2026-11-10" },
-          { tipo: "Fase 10", titolo: "Per ricordare: i tempi del racconto", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-10-per-ricordare.html", data: "2026-11-10" }
+          { tipo: "Fase 10", titolo: "Per ricordare: i tempi del racconto", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-10-per-ricordare.html", data: "2026-11-10" },
+          { tipo: "Guida alla lezione", titolo: "«Le bambole»: attività di riscrittura – guida (circa 4 lezioni)", descrizione: "Otto riscritture cambiando un solo elemento alla volta: il tempo, il discorso riferito, il narratore, il punto di vista, il genere; fino alla sceneggiatura. Con percorso, domande per la classe e griglia di valutazione.", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/index.html", data: "2026-12-01" },
+          { tipo: "Riscrittura 1", titolo: "Il racconto al presente", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r01-al-presente.html", data: "2026-12-01" },
+          { tipo: "Riscrittura 2", titolo: "Le parole riferite: discorso indiretto", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r02-discorso-indiretto.html", data: "2026-12-01" },
+          { tipo: "Riscrittura 3", titolo: "Peter racconta: «io»", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r03-peter-in-prima-persona.html", data: "2026-12-01" },
+          { tipo: "Riscrittura 4", titolo: "La scena vista da Kate", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r04-la-scena-vista-da-kate.html", data: "2026-12-01" },
+          { tipo: "Riscrittura 5", titolo: "La Cattiva prende la parola", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r05-la-cattiva-prende-la-parola.html", data: "2026-12-01" },
+          { tipo: "Riscrittura 6", titolo: "Dal racconto alla sceneggiatura", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r06-sceneggiatura.html", data: "2026-12-01" },
+          { tipo: "Riscrittura 7", titolo: "Un altro finale", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r07-un-altro-finale.html", data: "2026-12-01" },
+          { tipo: "Riscrittura 8", titolo: "La Gazzetta del Davanzale", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r08-gazzetta-del-davanzale.html", data: "2026-12-01" }
         ]
       }
     ]
