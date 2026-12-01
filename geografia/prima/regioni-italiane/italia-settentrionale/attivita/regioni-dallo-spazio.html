@@ -123,6 +123,7 @@ details.rivela > div{margin-top:.5rem;display:grid;gap:.5rem}
   .quiz,.indizi li.nuovo,.soluzione{animation:entra .3s ease-out}
   @keyframes entra{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
 }
+.riga-reset{margin:.6rem 0 0}
 </style>
 </head>
 <body>
@@ -143,6 +144,7 @@ details.rivela > div{margin-top:.5rem;display:grid;gap:.5rem}
       <li>Alla fine compaiono la soluzione, il link all'articolo dell'ESA e tre cose da cercare nella foto: chi le trova viene alla LIM a indicarle.</li>
     </ol>
   </details>
+<p class="riga-reset"><button type="button" class="btn chiaro" id="reset-attivita" title="Cancella tutte le risposte e ricomincia l'attività da zero">↺ Ricomincia da zero</button></p>
 </header>
 
 <div class="barra">
@@ -352,6 +354,13 @@ document.addEventListener('keydown',function(e){
 var m=/^#regione-(\d+)$/.exec(location.hash), start=m?Math.min(QUIZ.length,Math.max(1,+m[1]))-1:0;
 mostra(start,false);
 })();
+</script>
+<script>/* Tasto «Ricomincia da zero» */
+(function(){var b=document.getElementById("reset-attivita");if(!b)return;
+b.addEventListener("click",function(){if(!confirm("Cancellare tutte le risposte e ricominciare l'attività da zero?"))return;
+  try{}catch(e){}
+  document.querySelectorAll("input,textarea,select").forEach(function(c){if(c.type==="checkbox"||c.type==="radio")c.checked=false;else if(c.tagName==="SELECT")c.selectedIndex=0;else if(c.type!=="button"&&c.type!=="submit")c.value="";});
+  location.replace(location.pathname+location.search);});})();
 </script>
 <script src="../../../../../assets/barra.js"></script>
 </body>

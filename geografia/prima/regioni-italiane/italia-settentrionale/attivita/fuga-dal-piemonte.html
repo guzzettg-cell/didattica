@@ -31,6 +31,8 @@
   header h1{font-size:20px;margin:0;flex:1}
   header h1 span{color:var(--oro)}
   .badge{background:var(--pannello2);border:1px solid var(--bordo);border-radius:999px;padding:4px 14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .btn-reset{cursor:pointer;color:var(--testo);font-size:inherit}
+  .btn-reset:hover{border-color:var(--rosso);background:var(--errore-bg)}
   .badge.scaduto{background:var(--errore-bg);border-color:var(--rosso);color:var(--testo)}
 
   .layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 54px)}
@@ -213,6 +215,7 @@
   <div class="badge" id="badge-squadra" title="Squadra"></div>
   <div class="badge" id="badge-timer" title="Tempo">⏱ --:--</div>
   <div class="badge" id="badge-indizi" title="Indizi usati">💡 0</div>
+  <button type="button" class="badge btn-reset" id="btn-reset" title="Cancella i progressi e ricomincia l'attività da zero">↺ Ricomincia</button>
 </header>
 
 <div class="layout">
@@ -1215,6 +1218,7 @@ function paginaVittoria() {
   $("#ricomincia2").onclick = ricomincia;
 }
 
+$("#btn-reset").onclick = ricomincia;
 carica();
 disegna();
 </script>

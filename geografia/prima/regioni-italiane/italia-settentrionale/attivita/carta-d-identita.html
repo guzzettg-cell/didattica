@@ -276,6 +276,7 @@ section.parte > .card:first-child,section.parte > .blocco-el:first-child{margin-
 .prossime{border:1px dashed var(--line);border-radius:8px;padding:.7rem .9rem;display:grid;gap:.25rem;color:var(--muted)}
 .prossime b{font:700 1rem var(--cond);letter-spacing:.05em;text-transform:uppercase}
 @media (max-width:760px){.foto-box{grid-template-columns:1fr}}
+.riga-reset{margin:.6rem 0 0}
 </style>
 </head>
 <body>
@@ -292,6 +293,7 @@ section.parte > .card:first-child,section.parte > .blocco-el:first-child{margin-
 <li class="si" style="--c:#2C5872"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></span>I dati</li>
 </ul>
 <p><span class="pagine">Libro: pagine A4–A21 (gli strumenti) e la pagina della tua regione</span> <span class="pagine">Prima attività con tutta la classe, poi da soli</span></p>
+<p class="riga-reset"><button type="button" class="btn chiaro" id="reset-attivita" title="Cancella tutte le risposte e ricomincia l'attività da zero">↺ Ricomincia da zero</button></p>
 </header></div>
 
 <div class="corpo-lezione"><nav class="indice" aria-label="Parti della tappa"><div class="indice-testa"><p class="indice-titolo">La tappa</p><button type="button" class="indice-riduci" aria-pressed="false" aria-label="Riduci l'indice alle sole icone" title="Riduci l'indice alle sole icone">&laquo;</button></div>
@@ -956,6 +958,13 @@ aggiorna();
 })();
 </script>
 
+<script>/* Tasto «Ricomincia da zero» */
+(function(){var b=document.getElementById("reset-attivita");if(!b)return;
+b.addEventListener("click",function(){if(!confirm("Cancellare tutte le risposte e ricominciare l'attività da zero?"))return;
+  try{for(var k=localStorage.length-1;k>=0;k--){var n=localStorage.key(k);if(n&&n.indexOf('ci-')===0)localStorage.removeItem(n)}}catch(e){}
+  document.querySelectorAll("input,textarea,select").forEach(function(c){if(c.type==="checkbox"||c.type==="radio")c.checked=false;else if(c.tagName==="SELECT")c.selectedIndex=0;else if(c.type!=="button"&&c.type!=="submit")c.value="";});
+  location.replace(location.pathname+location.search);});})();
+</script>
 <script src="../../../../../assets/barra.js"></script>
 </body>
 </html>
