@@ -932,7 +932,7 @@ var MODULI = [
         ] },
       { titolo: "I complementi di luogo", descrizione: "Stato in luogo, moto a luogo, moto da luogo, moto per luogo; avverbi e particelle, luoghi figurati. Con un brano del Barone rampante di Italo Calvino.", attivita: [
           { tipo: "Lezione", titolo: "I complementi di luogo con Cosimo sull'elce", descrizione: "Lezione interattiva: il giardino animato, le regole, il brano da esplorare toccando le parole, casi da discutere e sfida a squadre.", link: "italiano/seconda/educazione-linguistica/complementi-di-luogo.html", uso: ["lim"], data: "2026-12-01" },
-          { tipo: "Dizionario", titolo: "Le parole difficili del Barone rampante", descrizione: "Il dizionario dei brani: spiegazioni semplici delle parole del brano.", link: "italiano/dizionario/?brano=barone-rampante", uso: ["lim", "da-soli"], data: "2026-12-01" }
+          { tipo: "Dizionario", titolo: "Le parole difficili del Barone rampante", descrizione: "Il dizionario dei brani: spiegazioni semplici delle parole del brano.", link: "italiano/dizionario/index.html?brano=barone-rampante", uso: ["lim", "da-soli"], data: "2026-12-01" }
         ] }
     ]
   },
@@ -1040,7 +1040,7 @@ var MODULI = [
       { titolo: "Il riassunto", attivita: [] },
       { titolo: "Il testo descrittivo", descrizione: "Sequenze, descrizione di personaggio e di ambiente, narratore e punto di vista, con un brano del Barone rampante di Italo Calvino.", attivita: [
           { tipo: "Lezione", titolo: "Il testo narrativo-descrittivo: Cosimo sale sull'elce", descrizione: "Lezione alla LIM con domande aperte: lettura con le parole difficili, le sequenze, il ritratto di Cosimo, il paesaggio dal vicino al lontano, il narratore; sintesi e consegne di scrittura. Prima della lezione sui complementi di luogo.", link: "italiano/seconda/laboratorio-di-scrittura/testo-narrativo-descrittivo.html", uso: ["lim"], data: "2026-12-01" },
-          { tipo: "Dizionario", titolo: "Le parole difficili del Barone rampante", descrizione: "Il dizionario dei brani: spiegazioni semplici delle parole del brano.", link: "italiano/dizionario/?brano=barone-rampante", uso: ["lim", "da-soli"], data: "2026-12-01" }
+          { tipo: "Dizionario", titolo: "Le parole difficili del Barone rampante", descrizione: "Il dizionario dei brani: spiegazioni semplici delle parole del brano.", link: "italiano/dizionario/index.html?brano=barone-rampante", uso: ["lim", "da-soli"], data: "2026-12-01" }
         ] },
       { titolo: "Il testo narrativo", attivita: [] },
       { titolo: "Il testo espressivo", attivita: [] },
