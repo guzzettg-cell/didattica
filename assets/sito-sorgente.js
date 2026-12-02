@@ -53,6 +53,22 @@ function etichetteLibri(ids) {
   return p;
 }
 
+/* ---------- come si usa un'attività in classe (campo «uso» in materiali.js) ---------- */
+const USI = {
+  "lim":     { nome: "Alla LIM",  icona: "📽", spiega: "Da proiettare alla LIM, con tutta la classe" },
+  "gruppo":  { nome: "In gruppo", icona: "👥", spiega: "Per lavorare in gruppo o a coppie, senza l'insegnante" },
+  "da-soli": { nome: "Da soli",   icona: "👤", spiega: "Per il lavoro individuale, sul dispositivo o sulla scheda" }
+};
+const usiDi = x => [].concat((x && x.uso) || []).filter(u => USI[u]);
+function etichetteUso(x) {
+  const usi = usiDi(x);
+  if (!usi.length) return null;
+  const s = el("span", { class: "usi" });
+  usi.forEach(u => s.append(el("span", { class: "uso uso-" + u, title: USI[u].spiega },
+    el("span", { "aria-hidden": "true" }, USI[u].icona + " "), USI[u].nome)));
+  return s;
+}
+
 /* tutte le attività, con l'indicazione di dove si trovano */
 function tutteLeAttivita(moduli) {
   const elenco = [];
@@ -73,7 +89,7 @@ function voceRecente(a) {
       el("h3", null, a.titolo),
       a.descrizione ? el("p", null, a.descrizione) : null,
       el("p", { class: "dettagli" }, el("span", { class: "tipo" }, a.tipo || "Attività"),
-        dove.filter(Boolean).join(", ")),
+        dove.filter(Boolean).join(", "), etichetteUso(a)),
       etichetteLibri(libriDi(a.lez || a))
     )
   );
@@ -84,7 +100,8 @@ function rigaAttivita(a) {
   return el("li", { class: "attivita" },
     el("a", { href: BASE + a.link },
       el("span", { class: "tipo" }, a.tipo || "Attività"),
-      el("span", { class: "titolo-attivita" }, a.titolo)),
+      el("span", { class: "titolo-attivita" }, a.titolo),
+      etichetteUso(a)),
     a.descrizione ? el("p", null, a.descrizione) : null
   );
 }
@@ -163,6 +180,8 @@ function paginaMateria(id) {
     const u0 = new URL(location); u0.searchParams.set("classe", classe); history.replaceState(null, "", u0);
   }
   let libro = new URLSearchParams(location.search).get("libro") || "tutti";
+  let uso = new URLSearchParams(location.search).get("uso") || "tutti";
+  if (!USI[uso]) uso = "tutti";
   /* numero originale di ogni lezione, che resta uguale anche quando si filtra */
   tutti.forEach(m => (m.lezioni || []).forEach((l, i) => { l._posizione = i + 1; }));
 
@@ -186,6 +205,30 @@ function paginaMateria(id) {
       history.replaceState(null, "", url);
       disegna();
     }));
+  }
+  /* pulsanti «Si usa»: alla LIM, in gruppo, da soli */
+  const gruppoUso = el("div", { class: "classi usi-filtro", role: "group", "aria-label": "Filtra per modo d'uso in classe" },
+    el("span", { class: "etichetta-filtro" }, "Si usa:"),
+    el("button", { type: "button", "data-uso": "tutti" }, "Tutto"));
+  Object.keys(USI).forEach(u => gruppoUso.append(
+    el("button", { type: "button", "data-uso": u, title: USI[u].spiega }, USI[u].icona + " " + USI[u].nome)));
+  campo.before(gruppoUso);
+  const pulsantiUso = gruppoUso.querySelectorAll("button");
+  pulsantiUso.forEach(b => b.addEventListener("click", () => {
+    uso = b.dataset.uso;
+    const url = new URL(location);
+    uso === "tutti" ? url.searchParams.delete("uso") : url.searchParams.set("uso", uso);
+    history.replaceState(null, "", url);
+    disegna();
+  }));
+  /* Tiene solo le lezioni e le attività che si usano nel modo scelto. */
+  function perUso(mod) {
+    if (uso === "tutti") return mod;
+    const va = x => usiDi(x).includes(uso);
+    const lezioni = (mod.lezioni || []).map(l => ({ ...l, attivita: (l.attivita || []).filter(va) }))
+      .filter(l => va(l) || l.attivita.length);
+    const attivita = (mod.attivita || []).filter(va);
+    return lezioni.length || attivita.length ? { ...mod, lezioni, attivita } : null;
   }
   /* Il programma di dipartimento resta un'indicazione delle singole lezioni. */
   function aggiornaFiltri() {
@@ -275,6 +318,7 @@ function paginaMateria(id) {
             lez.standby ? el("span", { class: "segno-standby" }, "In revisione") : null),
           el("h4", null, titolo),
           etichetteLibri(libriDi(lez)),
+          usiDi(lez).length ? el("p", { class: "usi-lezione" }, etichetteUso(lez)) : null,
           lez.descrizione ? el("p", { class: "descr-lezione" }, lez.descrizione) : null);
         const att = lez.attivita || [];
         if (att.length) {
@@ -336,10 +380,13 @@ function paginaMateria(id) {
     aggiornaFiltri();
     pulsanti.forEach(b => b.setAttribute("aria-pressed", b.dataset.classe === classe));
     pulsantiLibro.forEach(b => b.setAttribute("aria-pressed", b.dataset.libro === libro));
+    pulsantiUso.forEach(b => b.setAttribute("aria-pressed", b.dataset.uso === uso));
     const q = campo.value.trim().toLowerCase();
     const scelti = tutti
       .filter(m => classe === "tutte" || m.classe === classe)
       .map(perLibro)
+      .filter(Boolean)
+      .map(perUso)
       .filter(Boolean)
       .map(m => filtra(m, q))
       .filter(Boolean);
@@ -353,7 +400,7 @@ function paginaMateria(id) {
       const diClasse = scelti.filter(m => m.classe === c);
       if (!diClasse.length) continue;
       const gruppo = el("section", { class: "gruppo" }, el("h2", null, "Classe " + c));
-      aggiungiPercorsi(gruppo, diClasse, !!q || libro !== "tutti");
+      aggiungiPercorsi(gruppo, diClasse, !!q || libro !== "tutti" || uso !== "tutti");
       area.append(gruppo);
     }
   }

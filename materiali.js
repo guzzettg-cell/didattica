@@ -24,12 +24,19 @@
                    di un'altra classe; compare il segno «◆ Programma di dipartimento»
      libri:        facoltativo: da quale libro parte la lezione, una o più
                    etichette tra quelle di LIBRI qui sotto, es. libri: ["vivi", "geoagenda"],
+     uso:          facoltativo, solo per le lezioni che hanno una pagina e nessuna attività:
+                   come si usa in classe (vedi sotto, in ATTIVITÀ)
      attivita:     elenco delle attività, tra [ ]
 
    ATTIVITÀ
      tipo:         Scheda | Esercizi | Ripasso | Presentazione | Video | Verifica | Lettura ...
      titolo, descrizione (facoltativa)
      link:         percorso del file, partendo dalla cartella principale
+     uso:          come si usa in classe, uno o più tra:
+                     "lim"      da proiettare alla LIM con tutta la classe
+                     "gruppo"   da fare in gruppo (o a coppie) senza l'insegnante
+                     "da-soli"  lavoro individuale (dispositivo o scheda)
+                   es. uso: ["lim", "da-soli"]  — compare come etichetta e si può filtrare
      data:         anno-mese-giorno: serve per "Aggiunti di recente" in home
 
    Ricorda le virgole: dopo ogni riga, tra un blocco { } e l'altro.
@@ -67,10 +74,10 @@ var MODULI = [
     link: "geografia/prima/perche-la-geografia/index.html",
     lezioni: [],
     attivita: [
-      { tipo: "Questionario", titolo: "Il tuo rapporto con la geografia", link: "geografia/prima/perche-la-geografia/attivita/il-tuo-rapporto-con-la-geografia.html", data: "2026-10-16" },
-      { tipo: "Scheda", titolo: "Che cosa studia la geografia", link: "geografia/prima/perche-la-geografia/attivita/che-cosa-studia-la-geografia.html", data: "2026-10-16" },
-      { tipo: "Metodo di studio", titolo: "Come si studia la geografia", link: "geografia/prima/perche-la-geografia/attivita/come-si-studia-la-geografia.html", data: "2026-10-16" },
-      { tipo: "Le parole", titolo: "Astronauti, cosmonauti, taikonauti", descrizione: "I nomi di chi viaggia nello spazio nelle diverse lingue: che cosa hanno in comune e di diverso. Storia delle parole, dagli Argonauti agli internauti.", link: "geografia/prima/perche-la-geografia/attivita/astronauti-cosmonauti-taikonauti.html", data: "2026-11-12" }
+      { tipo: "Questionario", titolo: "Il tuo rapporto con la geografia", link: "geografia/prima/perche-la-geografia/attivita/il-tuo-rapporto-con-la-geografia.html", uso: ["da-soli"], data: "2026-10-16" },
+      { tipo: "Scheda", titolo: "Che cosa studia la geografia", link: "geografia/prima/perche-la-geografia/attivita/che-cosa-studia-la-geografia.html", uso: ["lim"], data: "2026-10-16" },
+      { tipo: "Metodo di studio", titolo: "Come si studia la geografia", link: "geografia/prima/perche-la-geografia/attivita/come-si-studia-la-geografia.html", uso: ["da-soli"], data: "2026-10-16" },
+      { tipo: "Le parole", titolo: "Astronauti, cosmonauti, taikonauti", descrizione: "I nomi di chi viaggia nello spazio nelle diverse lingue: che cosa hanno in comune e di diverso. Storia delle parole, dagli Argonauti agli internauti.", link: "geografia/prima/perche-la-geografia/attivita/astronauti-cosmonauti-taikonauti.html", uso: ["lim"], data: "2026-11-12" }
     ]
   },
   {
@@ -87,7 +94,7 @@ var MODULI = [
         libri: ["paesaggi"],
         pagine: "A1",
         descrizione: "Che cosa vuol dire «scala»: il volo dalla nostra scuola, in via Col di Lana, fino alla Terra intera. Scala locale, regionale, nazionale, planetaria.",
-        link: "geografia/prima/strumenti/vicino-lontano.html",
+        link: "geografia/prima/strumenti/vicino-lontano.html", uso: ["lim"],
         data: "2026-11-06",
         attivita: []
       },
@@ -100,10 +107,10 @@ var MODULI = [
         descrizione: "Punti di riferimento personali e universali, il Sole e i punti cardinali, la Stella polare e la Croce del Sud, la rotazione della Terra.",
         data: "2026-10-23",
         attivita: [
-          { tipo: "Attività 1", titolo: "Il paese delle indicazioni", descrizione: "Missioni su una piantina: punti di riferimento personali, punti cardinali e percorsi inventati dai gruppi.", link: "geografia/prima/orientamento/attivita/il-paese-delle-indicazioni.html", data: "2026-10-23" },
-          { tipo: "Attività 2", titolo: "Il cammino del Sole", descrizione: "Dove si trova il Sole durante il giorno e il confronto tra città.", link: "geografia/prima/orientamento/attivita/il-cammino-del-sole.html", data: "2026-10-23" },
-          { tipo: "Attività 3", titolo: "Orientarsi con le stelle", descrizione: "Trovare la Stella polare con il Grande Carro e il Sud con la Croce del Sud.", link: "geografia/prima/orientamento/attivita/orientarsi-con-le-stelle.html", data: "2026-10-23" },
-          { tipo: "Attività 4", titolo: "La Terra che gira", descrizione: "La rotazione terrestre vista dallo spazio e il moto apparente del Sole visto da Roma.", link: "geografia/prima/orientamento/attivita/la-terra-che-gira.html", data: "2026-10-23" }
+          { tipo: "Attività 1", titolo: "Il paese delle indicazioni", descrizione: "Missioni su una piantina: punti di riferimento personali, punti cardinali e percorsi inventati dai gruppi.", link: "geografia/prima/orientamento/attivita/il-paese-delle-indicazioni.html", uso: ["lim", "da-soli"], data: "2026-10-23" },
+          { tipo: "Attività 2", titolo: "Il cammino del Sole", descrizione: "Dove si trova il Sole durante il giorno e il confronto tra città.", link: "geografia/prima/orientamento/attivita/il-cammino-del-sole.html", uso: ["lim", "da-soli"], data: "2026-10-23" },
+          { tipo: "Attività 3", titolo: "Orientarsi con le stelle", descrizione: "Trovare la Stella polare con il Grande Carro e il Sud con la Croce del Sud.", link: "geografia/prima/orientamento/attivita/orientarsi-con-le-stelle.html", uso: ["lim", "da-soli"], data: "2026-10-23" },
+          { tipo: "Attività 4", titolo: "La Terra che gira", descrizione: "La rotazione terrestre vista dallo spazio e il moto apparente del Sole visto da Roma.", link: "geografia/prima/orientamento/attivita/la-terra-che-gira.html", uso: ["lim", "da-soli"], data: "2026-10-23" }
         ]
       },
       {
@@ -115,8 +122,8 @@ var MODULI = [
         link: "geografia/prima/metodo-e-strumenti/lezioni/reticolato.html",
         data: "2026-10-21",
         attivita: [
-          { tipo: "Scheda", titolo: "Scheda 1.2 – Meridiani e paralleli", link: "geografia/prima/metodo-e-strumenti/attivita/scheda-1-2-reticolato.html", data: "2026-10-21" },
-          { tipo: "Attività", titolo: "Guardiamo il planisfero", descrizione: "Emisferi, terre e acque, coordinate sul mappamondo.", link: "geografia/prima/carte-geografiche/attivita/guardiamo-il-planisfero.html", data: "2026-10-21" }
+          { tipo: "Scheda", titolo: "Scheda 1.2 – Meridiani e paralleli", link: "geografia/prima/metodo-e-strumenti/attivita/scheda-1-2-reticolato.html", uso: ["da-soli"], data: "2026-10-21" },
+          { tipo: "Attività", titolo: "Guardiamo il planisfero", descrizione: "Emisferi, terre e acque, coordinate sul mappamondo.", link: "geografia/prima/carte-geografiche/attivita/guardiamo-il-planisfero.html", uso: ["lim"], data: "2026-10-21" }
         ]
       },
       {
@@ -127,9 +134,9 @@ var MODULI = [
         descrizione: "Ridotte, approssimate e simboliche: leggere una carta con la legenda.",
         data: "2026-10-23",
         attivita: [
-          { tipo: "Attività 1", titolo: "Che cos'è una carta?", descrizione: "Ridotta, approssimata e simbolica; carte nautiche, celesti e catastali; le carte digitali.", link: "geografia/prima/carte-geografiche/attivita/che-cos-e-una-carta.html", data: "2026-11-10" },
-          { tipo: "Attività 2", titolo: "Leggere una carta", descrizione: "La legenda, i simboli e le tre proprietà di una carta, su una regione inventata.", link: "geografia/prima/carte-geografiche/attivita/leggere-una-carta.html", data: "2026-10-23" },
-          { tipo: "Approfondimento", titolo: "La storia della cartografia", link: "geografia/prima/carte-geografiche/attivita/storia-della-cartografia.html", data: "2026-10-21" }
+          { tipo: "Attività 1", titolo: "Che cos'è una carta?", descrizione: "Ridotta, approssimata e simbolica; carte nautiche, celesti e catastali; le carte digitali.", link: "geografia/prima/carte-geografiche/attivita/che-cos-e-una-carta.html", uso: ["lim", "da-soli"], data: "2026-11-10" },
+          { tipo: "Attività 2", titolo: "Leggere una carta", descrizione: "La legenda, i simboli e le tre proprietà di una carta, su una regione inventata.", link: "geografia/prima/carte-geografiche/attivita/leggere-una-carta.html", uso: ["lim"], data: "2026-10-23" },
+          { tipo: "Approfondimento", titolo: "La storia della cartografia", link: "geografia/prima/carte-geografiche/attivita/storia-della-cartografia.html", uso: ["da-soli"], data: "2026-10-21" }
         ]
       },
       {
@@ -138,7 +145,7 @@ var MODULI = [
         libri: ["paesaggi"],
         pagine: "A10–A11",
         descrizione: "Scala numerica e grafica, calcolo delle distanze, grande e piccola scala.",
-        link: "geografia/prima/metodo-e-strumenti/lezioni/la-riduzione-in-scala.html",
+        link: "geografia/prima/metodo-e-strumenti/lezioni/la-riduzione-in-scala.html", uso: ["lim"],
         data: "2026-10-23",
         attivita: []
       },
@@ -150,12 +157,12 @@ var MODULI = [
         descrizione: "Carte fisiche, politiche e tematiche; curve di livello e tinte altimetriche.",
         data: "2026-10-23",
         attivita: [
-          { tipo: "Attività 1", titolo: "Fisica, politica o tematica?", descrizione: "La stessa regione disegnata in cinque modi, la carta misteriosa e lo smistamento.", link: "geografia/prima/carte-geografiche/attivita/fisica-politica-o-tematica.html", data: "2026-10-23" },
-          { tipo: "Attività 2", titolo: "Le curve di livello", descrizione: "Una montagna tagliata a fette, il profilo e la carta da colorare con le tinte altimetriche.", link: "geografia/prima/carte-geografiche/attivita/le-curve-di-livello.html", data: "2026-10-23" }
+          { tipo: "Attività 1", titolo: "Fisica, politica o tematica?", descrizione: "La stessa regione disegnata in cinque modi, la carta misteriosa e lo smistamento.", link: "geografia/prima/carte-geografiche/attivita/fisica-politica-o-tematica.html", uso: ["lim"], data: "2026-10-23" },
+          { tipo: "Attività 2", titolo: "Le curve di livello", descrizione: "Una montagna tagliata a fette, il profilo e la carta da colorare con le tinte altimetriche.", link: "geografia/prima/carte-geografiche/attivita/le-curve-di-livello.html", uso: ["lim"], data: "2026-10-23" }
         ]
       },
       { titolo: "Tanti tipi di fotografie", libri: ["paesaggi"], pagine: "A16–A17", attivita: [
-        { tipo: "Gioco", titolo: "Dove siamo? La Terra vista dallo spazio", descrizione: "Osserva le immagini satellitari, cerca gli indizi e prova a riconoscere il luogo.", link: "geografia/prima/paesaggio/attivita/dove-siamo.html", data: "2026-11-06" }
+        { tipo: "Gioco", titolo: "Dove siamo? La Terra vista dallo spazio", descrizione: "Osserva le immagini satellitari, cerca gli indizi e prova a riconoscere il luogo.", link: "geografia/prima/paesaggio/attivita/dove-siamo.html", uso: ["lim"], data: "2026-11-06" }
       ] },
       {
         titolo: "I dati: raccoglierli, ordinarli, rappresentarli",
@@ -164,14 +171,14 @@ var MODULI = [
         pagine: "A18–A21",
         descrizione: "I dati e i grafici.",
         attivita: [
-          { tipo: "Laboratorio", titolo: "Dalle risposte ai grafici", descrizione: "Il tempo libero e gli spazi del quartiere: tabelle modificabili, cinque tipi di grafico ed esportazione dei risultati.", link: "geografia/prima/strumenti/attivita/dalle-risposte-ai-grafici.html", data: "2026-11-07" }
+          { tipo: "Laboratorio", titolo: "Dalle risposte ai grafici", descrizione: "Il tempo libero e gli spazi del quartiere: tabelle modificabili, cinque tipi di grafico ed esportazione dei risultati.", link: "geografia/prima/strumenti/attivita/dalle-risposte-ai-grafici.html", uso: ["gruppo"], data: "2026-11-07" }
         ]
       },
       { titolo: "Il GIS: che cos'è un Sistema Informativo Geografico?", libri: ["paesaggi"], pagine: "A141", descrizione: "Esplorare, mappare, condividere.", attivita: [] }
     ],
     attivita: [
-      { tipo: "Ripasso di gruppo", titolo: "Esercitazione di gruppo prima della verifica", descrizione: "Quattro tappe (orientamento, reticolato e coordinate, carte e scala, dati e grafici), una sfida Vero/Falso tra gruppi e l'autovalutazione. Da stampare.", link: "geografia/prima/strumenti/attivita/esercitazione-di-gruppo.html", data: "2026-11-30" },
-      { tipo: "Escape room", titolo: "Fuga dalla carta", descrizione: "La squadra è finita dentro la carta d'Italia: per uscire deve orientarsi, usare il reticolato, la scala e le carte e leggere un grafico. Sei tappe e l'uscita, su schermo, circa 45 minuti. Con ?docente le soluzioni e la scelta delle tappe.", link: "geografia/prima/strumenti/attivita/fuga-dalla-carta.html", data: "2026-11-30" }
+      { tipo: "Ripasso di gruppo", titolo: "Esercitazione di gruppo prima della verifica", descrizione: "Quattro tappe (orientamento, reticolato e coordinate, carte e scala, dati e grafici), una sfida Vero/Falso tra gruppi e l'autovalutazione. Da stampare.", link: "geografia/prima/strumenti/attivita/esercitazione-di-gruppo.html", uso: ["gruppo"], data: "2026-11-30" },
+      { tipo: "Escape room", titolo: "Fuga dalla carta", descrizione: "La squadra è finita dentro la carta d'Italia: per uscire deve orientarsi, usare il reticolato, la scala e le carte e leggere un grafico. Sei tappe e l'uscita, su schermo, circa 45 minuti. Con ?docente le soluzioni e la scelta delle tappe.", link: "geografia/prima/strumenti/attivita/fuga-dalla-carta.html", uso: ["gruppo"], data: "2026-11-30" }
     ]
   },
   /* Moduli II–VI: i capitoli 3–7 di Geografia facile (Erickson), Modulo 2 «Geografia d'Europa e d'Italia».
@@ -187,29 +194,29 @@ var MODULI = [
     link: "geografia/prima/paesaggio/index.html",
     lezioni: [
       { titolo: "Il paesaggio e la sua evoluzione", libri: ["paesaggi"], pagine: "A33–A37", descrizione: "Lezione 1 del percorso a lenti: elementi naturali e antropici, le quattro sfere, l'ecosistema, i fattori che cambiano il paesaggio, l'impronta ecologica.", link: "geografia/prima/paesaggio/attivita/paesaggio.html", data: "2026-11-04", attivita: [
-        { tipo: "Attività", titolo: "Naturale o antropico? Come cambia il paesaggio", descrizione: "Due ore: lenti «Naturale o antropico» e «Come cambia il paesaggio».", link: "geografia/prima/paesaggio/attivita/paesaggio.html", data: "2026-11-04" },
-        { tipo: "Scheda", titolo: "Scheda: il paesaggio e la sua evoluzione", descrizione: "Da stampare: la mappa da completare.", link: "geografia/prima/paesaggio/schede/scheda-paesaggio.html", data: "2026-11-04" }
+        { tipo: "Attività", titolo: "Naturale o antropico? Come cambia il paesaggio", descrizione: "Due ore: lenti «Naturale o antropico» e «Come cambia il paesaggio».", link: "geografia/prima/paesaggio/attivita/paesaggio.html", uso: ["lim", "gruppo"], data: "2026-11-04" },
+        { tipo: "Scheda", titolo: "Scheda: il paesaggio e la sua evoluzione", descrizione: "Da stampare: la mappa da completare.", link: "geografia/prima/paesaggio/schede/scheda-paesaggio.html", uso: ["da-soli"], data: "2026-11-04" }
       ] },
       { titolo: "Le forze che modificano il paesaggio", libri: ["paesaggi"], pagine: "A38–A41", descrizione: "Fenomeni che hanno origine all'interno e all'esterno della Terra.", link: "geografia/prima/paesaggio/attivita/forze.html", data: "2026-11-04", attivita: [
-        { tipo: "Attività", titolo: "Le forze da dentro e da fuori", descrizione: "Due ore: vulcani, terremoti, orogenesi; erosione, trasporto, deposito.", link: "geografia/prima/paesaggio/attivita/forze.html", data: "2026-11-04" },
-        { tipo: "Scheda", titolo: "Scheda: le forze della Terra", descrizione: "Da stampare: la mappa da completare.", link: "geografia/prima/paesaggio/schede/scheda-forze.html", data: "2026-11-04" }
+        { tipo: "Attività", titolo: "Le forze da dentro e da fuori", descrizione: "Due ore: vulcani, terremoti, orogenesi; erosione, trasporto, deposito.", link: "geografia/prima/paesaggio/attivita/forze.html", uso: ["lim", "gruppo"], data: "2026-11-04" },
+        { tipo: "Scheda", titolo: "Scheda: le forze della Terra", descrizione: "Da stampare: la mappa da completare.", link: "geografia/prima/paesaggio/schede/scheda-forze.html", uso: ["da-soli"], data: "2026-11-04" }
       ] },
       { titolo: "I rilievi", libri: ["paesaggi"], pagine: "A61–A71", descrizione: "Montagne, colline, pianure; gli esseri umani modificano i rilievi.", link: "geografia/prima/paesaggio/attivita/rilievi.html", data: "2026-11-04", attivita: [
-        { tipo: "Attività", titolo: "I rilievi", descrizione: "Quattro ore: altitudine; montagne; origine di colline e pianure; le persone e i rilievi.", link: "geografia/prima/paesaggio/attivita/rilievi.html", data: "2026-11-04" },
-        { tipo: "Scheda", titolo: "Scheda: i rilievi", descrizione: "Da stampare: la mappa da completare.", link: "geografia/prima/paesaggio/schede/scheda-rilievi.html", data: "2026-11-04" },
-        { tipo: "Lezione facile", titolo: "Gli spazi terrestri", descrizione: "Versione facile, organizzata come Geografia facile (Erickson): carte delle parole, idea principale con l'altimetro, mappa delle informazioni, testo sintetico/essenziale, glossario, dieci cose da sapere.", link: "geografia/prima/paesaggio/attivita/spazi-terrestri-facile.html", data: "2026-11-17" },
-        { tipo: "Gioco", titolo: "Spazi terrestri: Cruciverba", descrizione: "Dodici parole della lezione da incrociare.", link: "geografia/prima/paesaggio/giochi/spazi-terrestri-cruciverba.html", data: "2026-11-17" },
-        { tipo: "Gioco", titolo: "Spazi terrestri: Memory", descrizione: "Abbina ogni parola alla sua definizione.", link: "geografia/prima/paesaggio/giochi/spazi-terrestri-memory.html", data: "2026-11-17" },
-        { tipo: "Gioco", titolo: "Spazi terrestri: Montagna, collina o pianura?", descrizione: "Metti ogni luogo nel gruppo giusto.", link: "geografia/prima/paesaggio/giochi/spazi-terrestri-raggruppa.html", data: "2026-11-17" },
-        { tipo: "Gioco", titolo: "Spazi terrestri: Indovina il luogo", descrizione: "Un indizio alla volta: di quale luogo si parla?", link: "geografia/prima/paesaggio/giochi/spazi-terrestri-indovina-il-luogo.html", data: "2026-11-17" },
-        { tipo: "Gioco", titolo: "Spazi terrestri: Rischiatutto", descrizione: "Domande a punti su montagne, colline, pianure ed Europa.", link: "geografia/prima/paesaggio/giochi/spazi-terrestri-rischiatutto.html", data: "2026-11-17" }
+        { tipo: "Attività", titolo: "I rilievi", descrizione: "Quattro ore: altitudine; montagne; origine di colline e pianure; le persone e i rilievi.", link: "geografia/prima/paesaggio/attivita/rilievi.html", uso: ["lim", "gruppo"], data: "2026-11-04" },
+        { tipo: "Scheda", titolo: "Scheda: i rilievi", descrizione: "Da stampare: la mappa da completare.", link: "geografia/prima/paesaggio/schede/scheda-rilievi.html", uso: ["da-soli"], data: "2026-11-04" },
+        { tipo: "Lezione facile", titolo: "Gli spazi terrestri", descrizione: "Versione facile, organizzata come Geografia facile (Erickson): carte delle parole, idea principale con l'altimetro, mappa delle informazioni, testo sintetico/essenziale, glossario, dieci cose da sapere.", link: "geografia/prima/paesaggio/attivita/spazi-terrestri-facile.html", uso: ["lim", "da-soli"], data: "2026-11-17" },
+        { tipo: "Gioco", titolo: "Spazi terrestri: Cruciverba", descrizione: "Dodici parole della lezione da incrociare.", link: "geografia/prima/paesaggio/giochi/spazi-terrestri-cruciverba.html", uso: ["gruppo"], data: "2026-11-17" },
+        { tipo: "Gioco", titolo: "Spazi terrestri: Memory", descrizione: "Abbina ogni parola alla sua definizione.", link: "geografia/prima/paesaggio/giochi/spazi-terrestri-memory.html", uso: ["gruppo"], data: "2026-11-17" },
+        { tipo: "Gioco", titolo: "Spazi terrestri: Montagna, collina o pianura?", descrizione: "Metti ogni luogo nel gruppo giusto.", link: "geografia/prima/paesaggio/giochi/spazi-terrestri-raggruppa.html", uso: ["gruppo"], data: "2026-11-17" },
+        { tipo: "Gioco", titolo: "Spazi terrestri: Indovina il luogo", descrizione: "Un indizio alla volta: di quale luogo si parla?", link: "geografia/prima/paesaggio/giochi/spazi-terrestri-indovina-il-luogo.html", uso: ["lim"], data: "2026-11-17" },
+        { tipo: "Gioco", titolo: "Spazi terrestri: Rischiatutto", descrizione: "Domande a punti su montagne, colline, pianure ed Europa.", link: "geografia/prima/paesaggio/giochi/spazi-terrestri-rischiatutto.html", uso: ["lim"], data: "2026-11-17" }
       ] },
       { titolo: "Il quadro fisico dell'Italia", dipartimento: true, libri: ["paesaggi"], pagine: "A112–A113", descrizione: "Com'è fatta l'Italia.", attivita: [] },
       { titolo: "Montagne, colline e pianure italiane", dipartimento: true, libri: ["paesaggi"], pagine: "A116–A119", attivita: [] },
       { titolo: "I rischi ambientali in Italia", libri: ["paesaggi"], pagine: "A128–A129", descrizione: "In terza si riprende con la lezione sul rischio vulcanico e sismico.", attivita: [] }
     ],
     attivita: [
-      { tipo: "Gioco", titolo: "Dove siamo? La Terra vista dallo spazio", descrizione: "Otto paesaggi fotografati dallo spazio (immagini NASA): leggi gli indizi e indovina dove siamo. Laghi, lagune, vulcani, montagne, fiumi e deserti.", link: "geografia/prima/paesaggio/attivita/dove-siamo.html", data: "2026-11-06" }
+      { tipo: "Gioco", titolo: "Dove siamo? La Terra vista dallo spazio", descrizione: "Otto paesaggi fotografati dallo spazio (immagini NASA): leggi gli indizi e indovina dove siamo. Laghi, lagune, vulcani, montagne, fiumi e deserti.", link: "geografia/prima/paesaggio/attivita/dove-siamo.html", uso: ["lim"], data: "2026-11-06" }
     ]
   },
   {
@@ -221,10 +228,10 @@ var MODULI = [
     descrizione: "Ghiacciai, fiumi, laghi, mari e coste, in Europa e in Italia; l'acqua come risorsa. In collegamento con Scienze.",
     lezioni: [
       { titolo: "Le acque", libri: ["paesaggi"], pagine: "A81–A95", descrizione: "Ghiacciai, fiumi, laghi, mari e coste; gli esseri umani modificano i corsi d'acqua e le coste.", link: "geografia/prima/paesaggio/attivita/acque.html", data: "2026-11-04", attivita: [
-        { tipo: "Attività", titolo: "Le acque", descrizione: "Quattro ore: ciclo dell'acqua e ghiacciai; fiumi; laghi, mari e coste; le persone e le acque.", link: "geografia/prima/paesaggio/attivita/acque.html", data: "2026-11-04" },
-        { tipo: "Missione finale", titolo: "Leggi un paesaggio con otto lenti", descrizione: "Sintesi del modulo.", link: "geografia/prima/paesaggio/attivita/acque.html#missione", data: "2026-11-04" },
-        { tipo: "Scheda", titolo: "Scheda: le acque", descrizione: "Da stampare: la mappa da completare.", link: "geografia/prima/paesaggio/schede/scheda-acque.html", data: "2026-11-04" },
-        { tipo: "Scheda", titolo: "Leggo un paesaggio", descrizione: "Da stampare: le otto lenti su un paesaggio scelto dagli alunni.", link: "geografia/prima/paesaggio/schede/scheda-leggo-un-paesaggio.html", data: "2026-11-04" }
+        { tipo: "Attività", titolo: "Le acque", descrizione: "Quattro ore: ciclo dell'acqua e ghiacciai; fiumi; laghi, mari e coste; le persone e le acque.", link: "geografia/prima/paesaggio/attivita/acque.html", uso: ["lim", "gruppo"], data: "2026-11-04" },
+        { tipo: "Missione finale", titolo: "Leggi un paesaggio con otto lenti", descrizione: "Sintesi del modulo.", link: "geografia/prima/paesaggio/attivita/acque.html#missione", uso: ["gruppo"], data: "2026-11-04" },
+        { tipo: "Scheda", titolo: "Scheda: le acque", descrizione: "Da stampare: la mappa da completare.", link: "geografia/prima/paesaggio/schede/scheda-acque.html", uso: ["da-soli"], data: "2026-11-04" },
+        { tipo: "Scheda", titolo: "Leggo un paesaggio", descrizione: "Da stampare: le otto lenti su un paesaggio scelto dagli alunni.", link: "geografia/prima/paesaggio/schede/scheda-leggo-un-paesaggio.html", uso: ["da-soli"], data: "2026-11-04" }
       ] },
       { titolo: "Fiumi, laghi e fenomeni carsici", dipartimento: true, libri: ["paesaggi"], pagine: "A122–A125", attivita: [] },
       { titolo: "I mari e le coste italiane", dipartimento: true, libri: ["paesaggi"], pagine: "A126–A127", attivita: [] },
@@ -240,13 +247,13 @@ var MODULI = [
     descrizione: "Elementi e fattori del clima, gli ambienti naturali, i climi italiani e i problemi dell'ambiente. In collegamento con Scienze.",
     lezioni: [
       { titolo: "Il clima", dipartimento: true, libri: ["paesaggi"], pagine: "A44–A47", descrizione: "Il clima e gli ambienti naturali.", link: "geografia/prima/paesaggio/attivita/clima-e-ambienti.html", data: "2026-11-04", attivita: [
-        { tipo: "Attività", titolo: "Il clima e gli ambienti naturali", descrizione: "Due ore: elementi e fattori del clima, escursione termica; habitat, biodiversità, vegetazione e altitudine.", link: "geografia/prima/paesaggio/attivita/clima-e-ambienti.html", data: "2026-11-04" },
-        { tipo: "Scheda", titolo: "Scheda: clima e ambienti", descrizione: "Da stampare: la mappa da completare.", link: "geografia/prima/paesaggio/schede/scheda-clima-e-ambienti.html", data: "2026-11-04" }
+        { tipo: "Attività", titolo: "Il clima e gli ambienti naturali", descrizione: "Due ore: elementi e fattori del clima, escursione termica; habitat, biodiversità, vegetazione e altitudine.", link: "geografia/prima/paesaggio/attivita/clima-e-ambienti.html", uso: ["lim", "gruppo"], data: "2026-11-04" },
+        { tipo: "Scheda", titolo: "Scheda: clima e ambienti", descrizione: "Da stampare: la mappa da completare.", link: "geografia/prima/paesaggio/schede/scheda-clima-e-ambienti.html", uso: ["da-soli"], data: "2026-11-04" }
       ] },
       { titolo: "I climi italiani", dipartimento: true, libri: ["paesaggi"], pagine: "A114–A115", attivita: [] },
       { titolo: "L'inquinamento", dipartimento: true, libri: ["paesaggi"], pagine: "A48–A49", descrizione: "I problemi dell'ambiente.", link: "geografia/prima/paesaggio/attivita/problemi-ambiente.html", data: "2026-11-04", attivita: [
-        { tipo: "Attività", titolo: "I problemi dell'ambiente", descrizione: "Un'ora: inquinamento, riscaldamento globale, cementificazione, disboscamento; sviluppo sostenibile.", link: "geografia/prima/paesaggio/attivita/problemi-ambiente.html", data: "2026-11-04" },
-        { tipo: "Scheda", titolo: "Scheda: catene di cause e conseguenze", descrizione: "Da stampare: la mappa da completare.", link: "geografia/prima/paesaggio/schede/scheda-problemi-ambiente.html", data: "2026-11-04" }
+        { tipo: "Attività", titolo: "I problemi dell'ambiente", descrizione: "Un'ora: inquinamento, riscaldamento globale, cementificazione, disboscamento; sviluppo sostenibile.", link: "geografia/prima/paesaggio/attivita/problemi-ambiente.html", uso: ["lim", "gruppo"], data: "2026-11-04" },
+        { tipo: "Scheda", titolo: "Scheda: catene di cause e conseguenze", descrizione: "Da stampare: la mappa da completare.", link: "geografia/prima/paesaggio/schede/scheda-problemi-ambiente.html", uso: ["da-soli"], data: "2026-11-04" }
       ] }
     ]
   },
@@ -294,23 +301,23 @@ var MODULI = [
         link: "geografia/prima/regioni-italiane/italia-settentrionale/index.html",
         data: "2026-11-03",
         attivita: [
-          { tipo: "Dopo il modulo I", titolo: "La carta d'identità della regione", descrizione: "Foto da satellite da mettere al loro posto; poi ognuno usa sulla sua regione orientamento, coordinate, carte, scala, fotografie e dati.", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/carta-d-identita.html", data: "2026-11-09" },
-          { tipo: "Tappa 1", titolo: "L'Italia settentrionale: dove si trova e i paesaggi", descrizione: "Il puzzle delle regioni; elementi Dove si trova e Il paesaggio (B116–B121).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/territorio-e-paesaggi.html", data: "2026-11-03" },
-          { tipo: "Tappa 2 · Lezione 1", titolo: "Il Piemonte: com'è fatto", descrizione: "Elementi fisici: dove si trova, paesaggio, territorio, acque, clima e ambiente (B122–B123).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/piemonte.html", data: "2026-11-04" },
-          { tipo: "Tappa 2 · Lezione 2", titolo: "Il Piemonte: chi ci vive, che cosa fa", descrizione: "Elementi umani: economia, popolazione, vie di comunicazione, nome e storia, beni culturali (B122, B124–B125).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/piemonte-2.html", data: "2026-11-04" },
-          { tipo: "Tappa 2 · Da soli", titolo: "La Valle d'Aosta", descrizione: "I dieci elementi con il libro, lavoro autonomo (B126–B127).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/valle-d-aosta.html", data: "2026-11-04" },
-          { tipo: "Tappa 3 · Lezione 1", titolo: "La Lombardia: com'è fatta", descrizione: "Elementi fisici (B128–B129).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/lombardia.html", data: "2026-11-04" },
-          { tipo: "Tappa 3 · Lezione 2", titolo: "La Lombardia: chi ci vive, che cosa fa", descrizione: "Elementi umani (B128, B130–B131).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/lombardia-2.html", data: "2026-11-04" },
-          { tipo: "Tappa 3 · Da soli", titolo: "Il Trentino-Alto Adige", descrizione: "I dieci elementi con il libro (B134–B135).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/trentino-alto-adige.html", data: "2026-11-04" },
-          { tipo: "Tappa 4 · Lezione 1", titolo: "Il Veneto: com'è fatto", descrizione: "Elementi fisici (B136–B137).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/veneto.html", data: "2026-11-04" },
-          { tipo: "Tappa 4 · Lezione 2", titolo: "Il Veneto: chi ci vive, che cosa fa", descrizione: "Elementi umani (B136, B138–B139).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/veneto-2.html", data: "2026-11-04" },
-          { tipo: "Tappa 4 · Da soli", titolo: "Il Friuli-Venezia Giulia", descrizione: "I dieci elementi con il libro (B140–B141).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/friuli-venezia-giulia.html", data: "2026-11-04" },
-          { tipo: "Tappa 5 · Lezione 1", titolo: "L'Emilia-Romagna: com'è fatta", descrizione: "Elementi fisici (B142–B143).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/emilia-romagna.html", data: "2026-11-04" },
-          { tipo: "Tappa 5 · Lezione 2", titolo: "L'Emilia-Romagna: chi ci vive, che cosa fa", descrizione: "Elementi umani e confronto finale tra le regioni del Nord (B142, B144–B145).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/emilia-romagna-2.html", data: "2026-11-04" },
-          { tipo: "Tappa 5 · Da soli", titolo: "La Liguria", descrizione: "I dieci elementi con il libro (B132–B133).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/liguria.html", data: "2026-11-04" },
-          { tipo: "Gioco", titolo: "Quale regione? Il Nord visto dallo spazio", descrizione: "Ripasso: Lombardia, Trentino-Alto Adige, Veneto ed Emilia-Romagna nelle foto del satellite Envisat (ESA). Con i link alle pagine dell'ESA.", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/regioni-dallo-spazio.html", data: "2026-11-09" },
-          { tipo: "Gioco", titolo: "Escape region: fuga dal Piemonte", descrizione: "La squadra si è persa in Piemonte: tappe libere sulla carta, prove con il libro, poi la scelta della via d'uscita. Primo giro (circa 40 minuti); con ?docente soluzioni e scelta delle tappe.", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/fuga-dal-piemonte.html", data: "2026-11-29" },
-          { tipo: "Schede", titolo: "Schede delle regioni per il cartellone", descrizione: "Una scheda per regione, dieci sezioni.", link: "geografia/prima/regioni-italiane/italia-settentrionale/index.html#schede", data: "2026-11-03" }
+          { tipo: "Dopo il modulo I", titolo: "La carta d'identità della regione", descrizione: "Foto da satellite da mettere al loro posto; poi ognuno usa sulla sua regione orientamento, coordinate, carte, scala, fotografie e dati.", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/carta-d-identita.html", uso: ["lim", "da-soli"], data: "2026-11-09" },
+          { tipo: "Tappa 1", titolo: "L'Italia settentrionale: dove si trova e i paesaggi", descrizione: "Il puzzle delle regioni; elementi Dove si trova e Il paesaggio (B116–B121).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/territorio-e-paesaggi.html", uso: ["lim", "gruppo"], data: "2026-11-03" },
+          { tipo: "Tappa 2 · Lezione 1", titolo: "Il Piemonte: com'è fatto", descrizione: "Elementi fisici: dove si trova, paesaggio, territorio, acque, clima e ambiente (B122–B123).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/piemonte.html", uso: ["lim", "gruppo"], data: "2026-11-04" },
+          { tipo: "Tappa 2 · Lezione 2", titolo: "Il Piemonte: chi ci vive, che cosa fa", descrizione: "Elementi umani: economia, popolazione, vie di comunicazione, nome e storia, beni culturali (B122, B124–B125).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/piemonte-2.html", uso: ["lim", "gruppo"], data: "2026-11-04" },
+          { tipo: "Tappa 2 · Da soli", titolo: "La Valle d'Aosta", descrizione: "I dieci elementi con il libro, lavoro autonomo (B126–B127).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/valle-d-aosta.html", uso: ["da-soli"], data: "2026-11-04" },
+          { tipo: "Tappa 3 · Lezione 1", titolo: "La Lombardia: com'è fatta", descrizione: "Elementi fisici (B128–B129).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/lombardia.html", uso: ["lim", "gruppo"], data: "2026-11-04" },
+          { tipo: "Tappa 3 · Lezione 2", titolo: "La Lombardia: chi ci vive, che cosa fa", descrizione: "Elementi umani (B128, B130–B131).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/lombardia-2.html", uso: ["lim", "gruppo"], data: "2026-11-04" },
+          { tipo: "Tappa 3 · Da soli", titolo: "Il Trentino-Alto Adige", descrizione: "I dieci elementi con il libro (B134–B135).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/trentino-alto-adige.html", uso: ["da-soli"], data: "2026-11-04" },
+          { tipo: "Tappa 4 · Lezione 1", titolo: "Il Veneto: com'è fatto", descrizione: "Elementi fisici (B136–B137).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/veneto.html", uso: ["lim", "gruppo"], data: "2026-11-04" },
+          { tipo: "Tappa 4 · Lezione 2", titolo: "Il Veneto: chi ci vive, che cosa fa", descrizione: "Elementi umani (B136, B138–B139).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/veneto-2.html", uso: ["lim", "gruppo"], data: "2026-11-04" },
+          { tipo: "Tappa 4 · Da soli", titolo: "Il Friuli-Venezia Giulia", descrizione: "I dieci elementi con il libro (B140–B141).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/friuli-venezia-giulia.html", uso: ["da-soli"], data: "2026-11-04" },
+          { tipo: "Tappa 5 · Lezione 1", titolo: "L'Emilia-Romagna: com'è fatta", descrizione: "Elementi fisici (B142–B143).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/emilia-romagna.html", uso: ["lim", "gruppo"], data: "2026-11-04" },
+          { tipo: "Tappa 5 · Lezione 2", titolo: "L'Emilia-Romagna: chi ci vive, che cosa fa", descrizione: "Elementi umani e confronto finale tra le regioni del Nord (B142, B144–B145).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/emilia-romagna-2.html", uso: ["lim", "gruppo"], data: "2026-11-04" },
+          { tipo: "Tappa 5 · Da soli", titolo: "La Liguria", descrizione: "I dieci elementi con il libro (B132–B133).", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/liguria.html", uso: ["da-soli"], data: "2026-11-04" },
+          { tipo: "Gioco", titolo: "Quale regione? Il Nord visto dallo spazio", descrizione: "Ripasso: Lombardia, Trentino-Alto Adige, Veneto ed Emilia-Romagna nelle foto del satellite Envisat (ESA). Con i link alle pagine dell'ESA.", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/regioni-dallo-spazio.html", uso: ["lim"], data: "2026-11-09" },
+          { tipo: "Gioco", titolo: "Escape region: fuga dal Piemonte", descrizione: "La squadra si è persa in Piemonte: tappe libere sulla carta, prove con il libro, poi la scelta della via d'uscita. Primo giro (circa 40 minuti); con ?docente soluzioni e scelta delle tappe.", link: "geografia/prima/regioni-italiane/italia-settentrionale/attivita/fuga-dal-piemonte.html", uso: ["gruppo"], data: "2026-11-29" },
+          { tipo: "Schede", titolo: "Schede delle regioni per il cartellone", descrizione: "Una scheda per regione, dieci sezioni.", link: "geografia/prima/regioni-italiane/italia-settentrionale/index.html#schede", uso: ["da-soli"], data: "2026-11-03" }
         ]
       },
       { titolo: "L'Italia centrale", dipartimento: true, libri: ["paesaggi"], pagine: "B146–B161", attivita: [] },
@@ -327,30 +334,30 @@ var MODULI = [
     link: "geografia/prima/alla-scoperta-di-roma/index.html",
     lezioni: [
       { titolo: "Punti di vista: la Terra dall'alto", descrizione: "Lezione extra. Dal tuffo di Google Earth fino a San Giovanni, alle prime testimonianze degli astronauti (Gagarin, Apollo 8, Collins, Mitchell).", link: "geografia/prima/alla-scoperta-di-roma/punti-di-vista.html", data: "2026-11-06", attivita: [
-        { tipo: "Lettura", titolo: "Punti di vista", descrizione: "L'arancia blu, la simulazione dello zoom e le parole degli astronauti.", link: "geografia/prima/alla-scoperta-di-roma/punti-di-vista.html", data: "2026-11-06" }
+        { tipo: "Lettura", titolo: "Punti di vista", descrizione: "L'arancia blu, la simulazione dello zoom e le parole degli astronauti.", link: "geografia/prima/alla-scoperta-di-roma/punti-di-vista.html", uso: ["lim"], data: "2026-11-06" }
       ] },
       { titolo: "Un pozzo nel tempo: la stazione San Giovanni", descrizione: "Lezione extra. Nove epoche lungo le pareti della metro C, dal Paleolitico a oggi, con le note di geografia e migrazioni.", link: "geografia/prima/alla-scoperta-di-roma/alla-scoperta-di-roma.html", data: "2026-11-06", attivita: [
-        { tipo: "Lezione", titolo: "Un pozzo nel tempo", descrizione: "I nove livelli della stazione e il quiz di 14 domande.", link: "geografia/prima/alla-scoperta-di-roma/alla-scoperta-di-roma.html", data: "2026-11-06" },
-        { tipo: "Missione · mobile", titolo: "Missione San Giovanni", descrizione: "Da seguire con il telefono dentro la stazione.", link: "geografia/prima/alla-scoperta-di-roma/missione-san-giovanni-mobile.html", data: "2026-11-06" },
-        { tipo: "Missione · da stampare", titolo: "Missione San Giovanni", link: "geografia/prima/alla-scoperta-di-roma/missione-san-giovanni.docx", data: "2026-11-06" }
+        { tipo: "Lezione", titolo: "Un pozzo nel tempo", descrizione: "I nove livelli della stazione e il quiz di 14 domande.", link: "geografia/prima/alla-scoperta-di-roma/alla-scoperta-di-roma.html", uso: ["lim"], data: "2026-11-06" },
+        { tipo: "Missione · mobile", titolo: "Missione San Giovanni", descrizione: "Da seguire con il telefono dentro la stazione.", link: "geografia/prima/alla-scoperta-di-roma/missione-san-giovanni-mobile.html", uso: ["gruppo"], data: "2026-11-06" },
+        { tipo: "Missione · da stampare", titolo: "Missione San Giovanni", link: "geografia/prima/alla-scoperta-di-roma/missione-san-giovanni.docx", uso: ["gruppo"], data: "2026-11-06" }
       ] },
       { titolo: "Le missioni sul campo", descrizione: "Lezione extra. Cinque passeggiate per famiglie o gruppi: Monte Mario (preistoria), Via Appia Antica (Roma antica), Caffarella (Medioevo), Gianicolo (età moderna), EUR (età contemporanea).", link: "geografia/prima/alla-scoperta-di-roma/index.html", data: "2026-11-06", attivita: [
-        { tipo: "Missione · mobile", titolo: "Monte Mario: dove Roma era sotto il mare", link: "geografia/prima/alla-scoperta-di-roma/missione-monte-mario-mobile.html", data: "2026-11-06" },
-        { tipo: "Missione · da stampare", titolo: "Monte Mario", link: "geografia/prima/alla-scoperta-di-roma/missione-monte-mario.docx", data: "2026-11-06" },
-        { tipo: "Missione · mobile", titolo: "Via Appia Antica: la Regina delle strade", link: "geografia/prima/alla-scoperta-di-roma/missione-via-appia-mobile.html", data: "2026-11-06" },
-        { tipo: "Missione · da stampare", titolo: "Via Appia Antica", link: "geografia/prima/alla-scoperta-di-roma/missione-via-appia.docx", data: "2026-11-06" },
-        { tipo: "Missione · mobile", titolo: "Caffarella: l'acqua che ha modellato la valle", link: "geografia/prima/alla-scoperta-di-roma/missione-caffarella-mobile.html", data: "2026-11-06" },
-        { tipo: "Missione · da stampare", titolo: "Caffarella", link: "geografia/prima/alla-scoperta-di-roma/missione-caffarella.docx", data: "2026-11-06" },
-        { tipo: "Missione · mobile", titolo: "Gianicolo: il colle delle fontane", link: "geografia/prima/alla-scoperta-di-roma/missione-gianicolo-mobile.html", data: "2026-11-06" },
-        { tipo: "Missione · da stampare", titolo: "Gianicolo", link: "geografia/prima/alla-scoperta-di-roma/missione-gianicolo.docx", data: "2026-11-06" },
-        { tipo: "Missione · mobile", titolo: "EUR: una città progettata a tavolino", link: "geografia/prima/alla-scoperta-di-roma/missione-eur-mobile.html", data: "2026-11-06" },
-        { tipo: "Missione · da stampare", titolo: "EUR", link: "geografia/prima/alla-scoperta-di-roma/missione-eur.docx", data: "2026-11-06" }
+        { tipo: "Missione · mobile", titolo: "Monte Mario: dove Roma era sotto il mare", link: "geografia/prima/alla-scoperta-di-roma/missione-monte-mario-mobile.html", uso: ["gruppo"], data: "2026-11-06" },
+        { tipo: "Missione · da stampare", titolo: "Monte Mario", link: "geografia/prima/alla-scoperta-di-roma/missione-monte-mario.docx", uso: ["gruppo"], data: "2026-11-06" },
+        { tipo: "Missione · mobile", titolo: "Via Appia Antica: la Regina delle strade", link: "geografia/prima/alla-scoperta-di-roma/missione-via-appia-mobile.html", uso: ["gruppo"], data: "2026-11-06" },
+        { tipo: "Missione · da stampare", titolo: "Via Appia Antica", link: "geografia/prima/alla-scoperta-di-roma/missione-via-appia.docx", uso: ["gruppo"], data: "2026-11-06" },
+        { tipo: "Missione · mobile", titolo: "Caffarella: l'acqua che ha modellato la valle", link: "geografia/prima/alla-scoperta-di-roma/missione-caffarella-mobile.html", uso: ["gruppo"], data: "2026-11-06" },
+        { tipo: "Missione · da stampare", titolo: "Caffarella", link: "geografia/prima/alla-scoperta-di-roma/missione-caffarella.docx", uso: ["gruppo"], data: "2026-11-06" },
+        { tipo: "Missione · mobile", titolo: "Gianicolo: il colle delle fontane", link: "geografia/prima/alla-scoperta-di-roma/missione-gianicolo-mobile.html", uso: ["gruppo"], data: "2026-11-06" },
+        { tipo: "Missione · da stampare", titolo: "Gianicolo", link: "geografia/prima/alla-scoperta-di-roma/missione-gianicolo.docx", uso: ["gruppo"], data: "2026-11-06" },
+        { tipo: "Missione · mobile", titolo: "EUR: una città progettata a tavolino", link: "geografia/prima/alla-scoperta-di-roma/missione-eur-mobile.html", uso: ["gruppo"], data: "2026-11-06" },
+        { tipo: "Missione · da stampare", titolo: "EUR", link: "geografia/prima/alla-scoperta-di-roma/missione-eur.docx", uso: ["gruppo"], data: "2026-11-06" }
       ] },
       { titolo: "L'atlante dei quartieri di Roma", descrizione: "Lezione extra. Dopo le passeggiate i ragazzi diventano cartografi: aggiungono nuovi luoghi sulla mappa, filtrabili per epoca.", link: "geografia/prima/alla-scoperta-di-roma/atlante-roma-quartieri.html", data: "2026-11-06", attivita: [
-        { tipo: "Attività", titolo: "Atlante dei quartieri di Roma", descrizione: "Mappa interattiva con le cinque missioni; si esporta e si riprende alla lezione successiva.", link: "geografia/prima/alla-scoperta-di-roma/atlante-roma-quartieri.html", data: "2026-11-06" }
+        { tipo: "Attività", titolo: "Atlante dei quartieri di Roma", descrizione: "Mappa interattiva con le cinque missioni; si esporta e si riprende alla lezione successiva.", link: "geografia/prima/alla-scoperta-di-roma/atlante-roma-quartieri.html", uso: ["gruppo"], data: "2026-11-06" }
       ] },
       { titolo: "La Roma di oggi: caccia alle opere", descrizione: "Lezione extra. Ricerca e uscita sul campo: architetture del Novecento, architetture contemporanee e street art. I ragazzi seguono gli indizi, vanno a vedere le opere, compilano la scheda («perché proprio qui?»), scrivono descrizioni e poesie di strada e preparano i punti per la mappa della Roma di oggi.", link: "geografia/prima/alla-scoperta-di-roma/roma-di-oggi.html", data: "2026-11-24", attivita: [
-        { tipo: "Ricerca", titolo: "La Roma di oggi: caccia alle opere", descrizione: "Tre piste di indizi, la scheda dell'opera da salvare in Word, la lista per l'uscita, le proposte di scrittura e la griglia di valutazione.", link: "geografia/prima/alla-scoperta-di-roma/roma-di-oggi.html", data: "2026-11-24" }
+        { tipo: "Ricerca", titolo: "La Roma di oggi: caccia alle opere", descrizione: "Tre piste di indizi, la scheda dell'opera da salvare in Word, la lista per l'uscita, le proposte di scrittura e la griglia di valutazione.", link: "geografia/prima/alla-scoperta-di-roma/roma-di-oggi.html", uso: ["gruppo"], data: "2026-11-24" }
       ] }
     ]
   },
@@ -472,7 +479,7 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda", "vivi"],
         pagine: "E6–E7",
         descrizione: "Sole, pianeti, asteroidi, meteoroidi e comete: schede cliccabili e zoom. GeoAgenda 3: E4–E5 · Vivi la Geografia 3: Unità 2, lezione 1, pp. 14–15 (Sistema solare, la Terra in cifre).",
-        link: "geografia/terza/la-terra/lezioni/sistema-solare.html",
+        link: "geografia/terza/la-terra/lezioni/sistema-solare.html", uso: ["lim"],
         data: "2026-10-15",
         attivita: []
       },
@@ -481,7 +488,7 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda", "vivi"],
         pagine: "E8–E9",
         descrizione: "La Terra gira da ovest a est: modello 3D con la cupola del cielo di Roma. GeoAgenda 3: E10–E11 · Vivi la Geografia 3: Unità 2, lezione 2, p. 16 (moto di rotazione).",
-        link: "geografia/terza/la-terra/lezioni/rotazione-terra.html",
+        link: "geografia/terza/la-terra/lezioni/rotazione-terra.html", uso: ["lim"],
         data: "2026-10-15",
         attivita: []
       },
@@ -490,7 +497,7 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda", "vivi"],
         pagine: "E8–E9",
         descrizione: "I raggi del Sole deviati dall'atmosfera all'alba e al tramonto. Approfondimento sul moto di rotazione. GeoAgenda 3: E10–E11 · Vivi la Geografia 3: p. 16 e curiosità «Il Sole all'Equatore», p. 17.",
-        link: "geografia/terza/la-terra/lezioni/crepuscolo.html",
+        link: "geografia/terza/la-terra/lezioni/crepuscolo.html", uso: ["lim"],
         data: "2026-10-15",
         attivita: []
       },
@@ -499,7 +506,7 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda", "vivi"],
         pagine: "E8–E9",
         descrizione: "Orbita, equinozi e solstizi, circolo di illuminazione e durata del dì. GeoAgenda 3: E10–E11 · Vivi la Geografia 3: Unità 2, lezione 2, pp. 16–17 (rivoluzione, stagioni, equinozi e solstizi).",
-        link: "geografia/terza/la-terra/lezioni/rivoluzione.html",
+        link: "geografia/terza/la-terra/lezioni/rivoluzione.html", uso: ["lim"],
         data: "2026-10-15",
         attivita: []
       },
@@ -509,7 +516,7 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda", "vivi"],
         pagine: "E10–E11",
         descrizione: "24 fusi da 15°, ora UTC e ora legale, ora civile e ora locale, linea del cambiamento di data, i fusi dell'Europa e le lancette da spostare. GeoAgenda 3: E12–E13 · Vivi la Geografia 3: Unità 2, lezione 2, pp. 16–17 (carta dei fusi e «Che cosa sono i fusi orari?»).",
-        link: "geografia/terza/la-terra/lezioni/fusi-orari.html",
+        link: "geografia/terza/la-terra/lezioni/fusi-orari.html", uso: ["lim"],
         data: "2026-10-24",
         attivita: []
       },
@@ -519,7 +526,7 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda", "vivi"],
         pagine: "E14–E15",
         descrizione: "Viaggio verso il centro, placche, vulcani e terremoti, formazione della Terra. GeoAgenda 3: E14–E15 · Vivi la Geografia 3: p. 15 (la struttura della Terra) e Unità 2, lezione 3, pp. 18–19 (placche, deriva dei continenti).",
-        link: "geografia/terza/la-terra/lezioni/struttura-terra.html",
+        link: "geografia/terza/la-terra/lezioni/struttura-terra.html", uso: ["lim"],
         data: "2026-10-15",
         attivita: []
       },
@@ -528,7 +535,7 @@ var MODULI = [
         dipartimento: true,
         libri: ["geoagenda", "vivi"],
         descrizione: "Educazione civica: pericoli di vulcani e terremoti, tsunami, difese di Vesuvio ed Etna, previsione e prevenzione, edifici antisismici. GeoAgenda 3: E16–E17 · Vivi la Geografia 3: Unità 2, lezione 3, pp. 18–19 (terremoti, vulcani, tsunami) · Paesaggi 3: nessuna lezione.",
-        link: "geografia/terza/la-terra/lezioni/rischio-vulcanico-sismico.html",
+        link: "geografia/terza/la-terra/lezioni/rischio-vulcanico-sismico.html", uso: ["lim"],
         data: "2026-10-27",
         attivita: []
       },
@@ -538,7 +545,7 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda", "vivi"],
         pagine: "E16–E17",
         descrizione: "Dati dei sei continenti, confronti e deriva dalla Pangea a oggi. GeoAgenda 3: E18–E19 · Vivi la Geografia 3: Unità 1, lezione 1, p. 4 (superficie e popolazione dei continenti); Pangea a p. 14, deriva dei continenti a p. 18.",
-        link: "geografia/terza/la-terra/lezioni/continenti.html",
+        link: "geografia/terza/la-terra/lezioni/continenti.html", uso: ["lim"],
         data: "2026-10-15",
         attivita: []
       },
@@ -551,8 +558,8 @@ var MODULI = [
         link: "geografia/prima/metodo-e-strumenti/lezioni/proiezioni.html",
         data: "2026-10-23",
         attivita: [
-          { tipo: "Attività", titolo: "Tre modi di disegnare il mondo", descrizione: "Spostata dalla prima.", link: "geografia/prima/carte-geografiche/attivita/tre-modi-di-disegnare-il-mondo.html", data: "2026-10-21" },
-          { tipo: "Attività", titolo: "Carte sovrapposte ed emisferi", link: "geografia/prima/carte-geografiche/attivita/carte-sovrapposte-ed-emisferi.html", data: "2026-10-21" }
+          { tipo: "Attività", titolo: "Tre modi di disegnare il mondo", descrizione: "Spostata dalla prima.", link: "geografia/prima/carte-geografiche/attivita/tre-modi-di-disegnare-il-mondo.html", uso: ["lim"], data: "2026-10-21" },
+          { tipo: "Attività", titolo: "Carte sovrapposte ed emisferi", link: "geografia/prima/carte-geografiche/attivita/carte-sovrapposte-ed-emisferi.html", uso: ["lim"], data: "2026-10-21" }
         ]
       },
       {
@@ -561,7 +568,7 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda", "vivi"],
         pagine: "E18–E23",
         descrizione: "Catene montuose e scudi, fondali oceanici, correnti, acqua dolce. GeoAgenda 3: E20–E25 · Vivi la Geografia 3: Unità 1, lezione 1, p. 5 (oceani, i maggiori fiumi e laghi, idrosfera). Sui rilievi nessuna pagina.",
-        link: "geografia/terza/la-terra/lezioni/acque.html",
+        link: "geografia/terza/la-terra/lezioni/acque.html", uso: ["lim"],
         data: "2026-10-15",
         attivita: []
       },
@@ -570,7 +577,7 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda"],
         pagine: "E34–E35",
         descrizione: "Composizione, strati e temperatura, venti costanti e brezze. GeoAgenda 3: E26–E27 · Paesaggi 3: nel capitolo sul clima · Vivi la Geografia 3: solo la definizione di atmosfera a p. 16.",
-        link: "geografia/terza/la-terra/lezioni/atmosfera.html",
+        link: "geografia/terza/la-terra/lezioni/atmosfera.html", uso: ["lim"],
         data: "2026-10-15",
         attivita: []
       }
@@ -580,20 +587,20 @@ var MODULI = [
         tipo: "Ripasso",
         titolo: "Ripasso guidato prima dell'interrogazione",
         descrizione: "Sette attività in ordine: parole, concetti, carta e calcoli.",
-        link: "geografia/terza/la-terra/ripasso/Terra_Ripasso_guidato.html",
+        link: "geografia/terza/la-terra/ripasso/Terra_Ripasso_guidato.html", uso: ["da-soli"],
         data: "2026-10-14"
       },
       {
         tipo: "Cruciverba",
         titolo: "Le parole del pianeta Terra",
-        link: "geografia/terza/la-terra/ripasso/cruciverba-la-terra.html",
+        link: "geografia/terza/la-terra/ripasso/cruciverba-la-terra.html", uso: ["da-soli"],
         data: "2026-10-21"
       },
       {
         tipo: "Español",
         titolo: "El planeta Tierra · versión en español",
         descrizione: "Resumen fácil (nivel B1) con glosario y las 11 herramientas interactivas traducidas.",
-        link: "geografia/es/la-tierra/index.html",
+        link: "geografia/es/la-tierra/index.html", uso: ["da-soli"],
         data: "2026-10-26"
       }
     ]
@@ -613,7 +620,7 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda", "vivi"],
         pagine: "E34–E35",
         descrizione: "Le zone astronomiche e le stagioni, i fattori del clima. GeoAgenda 3: E42–E43 · Vivi la Geografia 3: Unità 2, lezione 2 e Unità 3, lezione 1, pp. 16–17, 20–21.",
-        link: "geografia/terza/clima-e-ambienti/lezioni/climi-diversi.html",
+        link: "geografia/terza/clima-e-ambienti/lezioni/climi-diversi.html", uso: ["lim"],
         data: "2026-11-01",
         attivita: []
       },
@@ -623,7 +630,7 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda", "vivi"],
         pagine: "E36–E37",
         descrizione: "Le zone climatiche e i grandi ambienti naturali. GeoAgenda 3: E44–E45 · Vivi la Geografia 3: Unità 3, lezione 1, pp. 20–21.",
-        link: "geografia/terza/clima-e-ambienti/lezioni/biomi.html",
+        link: "geografia/terza/clima-e-ambienti/lezioni/biomi.html", uso: ["lim"],
         data: "2026-11-01",
         attivita: []
       },
@@ -633,7 +640,7 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda", "vivi"],
         pagine: "E44–E47",
         descrizione: "Foresta pluviale, savana, deserti e oasi. GeoAgenda 3: E46–E49 · Vivi la Geografia 3: Unità 3, lezioni 2–5, pp. 22–29.",
-        link: "geografia/terza/clima-e-ambienti/lezioni/ambienti-caldi.html",
+        link: "geografia/terza/clima-e-ambienti/lezioni/ambienti-caldi.html", uso: ["lim"],
         data: "2026-11-01",
         attivita: []
       },
@@ -643,7 +650,7 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda", "vivi"],
         pagine: "E48–E51",
         descrizione: "Macchia mediterranea, latifoglie, praterie, taiga, tundra e ghiacci. GeoAgenda 3: E50–E53 · Vivi la Geografia 3: Unità 3, lezioni 6–7, pp. 30–35.",
-        link: "geografia/terza/clima-e-ambienti/lezioni/temperati-e-freddi.html",
+        link: "geografia/terza/clima-e-ambienti/lezioni/temperati-e-freddi.html", uso: ["lim"],
         data: "2026-11-01",
         attivita: []
       },
@@ -653,7 +660,7 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda", "vivi"],
         pagine: "E40–E41",
         descrizione: "Deforestazione, desertificazione, cementificazione, inquinamento, rifiuti. GeoAgenda 3: E45 · Vivi la Geografia 3: Unità 4, lezioni 1, 2 e 4, pp. 38–41, 44–45.",
-        link: "geografia/terza/clima-e-ambienti/lezioni/trasformazioni.html",
+        link: "geografia/terza/clima-e-ambienti/lezioni/trasformazioni.html", uso: ["lim"],
         data: "2026-11-01",
         attivita: []
       },
@@ -663,14 +670,14 @@ var MODULI = [
         libri: ["paesaggi", "geoagenda", "vivi"],
         pagine: "E38–E39",
         descrizione: "I cambiamenti climatici del passato e il riscaldamento globale. GeoAgenda 3: E54–E57 · Vivi la Geografia 3: Unità 4, lezioni 3 e 6, pp. 42–43, 48–49.",
-        link: "geografia/terza/clima-e-ambienti/lezioni/cambiamento-climatico.html",
+        link: "geografia/terza/clima-e-ambienti/lezioni/cambiamento-climatico.html", uso: ["lim"],
         data: "2026-11-01",
         attivita: []
       }
     ],
     attivita: [
-      { tipo: "Lezione facile", titolo: "Il clima e gli ambienti", descrizione: "Versione facile di tutto il modulo, organizzata come Geografia facile (Erickson): idea principale con il termometro sulla montagna, carte delle parole, testo sintetico/essenziale, glossario, mappa delle informazioni, dieci cose da sapere.", link: "geografia/terza/clima-e-ambienti/lezioni/clima-e-ambienti-facile.html", data: "2026-11-18" },
-      { tipo: "Scheda", titolo: "I biomi della Terra: schede enciclopediche", descrizione: "Otto voci in stile enciclopedia per ragazzi (foresta pluviale, savana, deserto, macchia mediterranea, foresta di latifoglie, prateria, taiga, tundra), con carta d'identità e tavola di confronto.", link: "geografia/terza/clima-e-ambienti/lezioni/biomi-schede.html", data: "2026-11-25" }
+      { tipo: "Lezione facile", titolo: "Il clima e gli ambienti", descrizione: "Versione facile di tutto il modulo, organizzata come Geografia facile (Erickson): idea principale con il termometro sulla montagna, carte delle parole, testo sintetico/essenziale, glossario, mappa delle informazioni, dieci cose da sapere.", link: "geografia/terza/clima-e-ambienti/lezioni/clima-e-ambienti-facile.html", uso: ["da-soli"], data: "2026-11-18" },
+      { tipo: "Scheda", titolo: "I biomi della Terra: schede enciclopediche", descrizione: "Otto voci in stile enciclopedia per ragazzi (foresta pluviale, savana, deserto, macchia mediterranea, foresta di latifoglie, prateria, taiga, tundra), con carta d'identità e tavola di confronto.", link: "geografia/terza/clima-e-ambienti/lezioni/biomi-schede.html", uso: ["da-soli"], data: "2026-11-25" }
     ]
   },
   {
@@ -691,15 +698,15 @@ var MODULI = [
         link: "geografia/terza/popolazione/index.html",
         data: "2026-11-01",
         attivita: [
-          { tipo: "Parte 1", titolo: "Quanti siamo?", descrizione: "Le tappe della popolazione mondiale, in scala reale; quanto tempo per ogni miliardo.", link: "geografia/terza/popolazione/lezioni/andamento.html", data: "2026-11-01" },
-          { tipo: "Parte 2", titolo: "La crescita della popolazione", descrizione: "Le tre fasi animate, nati e morti, quante volte siamo aumentati.", link: "geografia/terza/popolazione/lezioni/crescita.html", data: "2026-11-01" },
-          { tipo: "Parte 3", titolo: "Terre affollate, terre spopolate", descrizione: "La densità di popolazione, 100 abitanti della Terra, i fattori del popolamento, sempre più in città.", link: "geografia/terza/popolazione/lezioni/distribuzione.html", data: "2026-11-01" },
-          { tipo: "Parte 4", titolo: "I grandi squilibri demografici", descrizione: "Il ricambio generazionale, la piramide delle età, perché si fanno pochi o tanti figli.", link: "geografia/terza/popolazione/lezioni/squilibri.html", data: "2026-11-01" },
-          { tipo: "Se c'è tempo", titolo: "Carte che cambiano forma", descrizione: "Anamorfosi: il mondo disegnato in base alla popolazione, ai giovani, ai cellulari.", link: "geografia/prima/carte-geografiche/attivita/carte-che-cambiano-forma.html", data: "2026-10-23" }
+          { tipo: "Parte 1", titolo: "Quanti siamo?", descrizione: "Le tappe della popolazione mondiale, in scala reale; quanto tempo per ogni miliardo.", link: "geografia/terza/popolazione/lezioni/andamento.html", uso: ["lim"], data: "2026-11-01" },
+          { tipo: "Parte 2", titolo: "La crescita della popolazione", descrizione: "Le tre fasi animate, nati e morti, quante volte siamo aumentati.", link: "geografia/terza/popolazione/lezioni/crescita.html", uso: ["lim"], data: "2026-11-01" },
+          { tipo: "Parte 3", titolo: "Terre affollate, terre spopolate", descrizione: "La densità di popolazione, 100 abitanti della Terra, i fattori del popolamento, sempre più in città.", link: "geografia/terza/popolazione/lezioni/distribuzione.html", uso: ["lim"], data: "2026-11-01" },
+          { tipo: "Parte 4", titolo: "I grandi squilibri demografici", descrizione: "Il ricambio generazionale, la piramide delle età, perché si fanno pochi o tanti figli.", link: "geografia/terza/popolazione/lezioni/squilibri.html", uso: ["lim"], data: "2026-11-01" },
+          { tipo: "Se c'è tempo", titolo: "Carte che cambiano forma", descrizione: "Anamorfosi: il mondo disegnato in base alla popolazione, ai giovani, ai cellulari.", link: "geografia/prima/carte-geografiche/attivita/carte-che-cambiano-forma.html", uso: ["lim"], data: "2026-10-23" }
         ]
       },
       { titolo: "L'inurbamento", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E88–E89", descrizione: "La crescita delle città. GeoAgenda 3: E72–E73 (urbanesimo e megalopoli, dentro «La popolazione mondiale»; poi il modulo integrativo Città che cambiano) · Vivi la Geografia 3: Unità 6, pp. 68–85.", attivita: [
-          { tipo: "Mappa", titolo: "Città che cambiano — Atlante d'Europa", descrizione: "Mappa interattiva delle soluzioni urbane sostenibili in Europa (acqua, calore, energia, mobilità, rifiuti, verde). Collegata al modulo integrativo Città che cambiano di GeoAgenda.", link: "educazione-civica/terza/clima-energia-e-informazione/citta-che-cambiano.html", data: "2026-11-04" }
+          { tipo: "Mappa", titolo: "Città che cambiano — Atlante d'Europa", descrizione: "Mappa interattiva delle soluzioni urbane sostenibili in Europa (acqua, calore, energia, mobilità, rifiuti, verde). Collegata al modulo integrativo Città che cambiano di GeoAgenda.", link: "educazione-civica/terza/clima-energia-e-informazione/citta-che-cambiano.html", uso: ["lim"], data: "2026-11-04" }
         ] },
       { titolo: "I movimenti migratori", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E94–E95", descrizione: "Perché si emigra; migrazioni internazionali e forzate, profughi. GeoAgenda 3: E82–E83 · Vivi la Geografia 3: Unità 5, lezioni 5–6, pp. 62–66.", attivita: [] },
       { titolo: "Lo sviluppo", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E90–E93, E98–E101", descrizione: "Disuguaglianze e sottosviluppo, salute e istruzione. GeoAgenda 3: E78–E81, E84–E87 · Vivi la Geografia 3: Unità 9, pp. 116–128.", attivita: [] },
@@ -715,12 +722,12 @@ var MODULI = [
     link: "geografia/terza/economia/index.html",
     descrizione: "Le attività e le reti con cui trasformiamo il pianeta. Gennaio–febbraio, in collegamento con Scienze e Tecnologia.",
     lezioni: [
-      { titolo: "L'economia globale e la globalizzazione", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E122–E123", descrizione: "Lo spazio economico mondiale, le città globali, i fattori della globalizzazione, WTO, FMI e Banca Mondiale, le crisi del 2008 e del Covid-19. GeoAgenda 3: §1 Un'economia globale, E108–E109 · Vivi la Geografia 3: Unità 7, lezioni 1–3, pp. 90–95.", link: "geografia/terza/economia/lezioni/globalizzazione.html", data: "2026-11-02", attivita: [] },
-      { titolo: "Una nuova geografia dell'economia: Nord e Sud del mondo", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E122–E123", descrizione: "Nord e Sud del mondo, G20 e BRICS, le multinazionali e la delocalizzazione, la Cina «fabbrica del mondo» e le nuove Vie della seta. GeoAgenda 3: §1, E108–E109; G20 e BRICS a p. E114; Agenda 2030 «A che punto siamo con la lotta alla povertà?», E120–E121 · Vivi la Geografia 3: Unità 7, lezioni 4–6, pp. 96–101; aiuti allo sviluppo: Unità 9, lezione 6, p. 126.", link: "geografia/terza/economia/lezioni/nord-sud.html", data: "2026-11-02", attivita: [] },
-      { titolo: "Risorse, energia e conflitti", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E124–E125", descrizione: "Materie prime e fonti di energia, il petrolio, le rinnovabili; i conflitti per il petrolio, l'acqua, il suolo e il cibo. GeoAgenda 3: §2 Le risorse e l'ambiente, E110–E111 · Vivi la Geografia 3: Unità 8, lezioni 1–2, pp. 104–107; l'acqua: Unità 4, lezione 5, pp. 46–47.", link: "geografia/terza/economia/lezioni/risorse-energia.html", data: "2026-11-02", attivita: [] },
-      { titolo: "Il settore primario", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E128–E129", descrizione: "Agricoltura di autoconsumo e agricoltura avanzata, piantagioni monocolturali, land grabbing, effetti del cambiamento climatico. GeoAgenda 3: §3 L'agricoltura, E112–E113 · Vivi la Geografia 3: Unità 8, lezione 3, pp. 108–109.", link: "geografia/terza/economia/lezioni/primario.html", data: "2026-11-02", attivita: [] },
-      { titolo: "Il settore secondario", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E130–E131", descrizione: "Le trasformazioni dell'industria, la delocalizzazione, ricerca e alta tecnologia, automazione e lavoro, il divario digitale. GeoAgenda 3: §4 L'industria, E114–E115 · Vivi la Geografia 3: Unità 8, lezione 4, pp. 110–111.", link: "geografia/terza/economia/lezioni/secondario.html", data: "2026-11-02", attivita: [] },
-      { titolo: "Il settore terziario", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E132–E135", descrizione: "Commercio, trasporti e turismo internazionale; il terziario di comando, banche e borse valori, le telecomunicazioni. GeoAgenda 3: §5 Commercio, trasporti e turismo, E116–E117; §6 Finanza e telecomunicazioni, E118–E119 · Vivi la Geografia 3: Unità 8, lezione 5, pp. 112–113.", link: "geografia/terza/economia/lezioni/terziario.html", data: "2026-11-02", attivita: [] }
+      { titolo: "L'economia globale e la globalizzazione", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E122–E123", descrizione: "Lo spazio economico mondiale, le città globali, i fattori della globalizzazione, WTO, FMI e Banca Mondiale, le crisi del 2008 e del Covid-19. GeoAgenda 3: §1 Un'economia globale, E108–E109 · Vivi la Geografia 3: Unità 7, lezioni 1–3, pp. 90–95.", link: "geografia/terza/economia/lezioni/globalizzazione.html", uso: ["lim"], data: "2026-11-02", attivita: [] },
+      { titolo: "Una nuova geografia dell'economia: Nord e Sud del mondo", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E122–E123", descrizione: "Nord e Sud del mondo, G20 e BRICS, le multinazionali e la delocalizzazione, la Cina «fabbrica del mondo» e le nuove Vie della seta. GeoAgenda 3: §1, E108–E109; G20 e BRICS a p. E114; Agenda 2030 «A che punto siamo con la lotta alla povertà?», E120–E121 · Vivi la Geografia 3: Unità 7, lezioni 4–6, pp. 96–101; aiuti allo sviluppo: Unità 9, lezione 6, p. 126.", link: "geografia/terza/economia/lezioni/nord-sud.html", uso: ["lim"], data: "2026-11-02", attivita: [] },
+      { titolo: "Risorse, energia e conflitti", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E124–E125", descrizione: "Materie prime e fonti di energia, il petrolio, le rinnovabili; i conflitti per il petrolio, l'acqua, il suolo e il cibo. GeoAgenda 3: §2 Le risorse e l'ambiente, E110–E111 · Vivi la Geografia 3: Unità 8, lezioni 1–2, pp. 104–107; l'acqua: Unità 4, lezione 5, pp. 46–47.", link: "geografia/terza/economia/lezioni/risorse-energia.html", uso: ["lim"], data: "2026-11-02", attivita: [] },
+      { titolo: "Il settore primario", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E128–E129", descrizione: "Agricoltura di autoconsumo e agricoltura avanzata, piantagioni monocolturali, land grabbing, effetti del cambiamento climatico. GeoAgenda 3: §3 L'agricoltura, E112–E113 · Vivi la Geografia 3: Unità 8, lezione 3, pp. 108–109.", link: "geografia/terza/economia/lezioni/primario.html", uso: ["lim"], data: "2026-11-02", attivita: [] },
+      { titolo: "Il settore secondario", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E130–E131", descrizione: "Le trasformazioni dell'industria, la delocalizzazione, ricerca e alta tecnologia, automazione e lavoro, il divario digitale. GeoAgenda 3: §4 L'industria, E114–E115 · Vivi la Geografia 3: Unità 8, lezione 4, pp. 110–111.", link: "geografia/terza/economia/lezioni/secondario.html", uso: ["lim"], data: "2026-11-02", attivita: [] },
+      { titolo: "Il settore terziario", dipartimento: true, libri: ["paesaggi", "geoagenda", "vivi"], pagine: "E132–E135", descrizione: "Commercio, trasporti e turismo internazionale; il terziario di comando, banche e borse valori, le telecomunicazioni. GeoAgenda 3: §5 Commercio, trasporti e turismo, E116–E117; §6 Finanza e telecomunicazioni, E118–E119 · Vivi la Geografia 3: Unità 8, lezione 5, pp. 112–113.", link: "geografia/terza/economia/lezioni/terziario.html", uso: ["lim"], data: "2026-11-02", attivita: [] }
     ]
   },
   {
@@ -811,31 +818,31 @@ var MODULI = [
     descrizione: "Fonologia, ortografia e punteggiatura, le parti del discorso. Si parte dai laboratori di Parole in fabula (storie e favole), poi schede ed esercizi. Primo e secondo quadrimestre, in collegamento con Inglese, Francese, Spagnolo e Tedesco.",
     lezioni: [
       { titolo: "Suoni e lettere: fonologia e alfabeto", descrizione: "Alfabeto, vocali e consonanti, digrammi, sillaba, dittongo e iato, accento.", attivita: [
-          { tipo: "Laboratorio 1", titolo: "Il topo e l'alfabeto", descrizione: "Parole in fabula · Il topo dei fumetti di Rodari: lettere, ordine alfabetico e lettere viaggiatrici.", link: "italiano/prima/educazione-linguistica/parole-in-fabula/01_ALFABETO.html", data: "2026-10-31" },
-          { tipo: "Laboratorio 2", titolo: "Il coro dei musicanti", descrizione: "Parole in fabula · I musicanti di Brema: fonemi e grafemi, dittongo e iato, digrammi e trigrammi, sillabe.", link: "italiano/prima/educazione-linguistica/parole-in-fabula/02_SUONI_E_LETTERE.html", data: "2026-10-31" },
-          { tipo: "Esercizi", titolo: "Suoni e lettere", descrizione: "Scheda riassuntiva e cinque esercizi con correzione automatica: sillabe, accento, dittongo e iato, digrammi.", link: "italiano/prima/educazione-linguistica/fonologia-alfabeto.html", data: "2026-10-30" }
+          { tipo: "Laboratorio 1", titolo: "Il topo e l'alfabeto", descrizione: "Parole in fabula · Il topo dei fumetti di Rodari: lettere, ordine alfabetico e lettere viaggiatrici.", link: "italiano/prima/educazione-linguistica/parole-in-fabula/01_ALFABETO.html", uso: ["lim", "da-soli"], data: "2026-10-31" },
+          { tipo: "Laboratorio 2", titolo: "Il coro dei musicanti", descrizione: "Parole in fabula · I musicanti di Brema: fonemi e grafemi, dittongo e iato, digrammi e trigrammi, sillabe.", link: "italiano/prima/educazione-linguistica/parole-in-fabula/02_SUONI_E_LETTERE.html", uso: ["lim", "gruppo"], data: "2026-10-31" },
+          { tipo: "Esercizi", titolo: "Suoni e lettere", descrizione: "Scheda riassuntiva e cinque esercizi con correzione automatica: sillabe, accento, dittongo e iato, digrammi.", link: "italiano/prima/educazione-linguistica/fonologia-alfabeto.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "Ortografia e punteggiatura", descrizione: "I casi difficili, accento sui monosillabi, h, apostrofo, maiuscole e segni di punteggiatura.", attivita: [
-          { tipo: "Laboratorio 3", titolo: "Il sentiero delle parole", descrizione: "Parole in fabula · Hansel e Gretel: C e G, H, CU/QU/CQU, doppie, accenti e apostrofi.", link: "italiano/prima/educazione-linguistica/parole-in-fabula/03_ORTOGRAFIA.html", data: "2026-10-31" },
-          { tipo: "Laboratorio 4", titolo: "Il respiro del racconto", descrizione: "Parole in fabula · I tre porcellini: scriptio continua, pause, intonazione e discorso diretto.", link: "italiano/prima/educazione-linguistica/parole-in-fabula/04_PUNTEGGIATURA.html", data: "2026-10-31" },
-          { tipo: "Esercizi", titolo: "Ortografia e punteggiatura", descrizione: "Scheda riassuntiva e sei esercizi con correzione automatica.", link: "italiano/prima/educazione-linguistica/ortografia-punteggiatura.html", data: "2026-10-30" }
+          { tipo: "Laboratorio 3", titolo: "Il sentiero delle parole", descrizione: "Parole in fabula · Hansel e Gretel: C e G, H, CU/QU/CQU, doppie, accenti e apostrofi.", link: "italiano/prima/educazione-linguistica/parole-in-fabula/03_ORTOGRAFIA.html", uso: ["lim", "da-soli"], data: "2026-10-31" },
+          { tipo: "Laboratorio 4", titolo: "Il respiro del racconto", descrizione: "Parole in fabula · I tre porcellini: scriptio continua, pause, intonazione e discorso diretto.", link: "italiano/prima/educazione-linguistica/parole-in-fabula/04_PUNTEGGIATURA.html", uso: ["lim", "da-soli"], data: "2026-10-31" },
+          { tipo: "Esercizi", titolo: "Ortografia e punteggiatura", descrizione: "Scheda riassuntiva e sei esercizi con correzione automatica.", link: "italiano/prima/educazione-linguistica/ortografia-punteggiatura.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "Le parti del discorso: il gruppo del nome e il gruppo del verbo", descrizione: "Le nove parti del discorso; il gruppo del nome e il gruppo del verbo; il verbo e le sue valenze.", attivita: [
-          { tipo: "Laboratorio 5", titolo: "Il testo misterioso", descrizione: "Parole in fabula · Il leone e il topo e La volpe e l'uva: una favola rotta in gruppi di parole, gioco alla LIM e prima mappa delle parti del discorso.", link: "italiano/prima/educazione-linguistica/parole-in-fabula/05_TESTO_MISTERIOSO.html", data: "2026-10-31" },
-          { tipo: "Esercizi", titolo: "Le parti del discorso e la frase", descrizione: "Scheda riassuntiva e sei esercizi con correzione automatica, con un primo approccio alla grammatica valenziale.", link: "italiano/prima/educazione-linguistica/parti-del-discorso.html", data: "2026-10-30" },
-          { tipo: "Laboratorio", titolo: "Laboratorio valenziale", descrizione: "Le sette fasi della lezione-laboratorio: il teatro della frase, la sfilata dei verbi, il gioco delle valenze alla LIM, il grafico radiale interattivo e un compito con le lingue di famiglia.", link: "italiano/prima/educazione-linguistica/laboratorio-valenziale.html", data: "2026-10-31" }
+          { tipo: "Laboratorio 5", titolo: "Il testo misterioso", descrizione: "Parole in fabula · Il leone e il topo e La volpe e l'uva: una favola rotta in gruppi di parole, gioco alla LIM e prima mappa delle parti del discorso.", link: "italiano/prima/educazione-linguistica/parole-in-fabula/05_TESTO_MISTERIOSO.html", uso: ["gruppo"], data: "2026-10-31" },
+          { tipo: "Esercizi", titolo: "Le parti del discorso e la frase", descrizione: "Scheda riassuntiva e sei esercizi con correzione automatica, con un primo approccio alla grammatica valenziale.", link: "italiano/prima/educazione-linguistica/parti-del-discorso.html", uso: ["da-soli", "gruppo"], data: "2026-10-30" },
+          { tipo: "Laboratorio", titolo: "Laboratorio valenziale", descrizione: "Le sette fasi della lezione-laboratorio: il teatro della frase, la sfilata dei verbi, il gioco delle valenze alla LIM, il grafico radiale interattivo e un compito con le lingue di famiglia.", link: "italiano/prima/educazione-linguistica/laboratorio-valenziale.html", uso: ["lim", "gruppo"], data: "2026-10-31" }
         ] },
       { titolo: "Le parti variabili: articolo, nome e aggettivo", descrizione: "Le parole del gruppo del nome: articoli, tipi di nome e plurale, aggettivi qualificativi e determinativi, gradi.", attivita: [
-          { tipo: "Esercizi", titolo: "Articolo, nome e aggettivo", descrizione: "Scheda riassuntiva e otto esercizi con correzione automatica.", link: "italiano/prima/educazione-linguistica/articolo-nome-aggettivo.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "Articolo, nome e aggettivo", descrizione: "Scheda riassuntiva e otto esercizi con correzione automatica.", link: "italiano/prima/educazione-linguistica/articolo-nome-aggettivo.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "Le parti variabili: pronome e verbo", descrizione: "Pronomi personali e relativi; coniugazioni, modi e tempi, forma del verbo; le valenze e il nucleo della frase.", attivita: [
-          { tipo: "Esercizi", titolo: "Pronome e verbo", descrizione: "Scheda riassuntiva e nove esercizi con correzione automatica.", link: "italiano/prima/educazione-linguistica/pronome-verbo.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "Pronome e verbo", descrizione: "Scheda riassuntiva e nove esercizi con correzione automatica.", link: "italiano/prima/educazione-linguistica/pronome-verbo.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "Le parti invariabili: preposizione, congiunzione, avverbio, interiezione", descrizione: "Le parti del discorso che non cambiano mai forma.", attivita: [
-          { tipo: "Esercizi", titolo: "Ripasso degli avverbi", descrizione: "Scheda riassuntiva e nove esercizi con correzione automatica.", link: "italiano/prima/educazione-linguistica/ripasso-avverbi.html", data: "2026-10-23" },
-          { tipo: "Esercizi", titolo: "Ripasso delle preposizioni", descrizione: "Semplici, articolate e improprie: scheda riassuntiva e sei esercizi con correzione automatica.", link: "italiano/prima/educazione-linguistica/ripasso-preposizioni.html", data: "2026-10-23" },
-          { tipo: "Esercizi", titolo: "Ripasso delle congiunzioni", descrizione: "Coordinanti e subordinanti: scheda riassuntiva e sei esercizi con correzione automatica.", link: "italiano/prima/educazione-linguistica/ripasso-congiunzioni.html", data: "2026-10-23" },
-          { tipo: "Esercizi", titolo: "Ripasso delle interiezioni", descrizione: "Proprie, improprie, locuzioni e onomatopee: scheda riassuntiva e sei esercizi con correzione automatica.", link: "italiano/prima/educazione-linguistica/ripasso-interiezioni.html", data: "2026-10-23" }
+          { tipo: "Esercizi", titolo: "Ripasso degli avverbi", descrizione: "Scheda riassuntiva e nove esercizi con correzione automatica.", link: "italiano/prima/educazione-linguistica/ripasso-avverbi.html", uso: ["da-soli"], data: "2026-10-23" },
+          { tipo: "Esercizi", titolo: "Ripasso delle preposizioni", descrizione: "Semplici, articolate e improprie: scheda riassuntiva e sei esercizi con correzione automatica.", link: "italiano/prima/educazione-linguistica/ripasso-preposizioni.html", uso: ["da-soli"], data: "2026-10-23" },
+          { tipo: "Esercizi", titolo: "Ripasso delle congiunzioni", descrizione: "Coordinanti e subordinanti: scheda riassuntiva e sei esercizi con correzione automatica.", link: "italiano/prima/educazione-linguistica/ripasso-congiunzioni.html", uso: ["da-soli"], data: "2026-10-23" },
+          { tipo: "Esercizi", titolo: "Ripasso delle interiezioni", descrizione: "Proprie, improprie, locuzioni e onomatopee: scheda riassuntiva e sei esercizi con correzione automatica.", link: "italiano/prima/educazione-linguistica/ripasso-interiezioni.html", uso: ["da-soli"], data: "2026-10-23" }
         ] }
     ]
   },
@@ -850,20 +857,20 @@ var MODULI = [
         titolo: "Il mito",
         descrizione: "Che cos'è un mito; le cosmogonie, i racconti sull'origine del mondo.",
         attivita: [
-          { tipo: "Lezione", titolo: "Il cielo sopra di noi", descrizione: "La Terra vista dalla Luna, astronauti, cosmonauti e taikonauti, fino ai racconti più antichi sull'origine del mondo. Fasi 6–9 in italiano.", link: "italiano/prima/mito-ed-epica/il-cielo-sopra-di-noi.html", data: "2026-10-21" }
+          { tipo: "Lezione", titolo: "Il cielo sopra di noi", descrizione: "La Terra vista dalla Luna, astronauti, cosmonauti e taikonauti, fino ai racconti più antichi sull'origine del mondo. Fasi 6–9 in italiano.", link: "italiano/prima/mito-ed-epica/il-cielo-sopra-di-noi.html", uso: ["lim", "gruppo"], data: "2026-10-21" }
         ]
       },
       { titolo: "L'epica: l'Iliade", descrizione: "Omero, l'antefatto, l'ira di Achille, i personaggi, epiteti e similitudini.", attivita: [
-          { tipo: "Lezione", titolo: "L'Iliade", descrizione: "Scheda sul poema e cinque esercizi con correzione automatica.", link: "italiano/prima/mito-ed-epica/iliade.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "L'Iliade", descrizione: "Scheda sul poema e cinque esercizi con correzione automatica.", link: "italiano/prima/mito-ed-epica/iliade.html", uso: ["lim"], data: "2026-10-30" }
         ] },
       { titolo: "L'epica: l'Odissea", descrizione: "Il ritorno di Ulisse a Itaca: struttura, avventure, Penelope e i Proci.", attivita: [
-          { tipo: "Lezione", titolo: "L'Odissea", descrizione: "Scheda sul poema e cinque esercizi con correzione automatica.", link: "italiano/prima/mito-ed-epica/odissea.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "L'Odissea", descrizione: "Scheda sul poema e cinque esercizi con correzione automatica.", link: "italiano/prima/mito-ed-epica/odissea.html", uso: ["lim"], data: "2026-10-30" }
         ] },
       { titolo: "L'epica: l'Eneide", descrizione: "Virgilio e Augusto, il viaggio e la guerra di Enea, il pio eroe.", attivita: [
-          { tipo: "Lezione", titolo: "L'Eneide", descrizione: "Scheda sul poema e cinque esercizi con correzione automatica.", link: "italiano/prima/mito-ed-epica/eneide.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "L'Eneide", descrizione: "Scheda sul poema e cinque esercizi con correzione automatica.", link: "italiano/prima/mito-ed-epica/eneide.html", uso: ["lim"], data: "2026-10-30" }
         ] },
       { titolo: "L'epica medievale e cavalleresca", descrizione: "Ciclo carolingio e bretone, la Chanson de Roland, Boiardo, Ariosto e Tasso.", attivita: [
-          { tipo: "Lezione", titolo: "Cavalieri, paladini e re Artù", descrizione: "Scheda sull'epica medievale e cinque esercizi con correzione automatica.", link: "italiano/prima/mito-ed-epica/epica-medievale-cavalleresca.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "Cavalieri, paladini e re Artù", descrizione: "Scheda sull'epica medievale e cinque esercizi con correzione automatica.", link: "italiano/prima/mito-ed-epica/epica-medievale-cavalleresca.html", uso: ["lim"], data: "2026-10-30" }
         ] }
     ]
   },
@@ -875,7 +882,7 @@ var MODULI = [
     descrizione: "Lettura e comprensione: la narrazione in prosa. Primo e secondo quadrimestre, in collegamento con Storia, Educazione civica e Geografia.",
     lezioni: [
       { titolo: "La narrazione in prosa", descrizione: "Fabula e intreccio, schema narrativo, sequenze, personaggi e narratore.", attivita: [
-          { tipo: "Lezione", titolo: "Come è fatto un racconto", descrizione: "Scheda sul testo narrativo e cinque esercizi con correzione automatica.", link: "italiano/prima/antologia/narrazione-in-prosa.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "Come è fatto un racconto", descrizione: "Scheda sul testo narrativo e cinque esercizi con correzione automatica.", link: "italiano/prima/antologia/narrazione-in-prosa.html", uso: ["lim"], data: "2026-10-30" }
         ] }
     ]
   },
@@ -887,10 +894,10 @@ var MODULI = [
     descrizione: "Produzione di varie tipologie testuali. Primo e secondo quadrimestre, in collegamento con Storia, Educazione civica e Geografia.",
     lezioni: [
       { titolo: "Le parole sono attrezzi: il significato e la scelta delle parole", descrizione: "Lezione di apertura del laboratorio. Lessico attivo e passivo, significante e significato, il dizionario; polisemia, senso figurato e figure retoriche, sinonimi e sfumature, contrari, omonimi, campi semantici, iperonimi; parole precise, registro, il quaderno delle parole. Dieci esercizi, la riscrittura di un testo e le sfide di squadra.", libri: ["matitaverde"], pagine: "M86–M99", link: "italiano/prima/laboratorio-di-scrittura/lessico.html", data: "2026-11-25", attivita: [
-          { tipo: "Lezione", titolo: "Le parole sono attrezzi", link: "italiano/prima/laboratorio-di-scrittura/lessico.html", data: "2026-11-25" }
+          { tipo: "Lezione", titolo: "Le parole sono attrezzi", link: "italiano/prima/laboratorio-di-scrittura/lessico.html", uso: ["lim", "gruppo"], data: "2026-11-25" }
         ] },
       { titolo: "Come nascono le parole", descrizione: "Il filo rosso della forma delle parole: dal latino all'italiano, le parole costruite in casa (radice e desinenza, derivate, alterate, composte, famiglie), accorciamenti e sigle, prestiti e calchi, parole nate da un nome, nuovi significati, parole nate da un suono e parole di casa, parole che invecchiano. L'officina delle parole, sei esercizi, il gioco a squadre «La fabbrica delle parole» e «Inventa una parola» con la sua voce di dizionario.", libri: ["matitaverde"], pagine: "M66–M85", link: "italiano/prima/laboratorio-di-scrittura/come-nascono-le-parole.html", data: "2026-11-25", attivita: [
-          { tipo: "Lezione", titolo: "Come nascono le parole", link: "italiano/prima/laboratorio-di-scrittura/come-nascono-le-parole.html", data: "2026-11-25" }
+          { tipo: "Lezione", titolo: "Come nascono le parole", link: "italiano/prima/laboratorio-di-scrittura/come-nascono-le-parole.html", uso: ["lim", "gruppo"], data: "2026-11-25" }
         ] },
       { titolo: "Il riassunto", attivita: [] },
       { titolo: "Il testo descrittivo", attivita: [] },
@@ -909,19 +916,23 @@ var MODULI = [
     descrizione: "Analisi morfologica e analisi logica della frase semplice. Primo e secondo quadrimestre, in collegamento con Inglese, Francese, Spagnolo e Tedesco.",
     lezioni: [
       { titolo: "Le preposizioni", descrizione: "Semplici, articolate, improprie e locuzioni; la preposizione come chiave dei complementi.", attivita: [
-          { tipo: "Esercizi", titolo: "Le preposizioni, ponte verso i complementi", descrizione: "Scheda riassuntiva e cinque esercizi con correzione automatica.", link: "italiano/seconda/educazione-linguistica/preposizioni-e-complementi.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "Le preposizioni, ponte verso i complementi", descrizione: "Scheda riassuntiva e cinque esercizi con correzione automatica.", link: "italiano/seconda/educazione-linguistica/preposizioni-e-complementi.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "La frase semplice: soggetto e predicato verbale e nominale", descrizione: "Il soggetto, anche sottinteso; predicato verbale e nominale; la frase minima.", attivita: [
-          { tipo: "Esercizi", titolo: "Soggetto e predicato", descrizione: "Scheda riassuntiva e cinque esercizi con correzione automatica.", link: "italiano/seconda/educazione-linguistica/soggetto-e-predicato.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "Soggetto e predicato", descrizione: "Scheda riassuntiva e cinque esercizi con correzione automatica.", link: "italiano/seconda/educazione-linguistica/soggetto-e-predicato.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "L'attributo e l'apposizione", descrizione: "Gli aggettivi e i nomi che accompagnano un altro nome; attributo o parte nominale.", attivita: [
-          { tipo: "Esercizi", titolo: "Attributo e apposizione", descrizione: "Scheda riassuntiva e cinque esercizi con correzione automatica.", link: "italiano/seconda/educazione-linguistica/attributo-e-apposizione.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "Attributo e apposizione", descrizione: "Scheda riassuntiva e cinque esercizi con correzione automatica.", link: "italiano/seconda/educazione-linguistica/attributo-e-apposizione.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "Il complemento oggetto e i complementi predicativi", descrizione: "Il complemento diretto, dalla frase attiva alla passiva; predicativi del soggetto e dell'oggetto.", attivita: [
-          { tipo: "Esercizi", titolo: "Complemento oggetto e predicativi", descrizione: "Scheda riassuntiva e cinque esercizi con correzione automatica.", link: "italiano/seconda/educazione-linguistica/complemento-oggetto-e-predicativi.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "Complemento oggetto e predicativi", descrizione: "Scheda riassuntiva e cinque esercizi con correzione automatica.", link: "italiano/seconda/educazione-linguistica/complemento-oggetto-e-predicativi.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "Gli altri complementi", descrizione: "Specificazione, termine, agente, causa, fine, mezzo, modo, compagnia, materia, argomento, luogo e tempo.", attivita: [
-          { tipo: "Esercizi", titolo: "Gli altri complementi", descrizione: "Scheda riassuntiva e quattro esercizi con correzione automatica, con un'analisi logica completa.", link: "italiano/seconda/educazione-linguistica/altri-complementi.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "Gli altri complementi", descrizione: "Scheda riassuntiva e quattro esercizi con correzione automatica, con un'analisi logica completa.", link: "italiano/seconda/educazione-linguistica/altri-complementi.html", uso: ["da-soli"], data: "2026-10-30" }
+        ] },
+      { titolo: "I complementi di luogo", descrizione: "Stato in luogo, moto a luogo, moto da luogo, moto per luogo; avverbi e particelle, luoghi figurati. Con un brano del Barone rampante di Italo Calvino.", attivita: [
+          { tipo: "Lezione", titolo: "I complementi di luogo con Cosimo sull'elce", descrizione: "Lezione interattiva: il giardino animato, le regole, il brano da esplorare toccando le parole, casi da discutere e sfida a squadre.", link: "italiano/seconda/educazione-linguistica/complementi-di-luogo.html", uso: ["lim"], data: "2026-12-01" },
+          { tipo: "Dizionario", titolo: "Le parole difficili del Barone rampante", descrizione: "Il dizionario dei brani: spiegazioni semplici delle parole del brano.", link: "italiano/dizionario/?brano=barone-rampante", uso: ["lim", "da-soli"], data: "2026-12-01" }
         ] }
     ]
   },
@@ -936,9 +947,9 @@ var MODULI = [
         titolo: "Le origini delle lingue neolatine",
         descrizione: "Dal latino ai volgari: le lingue romanze, i primi documenti e le prime opere, fino alla Scuola siciliana e al Dolce Stil Novo.",
         attivita: [
-          { tipo: "Tappa 1", titolo: "Dall'Impero romano alle lingue neolatine", link: "italiano/seconda/origini-lingue-neolatine/attivita/tappa-1-dall-impero-romano-alle-lingue-neolatine.html", data: "2026-10-16" },
-          { tipo: "Tappa 2", titolo: "Domande guida", link: "italiano/seconda/origini-lingue-neolatine/attivita/tappa-2-domande-guida.html", data: "2026-10-16" },
-          { tipo: "Tappa 3", titolo: "Mettiti alla prova", link: "italiano/seconda/origini-lingue-neolatine/attivita/tappa-3-mettiti-alla-prova.html", data: "2026-10-16" }
+          { tipo: "Tappa 1", titolo: "Dall'Impero romano alle lingue neolatine", link: "italiano/seconda/origini-lingue-neolatine/attivita/tappa-1-dall-impero-romano-alle-lingue-neolatine.html", uso: ["lim"], data: "2026-10-16" },
+          { tipo: "Tappa 2", titolo: "Domande guida", link: "italiano/seconda/origini-lingue-neolatine/attivita/tappa-2-domande-guida.html", uso: ["da-soli"], data: "2026-10-16" },
+          { tipo: "Tappa 3", titolo: "Mettiti alla prova", link: "italiano/seconda/origini-lingue-neolatine/attivita/tappa-3-mettiti-alla-prova.html", uso: ["da-soli"], data: "2026-10-16" }
         ]
       },
       {
@@ -947,27 +958,27 @@ var MODULI = [
         link: "italiano/seconda/dante/stilnovo-ripasso/index.html",
         data: "2026-10-16",
         attivita: [
-          { tipo: "Guida alla lezione", titolo: "Dante, Cavalcanti e lo Stilnovo: come usare le fasi (circa 60 minuti)", link: "italiano/seconda/dante/stilnovo-ripasso/index.html", data: "2026-10-16" },
-          { tipo: "Fase 1", titolo: "Lo Stilnovo in dodici parole", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-1-lo-stilnovo-in-dodici-parole.html", data: "2026-10-16" },
-          { tipo: "Fase 2", titolo: "La vita di Dante in ordine", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-2-la-vita-di-dante-in-ordine.html", data: "2026-10-16" },
-          { tipo: "Fase 3", titolo: "Poeti, opere e idee", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-3-poeti-opere-e-idee.html", data: "2026-10-16" },
-          { tipo: "Fase 4", titolo: "Le parole di «Tanto gentile»", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-4-le-parole-del-sonetto.html", data: "2026-10-16" },
-          { tipo: "Fase 5", titolo: "Dentro il sonetto", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-5-dentro-il-sonetto.html", data: "2026-10-16" },
-          { tipo: "Fase 6", titolo: "Il cruciverba dello Stilnovo", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-6-cruciverba.html", data: "2026-10-16" },
-          { tipo: "Fase 7", titolo: "Vero o falso?", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-7-vero-o-falso.html", data: "2026-10-16" },
-          { tipo: "Fase 8", titolo: "Rischiatutto stilnovista", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-8-rischiatutto-stilnovista.html", data: "2026-10-16" },
-          { tipo: "Rubrica", titolo: "Un neologismo al giorno: le parole di Dante", descrizione: "Ogni giorno di scuola una parola: 17 neologismi (quasi tutti del Paradiso) e 15 espressioni della Commedia entrate nell'italiano. Con l'officina dantesca, tre esercizi e la scrittura.", link: "italiano/seconda/dante/parole-di-dante/index.html", data: "2026-11-26" },
-          { tipo: "Gioco di scrittura", titolo: "Rispondimi per le rime! Messaggi in versi come i poeti del Duecento", descrizione: "I sonetti di proposta e risposta (Dante e Cavalcanti), la risposta per le rime, una bottega per scrivere quartine con le rime riconosciute in automatico, il dizionarietto delle parole antiche, la tenzone in classe.", link: "italiano/seconda/dante/messaggi-in-versi/index.html", data: "2026-11-26" }
+          { tipo: "Guida alla lezione", titolo: "Dante, Cavalcanti e lo Stilnovo: come usare le fasi (circa 60 minuti)", link: "italiano/seconda/dante/stilnovo-ripasso/index.html", uso: ["lim"], data: "2026-10-16" },
+          { tipo: "Fase 1", titolo: "Lo Stilnovo in dodici parole", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-1-lo-stilnovo-in-dodici-parole.html", uso: ["lim", "da-soli"], data: "2026-10-16" },
+          { tipo: "Fase 2", titolo: "La vita di Dante in ordine", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-2-la-vita-di-dante-in-ordine.html", uso: ["lim", "da-soli"], data: "2026-10-16" },
+          { tipo: "Fase 3", titolo: "Poeti, opere e idee", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-3-poeti-opere-e-idee.html", uso: ["lim", "da-soli"], data: "2026-10-16" },
+          { tipo: "Fase 4", titolo: "Le parole di «Tanto gentile»", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-4-le-parole-del-sonetto.html", uso: ["lim", "da-soli"], data: "2026-10-16" },
+          { tipo: "Fase 5", titolo: "Dentro il sonetto", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-5-dentro-il-sonetto.html", uso: ["lim", "da-soli"], data: "2026-10-16" },
+          { tipo: "Fase 6", titolo: "Il cruciverba dello Stilnovo", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-6-cruciverba.html", uso: ["lim", "da-soli"], data: "2026-10-16" },
+          { tipo: "Fase 7", titolo: "Vero o falso?", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-7-vero-o-falso.html", uso: ["lim", "da-soli"], data: "2026-10-16" },
+          { tipo: "Fase 8", titolo: "Rischiatutto stilnovista", link: "italiano/seconda/dante/stilnovo-ripasso/attivita/fase-8-rischiatutto-stilnovista.html", uso: ["lim"], data: "2026-10-16" },
+          { tipo: "Rubrica", titolo: "Un neologismo al giorno: le parole di Dante", descrizione: "Ogni giorno di scuola una parola: 17 neologismi (quasi tutti del Paradiso) e 15 espressioni della Commedia entrate nell'italiano. Con l'officina dantesca, tre esercizi e la scrittura.", link: "italiano/seconda/dante/parole-di-dante/index.html", uso: ["lim"], data: "2026-11-26" },
+          { tipo: "Gioco di scrittura", titolo: "Rispondimi per le rime! Messaggi in versi come i poeti del Duecento", descrizione: "I sonetti di proposta e risposta (Dante e Cavalcanti), la risposta per le rime, una bottega per scrivere quartine con le rime riconosciute in automatico, il dizionarietto delle parole antiche, la tenzone in classe.", link: "italiano/seconda/dante/messaggi-in-versi/index.html", uso: ["gruppo"], data: "2026-11-26" }
         ]
       },
       { titolo: "Petrarca", descrizione: "La vita tra Avignone e Arquà, Laura, il Canzoniere e il sonetto «Solo et pensoso».", attivita: [
-          { tipo: "Lezione", titolo: "Francesco Petrarca", descrizione: "Scheda sull'autore e cinque esercizi con correzione automatica.", link: "italiano/seconda/petrarca/petrarca.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "Francesco Petrarca", descrizione: "Scheda sull'autore e cinque esercizi con correzione automatica.", link: "italiano/seconda/petrarca/petrarca.html", uso: ["lim"], data: "2026-10-30" }
         ] },
       { titolo: "Boccaccio", descrizione: "Il Decameron: la cornice della peste, i temi e tre novelle famose.", attivita: [
-          { tipo: "Lezione", titolo: "Giovanni Boccaccio e il Decameron", descrizione: "Scheda sull'autore e cinque esercizi con correzione automatica.", link: "italiano/seconda/boccaccio/boccaccio.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "Giovanni Boccaccio e il Decameron", descrizione: "Scheda sull'autore e cinque esercizi con correzione automatica.", link: "italiano/seconda/boccaccio/boccaccio.html", uso: ["lim"], data: "2026-10-30" }
         ] },
       { titolo: "Ariosto", descrizione: "La corte di Ferrara e l'Orlando furioso: la follia di Orlando, Astolfo sulla Luna, ottave e intreccio.", attivita: [
-          { tipo: "Lezione", titolo: "Ludovico Ariosto e l'Orlando furioso", descrizione: "Scheda sull'autore e cinque esercizi con correzione automatica.", link: "italiano/seconda/ariosto/ariosto.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "Ludovico Ariosto e l'Orlando furioso", descrizione: "Scheda sull'autore e cinque esercizi con correzione automatica.", link: "italiano/seconda/ariosto/ariosto.html", uso: ["lim"], data: "2026-10-30" }
         ] },
       {
         titolo: "Approfondimento: Copernico e Colombo nelle Operette morali",
@@ -975,7 +986,7 @@ var MODULI = [
         link: "italiano/seconda/leopardi-operette-morali/leggere-le-operette-morali.html",
         data: "2026-10-21",
         attivita: [
-          { tipo: "Lettura", titolo: "Leggere le Operette morali: Storia del genere umano, Colombo, Copernico", descrizione: "Testo con parole spiegate, parafrasi in parole semplici, glossario e domande.", link: "italiano/seconda/leopardi-operette-morali/leggere-le-operette-morali.html", data: "2026-10-21" }
+          { tipo: "Lettura", titolo: "Leggere le Operette morali: Storia del genere umano, Colombo, Copernico", descrizione: "Testo con parole spiegate, parafrasi in parole semplici, glossario e domande.", link: "italiano/seconda/leopardi-operette-morali/leggere-le-operette-morali.html", uso: ["lim", "da-soli"], data: "2026-10-21" }
         ]
       }
     ]
@@ -993,28 +1004,28 @@ var MODULI = [
         descrizione: "Episodi del libro di Ian McEwan trasformati in sceneggiatura: piani, angolazioni, movimenti di macchina e montaggio.",
         data: "2026-10-20",
         attivita: [
-          { tipo: "Lezione", titolo: "Inquadrature: campi e piani", descrizione: "Video su campi e piani, la scala delle inquadrature con esempi, quiz su spezzoni del cinema in bianco e nero e collegamento con il fumetto.", link: "italiano/seconda/dal-testo-al-film/inquadrature/index.html", data: "2026-10-27" },
-          { tipo: "Sceneggiatura", titolo: "Peter e le decorazioni di Natale: dal racconto al découpage", link: "italiano/seconda/dal-testo-al-film/peter-decorazioni-di-natale.html", data: "2026-10-20" },
-          { tipo: "Guida alla lezione", titolo: "«Le bambole»: i verbi del racconto – tutte le attività (circa 90 minuti)", descrizione: "Ripasso dei verbi, poi il racconto frase per frase: l'imperfetto, il passaggio al passato remoto e la suspense di «Accadde».", link: "italiano/seconda/dal-testo-al-film/le-bambole/index.html", data: "2026-11-10" },
-          { tipo: "Fase 1", titolo: "Ripasso: i verbi", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-01-ripasso-verbi.html", data: "2026-11-10" },
-          { tipo: "Fase 2", titolo: "I verbi nel racconto", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-02-verbi-nel-racconto.html", data: "2026-11-10" },
-          { tipo: "Fase 3", titolo: "Tappa 1: l'inizio del racconto (pp. 23-24)", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-03-tappa-1-inizio.html", data: "2026-11-10" },
-          { tipo: "Fase 4", titolo: "Tappa 2: le bambole e la Cattiva (p. 26)", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-04-tappa-2-bambole.html", data: "2026-11-10" },
-          { tipo: "Fase 5", titolo: "L'imperfetto: a che cosa serve?", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-05-imperfetto.html", data: "2026-11-10" },
-          { tipo: "Fase 6", titolo: "Tappa 3: la lite (p. 27)", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-06-tappa-3-lite.html", data: "2026-11-10" },
-          { tipo: "Fase 7", titolo: "Dove si abbandona l'imperfetto?", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-07-cambio.html", data: "2026-11-10" },
-          { tipo: "Fase 8", titolo: "Tappa 4: «Accadde» (p. 30)", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-08-tappa-4-accadde.html", data: "2026-11-10" },
-          { tipo: "Fase 9", titolo: "Accadde… che cosa?", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-09-suspense.html", data: "2026-11-10" },
-          { tipo: "Fase 10", titolo: "Per ricordare: i tempi del racconto", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-10-per-ricordare.html", data: "2026-11-10" },
-          { tipo: "Guida alla lezione", titolo: "«Le bambole»: attività di riscrittura – guida (circa 4 lezioni)", descrizione: "Otto riscritture cambiando un solo elemento alla volta: il tempo, il discorso riferito, il narratore, il punto di vista, il genere; fino alla sceneggiatura. Con percorso, domande per la classe e griglia di valutazione.", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/index.html", data: "2026-12-01" },
-          { tipo: "Riscrittura 1", titolo: "Il racconto al presente", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r01-al-presente.html", data: "2026-12-01" },
-          { tipo: "Riscrittura 2", titolo: "Le parole riferite: discorso indiretto", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r02-discorso-indiretto.html", data: "2026-12-01" },
-          { tipo: "Riscrittura 3", titolo: "Peter racconta: «io»", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r03-peter-in-prima-persona.html", data: "2026-12-01" },
-          { tipo: "Riscrittura 4", titolo: "La scena vista da Kate", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r04-la-scena-vista-da-kate.html", data: "2026-12-01" },
-          { tipo: "Riscrittura 5", titolo: "La Cattiva prende la parola", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r05-la-cattiva-prende-la-parola.html", data: "2026-12-01" },
-          { tipo: "Riscrittura 6", titolo: "Dal racconto alla sceneggiatura", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r06-sceneggiatura.html", data: "2026-12-01" },
-          { tipo: "Riscrittura 7", titolo: "Un altro finale", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r07-un-altro-finale.html", data: "2026-12-01" },
-          { tipo: "Riscrittura 8", titolo: "La Gazzetta del Davanzale", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r08-gazzetta-del-davanzale.html", data: "2026-12-01" }
+          { tipo: "Lezione", titolo: "Inquadrature: campi e piani", descrizione: "Video su campi e piani, la scala delle inquadrature con esempi, quiz su spezzoni del cinema in bianco e nero e collegamento con il fumetto.", link: "italiano/seconda/dal-testo-al-film/inquadrature/index.html", uso: ["lim"], data: "2026-10-27" },
+          { tipo: "Sceneggiatura", titolo: "Peter e le decorazioni di Natale: dal racconto al découpage", link: "italiano/seconda/dal-testo-al-film/peter-decorazioni-di-natale.html", uso: ["lim"], data: "2026-10-20" },
+          { tipo: "Guida alla lezione", titolo: "«Le bambole»: i verbi del racconto – tutte le attività (circa 90 minuti)", descrizione: "Ripasso dei verbi, poi il racconto frase per frase: l'imperfetto, il passaggio al passato remoto e la suspense di «Accadde».", link: "italiano/seconda/dal-testo-al-film/le-bambole/index.html", uso: ["lim"], data: "2026-11-10" },
+          { tipo: "Fase 1", titolo: "Ripasso: i verbi", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-01-ripasso-verbi.html", uso: ["lim"], data: "2026-11-10" },
+          { tipo: "Fase 2", titolo: "I verbi nel racconto", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-02-verbi-nel-racconto.html", uso: ["lim"], data: "2026-11-10" },
+          { tipo: "Fase 3", titolo: "Tappa 1: l'inizio del racconto (pp. 23-24)", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-03-tappa-1-inizio.html", uso: ["lim"], data: "2026-11-10" },
+          { tipo: "Fase 4", titolo: "Tappa 2: le bambole e la Cattiva (p. 26)", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-04-tappa-2-bambole.html", uso: ["lim"], data: "2026-11-10" },
+          { tipo: "Fase 5", titolo: "L'imperfetto: a che cosa serve?", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-05-imperfetto.html", uso: ["lim"], data: "2026-11-10" },
+          { tipo: "Fase 6", titolo: "Tappa 3: la lite (p. 27)", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-06-tappa-3-lite.html", uso: ["lim"], data: "2026-11-10" },
+          { tipo: "Fase 7", titolo: "Dove si abbandona l'imperfetto?", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-07-cambio.html", uso: ["lim"], data: "2026-11-10" },
+          { tipo: "Fase 8", titolo: "Tappa 4: «Accadde» (p. 30)", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-08-tappa-4-accadde.html", uso: ["lim"], data: "2026-11-10" },
+          { tipo: "Fase 9", titolo: "Accadde… che cosa?", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-09-suspense.html", uso: ["lim"], data: "2026-11-10" },
+          { tipo: "Fase 10", titolo: "Per ricordare: i tempi del racconto", link: "italiano/seconda/dal-testo-al-film/le-bambole/attivita/fase-10-per-ricordare.html", uso: ["lim"], data: "2026-11-10" },
+          { tipo: "Guida alla lezione", titolo: "«Le bambole»: attività di riscrittura – guida (circa 4 lezioni)", descrizione: "Otto riscritture cambiando un solo elemento alla volta: il tempo, il discorso riferito, il narratore, il punto di vista, il genere; fino alla sceneggiatura. Con percorso, domande per la classe e griglia di valutazione.", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/index.html", uso: ["lim"], data: "2026-12-01" },
+          { tipo: "Riscrittura 1", titolo: "Il racconto al presente", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r01-al-presente.html", uso: ["da-soli"], data: "2026-12-01" },
+          { tipo: "Riscrittura 2", titolo: "Le parole riferite: discorso indiretto", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r02-discorso-indiretto.html", uso: ["da-soli"], data: "2026-12-01" },
+          { tipo: "Riscrittura 3", titolo: "Peter racconta: «io»", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r03-peter-in-prima-persona.html", uso: ["da-soli"], data: "2026-12-01" },
+          { tipo: "Riscrittura 4", titolo: "La scena vista da Kate", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r04-la-scena-vista-da-kate.html", uso: ["da-soli"], data: "2026-12-01" },
+          { tipo: "Riscrittura 5", titolo: "La Cattiva prende la parola", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r05-la-cattiva-prende-la-parola.html", uso: ["da-soli"], data: "2026-12-01" },
+          { tipo: "Riscrittura 6", titolo: "Dal racconto alla sceneggiatura", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r06-sceneggiatura.html", uso: ["gruppo"], data: "2026-12-01" },
+          { tipo: "Riscrittura 7", titolo: "Un altro finale", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r07-un-altro-finale.html", uso: ["da-soli"], data: "2026-12-01" },
+          { tipo: "Riscrittura 8", titolo: "La Gazzetta del Davanzale", link: "italiano/seconda/dal-testo-al-film/le-bambole/riscrittura/attivita/r08-gazzetta-del-davanzale.html", uso: ["da-soli"], data: "2026-12-01" }
         ]
       }
     ]
@@ -1027,7 +1038,10 @@ var MODULI = [
     descrizione: "Produzione di varie tipologie testuali e analisi del testo. Primo e secondo quadrimestre, in collegamento con Storia, Educazione civica e Geografia.",
     lezioni: [
       { titolo: "Il riassunto", attivita: [] },
-      { titolo: "Il testo descrittivo", attivita: [] },
+      { titolo: "Il testo descrittivo", descrizione: "Sequenze, descrizione di personaggio e di ambiente, narratore e punto di vista, con un brano del Barone rampante di Italo Calvino.", attivita: [
+          { tipo: "Lezione", titolo: "Il testo narrativo-descrittivo: Cosimo sale sull'elce", descrizione: "Lezione alla LIM con domande aperte: lettura con le parole difficili, le sequenze, il ritratto di Cosimo, il paesaggio dal vicino al lontano, il narratore; sintesi e consegne di scrittura. Prima della lezione sui complementi di luogo.", link: "italiano/seconda/laboratorio-di-scrittura/testo-narrativo-descrittivo.html", uso: ["lim"], data: "2026-12-01" },
+          { tipo: "Dizionario", titolo: "Le parole difficili del Barone rampante", descrizione: "Il dizionario dei brani: spiegazioni semplici delle parole del brano.", link: "italiano/dizionario/?brano=barone-rampante", uso: ["lim", "da-soli"], data: "2026-12-01" }
+        ] },
       { titolo: "Il testo narrativo", attivita: [] },
       { titolo: "Il testo espressivo", attivita: [] },
       { titolo: "Il testo regolativo", attivita: [] },
@@ -1060,31 +1074,31 @@ var MODULI = [
     descrizione: "Lessico, linguaggio figurato e analisi del periodo. Primo e secondo quadrimestre, in collegamento con Inglese, Francese, Spagnolo e Tedesco.",
     lezioni: [
       { titolo: "Ripasso: analisi grammaticale e logica", descrizione: "Le parti del discorso e gli elementi della frase semplice, prima dell'analisi del periodo.", attivita: [
-          { tipo: "Esercizi", titolo: "Ripasso di analisi grammaticale e logica", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/ripasso-analisi.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "Ripasso di analisi grammaticale e logica", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/ripasso-analisi.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "L'uso corretto del lessico", descrizione: "Sinonimi, contrari, iperonimi, polisemia; il registro; gli errori più frequenti.", attivita: [
-          { tipo: "Esercizi", titolo: "Le parole giuste", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/uso-del-lessico.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "Le parole giuste", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/uso-del-lessico.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "Il linguaggio figurato", descrizione: "Similitudine, metafora, personificazione e le altre figure retoriche; i modi di dire.", attivita: [
-          { tipo: "Esercizi", titolo: "Il linguaggio figurato", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/linguaggio-figurato.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "Il linguaggio figurato", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/linguaggio-figurato.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "I connettivi testuali e le congiunzioni", descrizione: "Le parole che collegano le idee: aggiuntivi, avversativi, causali, conclusivi, temporali e altri.", attivita: [
-          { tipo: "Esercizi", titolo: "I connettivi testuali", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/connettivi.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "I connettivi testuali", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/connettivi.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "La frase complessa e la proposizione principale", descrizione: "Il periodo, come contare le proposizioni, i tipi di principale.", attivita: [
-          { tipo: "Esercizi", titolo: "Il periodo e la proposizione principale", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/frase-complessa.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "Il periodo e la proposizione principale", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/frase-complessa.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "La coordinazione e le proposizioni coordinate", descrizione: "Asindeto e polisindeto; coordinate copulative, disgiuntive, avversative, dichiarative, conclusive, correlative.", attivita: [
-          { tipo: "Esercizi", titolo: "La coordinazione", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/coordinate.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "La coordinazione", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/coordinate.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "La subordinazione e le proposizioni subordinate", descrizione: "Esplicite e implicite; completive, relative e circostanziali.", attivita: [
-          { tipo: "Esercizi", titolo: "La subordinazione", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/subordinate.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "La subordinazione", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/subordinate.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "I gradi di subordinazione", descrizione: "Subordinate di 1°, 2° e 3° grado e lo schema ad albero.", attivita: [
-          { tipo: "Esercizi", titolo: "I gradi di subordinazione", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/gradi-subordinazione.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "I gradi di subordinazione", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/gradi-subordinazione.html", uso: ["da-soli"], data: "2026-10-30" }
         ] },
       { titolo: "La riflessione metalinguistica", descrizione: "Le varietà dell'italiano; prestiti, calchi e neologismi; lingua e dialetto.", attivita: [
-          { tipo: "Esercizi", titolo: "La lingua che parla di sé", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/riflessione-metalinguistica.html", data: "2026-10-30" }
+          { tipo: "Esercizi", titolo: "La lingua che parla di sé", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/educazione-linguistica/riflessione-metalinguistica.html", uso: ["da-soli", "gruppo"], data: "2026-10-30" }
         ] }
     ]
   },
@@ -1101,36 +1115,36 @@ var MODULI = [
         link: "italiano/terza/foscolo/foscolo-ripasso/index.html",
         data: "2026-10-16",
         attivita: [
-          { tipo: "Guida alla lezione", titolo: "Ugo Foscolo: come usare le fasi (circa 60 minuti)", link: "italiano/terza/foscolo/foscolo-ripasso/index.html", data: "2026-10-16" },
-          { tipo: "Fase 1", titolo: "Foscolo in dodici parole", link: "italiano/terza/foscolo/foscolo-ripasso/attivita/fase-1-foscolo-in-dodici-parole.html", data: "2026-10-16" },
-          { tipo: "Fase 2", titolo: "La vita di Foscolo in ordine", link: "italiano/terza/foscolo/foscolo-ripasso/attivita/fase-2-la-vita-di-foscolo-in-ordine.html", data: "2026-10-16" },
-          { tipo: "Fase 3", titolo: "Opere, persone e luoghi", link: "italiano/terza/foscolo/foscolo-ripasso/attivita/fase-3-opere-persone-e-luoghi.html", data: "2026-10-16" },
-          { tipo: "Fase 4", titolo: "Dentro i sonetti: «A Zacinto» e «Alla sera»", link: "italiano/terza/foscolo/foscolo-ripasso/attivita/fase-4-dentro-i-sonetti.html", data: "2026-10-16" },
-          { tipo: "Fase 5", titolo: "Il cruciverba di Foscolo", link: "italiano/terza/foscolo/foscolo-ripasso/attivita/fase-5-cruciverba.html", data: "2026-10-16" },
-          { tipo: "Fase 6", titolo: "Vero o falso?", link: "italiano/terza/foscolo/foscolo-ripasso/attivita/fase-6-vero-o-falso.html", data: "2026-10-16" },
-          { tipo: "Fase 7", titolo: "Rischiatutto foscoliano", link: "italiano/terza/foscolo/foscolo-ripasso/attivita/fase-7-rischiatutto-foscoliano.html", data: "2026-10-16" }
+          { tipo: "Guida alla lezione", titolo: "Ugo Foscolo: come usare le fasi (circa 60 minuti)", link: "italiano/terza/foscolo/foscolo-ripasso/index.html", uso: ["lim"], data: "2026-10-16" },
+          { tipo: "Fase 1", titolo: "Foscolo in dodici parole", link: "italiano/terza/foscolo/foscolo-ripasso/attivita/fase-1-foscolo-in-dodici-parole.html", uso: ["lim", "da-soli"], data: "2026-10-16" },
+          { tipo: "Fase 2", titolo: "La vita di Foscolo in ordine", link: "italiano/terza/foscolo/foscolo-ripasso/attivita/fase-2-la-vita-di-foscolo-in-ordine.html", uso: ["lim", "da-soli"], data: "2026-10-16" },
+          { tipo: "Fase 3", titolo: "Opere, persone e luoghi", link: "italiano/terza/foscolo/foscolo-ripasso/attivita/fase-3-opere-persone-e-luoghi.html", uso: ["lim", "da-soli"], data: "2026-10-16" },
+          { tipo: "Fase 4", titolo: "Dentro i sonetti: «A Zacinto» e «Alla sera»", link: "italiano/terza/foscolo/foscolo-ripasso/attivita/fase-4-dentro-i-sonetti.html", uso: ["lim", "da-soli"], data: "2026-10-16" },
+          { tipo: "Fase 5", titolo: "Il cruciverba di Foscolo", link: "italiano/terza/foscolo/foscolo-ripasso/attivita/fase-5-cruciverba.html", uso: ["lim", "da-soli"], data: "2026-10-16" },
+          { tipo: "Fase 6", titolo: "Vero o falso?", link: "italiano/terza/foscolo/foscolo-ripasso/attivita/fase-6-vero-o-falso.html", uso: ["lim", "da-soli"], data: "2026-10-16" },
+          { tipo: "Fase 7", titolo: "Rischiatutto foscoliano", link: "italiano/terza/foscolo/foscolo-ripasso/attivita/fase-7-rischiatutto-foscoliano.html", uso: ["lim"], data: "2026-10-16" }
         ]
       },
       { titolo: "La poesia lirica: Leopardi", descrizione: "Recanati, il pessimismo, L'infinito e A Silvia; ripasso a fasi.", link: "italiano/terza/leopardi/leopardi-ripasso/index.html", data: "2026-11-04", attivita: [
-          { tipo: "Lezione", titolo: "Giacomo Leopardi", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/leopardi/leopardi.html", data: "2026-10-30" },
-          { tipo: "Guida alla lezione", titolo: "Giacomo Leopardi: tutte le attività (circa 70 minuti)", link: "italiano/terza/leopardi/leopardi-ripasso/index.html", data: "2026-11-04" },
-          { tipo: "Fase 1", titolo: "Leopardi in dodici parole", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-1-leopardi-in-dodici-parole.html", data: "2026-11-04" },
-          { tipo: "Fase 2", titolo: "La vita di Leopardi in ordine", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-2-la-vita-di-leopardi-in-ordine.html", data: "2026-11-04" },
-          { tipo: "Fase 3", titolo: "Opere, persone e luoghi", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-3-opere-persone-e-luoghi.html", data: "2026-11-04" },
-          { tipo: "Fase 4", titolo: "Dentro «A Silvia»", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-4-dentro-a-silvia.html", data: "2026-11-04" },
-          { tipo: "Fase 5", titolo: "«L'infinito» da completare", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-5-l-infinito.html", data: "2026-11-04" },
-          { tipo: "Fase 6", titolo: "Il cruciverba di Leopardi", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-6-cruciverba.html", data: "2026-11-04" },
-          { tipo: "Fase 7", titolo: "Vero o falso?", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-7-vero-o-falso.html", data: "2026-11-04" },
-          { tipo: "Fase 8", titolo: "Rischiatutto leopardiano", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-8-rischiatutto-leopardiano.html", data: "2026-11-04" }
+          { tipo: "Lezione", titolo: "Giacomo Leopardi", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/leopardi/leopardi.html", uso: ["lim"], data: "2026-10-30" },
+          { tipo: "Guida alla lezione", titolo: "Giacomo Leopardi: tutte le attività (circa 70 minuti)", link: "italiano/terza/leopardi/leopardi-ripasso/index.html", uso: ["lim"], data: "2026-11-04" },
+          { tipo: "Fase 1", titolo: "Leopardi in dodici parole", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-1-leopardi-in-dodici-parole.html", uso: ["lim", "da-soli"], data: "2026-11-04" },
+          { tipo: "Fase 2", titolo: "La vita di Leopardi in ordine", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-2-la-vita-di-leopardi-in-ordine.html", uso: ["lim", "da-soli"], data: "2026-11-04" },
+          { tipo: "Fase 3", titolo: "Opere, persone e luoghi", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-3-opere-persone-e-luoghi.html", uso: ["lim", "da-soli"], data: "2026-11-04" },
+          { tipo: "Fase 4", titolo: "Dentro «A Silvia»", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-4-dentro-a-silvia.html", uso: ["lim", "da-soli"], data: "2026-11-04" },
+          { tipo: "Fase 5", titolo: "«L'infinito» da completare", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-5-l-infinito.html", uso: ["lim", "da-soli"], data: "2026-11-04" },
+          { tipo: "Fase 6", titolo: "Il cruciverba di Leopardi", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-6-cruciverba.html", uso: ["lim", "da-soli"], data: "2026-11-04" },
+          { tipo: "Fase 7", titolo: "Vero o falso?", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-7-vero-o-falso.html", uso: ["lim", "da-soli"], data: "2026-11-04" },
+          { tipo: "Fase 8", titolo: "Rischiatutto leopardiano", link: "italiano/terza/leopardi/leopardi-ripasso/attivita/fase-8-rischiatutto-leopardiano.html", uso: ["lim"], data: "2026-11-04" }
         ] },
       { titolo: "La poesia patriottica", descrizione: "Il Risorgimento in versi: Mameli, Manzoni, Mercantini e il coro di Verdi.", attivita: [
-          { tipo: "Lezione", titolo: "La poesia patriottica", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/poesia-patriottica/poesia-patriottica.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "La poesia patriottica", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/poesia-patriottica/poesia-patriottica.html", uso: ["lim"], data: "2026-10-30" }
         ] },
       { titolo: "Il romanzo storico: Manzoni", descrizione: "La vita, le tre versioni, la trama, i personaggi e i temi dei Promessi sposi.", attivita: [
-          { tipo: "Lezione", titolo: "Alessandro Manzoni e i Promessi sposi", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/manzoni/manzoni.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "Alessandro Manzoni e i Promessi sposi", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/manzoni/manzoni.html", uso: ["lim"], data: "2026-10-30" }
         ] },
       { titolo: "La letteratura contemporanea", descrizione: "Da Pascoli e D'Annunzio a Ungaretti, Montale, Pirandello, Primo Levi e Calvino.", attivita: [
-          { tipo: "Lezione", titolo: "Il Novecento e oltre", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/letteratura-contemporanea/letteratura-contemporanea.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "Il Novecento e oltre", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/letteratura-contemporanea/letteratura-contemporanea.html", uso: ["lim"], data: "2026-10-30" }
         ] }
     ]
   },
@@ -1142,19 +1156,19 @@ var MODULI = [
     descrizione: "Lettura e comprensione: i generi della narrativa e il teatro. Primo e secondo quadrimestre, in collegamento con Storia, Educazione civica, Arte e Immagine, Musica, Geografia, Religione e Tecnologia.",
     lezioni: [
       { titolo: "Il racconto autobiografico", descrizione: "Il patto autobiografico, le forme della scrittura di sé, opere da conoscere.", attivita: [
-          { tipo: "Lezione", titolo: "Il racconto autobiografico", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/antologia/racconto-autobiografico.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "Il racconto autobiografico", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/antologia/racconto-autobiografico.html", uso: ["lim"], data: "2026-10-30" }
         ] },
       { titolo: "Il romanzo di formazione", descrizione: "Gli ingredienti del Bildungsroman, da Pinocchio al Giovane Holden.", attivita: [
-          { tipo: "Lezione", titolo: "Il romanzo di formazione", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/antologia/romanzo-di-formazione.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "Il romanzo di formazione", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/antologia/romanzo-di-formazione.html", uso: ["lim"], data: "2026-10-30" }
         ] },
       { titolo: "Il romanzo psicologico-sociale", descrizione: "Il romanzo sociale (Dickens, Verga) e quello psicologico (Svevo, Pirandello, Woolf).", attivita: [
-          { tipo: "Lezione", titolo: "Il romanzo psicologico e sociale", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/antologia/romanzo-psicologico-sociale.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "Il romanzo psicologico e sociale", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/antologia/romanzo-psicologico-sociale.html", uso: ["lim"], data: "2026-10-30" }
         ] },
       { titolo: "Il romanzo di fantascienza", descrizione: "Elementi tipici, utopia e distopia, da Verne ad Asimov e Orwell.", attivita: [
-          { tipo: "Lezione", titolo: "Il romanzo di fantascienza", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/antologia/romanzo-di-fantascienza.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "Il romanzo di fantascienza", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/antologia/romanzo-di-fantascienza.html", uso: ["lim"], data: "2026-10-30" }
         ] },
       { titolo: "Il teatro", descrizione: "Battute e didascalie, tragedia e commedia, da Shakespeare a Eduardo.", attivita: [
-          { tipo: "Lezione", titolo: "Il teatro", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/antologia/teatro.html", data: "2026-10-30" }
+          { tipo: "Lezione", titolo: "Il teatro", descrizione: "Scheda riassuntiva ed esercizi con correzione automatica.", link: "italiano/terza/antologia/teatro.html", uso: ["lim"], data: "2026-10-30" }
         ] }
     ]
   },
@@ -1178,7 +1192,7 @@ var MODULI = [
         link: "italiano/terza/laboratorio-di-scrittura/approfondimento-lessico/index.html",
         data: "2026-10-21",
         attivita: [
-          { tipo: "Approfondimento", titolo: "Il mazzo delle parole: card, nuvola, campi semantici e Thesaurus", link: "italiano/terza/laboratorio-di-scrittura/approfondimento-lessico/index.html", data: "2026-10-21" }
+          { tipo: "Approfondimento", titolo: "Il mazzo delle parole: card, nuvola, campi semantici e Thesaurus", link: "italiano/terza/laboratorio-di-scrittura/approfondimento-lessico/index.html", uso: ["lim"], data: "2026-10-21" }
         ]
       }
     ]
@@ -1215,7 +1229,7 @@ var MODULI = [
     titolo: "Introduzione e ripasso: il metodo e le invasioni barbariche",
     descrizione: "Modulo introduttivo, settembre–ottobre: i laboratori di metodo dello storico (ognuno prepara una parte delle lezioni e ne ha l'icona e il colore) e come si studia la storia. Come materiale di esempio per i laboratori si usano le invasioni barbariche e la fine dell'Impero romano d'Occidente, ripasso del programma precedente (Storia facile 1, M1 capp. 1–2 · Tablet pp. 11, 14, 20). Da qui partono i contenuti nuovi del modulo I.",
     lezioni: [
-      { titolo: "Laboratorio 0 · Chi siamo", officina: 0, parte: "officina", descrizione: "Ci presentiamo con oggetti e ricordi: ognuno ha una storia.", link: "storia/prima/officine/officina-00-chi-siamo.html", data: "2026-10-30", attivita: [] },
+      { titolo: "Laboratorio 0 · Chi siamo", officina: 0, parte: "officina", descrizione: "Ci presentiamo con oggetti e ricordi: ognuno ha una storia.", link: "storia/prima/officine/officina-00-chi-siamo.html", uso: ["lim", "gruppo"], data: "2026-10-30", attivita: [] },
       { titolo: "Laboratorio 1 · Che cos'è la storia", officina: 1, parte: "attivita", descrizione: "La storia ricostruisce il passato degli uomini con domande e prove.", attivita: [] },
       { titolo: "Laboratorio 2 · Storia e preistoria", officina: 2, parte: "att-tempo", descrizione: "La storia comincia con la scrittura; prima c'è la preistoria.", attivita: [] },
       { titolo: "Laboratorio 3 · Oralità e scrittura", officina: 3, parte: "att-fonti", descrizione: "Racconti tramandati a voce e testi scritti: che cosa si conserva, che cosa cambia.", attivita: [] },
@@ -1229,7 +1243,7 @@ var MODULI = [
       {
         titolo: "Come si studia la storia",
         descrizione: "Lezione di metodo, prima di cominciare: le cinque attività del mestiere dello storico e le parti di ogni lezione (Prima/Dopo, Idea principale, Testo, Perché?, Concetti fondamentali, Come?, Parole chiave, Studiamo le fonti, Ripassiamo).",
-        link: "storia/prima/metodo/come-si-studia-la-storia.html",
+        link: "storia/prima/metodo/come-si-studia-la-storia.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       }
@@ -1242,8 +1256,8 @@ var MODULI = [
     titolo: "L'Italia dai Bizantini ai Longobardi",
     descrizione: "Primo quadrimestre, in collegamento con Geografia.",
     lezioni: [
-      { titolo: "Un nuovo scenario europeo", dipartimento: true, indice: "Storia facile 1, M1 cap. 3 (I regni romano-barbarici) · Tablet p. 25", descrizione: "I regni romano-barbarici: dove si stabiliscono i Germani, come convivono con i Romani, Teodorico e gli Ostrogoti in Italia (476–526).", link: "storia/prima/nuovo-scenario-europeo/regni-romano-barbarici.html", data: "2026-11-22", attivita: [] },
-      { titolo: "Il monachesimo", descrizione: "Lezione extra: capitolo di Storia facile e del Tablet che non è nella programmazione di dipartimento.", indice: "Storia facile 1, M1 cap. 4 · Tablet p. 36", link: "storia/prima/monachesimo/monachesimo.html", data: "2026-11-22", attivita: [] },
+      { titolo: "Un nuovo scenario europeo", dipartimento: true, indice: "Storia facile 1, M1 cap. 3 (I regni romano-barbarici) · Tablet p. 25", descrizione: "I regni romano-barbarici: dove si stabiliscono i Germani, come convivono con i Romani, Teodorico e gli Ostrogoti in Italia (476–526).", link: "storia/prima/nuovo-scenario-europeo/regni-romano-barbarici.html", uso: ["lim"], data: "2026-11-22", attivita: [] },
+      { titolo: "Il monachesimo", descrizione: "Lezione extra: capitolo di Storia facile e del Tablet che non è nella programmazione di dipartimento.", indice: "Storia facile 1, M1 cap. 4 · Tablet p. 36", link: "storia/prima/monachesimo/monachesimo.html", uso: ["lim"], data: "2026-11-22", attivita: [] },
       { titolo: "I Longobardi", dipartimento: true, indice: "Storia facile 1, M1 cap. 5 · Tablet p. 25", attivita: [] },
       { titolo: "L'inizio del potere temporale della Chiesa", dipartimento: true, indice: "Storia facile 1, M1 cap. 5 · Tablet p. 25", attivita: [] }
     ]
@@ -1392,7 +1406,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Portoghesi e spagnoli negli oceani: Colombo, Vasco da Gama, Magellano, lo scambio colombiano. Dentro la fonte: il diario di bordo di Colombo e le tre «sirene» (9 gennaio 1493).",
         indice: "Storia facile 2, M1 cap. 2 · Tablet p. 112",
-        link: "storia/seconda/flussi-migratori/scoperta-nuovi-mondi.html",
+        link: "storia/seconda/flussi-migratori/scoperta-nuovi-mondi.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1401,7 +1415,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Cortés e Pizarro abbattono gli imperi azteco e inca; encomienda, epidemie, Las Casas. Dentro la fonte: le lettere di Cortés a Carlo V (Europeana).",
         indice: "Storia facile 2, M1 cap. 2 · Tablet p. 112",
-        link: "storia/seconda/flussi-migratori/conquistadores.html",
+        link: "storia/seconda/flussi-migratori/conquistadores.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1410,7 +1424,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Dai primi abitanti venuti dall'Asia a Maya, Aztechi e Inca. Dentro la fonte: il Codice Selden (Europeana).",
         indice: "Storia facile 2, M1 cap. 2 · Tablet p. 112",
-        link: "storia/seconda/flussi-migratori/civilta-precolombiane.html",
+        link: "storia/seconda/flussi-migratori/civilta-precolombiane.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1419,7 +1433,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "La più grande migrazione forzata della storia: commercio triangolare, piantagioni, resistenza e abolizione. Dentro la fonte su Europeana.",
         indice: "Storia facile 2, M3 cap. 9 · Tablet p. 112",
-        link: "storia/seconda/flussi-migratori/tratta-schiavi.html",
+        link: "storia/seconda/flussi-migratori/tratta-schiavi.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       }
@@ -1437,7 +1451,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Dopo il Mille: nuove tecniche agricole, crescita della popolazione, mercanti e città. Con carta, testo su due livelli e Dentro la fonte (Europeana).",
         indice: "Storia facile 1, M3 capp. 10 e 12 · Tablet pp. 53, 65",
-        link: "storia/seconda/sistemi-produzione/rivoluzione-agricola-comuni.html",
+        link: "storia/seconda/sistemi-produzione/rivoluzione-agricola-comuni.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1446,7 +1460,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Umanesimo e Rinascimento: Firenze, i mecenati, la stampa. Dentro la fonte: la Bibbia di Gutenberg su Europeana.",
         indice: "Storia facile 2, M1 cap. 1 · Tablet p. 102",
-        link: "storia/seconda/sistemi-produzione/civilta-rinascimentale.html",
+        link: "storia/seconda/sistemi-produzione/civilta-rinascimentale.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1455,7 +1469,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Spagna e Portogallo nel mondo: conquiste, sfruttamento, scambio colombiano. Con planisfero e Dentro la fonte (Europeana).",
         indice: "Storia facile 2, M3 cap. 9 · Tablet p. 112",
-        link: "storia/seconda/sistemi-produzione/imperi-coloniali.html",
+        link: "storia/seconda/sistemi-produzione/imperi-coloniali.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1464,7 +1478,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Compagnie delle Indie, commercio triangolare, Olanda e Inghilterra. Dentro la fonte: un mercante della VOC su Europeana.",
         indice: "Storia facile 2, M2 cap. 7 · Tablet p. 154",
-        link: "storia/seconda/sistemi-produzione/sistema-mondiale.html",
+        link: "storia/seconda/sistemi-produzione/sistema-mondiale.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1473,7 +1487,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Macchine, vapore, carbone e fabbriche nell'Inghilterra del Settecento. Con carta, testo su due livelli e Dentro la fonte (Europeana).",
         indice: "Storia facile 2, M3 cap. 11 · Tablet p. 165",
-        link: "storia/seconda/sistemi-produzione/rivoluzione-industriale.html",
+        link: "storia/seconda/sistemi-produzione/rivoluzione-industriale.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1482,7 +1496,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "La società industriale: borghesia e proletariato, lavoro minorile, sindacati e socialismo. Dentro la fonte: bambini nelle miniere (Europeana).",
         indice: "Storia facile 2, M3 cap. 11 · Tablet p. 165",
-        link: "storia/seconda/sistemi-produzione/citta-proletariato-capitalismo.html",
+        link: "storia/seconda/sistemi-produzione/citta-proletariato-capitalismo.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       }
@@ -1500,7 +1514,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "XI–XIII secolo: le città si governano da sole, la Lega lombarda, guelfi e ghibellini. Dentro la fonte: il Buon Governo di Lorenzetti (Europeana).",
         indice: "Storia facile 1, M3 cap. 12 · Tablet p. 65",
-        link: "storia/seconda/stato-governo/comuni.html",
+        link: "storia/seconda/stato-governo/comuni.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1509,7 +1523,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Francia, Inghilterra e Spagna: Magna Charta, guerra dei Cent'anni, Reconquista. Dentro la fonte su Europeana.",
         indice: "Storia facile 1, M4 cap. 15 · Tablet p. 96",
-        link: "storia/seconda/stato-governo/monarchie-nazionali.html",
+        link: "storia/seconda/stato-governo/monarchie-nazionali.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1518,7 +1532,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Dal Comune alla Signoria, gli Stati regionali, la pace di Lodi. Dentro la fonte: il corteo dei Magi dei Medici (Europeana).",
         indice: "Storia facile 1, M4 cap. 17 · Tablet p. 91",
-        link: "storia/seconda/stato-governo/signorie.html",
+        link: "storia/seconda/stato-governo/signorie.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1527,7 +1541,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Lutero, Calvino, Enrico VIII e la risposta cattolica del Concilio di Trento. Dentro la fonte: le 95 tesi (Europeana).",
         indice: "Storia facile 2, M1 cap. 4 · Tablet p. 123",
-        link: "storia/seconda/stato-governo/riforma-controriforma.html",
+        link: "storia/seconda/stato-governo/riforma-controriforma.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1536,7 +1550,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Luigi XIV, Versailles e il potere assoluto. Dentro la fonte: il ritratto del Re Sole (Europeana).",
         indice: "Storia facile 2, M2 cap. 7 · Tablet p. 144",
-        link: "storia/seconda/stato-governo/assolutismo.html",
+        link: "storia/seconda/stato-governo/assolutismo.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1545,7 +1559,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Guerra civile, Cromwell, Gloriosa rivoluzione e Bill of Rights. Dentro la fonte su Europeana.",
         indice: "Storia facile 2, M2 cap. 7 · Tablet p. 149",
-        link: "storia/seconda/stato-governo/monarchia-parlamentare.html",
+        link: "storia/seconda/stato-governo/monarchia-parlamentare.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1554,7 +1568,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Ragione, separazione dei poteri, tolleranza, Beccaria. Dentro la fonte: le tavole dell'Enciclopedia (Europeana).",
         indice: "Storia facile 2, M3 cap. 8 · Tablet p. 159",
-        link: "storia/seconda/stato-governo/illuminismo.html",
+        link: "storia/seconda/stato-governo/illuminismo.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1563,7 +1577,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Dalle tasse al Tea Party, la Dichiarazione d'indipendenza e la Costituzione. Con carta delle tredici colonie e Dentro la fonte (Europeana).",
         indice: "Storia facile 2, M3 cap. 10 · Tablet p. 170",
-        link: "storia/seconda/stato-governo/rivoluzione-americana.html",
+        link: "storia/seconda/stato-governo/rivoluzione-americana.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1572,7 +1586,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "1789–1799: Stati generali, Bastiglia, diritti dell'uomo, Repubblica e Terrore. Dentro la fonte: la Dichiarazione dei diritti (Europeana).",
         indice: "Storia facile 2, M3 cap. 12 · Tablet p. 175",
-        link: "storia/seconda/stato-governo/rivoluzione-francese.html",
+        link: "storia/seconda/stato-governo/rivoluzione-francese.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1581,7 +1595,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Napoleone dal colpo di Stato a Waterloo: Codice civile, conquiste, propaganda. Dentro la fonte su Europeana.",
         indice: "Storia facile 2, M3 cap. 13 · Tablet p. 180",
-        link: "storia/seconda/stato-governo/impero-napoleonico.html",
+        link: "storia/seconda/stato-governo/impero-napoleonico.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1589,7 +1603,7 @@ var MODULI = [
         titolo: "Il Congresso di Vienna e la Restaurazione",
         descrizione: "Lezione extra: capitolo di Storia facile e del Tablet che non è nella programmazione di dipartimento. Con carta, testo su due livelli e Dentro la fonte (Europeana).",
         indice: "Storia facile 2, M4 cap. 14 · Tablet p. 186",
-        link: "storia/seconda/stato-governo/congresso-vienna.html",
+        link: "storia/seconda/stato-governo/congresso-vienna.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1598,7 +1612,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Mazzini, i moderati, il 1848 e il Piemonte di Cavour. Dentro la fonte: un manifesto di Garibaldi del 1849 (Europeana).",
         indice: "Storia facile 2, M4 cap. 15 · Tablet p. 192",
-        link: "storia/seconda/stato-governo/risorgimento.html",
+        link: "storia/seconda/stato-governo/risorgimento.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       },
@@ -1606,7 +1620,7 @@ var MODULI = [
         titolo: "L'unità d'Italia",
         descrizione: "Lezione extra: capitolo di Storia facile e del Tablet che non è nella programmazione di dipartimento. Con carta, testo su due livelli e Dentro la fonte (Europeana).",
         indice: "Storia facile 2, M4 cap. 16 · Tablet p. 192",
-        link: "storia/seconda/stato-governo/unita-italia.html",
+        link: "storia/seconda/stato-governo/unita-italia.html", uso: ["lim"],
         data: "2026-10-29",
         attivita: []
       }
@@ -1625,7 +1639,7 @@ var MODULI = [
         titolo: "L'Italia dopo l'Unità",
         descrizione: "Lezione extra: non è nella programmazione di dipartimento. Destra e Sinistra storica, questione meridionale: il ponte tra il Risorgimento (seconda) e il Novecento.",
         indice: "Storia facile 3, M1 cap. 1 · Tablet p. 210",
-        link: "storia/terza/ottocento-novecento/italia-dopo-unita.html",
+        link: "storia/terza/ottocento-novecento/italia-dopo-unita.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1634,7 +1648,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "1870–1914: colonialismo, imperialismo e nazionalismo, la spartizione dell'Africa, l'Italia ad Adua e in Libia. Con carta del mondo, testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M1 cap. 2 · Tablet p. 216",
-        link: "storia/terza/ottocento-novecento/imperi-coloniali.html",
+        link: "storia/terza/ottocento-novecento/imperi-coloniali.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1642,7 +1656,7 @@ var MODULI = [
         titolo: "La seconda rivoluzione industriale",
         descrizione: "Lezione extra: non è nominata nella programmazione di dipartimento (Storia facile e Tablet la mettono alla fine della seconda). Acciaio, elettricità, chimica, petrolio: le basi dei «miracoli del progresso».",
         indice: "Storia facile 2, M4 cap. 17 · Tablet p. 200",
-        link: "storia/terza/ottocento-novecento/seconda-rivoluzione-industriale.html",
+        link: "storia/terza/ottocento-novecento/seconda-rivoluzione-industriale.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1651,7 +1665,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "1871–1914: gli anni in cui l'Europa credeva nel futuro. Prima/Dopo, Idea principale, testo su due livelli, Perché?, Concetti fondamentali, Come?, Parole chiave, Studiamo le fonti (La Stampa) e Ripassiamo.",
         indice: "Storia facile 3, M1 cap. 3 · Tablet p. 221",
-        link: "storia/terza/ottocento-novecento/belle-epoque.html",
+        link: "storia/terza/ottocento-novecento/belle-epoque.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1660,7 +1674,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Vaccini, raggi X, radioattività, relatività, automobile e aeroplano: la scienza cambia la vita, ma serve anche alla guerra. Con testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M1 cap. 3 · Tablet pp. 222–224",
-        link: "storia/terza/ottocento-novecento/progresso-scienze.html",
+        link: "storia/terza/ottocento-novecento/progresso-scienze.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1669,7 +1683,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Scuola, giornali, grandi magazzini, sport, sindacati, partiti e voto: milioni di persone comuni entrano nella storia. Con testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M1 cap. 3 · Tablet pp. 224–225",
-        link: "storia/terza/ottocento-novecento/societa-di-massa.html",
+        link: "storia/terza/ottocento-novecento/societa-di-massa.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1677,7 +1691,7 @@ var MODULI = [
         titolo: "La grande emigrazione",
         descrizione: "Lezione extra: non è nella programmazione di dipartimento. Milioni di italiani verso le Americhe tra Ottocento e Novecento.",
         indice: "Storia facile 3, M1 cap. 3 · Tablet p. 227",
-        link: "storia/terza/ottocento-novecento/grande-emigrazione.html",
+        link: "storia/terza/ottocento-novecento/grande-emigrazione.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1685,7 +1699,7 @@ var MODULI = [
         titolo: "L'età giolittiana",
         descrizione: "Lezione extra: non è nella programmazione di dipartimento. L'Italia dal 1901 al 1914: industria, riforme, suffragio universale maschile, guerra di Libia.",
         indice: "Storia facile 3, M1 cap. 3 · Tablet p. 227",
-        link: "storia/terza/ottocento-novecento/eta-giolittiana.html",
+        link: "storia/terza/ottocento-novecento/eta-giolittiana.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       }
@@ -1703,7 +1717,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "1914–1918: cause e occasione, la guerra di trincea, l'Italia dalla neutralità a Vittorio Veneto, la guerra totale. Con carta, testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M2 capp. 4–5 · Tablet p. 232",
-        link: "storia/terza/guerre-totalitarismi/prima-guerra-mondiale.html",
+        link: "storia/terza/guerre-totalitarismi/prima-guerra-mondiale.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1712,7 +1726,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Dalla caduta dello zar alla Rivoluzione d'ottobre, la nascita dell'URSS, Stalin: piani quinquennali, collettivizzazione, purghe e gulag. Con carta, testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M3 cap. 6 · Tablet p. 240",
-        link: "storia/terza/guerre-totalitarismi/rivoluzione-russa.html",
+        link: "storia/terza/guerre-totalitarismi/rivoluzione-russa.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1721,7 +1735,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "1918–1929: Versailles e la nuova carta dell'Europa, la «vittoria mutilata» e il biennio rosso, la Germania di Weimar, la crisi del 1929. Con carta, testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M2 cap. 5 · Tablet p. 246",
-        link: "storia/terza/guerre-totalitarismi/primo-dopoguerra.html",
+        link: "storia/terza/guerre-totalitarismi/primo-dopoguerra.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1730,7 +1744,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Squadrismo, marcia su Roma, delitto Matteotti, la dittatura e il consenso, l'impero e le leggi razziali; gli antifascisti. Con carta, testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M3 cap. 7 · Tablet p. 251",
-        link: "storia/terza/guerre-totalitarismi/fascismo.html",
+        link: "storia/terza/guerre-totalitarismi/fascismo.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       }
@@ -1748,7 +1762,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "La Repubblica di Weimar e la crisi, Hitler al potere, lo Stato totalitario, la persecuzione degli ebrei, la strada verso la guerra. Con carta, testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M3 cap. 8 · Tablet p. 257",
-        link: "storia/terza/nazismo-guerra-fredda/nazismo.html",
+        link: "storia/terza/nazismo-guerra-fredda/nazismo.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1757,7 +1771,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "1939–1945: guerra lampo, guerra mondiale, la svolta, l'Italia dal 1940 all'8 settembre, la Shoah, la fine e l'età atomica. Con carta, testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M4 capp. 9 e 11 · Tablet p. 262",
-        link: "storia/terza/nazismo-guerra-fredda/seconda-guerra-mondiale.html",
+        link: "storia/terza/nazismo-guerra-fredda/seconda-guerra-mondiale.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1766,7 +1780,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "L'8 settembre, i partigiani e il CLN, le donne, la resistenza civile, le stragi, il 25 aprile; le resistenze europee. Nella programmazione di dipartimento è tra le conoscenze («Resistenza e formazione della Repubblica italiana»), non tra i moduli.",
         indice: "Storia facile 3, M4 cap. 10 · Tablet p. 262",
-        link: "storia/terza/nazismo-guerra-fredda/resistenza.html",
+        link: "storia/terza/nazismo-guerra-fredda/resistenza.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1775,7 +1789,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "La guerra fredda: cortina di ferro, NATO e Patto di Varsavia, Berlino e il muro, l'equilibrio del terrore, Ungheria e Praga, la corsa allo spazio. Con carta, testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M5 cap. 12 (La guerra fredda) · Tablet p. 271",
-        link: "storia/terza/nazismo-guerra-fredda/europa-divisa.html",
+        link: "storia/terza/nazismo-guerra-fredda/europa-divisa.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1784,7 +1798,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "1945–1975: l'India di Gandhi, Vietnam e Algeria, l'anno dell'Africa, Bandung e i non allineati, le difficoltà dei nuovi Stati, l'apartheid. Con carta, testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M5 cap. 14 · Tablet p. 283",
-        link: "storia/terza/nazismo-guerra-fredda/decolonizzazione.html",
+        link: "storia/terza/nazismo-guerra-fredda/decolonizzazione.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       }
@@ -1802,7 +1816,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "1945–1948: il voto alle donne, il referendum del 2 giugno, l'Assemblea costituente e i principi della Costituzione, il trattato di pace e l'esodo, il 18 aprile 1948. Con carta, testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M5 cap. 13 · Tablet p. 278",
-        link: "storia/terza/mondo-attuale/nascita-repubblica.html",
+        link: "storia/terza/mondo-attuale/nascita-repubblica.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1810,7 +1824,7 @@ var MODULI = [
         titolo: "La Ricostruzione e il miracolo economico",
         descrizione: "Lezione extra: capitolo di Storia facile e del Tablet che non è nella programmazione di dipartimento.",
         indice: "Storia facile 3, M5 cap. 13 · Tablet p. 278",
-        link: "storia/terza/mondo-attuale/miracolo-economico.html",
+        link: "storia/terza/mondo-attuale/miracolo-economico.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1819,7 +1833,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Dalla fine dell'Impero ottomano a oggi: la nascita di Israele e la questione palestinese, petrolio e religioni, le guerre fino al 2026. Con carta, testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M5 cap. 16 · Tablet p. 289",
-        link: "storia/terza/mondo-attuale/medio-oriente.html",
+        link: "storia/terza/mondo-attuale/medio-oriente.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1828,7 +1842,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Dal 1989 a oggi: la caduta del muro, la fine dell'URSS, le guerre jugoslave, l'Unione europea e il suo allargamento, la guerra in Ucraina. Con carta, testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M5 capp. 15 e 17 · Tablet p. 271",
-        link: "storia/terza/mondo-attuale/carta-europa.html",
+        link: "storia/terza/mondo-attuale/carta-europa.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       },
@@ -1837,7 +1851,7 @@ var MODULI = [
         dipartimento: true,
         descrizione: "Globalizzazione, rivoluzione digitale, nuove potenze, terrorismo, migrazioni, clima e pandemia: le sfide del nostro tempo. Con carta, testo su due livelli e Studiamo le fonti (La Stampa).",
         indice: "Storia facile 3, M5 cap. 18 · Tablet p. 289",
-        link: "storia/terza/mondo-attuale/mondo-contemporaneo.html",
+        link: "storia/terza/mondo-attuale/mondo-contemporaneo.html", uso: ["lim"],
         data: "2026-10-28",
         attivita: []
       }
@@ -1904,7 +1918,7 @@ var MODULI = [
         titolo: "Le parole sono un ponte",
         dipartimento: true,
         descrizione: "Conoscere i dieci principi del Manifesto della comunicazione non ostile e collegarli a situazioni della vita di classe e online.",
-        link: "educazione-civica/seconda/parole-che-uniscono/01-le-parole-sono-un-ponte.html",
+        link: "educazione-civica/seconda/parole-che-uniscono/01-le-parole-sono-un-ponte.html", uso: ["lim"],
         data: "2026-11-01",
         attivita: []
       },
@@ -1912,84 +1926,84 @@ var MODULI = [
         titolo: "Una bufala poetica",
         dipartimento: true,
         descrizione: "Riconoscere che un testo commovente diffuso in rete può essere falso e individuare gli indizi che permettono di dubitare prima di condividere.",
-        link: "educazione-civica/seconda/parole-che-uniscono/02-una-bufala-poetica.html",
+        link: "educazione-civica/seconda/parole-che-uniscono/02-una-bufala-poetica.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Cercare bene in rete",
         dipartimento: true,
         descrizione: "Usare il motore di ricerca per documentarsi, scegliendo parole chiave efficaci e circoscrivendo la ricerca.",
-        link: "educazione-civica/seconda/parole-che-uniscono/03-cercare-bene-in-rete.html",
+        link: "educazione-civica/seconda/parole-che-uniscono/03-cercare-bene-in-rete.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Verificare una notizia e citare le fonti",
         dipartimento: true,
         descrizione: "Verificare l'attendibilità di una notizia confrontando più fonti e citare correttamente le fonti evitando il plagio.",
-        link: "educazione-civica/seconda/parole-che-uniscono/04-verificare-una-notizia-e-citare-le-fonti.html",
+        link: "educazione-civica/seconda/parole-che-uniscono/04-verificare-una-notizia-e-citare-le-fonti.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Cyberbullismo: chi guarda può fare la differenza",
         dipartimento: true,
         descrizione: "Riconoscere le forme del cyberbullismo e il ruolo di chi assiste, individuando che cosa fare e a chi rivolgersi.",
-        link: "educazione-civica/seconda/parole-che-uniscono/05-cyberbullismo-chi-guarda-puo-fare-la-differenza.html",
+        link: "educazione-civica/seconda/parole-che-uniscono/05-cyberbullismo-chi-guarda-puo-fare-la-differenza.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Words matter: Dumbledore and the Manifesto",
         dipartimento: true,
         descrizione: "Understand a short film scene and the principles of the Manifesto in English; use words for building bridges and words for hurting.",
-        link: "educazione-civica/seconda/parole-che-uniscono/06-words-matter-dumbledore-and-the-manifesto.html",
+        link: "educazione-civica/seconda/parole-che-uniscono/06-words-matter-dumbledore-and-the-manifesto.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Le mie parole: le metafore di una canzone",
         dipartimento: true,
         descrizione: "Riconoscere in una canzone le metafore usate per descrivere le parole e collegarle al loro effetto su chi le riceve.",
-        link: "educazione-civica/seconda/parole-che-uniscono/07-le-mie-parole-le-metafore-di-una-canzone.html",
+        link: "educazione-civica/seconda/parole-che-uniscono/07-le-mie-parole-le-metafore-di-una-canzone.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Famosi online: possibilità e pericoli",
         dipartimento: true,
         descrizione: "Riflettere sulle possibilità e sui rischi della visibilità online, distinguendo identità reale e immagine pubblicata.",
-        link: "educazione-civica/seconda/parole-che-uniscono/08-famosi-online-possibilita-e-pericoli.html",
+        link: "educazione-civica/seconda/parole-che-uniscono/08-famosi-online-possibilita-e-pericoli.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Parole che integrano: analisi di una canzone",
         dipartimento: true,
         descrizione: "Analizzare il testo di una canzone sul potere delle parole e ricavarne messaggi per una comunicazione che include.",
-        link: "educazione-civica/seconda/parole-che-uniscono/09-parole-che-integrano-analisi-di-una-canzone.html",
+        link: "educazione-civica/seconda/parole-che-uniscono/09-parole-che-integrano-analisi-di-una-canzone.html", uso: ["gruppo"],
         attivita: []
       },
       {
         titolo: "Una strofa per il Manifesto",
         dipartimento: true,
         descrizione: "Comporre e cantare una strofa in rima ispirata ai principi del Manifesto, rispettando metrica e accenti.",
-        link: "educazione-civica/seconda/parole-che-uniscono/10-una-strofa-per-il-manifesto.html",
+        link: "educazione-civica/seconda/parole-che-uniscono/10-una-strofa-per-il-manifesto.html", uso: ["gruppo"],
         attivita: []
       },
       {
         titolo: "Be kind online: netiquette",
         dipartimento: true,
         descrizione: "Learn and use the vocabulary of online communication and write simple rules for a respectful chat.",
-        link: "educazione-civica/seconda/parole-che-uniscono/11-be-kind-online-netiquette.html",
+        link: "educazione-civica/seconda/parole-che-uniscono/11-be-kind-online-netiquette.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Scriviamo il Manifesto di classe",
         dipartimento: true,
         descrizione: "Scrivere insieme un testo regolativo condiviso, scegliendo le regole emerse nella UDA e motivandole.",
-        link: "educazione-civica/seconda/parole-che-uniscono/12-scriviamo-il-manifesto-di-classe.html",
+        link: "educazione-civica/seconda/parole-che-uniscono/12-scriviamo-il-manifesto-di-classe.html", uso: ["gruppo"],
         attivita: []
       },
       {
         titolo: "L'infografica del Manifesto",
         dipartimento: true,
         descrizione: "Produrre e condividere un'infografica rispettando le regole della piattaforma e citando correttamente le fonti.",
-        link: "educazione-civica/seconda/parole-che-uniscono/13-l-infografica-del-manifesto.html",
+        link: "educazione-civica/seconda/parole-che-uniscono/13-l-infografica-del-manifesto.html", uso: ["gruppo"],
         attivita: []
       }
     ]
@@ -2005,7 +2019,7 @@ var MODULI = [
         titolo: "Dalla guerra alla pace: perché un'Europa unita",
         dipartimento: true,
         descrizione: "Spiegare perché, dopo la Seconda guerra mondiale, alcuni Stati europei decisero di unirsi, a partire dalla Dichiarazione Schuman.",
-        link: "educazione-civica/seconda/essere-cittadini-europei/01-dalla-guerra-alla-pace-perche-un-europa-unita.html",
+        link: "educazione-civica/seconda/essere-cittadini-europei/01-dalla-guerra-alla-pace-perche-un-europa-unita.html", uso: ["lim"],
         data: "2026-11-01",
         attivita: []
       },
@@ -2013,77 +2027,77 @@ var MODULI = [
         titolo: "Le tappe dell'Unione Europea",
         dipartimento: true,
         descrizione: "Ricostruire le principali tappe dalla Comunità del carbone e dell'acciaio all'Unione Europea di oggi.",
-        link: "educazione-civica/seconda/essere-cittadini-europei/02-le-tappe-dell-unione-europea.html",
+        link: "educazione-civica/seconda/essere-cittadini-europei/02-le-tappe-dell-unione-europea.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Gli Stati dell'Unione sulla carta",
         dipartimento: true,
         descrizione: "Localizzare sulla carta gli Stati membri dell'Unione Europea e distinguerli dagli altri Stati europei.",
-        link: "educazione-civica/seconda/essere-cittadini-europei/03-gli-stati-dell-unione-sulla-carta.html",
+        link: "educazione-civica/seconda/essere-cittadini-europei/03-gli-stati-dell-unione-sulla-carta.html", uso: ["lim", "da-soli"],
         attivita: []
       },
       {
         titolo: "Vivere senza frontiere: euro, Schengen, Erasmus",
         dipartimento: true,
         descrizione: "Riconoscere che cosa cambia nella vita quotidiana grazie all'Unione: libera circolazione, moneta unica, studio all'estero.",
-        link: "educazione-civica/seconda/essere-cittadini-europei/04-vivere-senza-frontiere-euro-schengen-erasmus.html",
+        link: "educazione-civica/seconda/essere-cittadini-europei/04-vivere-senza-frontiere-euro-schengen-erasmus.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Le istituzioni europee: chi fa che cosa",
         dipartimento: true,
         descrizione: "Riconoscere le principali istituzioni dell'Unione Europea e le loro funzioni, collegandole ai poteri dello Stato.",
-        link: "educazione-civica/seconda/essere-cittadini-europei/05-le-istituzioni-europee-chi-fa-che-cosa.html",
+        link: "educazione-civica/seconda/essere-cittadini-europei/05-le-istituzioni-europee-chi-fa-che-cosa.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Speeches that changed history",
         dipartimento: true,
         descrizione: "Understand key words of two famous speeches on rights and connect them to rights in the European Union today.",
-        link: "educazione-civica/seconda/essere-cittadini-europei/06-speeches-that-changed-history.html",
+        link: "educazione-civica/seconda/essere-cittadini-europei/06-speeches-that-changed-history.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "La Carta dei diritti fondamentali dell'Unione",
         dipartimento: true,
         descrizione: "Conoscere la struttura della Carta dei diritti fondamentali dell'Unione Europea e riconoscere alcuni diritti nella vita quotidiana.",
-        link: "educazione-civica/seconda/essere-cittadini-europei/07-la-carta-dei-diritti-fondamentali-dell-unione.html",
+        link: "educazione-civica/seconda/essere-cittadini-europei/07-la-carta-dei-diritti-fondamentali-dell-unione.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "L'Inno alla gioia, inno dell'Europa",
         dipartimento: true,
         descrizione: "Conoscere l'origine dell'inno europeo e riconoscerne il tema melodico, collegandolo ai simboli dell'Unione.",
-        link: "educazione-civica/seconda/essere-cittadini-europei/08-l-inno-alla-gioia-inno-dell-europa.html",
+        link: "educazione-civica/seconda/essere-cittadini-europei/08-l-inno-alla-gioia-inno-dell-europa.html", uso: ["lim"],
         attivita: []
       },
       {
         titolo: "United in diversity",
         dipartimento: true,
         descrizione: "Use EU vocabulary in English and describe one's own European identity in simple sentences.",
-        link: "educazione-civica/seconda/essere-cittadini-europei/09-united-in-diversity.html",
+        link: "educazione-civica/seconda/essere-cittadini-europei/09-united-in-diversity.html", uso: ["lim", "da-soli"],
         attivita: []
       },
       {
         titolo: "Inni a confronto",
         dipartimento: true,
         descrizione: "Confrontare l'inno nazionale e l'inno europeo riconoscendo carattere, struttura e funzione.",
-        link: "educazione-civica/seconda/essere-cittadini-europei/10-inni-a-confronto.html",
+        link: "educazione-civica/seconda/essere-cittadini-europei/10-inni-a-confronto.html", uso: ["lim"],
         attivita: []
       },
       {
         titolo: "Prepariamo la seduta del Parlamento europeo",
         dipartimento: true,
         descrizione: "Prepararsi a una simulazione assumendo il punto di vista di uno Stato membro su un tema comune.",
-        link: "educazione-civica/seconda/essere-cittadini-europei/11-prepariamo-la-seduta-del-parlamento-europeo.html",
+        link: "educazione-civica/seconda/essere-cittadini-europei/11-prepariamo-la-seduta-del-parlamento-europeo.html", uso: ["gruppo"],
         attivita: []
       },
       {
         titolo: "La seduta del Parlamento europeo",
         dipartimento: true,
         descrizione: "Partecipare a una simulazione di seduta parlamentare rispettando le regole, argomentando e votando.",
-        link: "educazione-civica/seconda/essere-cittadini-europei/12-la-seduta-del-parlamento-europeo.html",
+        link: "educazione-civica/seconda/essere-cittadini-europei/12-la-seduta-del-parlamento-europeo.html", uso: ["gruppo"],
         attivita: []
       }
     ]
@@ -2099,7 +2113,7 @@ var MODULI = [
         titolo: "Che cos'è un bene culturale",
         dipartimento: true,
         descrizione: "Riconoscere i diversi tipi di beni culturali e paesaggistici e il dovere di tutela stabilito dall'articolo 9 della Costituzione.",
-        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/01-che-cos-e-un-bene-culturale.html",
+        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/01-che-cos-e-un-bene-culturale.html", uso: ["lim"],
         data: "2026-11-01",
         attivita: []
       },
@@ -2107,63 +2121,63 @@ var MODULI = [
         titolo: "Il quartiere sulla carta",
         dipartimento: true,
         descrizione: "Leggere la carta del quartiere, localizzare i beni individuati e scegliere quello da studiare.",
-        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/02-il-quartiere-sulla-carta.html",
+        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/02-il-quartiere-sulla-carta.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Le strade raccontano: i nomi del quartiere",
         dipartimento: true,
         descrizione: "Analizzare i nomi delle strade del quartiere come patrimonio e riflettere sull'uguaglianza tra donne e uomini (art. 3).",
-        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/03-le-strade-raccontano-i-nomi-del-quartiere.html",
+        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/03-le-strade-raccontano-i-nomi-del-quartiere.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Leggere un bene: osservare e descrivere",
         dipartimento: true,
         descrizione: "Osservare un bene culturale e descriverlo con il lessico specifico: materiali, forme, stile, epoca.",
-        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/04-leggere-un-bene-osservare-e-descrivere.html",
+        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/04-leggere-un-bene-osservare-e-descrivere.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Perché i monumenti si rovinano",
         dipartimento: true,
         descrizione: "Riconoscere le principali cause di degrado dei beni culturali, naturali e umane, e collegarle all'inquinamento.",
-        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/05-perche-i-monumenti-si-rovinano.html",
+        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/05-perche-i-monumenti-si-rovinano.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Sopralluogo: fotografare e documentare",
         dipartimento: true,
         descrizione: "Documentare un bene culturale con fotografie e appunti rispettando le regole del luogo e la privacy.",
-        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/06-sopralluogo-fotografare-e-documentare.html",
+        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/06-sopralluogo-fotografare-e-documentare.html", uso: ["gruppo"],
         attivita: []
       },
       {
         titolo: "Il verde del quartiere: un patrimonio vivo",
         dipartimento: true,
         descrizione: "Riconoscere il valore del verde urbano per la biodiversità e la qualità della vita, e proporre comportamenti sostenibili.",
-        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/07-il-verde-del-quartiere-un-patrimonio-vivo.html",
+        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/07-il-verde-del-quartiere-un-patrimonio-vivo.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "Scriviamo i testi della visita guidata",
         dipartimento: true,
         descrizione: "Scrivere testi informativi brevi e chiari per una visita guidata digitale, citando le fonti.",
-        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/08-scriviamo-i-testi-della-visita-guidata.html",
+        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/08-scriviamo-i-testi-della-visita-guidata.html", uso: ["gruppo"],
         attivita: []
       },
       {
         titolo: "Chi protegge il patrimonio",
         dipartimento: true,
         descrizione: "Conoscere le istituzioni e le organizzazioni che tutelano il patrimonio, dal Comune all'UNESCO, e il ruolo dei cittadini.",
-        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/09-chi-protegge-il-patrimonio.html",
+        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/09-chi-protegge-il-patrimonio.html", uso: ["lim", "gruppo"],
         attivita: []
       },
       {
         titolo: "La nostra Invasione Digitale",
         dipartimento: true,
         descrizione: "Realizzare e presentare una visita guidata digitale del bene, con foto, testi e fonti, rispettando privacy e diritti d'autore.",
-        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/10-la-nostra-invasione-digitale.html",
+        link: "educazione-civica/seconda/il-patrimonio-del-nostro-quartiere/10-la-nostra-invasione-digitale.html", uso: ["gruppo"],
         attivita: []
       }
     ]
@@ -2216,7 +2230,7 @@ var MODULI = [
       { titolo: "La campagna informativa sul clima", dipartimento: true, attivita: [] }
     ],
     attivita: [
-      { tipo: "Mappa", titolo: "Città che cambiano — Atlante d'Europa", descrizione: "Mappa interattiva delle soluzioni urbane sostenibili in Europa (acqua, calore, energia, mobilità, rifiuti, verde), dalla rubrica di Pino Bruno.", link: "educazione-civica/terza/clima-energia-e-informazione/citta-che-cambiano.html", data: "2026-11-04" }
+      { tipo: "Mappa", titolo: "Città che cambiano — Atlante d'Europa", descrizione: "Mappa interattiva delle soluzioni urbane sostenibili in Europa (acqua, calore, energia, mobilità, rifiuti, verde), dalla rubrica di Pino Bruno.", link: "educazione-civica/terza/clima-energia-e-informazione/citta-che-cambiano.html", uso: ["lim"], data: "2026-11-04" }
     ]
   }
 ];

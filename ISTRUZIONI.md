@@ -57,6 +57,31 @@ ci sono i pulsanti «Libro:» per vedere solo le lezioni di un libro
 (si può anche condividere il link: per esempio `geografia/?libro=geoagenda`).
 Per un nuovo libro, aggiungi una riga in `LIBRI` con sigla, nome e colore.
 
+## Come si usa in classe: alla LIM, in gruppo, da soli
+
+Ogni attività può dire **come si usa in classe**, con la riga `uso` (subito dopo `link`):
+
+```js
+            link: "geografia/terza/esercizi-coordinate.html", uso: ["da-soli"],
+```
+
+| valore | etichetta | quando |
+|---|---|---|
+| `"lim"` | 📽 Alla LIM | si proietta e si fa con tutta la classe, guidati dall'insegnante |
+| `"gruppo"` | 👥 In gruppo | i ragazzi lavorano in gruppo o a coppie, da soli, senza l'insegnante |
+| `"da-soli"` | 👤 Da soli | lavoro individuale, sul dispositivo o sulla scheda stampata |
+
+Se un'attività va bene in più modi se ne mettono due: `uso: ["lim", "da-soli"]` (per esempio le fasi
+dei ripassi di letteratura, che si fanno «con la classe» alla LIM oppure «da solo» sul dispositivo).
+Una **lezione** che ha una pagina ma nessuna attività (per esempio le lezioni di storia) può avere la
+stessa riga `uso`.
+
+Nella pagina della materia le etichette compaiono a destra di ogni attività, e ci sono i pulsanti
+**«Si usa: Tutto · 📽 Alla LIM · 👥 In gruppo · 👤 Da soli»**: con uno di questi restano solo le lezioni
+e le attività di quel tipo, e i moduli si aprono da soli. Il link si può condividere:
+`geografia/?uso=gruppo`, `italiano/?classe=terza&uso=lim`.
+Senza la riga `uso` l'attività non ha etichetta e non compare quando si filtra.
+
 ## Mettere una lezione in standby
 
 Per una lezione da rivedere, aggiungi nella lezione la riga:

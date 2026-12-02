@@ -288,6 +288,27 @@ a.titolo-modulo:hover { color: var(--accento); }
 .etichetta-filtro { font-size: 15px; font-weight: 600; color: var(--tenue); margin-right: 2px; }
 .libri-filtro button[aria-pressed="true"] { background: var(--lc, var(--accento)); border-color: var(--lc, var(--accento)); }
 
+/* come si usa un'attività: alla LIM, in gruppo, da soli (campo «uso» in materiali.js) */
+.usi { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: auto; flex: none; }
+.dettagli .usi { margin-left: 8px; }
+.uso {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+  color: var(--uc);
+  background: color-mix(in srgb, var(--uc) 10%, white);
+}
+.uso-lim     { --uc: #285a8c; }
+.uso-gruppo  { --uc: #a24f12; }
+.uso-da-soli { --uc: #3d6b2f; }
+.usi-lezione { margin: 2px 0 6px !important; }
+.usi-lezione .usi { margin-left: 0; }
+.usi-filtro { align-items: center; }
+
 /* segno della programmazione di dipartimento */
 .dip {
   display: inline-block;
@@ -327,6 +348,7 @@ a.titolo-modulo:hover { color: var(--accento); }
   .titolo-modulo, .riepilogo { grid-column: 1; }
   .contenuto-modulo { padding: 4px 16px 20px; }
   .attivita a { flex-direction: column; gap: 4px; }
+  .attivita .usi { margin-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

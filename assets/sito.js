@@ -184,17 +184,32 @@ function tutteLeAttivita(moduli) {
     }
     return elenco;
 }
+/* ---------- come si usa un'attività in classe (campo «uso» in materiali.js) ---------- */
+var USI = {
+    "lim": { nome: "Alla LIM", icona: "📽", spiega: "Da proiettare alla LIM, con tutta la classe" },
+    "gruppo": { nome: "In gruppo", icona: "👥", spiega: "Per lavorare in gruppo o a coppie, senza l'insegnante" },
+    "da-soli": { nome: "Da soli", icona: "👤", spiega: "Per il lavoro individuale, sul dispositivo o sulla scheda" }
+};
+var usiDi = function (x) { return [].concat((x && x.uso) || []).filter(function (u) { return USI[u]; }); };
+function etichetteUso(x) {
+    var usi = usiDi(x);
+    if (!usi.length)
+        return null;
+    var s = el("span", { class: "usi" });
+    usi.forEach(function (u) { s.append(el("span", { class: "uso uso-" + u, title: USI[u].spiega }, el("span", { "aria-hidden": "true" }, USI[u].icona + " "), USI[u].nome)); });
+    return s;
+}
 /* scheda di un'attività per "Aggiunti di recente" */
 function voceRecente(a) {
     var _a;
     var dove = [(_a = MATERIE[a.mod.materia]) === null || _a === void 0 ? void 0 : _a.nome, maiuscola(a.mod.classe || ""), nomeModulo(a.mod)];
     if (a.lez)
         dove.push(a.lez.titolo);
-    return el("li", { class: "voce", style: "--c: var(--".concat(a.mod.materia, ")") }, el("a", { href: BASE + a.link }, el("h3", null, a.titolo), a.descrizione ? el("p", null, a.descrizione) : null, el("p", { class: "dettagli" }, el("span", { class: "tipo" }, a.tipo || "Attività"), dove.filter(Boolean).join(", ")), etichetteLibri(libriDi(a.lez || a))));
+    return el("li", { class: "voce", style: "--c: var(--".concat(a.mod.materia, ")") }, el("a", { href: BASE + a.link }, el("h3", null, a.titolo), a.descrizione ? el("p", null, a.descrizione) : null, el("p", { class: "dettagli" }, el("span", { class: "tipo" }, a.tipo || "Attività"), dove.filter(Boolean).join(", "), etichetteUso(a)), etichetteLibri(libriDi(a.lez || a))));
 }
 /* riga di un'attività dentro una lezione */
 function rigaAttivita(a) {
-    return el("li", { class: "attivita" }, el("a", { href: BASE + a.link }, el("span", { class: "tipo" }, a.tipo || "Attività"), el("span", { class: "titolo-attivita" }, a.titolo)), a.descrizione ? el("p", null, a.descrizione) : null);
+    return el("li", { class: "attivita" }, el("a", { href: BASE + a.link }, el("span", { class: "tipo" }, a.tipo || "Attività"), el("span", { class: "titolo-attivita" }, a.titolo), etichetteUso(a)), a.descrizione ? el("p", null, a.descrizione) : null);
 }
 /* ---------- UDA interdisciplinari ---------- */
 var ELENCO_UDA = typeof UDA !== "undefined" ? UDA : [];
@@ -269,6 +284,9 @@ function paginaMateria(id) {
         try { var u0 = new URL(location); u0.searchParams.set("classe", classe); history.replaceState(null, "", u0); } catch (e) { }
     }
     var libro = new URLSearchParams(location.search).get("libro") || "tutti";
+    var uso = new URLSearchParams(location.search).get("uso") || "tutti";
+    if (!USI[uso])
+        uso = "tutti";
     /* numero originale di ogni lezione, che resta uguale anche quando si filtra */
     tutti.forEach(function (m) { return (m.lezioni || []).forEach(function (l, i) { l._posizione = i + 1; }); });
     /* pulsanti dei libri: solo quelli usati in questa materia */
@@ -290,6 +308,28 @@ function paginaMateria(id) {
             history.replaceState(null, "", url);
             disegna();
         }); });
+    }
+    /* pulsanti «Si usa»: alla LIM, in gruppo, da soli */
+    var gruppoUso = el("div", { class: "classi usi-filtro", role: "group", "aria-label": "Filtra per modo d'uso in classe" }, el("span", { class: "etichetta-filtro" }, "Si usa:"), el("button", { type: "button", "data-uso": "tutti" }, "Tutto"));
+    Object.keys(USI).forEach(function (u) { gruppoUso.append(el("button", { type: "button", "data-uso": u, title: USI[u].spiega }, USI[u].icona + " " + USI[u].nome)); });
+    campo.before(gruppoUso);
+    var pulsantiUso = gruppoUso.querySelectorAll("button");
+    pulsantiUso.forEach(function (b) { b.addEventListener("click", function () {
+        uso = b.dataset.uso;
+        var url = new URL(location);
+        uso === "tutti" ? url.searchParams.delete("uso") : url.searchParams.set("uso", uso);
+        history.replaceState(null, "", url);
+        disegna();
+    }); });
+    /* Tiene solo le lezioni e le attività che si usano nel modo scelto. */
+    function perUso(mod) {
+        if (uso === "tutti")
+            return mod;
+        var va = function (x) { return usiDi(x).includes(uso); };
+        var lezioni = (mod.lezioni || []).map(function (l) { return __assign(__assign({}, l), { attivita: (l.attivita || []).filter(va) }); })
+            .filter(function (l) { return va(l) || l.attivita.length; });
+        var attivita = (mod.attivita || []).filter(va);
+        return lezioni.length || attivita.length ? __assign(__assign({}, mod), { lezioni: lezioni, attivita: attivita }) : null;
     }
     /* Il programma di dipartimento resta un'indicazione delle singole lezioni. */
   function aggiornaFiltri() {
@@ -375,7 +415,7 @@ function paginaMateria(id) {
                     : lez.titolo;
                 var li = el("li", lez.standby
                     ? { class: "lezione in-standby", title: "Lezione in revisione: per ora non è disponibile" }
-                    : { class: "lezione" }, el("p", { class: "numero-lezione" }, "Lezione " + (lez._posizione || i + 1) + (lez.pagine ? ", " + (/[–-]/.test(lez.pagine) ? "pp. " : "p. ") + lez.pagine : ""), segnoDipartimento(lez), lez.standby ? el("span", { class: "segno-standby" }, "In revisione") : null), el("h4", null, titolo), etichetteLibri(libriDi(lez)), lez.descrizione ? el("p", { class: "descr-lezione" }, lez.descrizione) : null);
+                    : { class: "lezione" }, el("p", { class: "numero-lezione" }, "Lezione " + (lez._posizione || i + 1) + (lez.pagine ? ", " + (/[–-]/.test(lez.pagine) ? "pp. " : "p. ") + lez.pagine : ""), segnoDipartimento(lez), lez.standby ? el("span", { class: "segno-standby" }, "In revisione") : null), el("h4", null, titolo), etichetteLibri(libriDi(lez)), usiDi(lez).length ? el("p", { class: "usi-lezione" }, etichetteUso(lez)) : null, lez.descrizione ? el("p", { class: "descr-lezione" }, lez.descrizione) : null);
                 var att = lez.attivita || [];
                 if (att.length) {
                     var ul_1 = el("ul", { class: "attivita-elenco" });
@@ -436,10 +476,13 @@ function paginaMateria(id) {
         var e_4, _a;
         pulsanti.forEach(function (b) { return b.setAttribute("aria-pressed", b.dataset.classe === classe); });
         pulsantiLibro.forEach(function (b) { return b.setAttribute("aria-pressed", b.dataset.libro === libro); });
+        pulsantiUso.forEach(function (b) { return b.setAttribute("aria-pressed", b.dataset.uso === uso); });
         var q = campo.value.trim().toLowerCase();
         var scelti = tutti
             .filter(function (m) { return classe === "tutte" || m.classe === classe; })
             .map(perLibro)
+            .filter(Boolean)
+            .map(perUso)
             .filter(Boolean)
             .map(function (m) { return filtra(m, q); })
             .filter(Boolean);
@@ -453,7 +496,7 @@ function paginaMateria(id) {
             if (!diClasse.length)
                 return "continue";
             var gruppo = el("section", { class: "gruppo" }, el("h2", null, "Classe " + c));
-            aggiungiPercorsi(gruppo, diClasse, !!q || libro !== "tutti");
+            aggiungiPercorsi(gruppo, diClasse, !!q || libro !== "tutti" || uso !== "tutti");
             area.append(gruppo);
         };
         try {

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I complementi di luogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lezione alla LIM per una seconda media, chiara, grande, giocosa ma ordinata
+   IDEA: il giardino di Ombrosa visto dall'elce, Cosimo che si sposta di albero in albero
+   PICTURE: il giardino animato in cui Cosimo sta, entra, esce, passa
+   COLOUR and TYPE: verde scuro dell'elce come fascia; quattro colori fissi per i quattro complementi; Atkinson Hyperlegible
+   LAYOUT: barra con titolo e A− A A+, schede numerate in riga, un'attività per schermata */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14261c,#e8efe9);--soft:light-dark(#f1f5f0,#18261d);--line:light-dark(#d3dcd4,#2e4034);
+--head:light-dark(#1d3b2a,#0a130e);--mute:light-dark(#4d5f53,#a9b8ad);
+--sl:light-dark(#1f5fbf,#86b4ff);--mal:light-dark(#1b8448,#62d394);--mdl:light-dark(#c2560f,#ffa462);--mpl:light-dark(#7a3db3,#c9a0ff);--no:light-dark(#5b6670,#aab4bd);
+--on:light-dark(#ffffff,#0b140f);--ok:light-dark(#1b8448,#62d394);--ko:light-dark(#c0262d,#ff8a8f);--z:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(20px * var(--z))}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:.35rem .9rem}
+button:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+header{background:var(--head);color:#fff;padding:.7rem max(3vw,14px);display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:1.6rem;line-height:1.1}
+header p{margin:.15rem 0 0;font-size:.8rem;opacity:.85}
+.tools{display:flex;gap:.4rem}
+.tools button{background:transparent;color:#fff;border-color:#ffffff55;min-width:48px}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem max(3vw,14px);background:var(--soft);border-bottom:1px solid var(--line)}
+nav button{font-size:.8rem;border-width:1px}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:1rem max(3vw,14px) 2rem}
+section{display:none}section.on{display:block}
+h2{font-size:1.5rem;margin:.3rem 0 .4rem;line-height:1.15}
+.lead{color:var(--mute);margin:0 0 1rem;max-width:60ch}
+.t-SL{--c:var(--sl)}.t-MAL{--c:var(--mal)}.t-MDL{--c:var(--mdl)}.t-MPL{--c:var(--mpl)}.t-NO{--c:var(--no)}
+.tb{background:var(--c);color:var(--on);border-color:var(--c);font-weight:700}
+.tb mark.c{border-color:currentColor}
+.mv{border-width:3px}.mv:not(.tb):hover{border-color:var(--ink)}
+.chip{display:inline-block;border-radius:999px;padding:.05rem .6rem;background:var(--c);color:var(--on);font-weight:700;font-size:.8rem;white-space:nowrap}
+mark.c{background:none;color:inherit;font-weight:700;border-bottom:.18em solid var(--sl);padding:0 .1em}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+.card{border:2px solid var(--line);border-radius:16px;padding:1rem 1.2rem;background:var(--bg)}
+.foot{display:flex;justify-content:space-between;gap:.5rem;margin-top:1.4rem;flex-wrap:wrap}
+/* scopri */
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1rem;align-items:start}
+.scene{border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.scene svg{display:block;width:100%;height:auto}
+.says{font-size:1.4rem;font-weight:700;margin:.2rem 0 .5rem}
+.q{font-size:1.1rem}
+/* regole */
+.rule h3{margin:.1rem 0 .6rem;font-size:1.3rem;color:var(--c)}
+.rule dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:.45rem 1rem;margin:0}
+.rule dt{font-weight:700;color:var(--mute)}.rule dd{margin:0}
+.rule{border-left:10px solid var(--c)}
+/* quiz */
+.qz{font-size:1.5rem;line-height:1.4;margin:.4rem 0 1rem;min-height:3.2em}
+.qz small{display:block;font-size:.75rem;color:var(--mute);margin-bottom:.2rem}
+.answers button{font-size:1rem;padding:.5rem 1rem}
+.answers button.dim{opacity:.35}
+.fb{margin-top:1rem;padding:.8rem 1rem;border-radius:12px;background:var(--soft);display:none}
+.fb.show{display:block}.fb b.ok{color:var(--ok)}.fb b.ko{color:var(--ko)}
+.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin:.3rem 0 .8rem}.bar i{display:block;height:100%;background:var(--ok);width:0}
+/* percorso */
+.places{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
+.places button{font-size:1.05rem}
+.places button[disabled]{opacity:.3}
+.seq{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;min-height:3rem;padding:.6rem;border:2px dashed var(--line);border-radius:12px}
+.seq span{background:var(--soft);border-radius:10px;padding:.25rem .6rem}
+.seq span.ok{background:var(--mal);color:var(--on)}.seq span.ko{background:var(--ko);color:var(--on)}
+/* discussione */
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.disc .frag{font-size:1.25rem;margin:.2rem 0 .7rem}
+.vote button{display:inline-flex;gap:.5rem;align-items:center}
+.vote b{background:var(--on);color:var(--c);border-radius:8px;padding:0 .45rem;min-width:1.6em;text-align:center}
+.note{display:none;margin-top:.7rem;color:var(--mute);font-size:.9rem}.note.show{display:block}
+/* verbo decide */
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem}
+.flip{text-align:left;font-size:1.15rem;padding:.8rem 1rem;min-height:5.2rem;border-radius:14px;display:flex;flex-direction:column;gap:.35rem;justify-content:space-between}
+.flip .chip{visibility:hidden}.flip.open .chip{visibility:visible}
+.flip.open{border-color:var(--c)}
+h3.grp{font-size:1.05rem;margin:1.3rem 0 .5rem;color:var(--mute)}
+/* sfida */
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.team{border:3px solid var(--line);border-radius:16px;padding:.6rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.team.turn{border-color:var(--ink);box-shadow:0 0 0 4px var(--soft)}
+.team input{font:inherit;font-weight:700;border:0;background:transparent;color:var(--ink);width:100%;font-size:1.05rem}
+.team .pts{font-size:2.4rem;font-weight:700;line-height:1}
+.t-D{--c:light-dark(#8a6100,#ffd36b)}
+.loader textarea{width:100%;min-height:10rem;font:inherit;font-size:.9rem;padding:.6rem;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.txt{font-size:1.15rem;line-height:2;max-width:72ch;margin:.8rem 0}
+.txt .w,.txt .tg{cursor:pointer;border-radius:6px;transition:background .3s}
+.txt .w.bad{background:var(--ko);color:var(--on)}
+.txt .tg.found{background:light-dark(#ffef9e,#4d4410)}
+.txt .tg.rev{background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:inset 0 -.2em 0 var(--c)}
+.txt .tg.rev::after{content:attr(data-s);font-size:.6rem;font-weight:700;background:var(--c);color:var(--on);border-radius:6px;padding:0 .3em;margin-left:.2em;vertical-align:super}
+.tbar{position:sticky;top:0;z-index:2;background:var(--bg);padding:.5rem 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.tbar button{font-size:.8rem}.tbar .cnt{font-weight:700;margin-right:.5rem}
+#bMsg{min-height:1.6em;color:var(--mute)}
+.modes{display:flex;gap:.4rem;margin:.2rem 0 .6rem;flex-wrap:wrap}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#bTxt[data-mode=g] .gw{text-decoration:underline dotted .14em var(--sl);text-underline-offset:.28em;background:light-dark(#eaf2ff,#1b2738);border-radius:5px}
+#bTxt[data-mode=g] .tg.found,#bTxt[data-mode=g] .tg.rev{background:none;box-shadow:none}
+#bTxt[data-mode=g] .tg.rev::after{display:none}
+.gpop{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(40rem,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:3px solid var(--sl);border-radius:18px;padding:1rem 3rem 1rem 1.2rem;box-shadow:0 12px 40px #0004;z-index:50}
+.gpop h3{margin:0;font-size:1.4rem}.gpop h3 small{font-weight:400;font-style:italic;color:var(--mute);font-size:.8rem;margin-left:.4rem}
+.gpop p{margin:.3rem 0 0;font-size:1.1rem}.gpop a{color:var(--sl);font-size:.85rem}
+.gpop .x{position:absolute;top:.5rem;right:.5rem;min-width:44px}
+[hidden]{display:none!important}
+
+@media(max-width:820px){.stage{grid-template-columns:1fr}.rule dl{grid-template-columns:1fr}.rule dt{margin-top:.3rem}}
+@media(max-width:600px){html{font-size:calc(17px * var(--z))}.teams{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>I complementi di luogo</h1><p>Con Cosimo sull'elce · Italo Calvino, <i>Il barone rampante</i>, capp. I–II</p></div>
+  <div class="tools" aria-label="Dimensione del testo">
+    <button id="zm" aria-label="Testo più piccolo">A−</button>
+    <button id="z0" aria-label="Testo normale">A</button>
+    <button id="zp" aria-label="Testo più grande">A+</button>
+    <button id="fs" aria-label="Schermo intero">⛶</button>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<section id="scopri">
+  <h2>Dove si trova Cosimo? Dove va?</h2>
+  <p class="lead">Tocca una frase e guarda come si muove Cosimo. Il luogo è sempre lo stesso, il giardino: cambia il rapporto con il luogo.</p>
+  <div class="stage">
+    <div class="scene">
+      <svg viewBox="0 0 800 380" role="img" aria-label="Il giardino della villa con l'elce e Cosimo">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f5"/><stop offset="1" stop-color="#eef6ee"/></linearGradient>
+          <radialGradient id="crown" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#4d7a4f"/><stop offset="1" stop-color="#1f4228"/></radialGradient>
+          <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+        </defs>
+        <rect width="800" height="380" fill="url(#sky)"/>
+        <rect y="250" width="800" height="130" fill="#d9c9a3"/>
+        <rect x="230" y="235" width="340" height="110" rx="10" fill="#9cc489"/>
+        <rect x="230" y="235" width="340" height="12" fill="#86b373"/>
+        <g fill="#6b4b2e">
+          <rect x="226" y="200" width="8" height="45"/><rect x="226" y="290" width="8" height="58"/>
+          <rect x="566" y="200" width="8" height="45"/><rect x="566" y="290" width="8" height="58"/>
+          <rect x="226" y="338" width="348" height="8"/><rect x="226" y="200" width="348" height="6" opacity=".55"/>
+        </g>
+        <text x="400" y="372" text-anchor="middle" font-size="18" font-weight="700" fill="#2f4a33" font-family="Atkinson Hyperlegible, sans-serif">il giardino</text>
+        <rect x="440" y="150" width="22" height="110" rx="6" fill="#5d4128"/>
+        <circle cx="425" cy="135" r="62" fill="url(#crown)"/><circle cx="485" cy="120" r="50" fill="url(#crown)"/><circle cx="455" cy="80" r="48" fill="url(#crown)"/>
+        <text x="520" y="60" text-anchor="start" font-size="16" fill="#2f4a33" font-family="Atkinson Hyperlegible, sans-serif">l'elce</text>
+        <path id="trail" d="" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14" marker-end="url(#ah)"/>
+        <g id="cosimo" transform="translate(90 285)">
+          <ellipse cx="0" cy="34" rx="16" ry="5" fill="#0003"/>
+          <rect x="-11" y="-2" width="22" height="30" rx="8" fill="#2e7d4f"/>
+          <circle cx="0" cy="-14" r="13" fill="#f3d2b3"/>
+          <path d="M-17 -22 L0 -36 L17 -22 Z" fill="#222"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="row" id="moves" style="flex-direction:column"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1rem" id="moveInfo"><p class="q" style="margin:0">Scegli una frase.</p></div>
+</section>
+
+<section id="regole">
+  <h2>Le regole</h2>
+  <p class="lead">Quattro complementi, quattro domande. Dal libro di grammatica, pp. 115–118.</p>
+  <div class="row" id="ruleTabs" style="margin-bottom:1rem"></div>
+  <div id="ruleBox"></div>
+</section>
+
+<section id="brano">
+  <h2>Il brano: trova i complementi di luogo</h2>
+  <div id="bLoad" class="card loader">
+    <p style="margin-top:0">Il testo del brano non è dentro questa pagina. <b>Incollalo qui</b> (dal PDF, pp. 10–13): resta salvato in questo browser. Se accanto alla pagina c'è il file <code>brano-barone-rampante.txt</code>, il brano si carica da solo. Gli a capo spezzati e le parole incollate del PDF vengono sistemati da soli.</p>
+    <textarea id="bIn" placeholder="Ma già Cosimo aveva voltato le spalle a tutti noi… fino a …dov'erano le foglie e il fiore di magnolia."></textarea>
+    <div class="row" style="margin-top:.6rem"><button id="bGo" class="tb t-SL">Carica il brano</button></div>
+  </div>
+  <div id="bWork" style="display:none">
+    <div class="modes" role="group" aria-label="Che cosa cercare"><button id="mC" aria-pressed="true">Complementi di luogo</button><button id="mG" aria-pressed="false">Parole difficili</button><a id="dizLink" href="#" style="align-self:center;color:var(--sl)">Apri il dizionario dei brani</a></div>
+    <p class="lead" id="leadC" style="margin-bottom:.4rem">Toccate un complemento di luogo: si accende in giallo. Toccatelo di nuovo per vedere che tipo è. Le parole sbagliate lampeggiano in rosso.</p>
+    <p class="lead" id="leadG" style="margin-bottom:.4rem" hidden>Le parole sottolineate a puntini sono spiegate nel dizionario: toccatele per leggere la spiegazione.</p>
+    <div class="tbar" id="tbarC"><span class="cnt" id="bCnt"></span>
+      <button data-f="ALL">Mostra tutti</button><button data-f="SL" class="tb t-SL">Stato</button><button data-f="MAL" class="tb t-MAL">Moto a</button><button data-f="MDL" class="tb t-MDL">Moto da</button><button data-f="MPL" class="tb t-MPL">Moto per</button><button data-f="D" class="tb t-D">Da discutere</button><button data-f="NO" class="tb t-NO">Trappole</button><button data-f="HIDE">Nascondi</button><button id="bReset">Ricomincia</button><button id="bChange">Cambia testo</button></div>
+    <p id="bMsg" aria-live="polite"></p>
+    <div class="txt" id="bTxt" data-mode="c"></div>
+    <div class="gpop" id="gPop" hidden role="dialog" aria-live="polite"><button class="x" id="gX" aria-label="Chiudi">✕</button><div id="gBody"></div></div>
+  </div>
+</section>
+
+<section id="percorso">
+  <h2>Il percorso di Cosimo</h2>
+  <p class="lead">Dopo la prima lettura: tocca i luoghi nell'ordine in cui Cosimo li attraversa, dalla tavola fino al giardino degli Ondariva.</p>
+  <div class="places" id="places"></div>
+  <div class="seq" id="seq" aria-live="polite"></div>
+  <div class="row" style="margin-top:.8rem">
+    <button id="pUndo">Annulla l'ultimo</button><button id="pCheck" class="tb t-MAL">Controlla</button><button id="pReset">Ricomincia</button>
+  </div>
+  <p id="pMsg" class="q"></p>
+</section>
+
+<section id="caccia">
+  <h2>Caccia ai luoghi nel brano</h2>
+  <p class="lead">Ogni espressione viene dal brano. Che complemento è quello sottolineato? Attenzione: qualcuno non è un luogo.</p>
+  <div id="qCaccia"></div>
+</section>
+
+<section id="discuti">
+  <h2>Casi da discutere</h2>
+  <p class="lead">Qui le grammatiche non sono d'accordo. Votate per alzata di mano, poi chi ha votato deve motivare: che domanda si è fatto?</p>
+  <div class="disc" id="disc"></div>
+</section>
+
+<section id="verbo">
+  <h2>Il verbo decide</h2>
+  <p class="lead">La stessa parola, lo stesso luogo, ma un verbo diverso. Prima rispondete a voce, poi toccate la frase per scoprire il complemento.</p>
+  <div id="pairs"></div>
+</section>
+
+<section id="figurato">
+  <h2>Reale o figurato?</h2>
+  <p class="lead">Un luogo vero o un luogo che non si può toccare? Poi controllate il tipo di complemento.</p>
+  <div id="qFig"></div>
+</section>
+
+<section id="sfida">
+  <h2>Sfida a squadre</h2>
+  <p class="lead">A turno, ogni squadra risponde a una domanda. Risposta giusta: un punto. Si può modificare il nome delle squadre.</p>
+  <div class="teams">
+    <div class="team" id="tA"><input value="Squadra dell'elce" aria-label="Nome squadra A"><span class="pts" id="sA">0</span></div>
+    <div class="team" id="tB"><input value="Squadra della magnolia" aria-label="Nome squadra B"><span class="pts" id="sB">0</span></div>
+  </div>
+  <div class="card" id="qSfida"></div>
+  <div class="row" style="margin-top:.8rem"><button id="sReset">Nuova partita</button></div>
+</section>
+
+<div class="foot"><button id="prev">← Indietro</button><button id="next">Avanti →</button></div>
+</main>
+
+<script src="../../dizionario/parole.js"></script>
+<script>
+{
+const DIZ_URL="../../dizionario/?brano=barone-rampante";
+const T={SL:{n:'Stato in luogo',s:'SL',q:'Dove? In quale luogo?'},MAL:{n:'Moto a luogo',s:'MAL',q:'Verso dove? Verso quale luogo?'},MDL:{n:'Moto da luogo',s:'MDL',q:'Da dove? Da quale luogo?'},MPL:{n:'Moto per luogo',s:'MPL',q:'Per dove? Attraverso quale luogo?'},NO:{n:'Non è un luogo',s:'✗',q:''},D:{n:'Da discutere',s:'?',q:''}};
+const mk=s=>s.replace(/\[(.+?)\]/g,'<mark class="c">$1</mark>');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* dimensione testo */
+const Z=[.8,.9,1,1.15,1.3,1.5,1.75];let zi=Z.indexOf(+store.get('cl-z'));if(zi<0)zi=2;
+const setZ=i=>{zi=Math.max(0,Math.min(Z.length-1,i));document.documentElement.style.setProperty('--z',Z[zi]);store.set('cl-z',Z[zi])};setZ(zi);
+$('zm').onclick=()=>setZ(zi-1);$('zp').onclick=()=>setZ(zi+1);$('z0').onclick=()=>setZ(2);
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+
+/* navigazione */
+const S=[['scopri','1 · Scopri'],['regole','2 · Le regole'],['brano','3 · Il brano'],['percorso','4 · Il percorso di Cosimo'],['caccia','5 · Caccia ai luoghi'],['discuti','6 · Da discutere'],['verbo','7 · Il verbo decide'],['figurato','8 · Reale o figurato'],['sfida','9 · Sfida a squadre']];
+$('nav').innerHTML=S.map(([id,l])=>`<button data-s="${id}">${l}</button>`).join('');
+let cur=0;
+const go=(i,init)=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach(([id],k)=>$(id).classList.toggle('on',k===cur));
+  document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-current',k===cur));
+  $('prev').style.visibility=cur?'visible':'hidden';$('next').style.visibility=cur<S.length-1?'visible':'hidden';
+  if(init)return;if(location.hash!=='#'+S[cur][0])history.replaceState(null,'','#'+S[cur][0]);scrollTo(0,0)};
+document.querySelectorAll('nav button').forEach((b,k)=>b.onclick=()=>go(k));
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+const fromHash=init=>{const k=S.findIndex(([id])=>'#'+id===location.hash);go(k<0?0:k,init===true)};
+addEventListener('load',()=>{if(!location.hash)scrollTo(0,0)});
+addEventListener('hashchange',()=>fromHash());
+
+/* 1 scopri */
+const P={out:[90,285],in:[340,285],tree:[400,285],right:[710,285]};
+const MV=[
+ {t:'SL',f:'Cosimo è [nel giardino].',from:'in',to:'in',p:'in, a, su, tra, sopra, sotto…',v:'essere, stare, restare, abitare, sedere'},
+ {t:'MAL',f:'Cosimo entra [nel giardino].',from:'out',to:'in',p:'a, in, verso, su, fino a, da (persona)…',v:'andare, correre, venire, salire, entrare'},
+ {t:'MDL',f:'Cosimo esce [dal giardino].',from:'in',to:'right',p:'da, di',v:'uscire, partire, scendere, venire da'},
+ {t:'MPL',f:'Cosimo passa [per il giardino].',from:'out',to:'right',p:'per, attraverso, in mezzo a, da',v:'passare, attraversare, salire per'}];
+$('moves').innerHTML=MV.map((m,i)=>`<button class="mv t-${m.t}" data-m="${i}" style="text-align:left;font-size:1.1rem;font-weight:700">${mk(m.f)}</button>`).join('');
+const cos=$('cosimo'),trail=$('trail');let raf=0;
+const place=([x,y])=>cos.setAttribute('transform',`translate(${x} ${y})`);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('#moves button').forEach(b=>b.onclick=()=>{
+  const m=MV[+b.dataset.m],a=P[m.from],z=P[m.to],col=(()=>{const w=document.createElement('span');w.className='chip t-'+m.t;document.body.append(w);const c=getComputedStyle(w).backgroundColor;w.remove();return c})();
+  cancelAnimationFrame(raf);trail.setAttribute('stroke',col);
+  trail.setAttribute('d',m.t==='SL'?'':`M${a[0]} ${a[1]+48} L${z[0]} ${z[1]+48}`);
+  const exp=()=>`<span class="chip t-${m.t}">${T[m.t].n}</span><p class="says">${mk(m.f)}</p><p class="q" style="margin:.2rem 0"><b>Domanda:</b> ${T[m.t].q}</p><p style="margin:.2rem 0"><b>Preposizioni:</b> ${m.p}</p><p style="margin:.2rem 0"><b>Verbi:</b> ${m.v}</p>`;
+  const ask=m.f.replace(/\.$/,''),sint=(m.f.match(/\[(.+?)\]/)||['',''])[1];
+  const QL={SL:'Dove?',MAL:'Verso dove?',MDL:'Da dove?',MPL:'Per dove? Attraverso dove?'};
+  const PR={nel:['in','«nel» = in + il: è una preposizione articolata.'],dal:['da','«dal» = da + il: è una preposizione articolata.'],per:['per','«per» è una preposizione semplice.']};
+  const pw=sint.split(' ')[0],pr=PR[pw]||[pw,''];
+  const ask3=(html,keys,lab,cls,good,ok,hint)=>{$('moveInfo').innerHTML=html+`<div class="row answers">${keys.map(k=>`<button class="${cls(k)}" data-k="${k}">${lab(k)}</button>`).join('')}</div><p class="q" id="mvFb" style="margin:.6rem 0 0"></p>`;
+    $('moveInfo').querySelectorAll('.answers button').forEach(x=>x.onclick=()=>{if(x.dataset.k===good)ok();else{x.classList.add('dim');$('mvFb').innerHTML=`<b style="color:var(--ko)">Non proprio.</b> ${hint}`}})};
+  const okLine=t=>`<p style="margin:0 0 .3rem"><b style="color:var(--ok)">Giusto:</b> ${t}</p>`;
+  const s3=()=>ask3(okLine(`«${sint}» è introdotto dalla preposizione <b>${pr[0]}</b>. ${pr[1]}`)+`<p class="says">Quale complemento di luogo ci dice che ${mk(ask)}?</p>`,['SL','MAL','MDL','MPL'],k=>T[k].n,k=>'tb t-'+k,m.t,
+     ()=>{b.classList.add('tb');$('moveInfo').innerHTML=`<p style="margin:0 0 .4rem"><b style="color:var(--ok)">Giusto!</b></p>`+exp()},`Pensa alla domanda: <i>${QL[m.t]}</i>`);
+  const s2=()=>ask3(okLine(`«${sint}» risponde alla domanda <i>${QL[m.t]}</i>`)+`<p class="says">Da quale preposizione è introdotto «<mark class="c">${sint}</mark>»?</p>`,['a','in','da','per','su'],k=>k,()=>'',pr[0],s3,'Guarda la prima parola del sintagma: se è articolata, togli l\'articolo.');
+  ask3(`<p class="says">A quale domanda risponde il sintagma «<mark class="c">${sint}</mark>»?</p>`,['SL','MAL','MDL','MPL'],k=>QL[k],()=>'',m.t,s2,'Guarda bene come si muove Cosimo: sta fermo, arriva, se ne va o attraversa?');
+  if(reduce){place(z);return}
+  const t0=performance.now(),D=m.t==='SL'?1400:1600;
+  const step=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-(-2*k+2)**2/2;
+    if(m.t==='SL'){place([a[0],a[1]-Math.abs(Math.sin(k*Math.PI*3))*12])}
+    else place([a[0]+(z[0]-a[0])*e,a[1]-Math.abs(Math.sin(e*Math.PI*4))*10]);
+    if(k<1)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step)});
+
+/* 2 regole */
+const R={
+ SL:{d:'Indica il luogo in cui avviene un\'azione, si verifica una situazione o si trova qualcuno o qualcosa.',p:'a, in, su, da, tra/fra, per, sopra, sotto, fuori, dentro; nei pressi di, all\'interno di, accanto a, vicino a',v:'stare, essere, trovarsi, restare, giacere, sedere, vivere, abitare; permanenza, dimora, residenza, soggiorno',a:'qui, qua, lì, là, dove, laggiù, lassù; ci, vi',e:'Ti aspetto [qui]. · Il rifugio si trova [lassù].',f:'Hai proprio la testa [tra le nuvole].'},
+ MAL:{d:'Indica il luogo verso il quale si muove qualcuno o qualcosa, o verso cui è diretta un\'azione.',p:'a, in, su, da, per, verso, sopra, sotto, dentro; in direzione di, alla volta di',v:'andare, venire, arrivare, partire, uscire, scendere, fuggire, allontanarsi, tornare; partenza, fuga, ritorno, arrivo',a:'qui, lì, là, lassù; ci, vi',e:'Vieni [qui]! · [Ci] verrò la prossima estate.',f:'Stiamo arrivando [alla conclusione] del gioco.'},
+ MDL:{d:'Indica il luogo dal quale ci si muove o dal quale proviene un\'azione.',p:'da, più raramente di',v:'venire, arrivare, partire, scendere, fuggire; arrivo, partenza, fuga, ritorno',a:'da dove, da giù, da lassù, da laggiù, da qua, da qui, da lì, da là; ne',e:'[Da dove] venite? · [Ne] sono appena uscito.',f:'Stiamo uscendo [da un periodo difficile].'},
+ MPL:{d:'Indica il luogo attraverso il quale si passa o ci si muove.',p:'per, attraverso, in, da; in mezzo a',v:'passare, correre, fuggire, entrare, uscire; passaggio, transito, corsa, fuga, viaggio, ingresso',a:'da qui, di qui, da là, da dove; ci, vi',e:'La volpe è passata [da qui].',f:'Andrea è passato indenne [attraverso mille pericoli].'}};
+$('ruleTabs').innerHTML=Object.keys(R).map(k=>`<button class="tb t-${k}" data-r="${k}">${T[k].n}</button>`).join('');
+const showRule=k=>{const r=R[k];$('ruleBox').innerHTML=`<div class="card rule t-${k}"><h3>${T[k].n}</h3><dl>
+ <dt>Che cosa indica</dt><dd>${r.d}</dd><dt>Domande</dt><dd><b>${T[k].q}</b></dd><dt>Preposizioni</dt><dd>${r.p}</dd>
+ <dt>Dipende da</dt><dd>${r.v}</dd><dt>Avverbi e particelle</dt><dd>${r.a}<br><i>${mk(r.e)}</i></dd><dt>Figurato</dt><dd><i>${mk(r.f)}</i></dd></dl></div>`;
+ document.querySelectorAll('#ruleTabs button').forEach(b=>b.classList.toggle('dim',b.dataset.r!==k))};
+document.querySelectorAll('#ruleTabs button').forEach(b=>b.onclick=()=>showRule(b.dataset.r));showRule('SL');
+
+/* 3 percorso */
+const ORD=['la sala da pranzo','il vestibolo','il giardino','l\'elce','l\'olmo','il carrubo','il gelso','il muro di cinta','la magnolia'];
+let seq=[];const PL=shuf(ORD);
+const drawP=()=>{$('places').innerHTML=PL.map(p=>`<button data-p="${p}" ${seq.includes(p)?'disabled':''}>${p}</button>`).join('');
+ $('seq').innerHTML=seq.length?seq.map((p,i)=>`<span>${i+1}. ${p}</span>`).join(''):'<span style="background:none;color:var(--mute)">Il percorso comparirà qui.</span>';
+ document.querySelectorAll('#places button').forEach(b=>b.onclick=()=>{seq.push(b.dataset.p);$('pMsg').textContent='';drawP()})};
+$('pUndo').onclick=()=>{seq.pop();$('pMsg').textContent='';drawP()};$('pReset').onclick=()=>{seq=[];$('pMsg').textContent='';drawP()};
+$('pCheck').onclick=()=>{const sp=$('seq').querySelectorAll('span');let ok=0;seq.forEach((p,i)=>{const g=p===ORD[i];ok+=g;sp[i]&&sp[i].classList.add(g?'ok':'ko')});
+ $('pMsg').textContent=seq.length<ORD.length?`Mancano ancora ${ORD.length-seq.length} luoghi.`:ok===ORD.length?'Perfetto! Ora: con quale complemento il testo indica ogni passaggio?':`${ok} su ${ORD.length} al posto giusto. Rileggete il brano e correggete.`};
+drawP();
+
+/* quiz generico */
+function quiz(box,items,opt){
+ let list=[],i=0,score=0,answered=false;
+ const start=()=>{list=shuf(items);i=0;score=0;show()};
+ const show=()=>{
+  if(i>=list.length){box.innerHTML=`<div class="card"><p class="says">Fine! ${score} risposte giuste su ${list.length}.</p><button class="tb t-SL">Ricomincia</button></div>`;box.querySelector('button').onclick=start;return}
+  const it=list[i];answered=false;
+  const keys=opt.keys(it);
+  box.innerHTML=`<div class="card"><small style="color:var(--mute)">${i+1} di ${list.length} · giuste: ${score}</small><div class="bar"><i style="width:${i/list.length*100}%"></i></div>
+   <p class="qz">${it.src?`<small>${it.src}</small>`:''}${mk(it.t)}</p>
+   <div class="row answers">${keys.map(k=>`<button class="${opt.cls(k)}" data-k="${k}">${opt.label(k)}</button>`).join('')}</div>
+   <div class="fb"></div><div class="row" style="margin-top:.8rem;justify-content:flex-end"><button class="nx" style="display:none">Avanti →</button></div></div>`;
+  box.querySelectorAll('.answers button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;
+   const good=opt.check(it,b.dataset.k);if(good)score++;
+   box.querySelectorAll('.answers button').forEach(x=>x.classList.toggle('dim',!opt.check(it,x.dataset.k)));
+   const fb=box.querySelector('.fb');fb.classList.add('show');fb.innerHTML=(good?'<b class="ok">Giusto!</b> ':'<b class="ko">Non proprio.</b> ')+opt.explain(it);
+   const nx=box.querySelector('.nx');nx.style.display='';nx.onclick=()=>{i++;show()};nx.focus()})};
+ start()}
+
+const typeBtns={keys:it=>it.keys||['SL','MAL','MDL','MPL','NO'],cls:k=>'tb t-'+k,label:k=>T[k].n,check:(it,k)=>it.a===k,
+ explain:it=>`È <span class="chip t-${it.a}">${T[it.a].n}</span> ${it.a!=='NO'?`· <i>${T[it.a].q}</i>`:''}${it.n?`<br>${it.n}`:''}`};
+
+
+/* 3 il brano: il testo lo incolla il docente, la pagina conosce solo i punti da cercare */
+const TG=[['uscendo dalla sala','dalla sala','MDL'],['Dove vai','Dove','MAL'],['dalla porta a vetri','dalla porta a vetri','D'],['nel vestibolo','nel vestibolo','SL'],
+['Corse in giardino','in giardino','MAL'],['Di lì a poco','Di lì a poco','NO','«Di lì a poco» vuol dire «poco dopo»: è un complemento di tempo.'],['dalle finestre','dalle finestre','D'],['su per l’elce','su per l’elce','MPL'],
+['venisse a tavola','a tavola','MAL'],['sui capelli','sui capelli','SL'],['per il nodoso albero','per il nodoso albero','MPL'],['per i rami','per i rami','MPL'],['sugli alberi','sugli alberi','SL'],
+['ci salgono','ci','MAL'],['più in alto','più in alto','MAL'],['dove fermarci','dove','SL'],['mondo laggiù','laggiù','SL'],['passava sotto','sotto','MPL'],['arrampicarsi sull’elce','sull’elce','MAL'],
+['all’altezza delle finestre','all’altezza delle finestre','SL'],['sotto le cannonate','sotto le cannonate','SL'],['fino alla forcella d’un grosso ramo','fino alla forcella d’un grosso ramo','MAL'],
+['dove poteva','dove','SL'],['sedette lì','lì','SL'],['sotto le ascelle','sotto le ascelle','SL'],['nelle spalle','nelle spalle','SL'],['sulla fronte','sulla fronte','SL'],
+['dal davanzale','dal davanzale','D'],['star lì','lì','SL'],['dal ramo','dal ramo','D'],['era sull’elce','sull’elce','SL'],['sopra la terra','sopra la terra','SL'],['tra le foglie','tra le foglie','SL'],
+['dall’albero','dall’albero','D'],['di lassù','di lassù','MDL'],['caffè in giardino','in giardino','SL'],['Più in là','Più in là','SL'],['ne spuntavano','ne','MDL'],['là dove','là','SL'],
+['sotto c’era','sotto','SL'],['In fondo','In fondo','SL'],['vi passava','vi','MPL'],['uscivano in giardino','in giardino','MAL'],['sotto l’elce','sotto l’elce','MAL'],['restava lassù','lassù','SL'],
+['dietro una panca','dietro una panca','SL'],['Tra i limoneti','Tra i limoneti','MPL'],['per la china','per la china','MPL'],['verso strada','verso strada','MAL'],['Per il viale','Per il viale','MPL'],
+['dal ramo e','dal ramo','MDL'],['in testa','in testa','MAL'],['in un buco del tronco','in un buco del tronco','SL'],['Ne uscì','Ne','MDL'],['fino ad una pianta di zucche','fino ad una pianta di zucche','MAL'],
+['dove s’acquattò','dove','SL'],['uscì di casa','di casa','MDL'],['per le scalette del giardino','per le scalette del giardino','MPL'],['tra i filari della vigna','tra i filari della vigna','SL'],
+['dove andava','dove','MAL'],['su un altro ramo','su un altro ramo','MAL'],['Lì, di tra','Lì','SL'],['di tra il fogliame','di tra il fogliame','MDL'],
+['ci restò male','ci','NO','In «ci restò male» la particella non indica un luogo: «restarci male» è un modo di dire.'],['stato lassù','lassù','SL'],['vicino a un olmo','vicino a un olmo','SL'],
+['sopra a un ramo dell’altro albero','sopra a un ramo dell’altro albero','SL'],['da terra','da terra','MDL'],['Dall’olmo','Dall’olmo','MDL'],['dove un ramo passava','dove','SL'],['su un carrubo','su un carrubo','MAL'],
+['su un gelso','su un gelso','MAL'],['da un ramo','da un ramo','MDL'],['all’altro','all’altro','MAL'],['sul giardino','sul giardino','SL'],['di là c’era','di là','SL'],
+['alle Corti di Francia e d’Inghilterra','alle Corti di Francia e d’Inghilterra','SL'],['a Ombrosa','a Ombrosa','MAL'],['attorno alle radici','attorno alle radici','SL'],['in quel giardino','in quel giardino','SL'],
+['all’orlo del muro','all’orlo del muro','SL'],['dalle colonie americane','dalle colonie americane','MDL'],['sui rami neri','sui rami neri','SL'],['Dal nostro gelso','Dal nostro gelso','MDL'],
+['sulla cornice del muro','sulla cornice del muro','D'],['dall’altra parte','dall’altra parte','MAL'],['dov’erano','dov’','SL']];
+const esc=x=>x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>t.replace(/\r/g,'').replace(/'/g,'’').replace(/(\w)- (\w)/g,'$1$2').replace(/uscendodalla/g,'uscendo dalla').replace(/([a-zà-ù])\.([A-Z])/g,'$1. $2').replace(/[ \t]+/g,' ').replace(/ ?\n[ \n]*\n ?/g,'\n\n').trim();
+const locate=text=>{let pos=0;const res=[],miss=[];for(const [c,ph,a,n] of TG){const i=text.indexOf(c,pos);if(i<0){miss.push(c);continue}const j=i+c.indexOf(ph);res.push({s:j,e:j+ph.length,a,n});pos=j+ph.length}return{res,miss}};
+const GL=((window.DIZIONARIO||{}).parole||[]).filter(w=>w.b.includes('barone-rampante'));const GM={};GL.forEach((w,i)=>(w.f||[]).forEach(f=>GM[f]=i));
+const gkey=w=>w.toLowerCase().replace(/^.*’/,'').replace(/[^\p{L}]/gu,'');
+const gw=w=>{const k=gkey(w);return k in GM?` gw" data-g="${GM[k]}`:''};
+const plain=x=>esc(x).split(/(\s+)/).map(w=>!w?'':/^\s+$/.test(w)?(w.includes('\n')?'<br><br>':' '):`<span class="w${gw(w)}">${w}</span>`).join('');
+const inner=x=>esc(x).split(/(\s+)/).map(w=>{const g=gw(w);return g?`<span class="${g.slice(1)}">${w}</span>`:w}).join('');
+let bRes=[],bFound=0,bBad=0;
+const bCount=()=>{const n=bRes.filter(r=>r.a!=='NO').length;$('bCnt').textContent=`Trovati ${bFound} di ${n} · tocchi sbagliati: ${bBad}`};
+const bRender=raw=>{const text=norm(raw);const {res,miss}=locate(text);bRes=res;bFound=0;bBad=0;
+ if(miss.length)console.warn('Non trovati nel testo:',miss);
+ let h='',p=0;res.forEach((r,i)=>{h+=plain(text.slice(p,r.s))+`<span class="tg t-${r.a}" data-i="${i}" data-s="${T[r.a].s}">${inner(text.slice(r.s,r.e))}</span>`;p=r.e});h+=plain(text.slice(p));
+ $('bTxt').innerHTML=h;$('bLoad').style.display='none';$('bWork').style.display='';$('bMsg').textContent=res.length<20?'Attenzione: il testo incollato sembra diverso dal brano previsto, molti complementi non sono stati riconosciuti.':'';bCount()};
+$('bGo').onclick=()=>{const v=$('bIn').value.trim();if(!v)return;store.set('cl-brano',v);bRender(v)};
+$('bChange').onclick=()=>{$('bIn').value=store.get('cl-brano')||'';$('bLoad').style.display='';$('bWork').style.display='none'};
+$('bReset').onclick=()=>{const v=store.get('cl-brano')||$('bIn').value;if(v)bRender(v)};
+const slug=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const showG=i=>{const w=GL[i];$('gBody').innerHTML=`<h3>${esc(w.p)}<small>${esc(w.g)}</small></h3><p>${esc(w.d)}</p>${DIZ_URL?`<a href="${DIZ_URL}#${slug(w.p)}">Apri nel dizionario</a>`:''}`;$('gPop').hidden=false};
+$('gX').onclick=()=>{$('gPop').hidden=true};
+const setMode=m=>{$('bTxt').dataset.mode=m;$('mC').setAttribute('aria-pressed',m==='c');$('mG').setAttribute('aria-pressed',m==='g');$('tbarC').hidden=m==='g';$('leadC').hidden=m==='g';$('leadG').hidden=m!=='g';$('bMsg').textContent='';$('gPop').hidden=true};
+$('mC').onclick=()=>setMode('c');$('mG').onclick=()=>setMode('g');
+if(DIZ_URL)$('dizLink').href=DIZ_URL;else $('dizLink').hidden=true;
+$('bTxt').addEventListener('click',e=>{if($('bTxt').dataset.mode==='g'){const g=e.target.closest('.gw');if(g)showG(+g.dataset.g);return}
+ const t=e.target.closest('.tg'),w=e.target.closest('.w');
+ if(t){const r=bRes[+t.dataset.i];
+  if(r.a==='NO'){bBad++;t.classList.add('rev');$('bMsg').textContent=r.n;bCount();return}
+  if(!t.classList.contains('found')){t.classList.add('found');bFound++;$('bMsg').textContent='Trovato! Che complemento è? Toccalo ancora per controllare.'}
+  else{t.classList.toggle('rev');$('bMsg').innerHTML=r.a==='D'?'Caso da discutere: lo trovate nella scheda «Da discutere».':`${T[r.a].n}: <i>${T[r.a].q}</i>`}
+  bCount();return}
+ if(w){w.classList.add('bad');bBad++;bCount();setTimeout(()=>w.classList.remove('bad'),700)}});
+document.querySelectorAll('#bWork [data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;
+ document.querySelectorAll('#bTxt .tg').forEach(t=>t.classList.toggle('rev',f!=='HIDE'&&(f==='ALL'||t.classList.contains('t-'+f))));$('bMsg').textContent=''});
+{const v=store.get('cl-brano');
+ const fromStore=()=>{if(v){$('bIn').value=v;bRender(v)}};
+ if(location.protocol.startsWith('http')){fetch('brano-barone-rampante.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(t.trim().length>200){$('bIn').value=t;bRender(t)}else fromStore()}).catch(fromStore)}else fromStore()}
+
+/* 4 caccia nel brano: brevi espressioni dal testo */
+const BR=[
+ {t:'stava uscendo [dalla sala]',a:'MDL'},
+ {t:'prendeva il suo tricorno [nel vestibolo]',a:'SL'},
+ {t:'Corse [in giardino].',a:'MAL'},
+ {t:'s\'arrampicava su [per l\'elce]',a:'MPL',n:'«Su per» vuol dire «lungo, attraverso»: Cosimo percorre il tronco.'},
+ {t:'saliva [per il nodoso albero]',a:'MPL'},
+ {t:'salì [fino alla forcella] d\'un grosso ramo',a:'MAL',n:'«Fino a»: il punto d\'arrivo del movimento.'},
+ {t:'si sedette [lì]',a:'SL',n:'Avverbio di luogo: complemento avverbiale di stato in luogo.'},
+ {t:'a gambe penzoloni, [a braccia incrociate]',a:'NO',n:'Dice in che modo sta seduto, non dove: è un complemento di modo.'},
+ {t:'Cosimo era [sull\'elce].',a:'SL'},
+ {t:'Il sole era [tra le foglie].',a:'SL'},
+ {t:'[dopo il caffè], uscivano in giardino',a:'NO',n:'Risponde a «quando?»: è un complemento di tempo.'},
+ {t:'dopo il caffè, uscivano [in giardino]',a:'MAL',n:'Trappola: c\'è «uscire», ma la domanda è «verso dove?». Escono verso il giardino.'},
+ {t:'Io venni [sotto l\'elce]',a:'MAL'},
+ {t:'restava [lassù] a guardar lontano',a:'SL',n:'Avverbio di luogo con un verbo di stato.'},
+ {t:'[Tra i limoneti] passava una donna',a:'MPL'},
+ {t:'Saliva un mulattiere [per la china]',a:'MPL'},
+ {t:'si sporse [verso strada]',a:'MAL'},
+ {t:'[Per il viale] passò l\'Abate',a:'MPL'},
+ {t:'glielo lasciò cadere [in testa]',a:'MAL'},
+ {t:'frugare [in un buco del tronco]',a:'SL'},
+ {t:'[Ne] uscì una vespa',a:'MDL',n:'La particella «ne» = «da lì, dal buco».'},
+ {t:'uscì [di casa]',a:'MDL',n:'Preposizione «di»: più rara, ma è moto da luogo.'},
+ {t:'prese [per le scalette] del giardino',a:'MPL'},
+ {t:'si perse [tra i filari] della vigna',a:'SL'},
+ {t:'Cosimo [ci] restò male',a:'NO',n:'Qui «ci» non indica un luogo: «restarci male» è un modo di dire.'},
+ {t:'un ramo dell\'olmo passava mezzo metro [sopra a un ramo]',a:'SL',n:'Trappola: qui «passare» significa «trovarsi». Il ramo non si muove.'},
+ {t:'[Dall\'olmo] … si passava su un carrubo',a:'MDL'},
+ {t:'avanzare [da un ramo] all\'altro',a:'MDL',n:'«Da un ramo» è moto da luogo; «all\'altro» è moto a luogo.'},
+ {t:'un lento veliero [vi] passava',a:'MPL',n:'La particella «vi» = «per il mare».'},
+ {t:'camminando sospeso [sul giardino]',a:'SL'},
+ {t:'si calò [dall\'altra parte]',a:'MAL',n:'Trappola: c\'è «da», ma Cosimo va verso l\'altra parte del muro.'},
+ {t:'Cosimo era [sulla magnolia].',a:'SL'}];
+quiz($('qCaccia'),BR,typeBtns);
+
+/* 5 discussione */
+const DI=[
+ {t:'Lo vedevamo [dalla porta a vetri]',o:['SL','MDL','MPL'],n:'Lo sguardo attraversa la porta: molti libri lo considerano moto per luogo (come «la luce filtra dalle fessure»). Chi sceglie moto da luogo pensa al punto da cui si guarda.'},
+ {t:'Cosimo guardava il mondo [dall\'albero]',o:['SL','MDL'],n:'Cosimo sta fermo, ma lo sguardo parte dall\'albero. Molte grammatiche: moto da luogo; altre: stato in luogo, perché nessuno si sposta.'},
+ {t:'«Non cambierò mai idea», fece mio fratello, [dal ramo]',o:['SL','MDL'],n:'Come sopra: la voce parte dal ramo (da dove?), ma Cosimo resta seduto lì (dove?).'},
+ {t:'Nostro padre si sporse [dal davanzale]',o:['MDL','MPL'],n:'Il corpo va in fuori partendo dal davanzale: di solito moto da luogo; qualcuno lo legge come passaggio attraverso la finestra.'},
+ {t:'Dal nostro gelso Cosimo fu [sulla cornice del muro]',o:['SL','MAL'],n:'Il verbo è «essere», da stato in luogo; ma qui «fu» vuol dire «arrivò», e il senso è di movimento. Conta il significato, non solo la forma.'}];
+$('disc').innerHTML=DI.map((d,i)=>`<div class="card"><p class="frag">${mk(d.t)}</p><div class="row vote">${d.o.map(k=>`<button class="tb t-${k}" data-d="${i}" data-k="${k}">${T[k].n}<b>0</b></button>`).join('')}</div>
+ <div class="row" style="margin-top:.6rem"><button data-n="${i}">Nota per la classe</button><button data-z="${i}">Azzera</button></div><p class="note" id="n${i}">${d.n}</p></div>`).join('');
+$('disc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.k){const c=b.querySelector('b');c.textContent=+c.textContent+1}
+ if(b.dataset.n!==undefined)$('n'+b.dataset.n).classList.toggle('show');
+ if(b.dataset.z!==undefined)b.closest('.card').querySelectorAll('.vote b').forEach(x=>x.textContent=0)});
+
+/* 6 il verbo decide */
+const VG=[
+ ['Stesso luogo, verbo diverso',[['Cosimo abita [nella villa].','SL'],['Cosimo torna [nella villa].','MAL'],['Cosimo esce [dalla villa].','MDL'],['Cosimo passa [per la villa].','MPL']]],
+ ['La preposizione «da» non basta',[['Stasera ceniamo [da Marco].','SL'],['Stasera andiamo [da Marco].','MAL'],['Cosimo scende [dal ramo].','MDL'],['Il ladro è entrato [dalla finestra].','MPL']]],
+ ['La preposizione «in» non basta',[['Le chiavi sono [nello zaino].','SL'],['Metti le chiavi [nello zaino].','MAL'],['Vado [in giardino].','MAL'],['Gioco [in giardino].','SL']]],
+ ['Le particelle ci e ne',[['[Ci] abito da dieci anni.','SL'],['[Ci] vado domani.','MAL'],['[Ci] passo ogni giorno per andare a scuola.','MPL'],['[Ne] sono uscito appena in tempo.','MDL']]],
+ ['Gli avverbi',[['Resta [qui]!','SL'],['Vieni [qui]!','MAL'],['Vattene [da qui]!','MDL'],['Passa [di qui], è più corto.','MPL']]],
+ ['I pronomi relativi',[['La villa [dove] abita Cosimo.','SL'],['Il giardino [in cui] è entrato.','MAL'],['Il ramo [da cui] è sceso.','MDL'],['Il viale [per cui] passa l\'Abate.','MPL']]]];
+$('pairs').innerHTML=VG.map(([g,arr])=>`<h3 class="grp">${g}</h3><div class="pairs">${arr.map(([t,a])=>`<button class="flip t-${a}">${mk(t)}<span class="chip t-${a}">${T[a].n}</span></button>`).join('')}</div>`).join('')+
+ '<div class="row" style="margin-top:1rem"><button id="vAll">Mostra tutti</button><button id="vNone">Nascondi tutti</button></div>';
+document.querySelectorAll('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('open'));
+$('vAll').onclick=()=>document.querySelectorAll('.flip').forEach(b=>b.classList.add('open'));
+$('vNone').onclick=()=>document.querySelectorAll('.flip').forEach(b=>b.classList.remove('open'));
+
+/* 7 reale o figurato */
+const FG=[
+ {t:'Durante la lezione Marco è sempre [tra le nuvole].',f:1,a:'SL'},
+ {t:'L\'aereo vola [tra le nuvole].',f:0,a:'SL'},
+ {t:'Finalmente siamo usciti [dai guai].',f:1,a:'MDL'},
+ {t:'Siamo usciti [dal cortile] di corsa.',f:0,a:'MDL'},
+ {t:'Mi è venuta [in mente] un\'idea geniale.',f:1,a:'MAL'},
+ {t:'Cosimo si calò [nel giardino] degli Ondariva.',f:0,a:'MAL'},
+ {t:'Il treno passa [attraverso la galleria].',f:0,a:'MPL'},
+ {t:'Sono passati [attraverso mille difficoltà].',f:1,a:'MPL'},
+ {t:'Vivono [nella paura] da mesi.',f:1,a:'SL'},
+ {t:'Sei caduto [in errore].',f:1,a:'MAL'},
+ {t:'Cosimo vive [sugli alberi].',f:0,a:'SL',n:'Nel romanzo è proprio vero: Cosimo non scenderà più!'},
+ {t:'Questa canzone mi è entrata [nel cuore].',f:1,a:'MAL'}];
+quiz($('qFig'),FG,{keys:()=>['1','0'],cls:k=>'tb '+(k==='1'?'t-MPL':'t-SL'),label:k=>k==='1'?'Figurato':'Reale',check:(it,k)=>+k===it.f,
+ explain:it=>`È un luogo <b>${it.f?'figurato':'reale'}</b>: <span class="chip t-${it.a}">${T[it.a].n}${it.f?' figurato':''}</span>${it.n?`<br>${it.n}`:''}`});
+
+/* 8 sfida a squadre */
+const EX=[
+ {t:'Stasera ceniamo [da Marco].',a:'SL',n:'«Da» + persona con verbo di stato: a casa di Marco.'},
+ {t:'Stasera andiamo [da Marco].',a:'MAL'},
+ {t:'Ho lasciato le chiavi [nello zaino].',a:'SL'},
+ {t:'Metti le chiavi [nello zaino].',a:'MAL'},
+ {t:'Gli uccelli volano [verso sud].',a:'MAL'},
+ {t:'Il corteo passerà [in mezzo alla piazza].',a:'MPL'},
+ {t:'Il ladro è fuggito [dalla finestra].',a:'MPL',n:'È passato attraverso la finestra.'},
+ {t:'Mia madre è appena tornata [dall\'ufficio].',a:'MDL'},
+ {t:'Arriveremo [verso le otto].',a:'NO',n:'«Verso» con un orario: complemento di tempo.'},
+ {t:'Partiamo [con il treno] delle nove.',a:'NO',n:'Complemento di mezzo.'},
+ {t:'Siamo giunti [a una conclusione].',a:'MAL',n:'Figurato.'},
+ {t:'Il gatto dorme [sul divano].',a:'SL'}];
+const SB=[...BR,...EX,...FG.map(x=>({t:x.t,a:x.a,n:x.f?'Luogo figurato.':''}))];
+let sc=[0,0],turn=0,pool=[],cq=null,done=false;
+const drawS=()=>{$('sA').textContent=sc[0];$('sB').textContent=sc[1];$('tA').classList.toggle('turn',turn===0);$('tB').classList.toggle('turn',turn===1)};
+const nextQ=()=>{if(!pool.length)pool=shuf(SB);cq=pool.pop();done=false;const nm=document.querySelectorAll('.team input')[turn].value;
+ $('qSfida').innerHTML=`<small style="color:var(--mute)">Tocca a: <b style="color:var(--ink)">${nm.replace(/[<&>"]/g,'')}</b></small><p class="qz">${mk(cq.t)}</p>
+  <div class="row answers">${['SL','MAL','MDL','MPL','NO'].map(k=>`<button class="tb t-${k}" data-k="${k}">${T[k].n}</button>`).join('')}</div><div class="fb"></div>
+  <div class="row" style="margin-top:.8rem;justify-content:flex-end"><button class="nx" style="display:none">Prossima domanda →</button></div>`;
+ $('qSfida').querySelectorAll('.answers button').forEach(b=>b.onclick=()=>{if(done)return;done=true;const g=b.dataset.k===cq.a;if(g)sc[turn]++;
+  $('qSfida').querySelectorAll('.answers button').forEach(x=>x.classList.toggle('dim',x.dataset.k!==cq.a));
+  const fb=$('qSfida').querySelector('.fb');fb.classList.add('show');fb.innerHTML=(g?'<b class="ok">Un punto!</b> ':'<b class="ko">Niente punto.</b> ')+typeBtns.explain(cq);
+  drawS();const nx=$('qSfida').querySelector('.nx');nx.style.display='';nx.onclick=()=>{turn=1-turn;drawS();nextQ()}})};
+$('sReset').onclick=()=>{sc=[0,0];turn=0;pool=[];drawS();nextQ()};
+drawS();nextQ();
+
+fromHash(true);
+}
+</script>
+<script src="../../../assets/barra.js"></script>
+</body>
+</html>

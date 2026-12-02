@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dizionario dei brani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6f7f4; --paper:#ffffff; --ink:#1d2b33; --muted:#5b6a70; --line:#d9dfdc;
+  --accent:#7a4a6e; --hl:#ffe46b; --hl-ink:#3a2f00;
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141c20; --paper:#1c262b; --ink:#e7eeee; --muted:#9fb0b4; --line:#2f3d43; --accent:#d9a3cc; --hl:#c9a92a; --hl-ink:#1a1500; color-scheme:dark }}
+:root[data-theme="dark"]{ --bg:#141c20; --paper:#1c262b; --ink:#e7eeee; --muted:#9fb0b4; --line:#2f3d43; --accent:#d9a3cc; --hl:#c9a92a; --hl-ink:#1a1500; color-scheme:dark }
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;padding:0 max(16px,env(safe-area-inset-left,0px)) 3rem}
+main{max-width:860px;margin:0 auto}
+h1{font-family:var(--display);font-size:clamp(2rem,5vw,2.8rem);line-height:1.05;margin:1.5rem 0 .3rem}
+.sub{color:var(--muted);margin:0 0 1.2rem;max-width:60ch}
+.cerca{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.cerca input{flex:1 1 16rem;font:inherit;font-size:1.05rem;padding:.6rem .9rem;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.cerca input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .8rem}
+button{font:inherit;cursor:pointer;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:.25rem .9rem}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.lettere{display:flex;flex-wrap:wrap;gap:.2rem;margin:.4rem 0 1rem}
+.lettere a{display:inline-grid;place-items:center;min-width:2.1rem;height:2.1rem;border-radius:8px;text-decoration:none;color:var(--accent);font-weight:700;background:var(--paper);border:1px solid var(--line)}
+.brano{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:.7rem 1rem;margin-bottom:1rem}
+.brano b{font-family:var(--display)}.brano a{color:var(--accent)}
+.lettera{font-family:var(--display);font-size:1.6rem;color:var(--accent);margin:1.4rem 0 .3rem;border-bottom:2px solid var(--line)}
+dl{margin:0}
+.voce{padding:.6rem .2rem;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.voce:target{background:var(--hl);color:var(--hl-ink);border-radius:8px;padding-inline:.6rem}
+.voce dt{font-weight:700;font-size:1.15rem}
+.voce dt small{font-weight:400;font-style:italic;color:var(--muted);margin-left:.4rem;font-size:.85rem}
+.voce:target dt small{color:inherit}
+.voce dd{margin:.1rem 0 0}
+.tag{font-size:.75rem;color:var(--muted)}
+.vuoto{color:var(--muted);padding:1rem 0}
+.conta{color:var(--muted);font-size:.9rem}
+@media print{.cerca,.chips,.lettere{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Dizionario dei brani</h1>
+  <p class="sub">Le parole difficili dei brani letti in classe, spiegate in modo semplice. Cerca una parola o scegli un brano.</p>
+  <div class="cerca"><input id="q" type="search" placeholder="Cerca una parola…" aria-label="Cerca una parola" autocomplete="off"></div>
+  <div class="chips" id="chips"></div>
+  <div id="info"></div>
+  <nav class="lettere" id="lettere" aria-label="Lettere"></nav>
+  <p class="conta" id="conta"></p>
+  <div id="lista"></div>
+</main>
+<script src="parole.js"></script>
+<script>
+{
+  const D = window.DIZIONARIO || { brani: {}, parole: [] };
+  const ROOT = "../../";
+  const esc = x => String(x).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const piano = x => String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const slug = x => piano(x).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const par = new URLSearchParams(location.search);
+  let brano = D.brani[par.get("brano")] ? par.get("brano") : "";
+  const parole = D.parole.slice().sort((a, b) => piano(a.p).localeCompare(piano(b.p), "it"));
+
+  function chips() {
+    const voci = [["", "Tutti i brani"]].concat(Object.keys(D.brani).map(k => [k, D.brani[k].titolo]));
+    document.getElementById("chips").innerHTML = voci.map(([k, t]) => `<button data-b="${esc(k)}" aria-pressed="${k === brano}">${esc(t)}</button>`).join("");
+    document.querySelectorAll("#chips button").forEach(b => b.onclick = () => {
+      brano = b.dataset.b;
+      const u = new URL(location.href); brano ? u.searchParams.set("brano", brano) : u.searchParams.delete("brano"); u.hash = "";
+      history.replaceState(null, "", u); chips(); lista();
+    });
+  }
+
+  function lista() {
+    const q = piano(document.getElementById("q").value.trim());
+    const sel = parole.filter(w => (!brano || w.b.includes(brano)) && (!q || piano(w.p).includes(q) || (w.f || []).some(f => piano(f).includes(q)) || piano(w.d).includes(q)));
+    const B = D.brani[brano];
+    document.getElementById("info").innerHTML = B ? `<div class="brano"><b>${esc(B.titolo)}</b> · ${esc(B.autore)}<br>${esc(B.parte)}${B.lezione ? `<br><a href="${esc(ROOT + B.lezione)}">Apri la lezione</a>` : ""}</div>` : "";
+    document.getElementById("conta").textContent = sel.length === 1 ? "1 parola" : sel.length + " parole";
+    const gruppi = {};
+    sel.forEach(w => { const l = piano(w.p)[0].toUpperCase(); (gruppi[l] = gruppi[l] || []).push(w); });
+    const L = Object.keys(gruppi);
+    document.getElementById("lettere").innerHTML = L.map(l => `<a href="#lettera-${l}">${l}</a>`).join("");
+    document.getElementById("lista").innerHTML = sel.length ? L.map(l => `<h2 class="lettera" id="lettera-${l}">${l}</h2><dl>` + gruppi[l].map(w =>
+      `<div class="voce" id="${slug(w.p)}"><dt>${esc(w.p)}<small>${esc(w.g)}</small></dt><dd>${esc(w.d)}</dd>` +
+      (brano ? "" : `<dd class="tag">${w.b.map(k => D.brani[k] ? esc(D.brani[k].titolo + " · " + D.brani[k].autore) : "").join(" · ")}</dd>`) + `</div>`).join("") + `</dl>`).join("")
+      : `<p class="vuoto">Nessuna parola trovata.</p>`;
+  }
+
+  document.getElementById("q").addEventListener("input", lista);
+  chips(); lista();
+  if (location.hash) { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); }
+}
+</script>
+<script src="../../assets/barra.js"></script>
+</body>
+</html>
