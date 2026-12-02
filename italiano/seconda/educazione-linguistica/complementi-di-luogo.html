@@ -28,6 +28,7 @@ header h1{margin:0;font-size:1.6rem;line-height:1.1}
 header p{margin:.15rem 0 0;font-size:.8rem;opacity:.85}
 .tools{display:flex;gap:.4rem}
 .tools button{background:transparent;color:#fff;border-color:#ffffff55;min-width:48px}
+.tools .dz{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .9rem;border-radius:12px;border:2px solid #ffffffaa;color:#fff;text-decoration:none;font-weight:700;margin-right:.4rem}
 nav{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem max(3vw,14px);background:var(--soft);border-bottom:1px solid var(--line)}
 nav button{font-size:.8rem;border-width:1px}
 nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -38,7 +39,11 @@ h2{font-size:1.5rem;margin:.3rem 0 .4rem;line-height:1.15}
 .t-SL{--c:var(--sl)}.t-MAL{--c:var(--mal)}.t-MDL{--c:var(--mdl)}.t-MPL{--c:var(--mpl)}.t-NO{--c:var(--no)}
 .tb{background:var(--c);color:var(--on);border-color:var(--c);font-weight:700}
 .tb mark.c{border-color:currentColor}
-.mv{border-width:3px}.mv:not(.tb):hover{border-color:var(--ink)}
+.mv{border-width:3px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.8rem}.card.rd{border-left:10px solid var(--c);display:flex;flex-direction:column;font-size:1.15rem}.rd span{color:var(--mute);font-size:1rem}
+.steps{margin:0;padding-left:1.4rem}.steps li{margin-bottom:.5rem}.steps .says{margin:.1rem 0 .2rem;font-size:1.25rem}.ans{margin:0 0 .3rem;font-size:1.15rem;color:var(--ok)}
+.ans .chip{font-size:1.05rem;padding:.15rem .8rem}
+.ans-all{border-top:1px solid var(--line);padding-top:.5rem;margin-top:.3rem}.mv:not(.tb):hover{border-color:var(--ink)}
 .chip{display:inline-block;border-radius:999px;padding:.05rem .6rem;background:var(--c);color:var(--on);font-weight:700;font-size:.8rem;white-space:nowrap}
 mark.c{background:none;color:inherit;font-weight:700;border-bottom:.18em solid var(--sl);padding:0 .1em}
 .row{display:flex;flex-wrap:wrap;gap:.5rem}
@@ -118,7 +123,8 @@ h3.grp{font-size:1.05rem;margin:1.3rem 0 .5rem;color:var(--mute)}
 <body>
 <header>
   <div><h1>I complementi di luogo</h1><p>Con Cosimo sull'elce · Italo Calvino, <i>Il barone rampante</i>, capp. I–II</p></div>
-  <div class="tools" aria-label="Dimensione del testo">
+  <div class="tools" aria-label="Strumenti">
+    <a id="dizTop" class="dz" href="#">Dizionario</a>
     <button id="zm" aria-label="Testo più piccolo">A−</button>
     <button id="z0" aria-label="Testo normale">A</button>
     <button id="zp" aria-label="Testo più grande">A+</button>
@@ -130,7 +136,7 @@ h3.grp{font-size:1.05rem;margin:1.3rem 0 .5rem;color:var(--mute)}
 
 <section id="scopri">
   <h2>Dove si trova Cosimo? Dove va?</h2>
-  <p class="lead">Tocca una frase e guarda come si muove Cosimo. Il luogo è sempre lo stesso, il giardino: cambia il rapporto con il luogo.</p>
+  <p class="lead">Tocca una frase e guarda come si muove Cosimo. Poi la classe risponde a voce alle domande; la risposta si scopre con il pulsante.</p>
   <div class="stage">
     <div class="scene">
       <svg viewBox="0 0 800 380" role="img" aria-label="Il giardino della villa con l'elce e Cosimo">
@@ -169,10 +175,29 @@ h3.grp{font-size:1.05rem;margin:1.3rem 0 .5rem;color:var(--mute)}
 </section>
 
 <section id="regole">
-  <h2>Le regole</h2>
-  <p class="lead">Quattro complementi, quattro domande. Dal libro di grammatica, pp. 115–118.</p>
+  <h2>Leggiamo il libro</h2>
+  <p class="lead">Ora aprite il libro di grammatica: Unità 14, <i>I complementi di luogo</i>, pp. 115–118. Leggete un complemento alla volta e confrontate con quello che avete scoperto con Cosimo.</p>
+  <div class="read">
+    <div class="card t-SL rd"><b>Stato in luogo</b><span>p. 115</span></div>
+    <div class="card t-MAL rd"><b>Moto a luogo</b><span>p. 116</span></div>
+    <div class="card t-MDL rd"><b>Moto da luogo</b><span>pp. 116–117</span></div>
+    <div class="card t-MPL rd"><b>Moto per luogo</b><span>pp. 117–118</span></div>
+  </div>
+  <div class="card" style="margin:1rem 0">
+    <p style="margin:0 0 .4rem"><b>Mentre leggete, cercate nel libro le stesse domande che vi siete fatti:</b></p>
+    <ol style="margin:0;padding-left:1.4rem;font-size:1.1rem">
+      <li><i>A quali domande risponde?</i></li>
+      <li><i>Qual è la sua forma?</i> Da quali preposizioni è introdotto?</li>
+      <li><i>Da che cosa dipende?</i> Quali verbi (e nomi) accompagna?</li>
+      <li><i>Attenzione!</i> Che cosa succede quando il luogo è astratto, non reale?</li>
+    </ol>
+    <p style="margin:.6rem 0 0;color:var(--mute)">E in più: quali avverbi e particelle (<i>qui, lì, ci, vi, ne</i>…) possono fare da complemento di luogo?</p>
+  </div>
+  <div class="row" style="margin-bottom:.8rem"><button id="ruleShow">Dopo la lettura: mostra la sintesi</button></div>
+  <div id="ruleWrap" hidden>
   <div class="row" id="ruleTabs" style="margin-bottom:1rem"></div>
   <div id="ruleBox"></div>
+  </div>
 </section>
 
 <section id="brano">
@@ -260,7 +285,7 @@ $('zm').onclick=()=>setZ(zi-1);$('zp').onclick=()=>setZ(zi+1);$('z0').onclick=()
 $('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 
 /* navigazione */
-const S=[['scopri','1 · Scopri'],['regole','2 · Le regole'],['brano','3 · Il brano'],['percorso','4 · Il percorso di Cosimo'],['caccia','5 · Caccia ai luoghi'],['discuti','6 · Da discutere'],['verbo','7 · Il verbo decide'],['figurato','8 · Reale o figurato'],['sfida','9 · Sfida a squadre']];
+const S=[['scopri','1 · Scopri'],['regole','2 · Leggiamo il libro'],['brano','3 · Il brano'],['percorso','4 · Il percorso di Cosimo'],['caccia','5 · Caccia ai luoghi'],['discuti','6 · Da discutere'],['verbo','7 · Il verbo decide'],['figurato','8 · Reale o figurato'],['sfida','9 · Sfida a squadre']];
 $('nav').innerHTML=S.map(([id,l])=>`<button data-s="${id}">${l}</button>`).join('');
 let cur=0;
 const go=(i,init)=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach(([id],k)=>$(id).classList.toggle('on',k===cur));
@@ -276,10 +301,10 @@ addEventListener('hashchange',()=>fromHash());
 /* 1 scopri */
 const P={out:[90,285],in:[340,285],tree:[400,285],right:[710,285]};
 const MV=[
- {t:'SL',f:'Cosimo è [nel giardino].',from:'in',to:'in',p:'in, a, su, tra, sopra, sotto…',v:'essere, stare, restare, abitare, sedere'},
- {t:'MAL',f:'Cosimo entra [nel giardino].',from:'out',to:'in',p:'a, in, verso, su, fino a, da (persona)…',v:'andare, correre, venire, salire, entrare'},
- {t:'MDL',f:'Cosimo esce [dal giardino].',from:'in',to:'right',p:'da, di',v:'uscire, partire, scendere, venire da'},
- {t:'MPL',f:'Cosimo passa [per il giardino].',from:'out',to:'right',p:'per, attraverso, in mezzo a, da',v:'passare, attraversare, salire per'}];
+ {t:'SL',f:'Cosimo è [nel giardino].',vb:'è',from:'in',to:'in',p:'in, a, su, tra, sopra, sotto…',v:'essere, stare, restare, abitare, sedere'},
+ {t:'MAL',f:'Cosimo entra [nel giardino].',vb:'entra',from:'out',to:'in',p:'a, in, verso, su, fino a, da (persona)…',v:'andare, correre, venire, salire, entrare'},
+ {t:'MDL',f:'Cosimo esce [dal giardino].',vb:'esce',from:'in',to:'right',p:'da, di',v:'uscire, partire, scendere, venire da'},
+ {t:'MPL',f:'Cosimo passa [per il giardino].',vb:'passa',from:'out',to:'right',p:'per, attraverso, in mezzo a, da',v:'passare, attraversare, salire per'}];
 $('moves').innerHTML=MV.map((m,i)=>`<button class="mv t-${m.t}" data-m="${i}" style="text-align:left;font-size:1.1rem;font-weight:700">${mk(m.f)}</button>`).join('');
 const cos=$('cosimo'),trail=$('trail');let raf=0;
 const place=([x,y])=>cos.setAttribute('transform',`translate(${x} ${y})`);
@@ -288,18 +313,25 @@ document.querySelectorAll('#moves button').forEach(b=>b.onclick=()=>{
   const m=MV[+b.dataset.m],a=P[m.from],z=P[m.to],col=(()=>{const w=document.createElement('span');w.className='chip t-'+m.t;document.body.append(w);const c=getComputedStyle(w).backgroundColor;w.remove();return c})();
   cancelAnimationFrame(raf);trail.setAttribute('stroke',col);
   trail.setAttribute('d',m.t==='SL'?'':`M${a[0]} ${a[1]+48} L${z[0]} ${z[1]+48}`);
-  const exp=()=>`<span class="chip t-${m.t}">${T[m.t].n}</span><p class="says">${mk(m.f)}</p><p class="q" style="margin:.2rem 0"><b>Domanda:</b> ${T[m.t].q}</p><p style="margin:.2rem 0"><b>Preposizioni:</b> ${m.p}</p><p style="margin:.2rem 0"><b>Verbi:</b> ${m.v}</p>`;
+  const exp=()=>`<span class="chip t-${m.t}">${T[m.t].n}</span><p class="says">${mk(m.f)}</p><p class="q" style="margin:.2rem 0"><b>Domanda:</b> ${T[m.t].q}</p><p style="margin:.2rem 0"><b>Verbi:</b> ${m.v}</p>`;
   const ask=m.f.replace(/\.$/,''),sint=(m.f.match(/\[(.+?)\]/)||['',''])[1];
-  const QL={SL:'Dove?',MAL:'Verso dove?',MDL:'Da dove?',MPL:'Per dove? Attraverso dove?'};
-  const PR={nel:['in','«nel» = in + il: è una preposizione articolata.'],dal:['da','«dal» = da + il: è una preposizione articolata.'],per:['per','«per» è una preposizione semplice.']};
+  const QL={SL:'Dove? In quale luogo?',MAL:'Verso dove? Verso quale luogo?',MDL:'Da dove? Da quale luogo?',MPL:'Per dove? Attraverso quale luogo?'};
+  const PR={nel:['in','«nel» = in + il: preposizione articolata.'],dal:['da','«dal» = da + il: preposizione articolata.'],per:['per','preposizione semplice.']};
   const pw=sint.split(' ')[0],pr=PR[pw]||[pw,''];
-  const ask3=(html,keys,lab,cls,good,ok,hint)=>{$('moveInfo').innerHTML=html+`<div class="row answers">${keys.map(k=>`<button class="${cls(k)}" data-k="${k}">${lab(k)}</button>`).join('')}</div><p class="q" id="mvFb" style="margin:.6rem 0 0"></p>`;
-    $('moveInfo').querySelectorAll('.answers button').forEach(x=>x.onclick=()=>{if(x.dataset.k===good)ok();else{x.classList.add('dim');$('mvFb').innerHTML=`<b style="color:var(--ko)">Non proprio.</b> ${hint}`}})};
-  const okLine=t=>`<p style="margin:0 0 .3rem"><b style="color:var(--ok)">Giusto:</b> ${t}</p>`;
-  const s3=()=>ask3(okLine(`«${sint}» è introdotto dalla preposizione <b>${pr[0]}</b>. ${pr[1]}`)+`<p class="says">Quale complemento di luogo ci dice che ${mk(ask)}?</p>`,['SL','MAL','MDL','MPL'],k=>T[k].n,k=>'tb t-'+k,m.t,
-     ()=>{b.classList.add('tb');$('moveInfo').innerHTML=`<p style="margin:0 0 .4rem"><b style="color:var(--ok)">Giusto!</b></p>`+exp()},`Pensa alla domanda: <i>${QL[m.t]}</i>`);
-  const s2=()=>ask3(okLine(`«${sint}» risponde alla domanda <i>${QL[m.t]}</i>`)+`<p class="says">Da quale preposizione è introdotto «<mark class="c">${sint}</mark>»?</p>`,['a','in','da','per','su'],k=>k,()=>'',pr[0],s3,'Guarda la prima parola del sintagma: se è articolata, togli l\'articolo.');
-  ask3(`<p class="says">A quale domanda risponde il sintagma «<mark class="c">${sint}</mark>»?</p>`,['SL','MAL','MDL','MPL'],k=>QL[k],()=>'',m.t,s2,'Guarda bene come si muove Cosimo: sta fermo, arriva, se ne va o attraversa?');
+  const ST=[
+   [`A quale domanda risponde il sintagma «<mark class="c">${sint}</mark>»?`,`<i>${QL[m.t]}</i>`],
+   [`Come si chiama questo complemento di luogo?`,`<span class="chip t-${m.t}">${T[m.t].n}</span>`],
+   [`Da quali preposizioni può essere introdotto?`,`${R[m.t].p}<br><span style="color:var(--ink)">In questa frase: <b>${pw}</b>${pr[1]?' · '+pr[1]:''}</span>`],
+   [`Quali verbi accompagna?`,`Verbi di ${m.t==='SL'?'stato o di quiete':'movimento'}: ${R[m.t].v.split(';')[0]}${R[m.t].v.includes(';')?`<br>e anche nomi come: ${R[m.t].v.split(';')[1].trim()}`:''}<br><span style="color:var(--ink)">In questa frase: <b>${m.vb}</b></span>`]];
+  let n=0,open=false;
+  const draw=()=>{const done=ST.slice(0,n+(open?1:0));
+    $('moveInfo').innerHTML=`<ol class="steps">${ST.slice(0,n+1).map(([q,a],k)=>`<li><p class="says">${q}</p>${k<n||open?`<p class="ans">${a}</p>`:''}</li>`).join('')}</ol>`+
+     (open&&n===ST.length-1?'':
+     `<div class="row">${open?`<button class="tb t-SL" id="mvNext">Prossima domanda →</button>`:`<button id="mvShow">Mostra la risposta</button>`}</div>`);
+    const sh=$('mvShow'),nx=$('mvNext');
+    if(sh)sh.onclick=()=>{open=true;if(n===1)b.classList.add('tb');draw()};
+    if(nx)nx.onclick=()=>{n++;open=false;draw()}};
+  draw();
   if(reduce){place(z);return}
   const t0=performance.now(),D=m.t==='SL'?1400:1600;
   const step=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-(-2*k+2)**2/2;
@@ -320,6 +352,7 @@ const showRule=k=>{const r=R[k];$('ruleBox').innerHTML=`<div class="card rule t-
  <dt>Dipende da</dt><dd>${r.v}</dd><dt>Avverbi e particelle</dt><dd>${r.a}<br><i>${mk(r.e)}</i></dd><dt>Figurato</dt><dd><i>${mk(r.f)}</i></dd></dl></div>`;
  document.querySelectorAll('#ruleTabs button').forEach(b=>b.classList.toggle('dim',b.dataset.r!==k))};
 document.querySelectorAll('#ruleTabs button').forEach(b=>b.onclick=()=>showRule(b.dataset.r));showRule('SL');
+$('ruleShow').onclick=()=>{const w=$('ruleWrap');w.hidden=!w.hidden;$('ruleShow').textContent=w.hidden?'Dopo la lettura: mostra la sintesi':'Nascondi la sintesi'};
 
 /* 3 percorso */
 const ORD=['la sala da pranzo','il vestibolo','il giardino','l\'elce','l\'olmo','il carrubo','il gelso','il muro di cinta','la magnolia'];
@@ -398,6 +431,7 @@ $('gX').onclick=()=>{$('gPop').hidden=true};
 const setMode=m=>{$('bTxt').dataset.mode=m;$('mC').setAttribute('aria-pressed',m==='c');$('mG').setAttribute('aria-pressed',m==='g');$('tbarC').hidden=m==='g';$('leadC').hidden=m==='g';$('leadG').hidden=m!=='g';$('bMsg').textContent='';$('gPop').hidden=true};
 $('mC').onclick=()=>setMode('c');$('mG').onclick=()=>setMode('g');
 if(DIZ_URL)$('dizLink').href=DIZ_URL;else $('dizLink').hidden=true;
+if(DIZ_URL)$('dizTop').href=DIZ_URL;else $('dizTop').hidden=true;
 $('bTxt').addEventListener('click',e=>{if($('bTxt').dataset.mode==='g'){const g=e.target.closest('.gw');if(g)showG(+g.dataset.g);return}
  const t=e.target.closest('.tg'),w=e.target.closest('.w');
  if(t){const r=bRes[+t.dataset.i];

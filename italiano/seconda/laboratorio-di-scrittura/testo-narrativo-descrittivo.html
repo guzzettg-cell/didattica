@@ -26,6 +26,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offse
 header{background:var(--head);color:#fff;padding:.7rem max(3vw,14px);display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between}
 header h1{margin:0;font-size:1.6rem;line-height:1.1}header p{margin:.15rem 0 0;font-size:.8rem;opacity:.85}
 .tools{display:flex;gap:.4rem}.tools button{background:transparent;color:#fff;border-color:#ffffff55;min-width:48px}
+.tools .dz{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .9rem;border-radius:12px;border:2px solid #ffffffaa;color:#fff;text-decoration:none;font-weight:700;margin-right:.4rem}
 nav#nav{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem max(3vw,14px);background:var(--soft);border-bottom:1px solid var(--line)}
 nav#nav button{font-size:.8rem;border-width:1px}
 nav#nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -76,7 +77,8 @@ h2{font-size:1.5rem;margin:.3rem 0 .4rem;line-height:1.15}
 <body>
 <header>
   <div><h1>Il testo narrativo-descrittivo</h1><p>Cosimo sale sull'elce · Italo Calvino, <i>Il barone rampante</i>, capp. I–II</p></div>
-  <div class="tools" aria-label="Dimensione del testo">
+  <div class="tools" aria-label="Strumenti">
+    <a id="dizTop" class="dz" href="#">Dizionario</a>
     <button id="zm" aria-label="Testo più piccolo">A−</button><button id="z0" aria-label="Testo normale">A</button><button id="zp" aria-label="Testo più grande">A+</button><button id="fs" aria-label="Schermo intero">⛶</button>
   </div>
 </header>
@@ -204,7 +206,7 @@ h2{font-size:1.5rem;margin:.3rem 0 .4rem;line-height:1.15}
 <script src="../../dizionario/parole.js"></script>
 <script>
 {
-const DIZ_URL="../../dizionario/?brano=barone-rampante",TXT_URL="../educazione-linguistica/brano-barone-rampante.txt",NEXT_URL="../educazione-linguistica/complementi-di-luogo.html";
+const DIZ_URL="../../dizionario/index.html?brano=barone-rampante",TXT_URL="../educazione-linguistica/brano-barone-rampante.txt",NEXT_URL="../educazione-linguistica/complementi-di-luogo.html";
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -277,6 +279,7 @@ $('bTxt').addEventListener('click',e=>{const g=e.target.closest('.gw');if(!g)ret
  $('gBody').innerHTML=`<h3>${esc(w.p)}<small>${esc(w.g)}</small></h3><p>${esc(w.d)}</p>${DIZ_URL?`<a href="${DIZ_URL}#${slug(w.p)}">Apri nel dizionario</a>`:''}`;$('gPop').hidden=false});
 $('gX').onclick=()=>{$('gPop').hidden=true};
 if(DIZ_URL)$('dizLink').href=DIZ_URL;else $('dizLink').hidden=true;
+if(DIZ_URL)$('dizTop').href=DIZ_URL;else $('dizTop').hidden=true;
 if(NEXT_URL)$('nextLink').href=NEXT_URL;else $('nextLink').hidden=true;
 
 /* sequenze: inizio di ogni blocco, tipo e titolo proposto */
