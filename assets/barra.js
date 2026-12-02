@@ -129,6 +129,31 @@
       if (materia === k) a.setAttribute("aria-current", paginaMateria ? "page" : "true");
       mat.appendChild(a);
     }
+    /* pulsante «Ricomincia»: cancella ciò che il sito ha salvato in questo browser (risposte, testi scritti,
+       punteggi, zoom…) e riapre la pagina dall'inizio, così un nuovo studente trova tutto pulito.
+       Restano solo: il sito salvato per l'uso senza internet (scuolafacile-offline…) e il brano incollato
+       dal docente (cl-brano). Il primo tocco chiede conferma, il secondo cancella. */
+    var r = document.createElement("a");
+    r.href = "#"; r.className = "ms-reset"; r.setAttribute("role", "button");
+    r.textContent = "↺ Ricomincia";
+    r.title = "Cancella le risposte e i dati salvati in questo browser e riapre la pagina dall'inizio";
+    r.style.setProperty("--mc", "#8a2d2d"); r.style.setProperty("--mt", "#f6e9e7");
+    var attesa = null;
+    r.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (!attesa) {
+        r.textContent = "Sicuro? Tocca di nuovo"; r.setAttribute("aria-current", "true");
+        attesa = setTimeout(function () { attesa = null; r.textContent = "↺ Ricomincia"; r.removeAttribute("aria-current"); }, 4000);
+        return;
+      }
+      clearTimeout(attesa);
+      var tieni = /^(scuolafacile-offline|cl-brano$)/;
+      try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (!tieni.test(k)) localStorage.removeItem(k); } } catch (err) {}
+      try { sessionStorage.clear(); } catch (err) {}
+      try { history.replaceState(null, "", location.pathname); } catch (err) {}
+      location.reload();
+    });
+    mat.appendChild(r);
     nav.appendChild(mat);
     if (document.querySelector(".zm")) nav.className += " ms-zm";
     var f = document.createElement("form");

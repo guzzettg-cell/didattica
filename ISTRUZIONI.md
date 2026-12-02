@@ -277,3 +277,11 @@ con la sua icona. Se il pulsante non compare: menu ⋮ di Chrome → «Aggiungi 
   e le icone in `assets/icone/`. Nelle altre pagine non c'è niente da aggiungere: se il sito è salvato,
   `assets/barra.js` carica da solo `assets/offline.js`.
 - Sul computer o sulla chiavetta per la LIM (pagine aperte come file) il riquadro non compare: lì non serve.
+
+## Pulsante «↺ Ricomincia» (nel menu in alto)
+
+In ogni pagina, accanto alle materie, c'è **↺ Ricomincia**: cancella tutto ciò che il sito ha salvato in quel
+browser (risposte, testi scritti, punteggi, dizionari scritti dai ragazzi, ingrandimento) e riapre la pagina
+dall'inizio, così un nuovo studente trova le attività pulite. Il primo tocco chiede conferma, il secondo cancella.
+Restano solo il sito salvato per l'uso senza internet e il brano incollato dal docente nelle lezioni sul
+*Barone rampante*. Il pulsante è in `assets/barra.js`.
