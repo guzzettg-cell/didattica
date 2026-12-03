@@ -477,7 +477,7 @@
   var me = document.currentScript || (function () { var s = document.getElementsByTagName("script"); return s[s.length - 1]; })();
   var ROOT = String(me.src).replace(/assets\/barra\.js(\?.*)?$/, "");
   /* Indirizzo del sito delle classi. Sul computer: la cartella «classi» accanto a «didattica». */
-  var CLASSI = location.protocol === "file:" ? ROOT + "../classi/" : "https://guzzettg-cell.github.io/classi/";
+  var CLASSI = location.protocol === "file:" ? ROOT + "../classi/" : "https://classi.amnesiacreativa.it/";
   var CHIAVE = "scuolafacile-docente";
 
   var q = new URLSearchParams(location.search);
