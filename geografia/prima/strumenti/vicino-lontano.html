@@ -136,6 +136,22 @@ details.rivela > *:not(summary){margin-top:.4rem}
 .digressione .card{color:var(--ink);margin:0}
 .dg-crediti{font:500 .92rem var(--cond);color:var(--sp-muted)}
 @media print{.dg-anni{display:none}.digressione{background:none;color:var(--ink)}}
+
+/* una fase alla volta */
+.schede{list-style:none;margin:0 0 .4rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;scroll-margin-top:1rem}
+.schede a{display:flex;align-items:baseline;gap:.4rem;font:600 1.02rem var(--cond);text-decoration:none;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:.15rem .8rem}
+.schede a b{font-weight:700;color:var(--warm)}
+.schede a[aria-current="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.schede a[aria-current="true"] b{color:var(--paper)}
+section.parte > .fase:first-child,section.parte > .digressione:first-child{margin-top:1.2rem}
+.passo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2.4rem 0 .4rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+.passo a{display:flex;flex-direction:column;gap:2px;padding:.6rem 1rem;border:1px solid var(--line);border-left:6px solid var(--ocean);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--paper)}
+.passo a.passo-dopo{grid-column:2;text-align:right;border-left-width:1px;border-right:6px solid var(--ocean)}
+.passo a:hover{border-color:var(--ocean)}
+.passo-lab{font:700 .9rem var(--cond);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.passo-tit{font:700 1.2rem/1.2 var(--cond)}
+@media (max-width:600px){.passo{grid-template-columns:1fr}.passo a.passo-dopo{grid-column:auto}}
+@media print{.schede,.passo{display:none!important}section.parte[hidden]{display:block!important}}
 </style>
 <link rel="stylesheet" href="../../../assets/testi-lezioni.css">
 </head>
@@ -150,11 +166,19 @@ details.rivela > *:not(summary){margin-top:.4rem}
     <span class="pagine">Libro: p. A1</span>
   </header>
 
+  <nav aria-label="Le fasi del ripasso"><ol class="schede" id="schede">
+    <li><a href="#fase-1"><b>1</b>Cos’è una scala?</a></li>
+    <li><a href="#digressione"><b>+</b>La Terra vista dalla Luna</a></li>
+    <li><a href="#fase-2"><b>2</b>Le foto del libro</a></li>
+    <li><a href="#fase-3"><b>3</b>A quale scala?</a></li>
+  </ol></nav>
+
   <!-- ===================== 1. LA PAROLA SCALA ===================== -->
-  <section class="fase" aria-labelledby="t1">
+  <section class="parte" id="fase-1" aria-labelledby="t1">
+  <div class="fase">
     <p class="n">Fase 1</p>
     <h2 id="t1">Cos’è una scala?</h2>
-  </section>
+  </div>
   <p>La scala è qualcosa che usiamo per salire o scendere, per allontanarci dal suolo. O per avvicinarci.</p>
   <p class="web-domanda">Tornano quindi i concetti di <strong>vicino</strong> e <strong>lontano</strong>.</p>
   <p>In geografia, la parola scala ha un significato un po' diverso, ma comunque simile. Anzi, in realtà, ha due significati.</p>
@@ -201,8 +225,11 @@ details.rivela > *:not(summary){margin-top:.4rem}
     </details>
   </div>
 
+  </section>
+
   <!-- ===================== DIGRESSIONE: LA TERRA VISTA DALLA LUNA ===================== -->
-  <section class="digressione" aria-labelledby="td">
+  <section class="parte" id="digressione" aria-labelledby="td">
+  <div class="digressione">
     <p class="n">Una digressione</p>
     <h2 id="td">La Terra vista dalla Luna</h2>
     <p class="intro">Il nostro video si ferma alla Terra intera. Ma è fatto al computer, con Google Earth: nessuno di noi è salito davvero fin lassù. Qualcuno, però, si è allontanato tanto da vedere la Terra tutta insieme, con i propri occhi o con una macchina fotografica.</p>
@@ -234,13 +261,15 @@ details.rivela > *:not(summary){margin-top:.4rem}
       </details>
     </div>
     <p class="dg-crediti">Foto: NASA, in pubblico dominio (Apollo 8, 1968; Apollo 17, 1972; Lunar Reconnaissance Orbiter, 2015).</p>
+  </div>
   </section>
 
   <!-- ===================== 3. CON IL LIBRO ===================== -->
-  <section class="fase" aria-labelledby="t3">
+  <section class="parte" id="fase-2" aria-labelledby="t3">
+  <div class="fase">
     <p class="n">Fase 2</p>
     <h2 id="t3">Le tre fotografie del libro</h2>
-  </section>
+  </div>
   <div class="card">
     <div class="libro">
       <b class="t">Apri il libro a p. A1</b>
@@ -255,11 +284,14 @@ details.rivela > *:not(summary){margin-top:.4rem}
     </details>
   </div>
 
+  </section>
+
   <!-- ===================== 4. ESERCIZI ===================== -->
-  <section class="fase" aria-labelledby="t4">
+  <section class="parte" id="fase-3" aria-labelledby="t4">
+  <div class="fase">
     <p class="n">Fase 3</p>
     <h2 id="t4">A quale scala?</h2>
-  </section>
+  </div>
   <div class="card">
     <p class="tipo">Esercizio 1</p>
     <p class="consegna">Per studiare questi argomenti, a quale scala dobbiamo guardare il territorio?</p>
@@ -300,6 +332,7 @@ details.rivela > *:not(summary){margin-top:.4rem}
     <a href="index.html">← Le mappe del modulo</a>
     <a href="../orientamento/index.html">L'orientamento e i suoi strumenti →</a>
   </nav>
+  </section>
 </div>
 
 <script>
@@ -470,6 +503,59 @@ details.rivela > *:not(summary){margin-top:.4rem}
     $("dg-y").textContent=f.y;$("dg-t").textContent=f.t;$("dg-m").textContent=f.m;$("dg-x").textContent=f.x;$("dg-q").textContent=f.q;
     Array.prototype.forEach.call(box.children,function(b,j){b.setAttribute("aria-current",j===k?"true":"false")});}
   vai(0);
+})();
+</script>
+<script>
+/* una fase alla volta, con ← Indietro / Avanti → in fondo */
+(function(){
+  var parti = Array.prototype.slice.call(document.querySelectorAll('section.parte'));
+  var schede = document.getElementById('schede');
+  var video = document.getElementById('video');
+  if (parti.length < 2 || !schede) return;
+  function voce(id){ return schede.querySelector('a[href="#' + id + '"]'); }
+  function nome(id){ var v = voce(id); return v ? v.lastChild.textContent : ''; }
+  /* le parti escluse dal sito delle classi (?parti=...) hanno display:none */
+  function disponibili(){ return parti.filter(function(p){ return p.style.display !== 'none'; }); }
+  function pulsanti(){
+    var d = disponibili();
+    d.forEach(function(sx, i){
+      var vecchio = sx.querySelector(':scope > nav.passo'); if (vecchio) vecchio.remove();
+      var box = document.createElement('nav'); box.className = 'passo'; box.setAttribute('aria-label', 'Fase precedente e successiva');
+      [[i - 1, 'prima'], [i + 1, 'dopo']].forEach(function(x){
+        var j = x[0], verso = x[1];
+        if (j < 0 || j >= d.length){ box.appendChild(document.createElement('span')); return; }
+        var a = document.createElement('a'); a.href = '#' + d[j].id; a.className = 'passo-' + verso;
+        a.innerHTML = '<span class="passo-lab">' + (verso === 'prima' ? '← Indietro' : 'Avanti →') + '</span><span class="passo-tit"></span>';
+        a.querySelector('.passo-tit').textContent = nome(d[j].id);
+        box.appendChild(a);
+      });
+      sx.appendChild(box);
+    });
+    parti.forEach(function(p){ var v = voce(p.id); if (v && v.parentNode) v.parentNode.style.display = p.style.display === 'none' ? 'none' : ''; });
+  }
+  function mostra(id, sposta){
+    var d = disponibili(), el = id ? document.getElementById(id) : null;
+    var sx = el && el.closest ? el.closest('section.parte') : null;
+    if (!sx || d.indexOf(sx) < 0) sx = d[0] || parti[0];
+    parti.forEach(function(p){ p.hidden = (p !== sx); });
+    Array.prototype.forEach.call(schede.querySelectorAll('a'), function(a){
+      a.setAttribute('aria-current', a.getAttribute('href') === '#' + sx.id ? 'true' : 'false');
+    });
+    if (video && sx.id !== 'fase-1' && !video.paused) video.pause();
+    if (sposta){
+      var cima = schede.getBoundingClientRect().top + window.pageYOffset - 12;
+      if (window.pageYOffset > cima) window.scrollTo(0, cima);
+      var h = sx.querySelector('h2'); if (h){ h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll:true }); } catch(e){ h.focus(); } }
+      /* un elemento interno (es. #t2): ci si arriva dentro la fase */
+      if (el && el !== sx && el.scrollIntoView) el.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', function(){ mostra(location.hash.slice(1), true); });
+  function avvia(){ pulsanti(); mostra(location.hash.slice(1), false); }
+  avvia();
+  /* barra.js (caricato dopo) può nascondere alcune parti: si ricalcola */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(avvia, 0); });
+  else setTimeout(avvia, 0);
 })();
 </script>
 <script src="../../../assets/barra.js"></script>

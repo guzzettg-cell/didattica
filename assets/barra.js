@@ -527,7 +527,7 @@
   function segnale() {
     var d = document.createElement("div");
     d.className = "modo-docente";
-    d.innerHTML = "Modalità docente<a href=\"?docente=0\">esci</a>";
+    d.innerHTML = "Modalità docente<a class=\"md-classi\" href=\"" + CLASSI + "docente.html\" target=\"docente-classi\">Classi</a><a href=\"?docente=0\">esci</a>";
     document.body.appendChild(d);
   }
 
@@ -597,9 +597,18 @@
     document.body.appendChild(b);
   }
 
+  /* ---- pagina principale: pulsante «Classi» che apre la pagina docente del sito delle classi ---- */
+  function principale() {
+    var a = document.createElement("a");
+    a.className = "piu-classe grande"; a.textContent = "Classi"; a.href = CLASSI + "docente.html"; a.target = "docente-classi";
+    a.title = "Apri la pagina docente del sito delle classi (programmazioni)";
+    a.style.textDecoration = "none";
+    document.body.appendChild(a);
+  }
+
   function avvia() {
     try { segnale(); } catch (e) {}
-    try { if (paginaMateria) materia(); else if (!home && rel) pagina(); } catch (e) {}
+    try { if (paginaMateria) materia(); else if (home) principale(); else if (rel) pagina(); } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", avvia); else avvia();
 })();
