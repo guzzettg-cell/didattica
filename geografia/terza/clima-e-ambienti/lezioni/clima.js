@@ -68,22 +68,43 @@ function ORD(id,cons,items,show){
   <button class="btn" type="button" data-check="${id}">Controlla</button><button class="btn ghost" type="button" data-reset="${id}">Ricomincia</button>
   <p class="result" aria-live="polite"></p></div>`;
 }
-/* testo con i buchi: [[parola]] diventa un menu; le parole si scelgono da un elenco in ordine alfabetico */
+/* testo con i buchi: [[parola]] diventa un menu; le parole si scelgono da un elenco in ordine alfabetico.
+   Il testo si mostra a passi: una o due frasi alla volta (al massimo 3 spazi per passo). */
+function PEZZI(t){
+  const fr=t.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý«]|\[\[[A-ZÀ-Ý])/), out=[];
+  const nb=x=>(x.match(/\[\[/g)||[]).length;
+  fr.forEach(f=>{const u=out[out.length-1];
+    if(u&&(nb(f)===0||nb(u.t)===0||(u.n<2&&nb(u.t)+nb(f)<=3))){u.t+=" "+f;u.n++}else out.push({t:f,n:1})});
+  return out.map(o=>o.t);
+}
 function CLOZE(id,cons,paras){
-  const items=[];
-  const html=paras.map(t=>"<p>"+t.replace(/\[\[([^\]]+)\]\]/g,(m,w)=>{const i=items.length;items.push(["",w]);
-    return `<span class="buco" data-i="${i}"><select data-sel="${id}:${i}" aria-label="Spazio ${i+1}"><option value="">……</option>@@OPZ@@</select><span class="segno" aria-live="polite"></span></span>`;})+"</p>").join("");
+  const items=[];let k=0;
+  const buco=(m,w)=>{const i=items.length;items.push(["",w]);
+    return `<span class="buco" data-i="${i}"><select data-sel="${id}:${i}" aria-label="Spazio ${i+1}"><option value="">……</option>@@OPZ@@</select><span class="segno" aria-live="polite"></span></span>`;};
+  const html=paras.map(t=>"<p>"+PEZZI(t).map(f=>`<span class="pezzo" data-p="${k++}">${f.replace(/\[\[([^\]]+)\]\]/g,buco)}</span>`).join(" ")+"</p>").join("");
   const banca=[...new Set(items.map(it=>it[1]))].sort((a,b)=>a.localeCompare(b,"it"));
-  EX[id]={type:"cloze",items};
+  EX[id]={type:"cloze",items,passi:k};
   return `<div class="ex cloze" data-ex="${id}"><p class="cons">${cons}</p>
-  <ul class="chips banca" aria-label="Le parole da usare">${banca.map(w=>`<li>${w}</li>`).join("")}</ul>
-  <div class="testo-buchi">${html.split("@@OPZ@@").join(banca.map(w=>`<option>${w}</option>`).join(""))}</div>
-  <button class="btn" type="button" data-check="${id}">Controlla</button><button class="btn ghost" type="button" data-reset="${id}">Ricomincia</button><button class="btn ghost" type="button" data-sol="${id}">Mostra le soluzioni</button>
-  <p class="result" aria-live="polite"></p></div>`;
+  <ul class="chips banca" aria-label="Le parole da usare">${banca.map(w=>`<li data-w="${w}">${w}</li>`).join("")}</ul>
+  <p class="passo-n" aria-live="polite"></p>
+  <div class="testo-buchi passi">${html.split("@@OPZ@@").join(banca.map(w=>`<option>${w}</option>`).join(""))}</div>
+  <div class="nav-passi"><button class="btn ghost" type="button" data-pp="${id}:-1">← Indietro</button><button class="btn" type="button" data-check="${id}">Controlla</button><button class="btn ghost" type="button" data-pp="${id}:1">Avanti →</button></div>
+  <p class="result" aria-live="polite"></p>
+  <div class="nav-fine"><button class="btn ghost" type="button" data-tutto="${id}">Leggi tutto il testo</button><button class="btn ghost" type="button" data-sol="${id}">Mostra le soluzioni</button><button class="btn ghost" type="button" data-reset="${id}">Ricomincia</button></div></div>`;
 }
 (function(){const st=document.createElement("style");st.textContent=`
 .orig .cloze .banca{margin:0 0 .8rem}
 .orig .testo-buchi p{line-height:2.3;margin:0 0 .6rem}
+.orig .testo-buchi.passi p{margin:0}
+.orig .testo-buchi.passi .pezzo{display:none}
+.orig .testo-buchi.passi .pezzo.on{display:inline}
+.orig .testo-buchi.passi{min-height:5.5em;font-size:1.12em}
+.orig .passo-n{margin:.2rem 0 .3rem;font-weight:700;color:var(--muted,#666)}
+.orig .nav-passi .btn.ghost:first-child{margin-left:0}
+.orig .nav-fine .btn:first-child{margin-left:0}
+.orig .nav-passi .btn[disabled]{opacity:.35;cursor:default}
+.orig .cloze .banca li.usata{opacity:.4;text-decoration:line-through}
+.orig .cloze.tutto .nav-passi,.orig .cloze.tutto .passo-n{display:none}
 .orig .buco{white-space:nowrap}
 .orig .buco select{padding:.15rem .3rem;font-size:.95rem}
 .orig .buco.ok select{border-color:var(--accent);outline:2px solid var(--accent)}
@@ -422,7 +443,7 @@ exit:["Da che cosa dipende il clima?","In che modo il clima influenza i biomi?",
 
 /* ================= STATO ================= */
 const KEY="geo3-studenti";
-let state={book:"both",zoom:1,ans:{},ord:{}};
+let state={book:"both",zoom:1,ans:{},ord:{},passo:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)state=Object.assign(state,s)}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 
@@ -441,6 +462,25 @@ function restore(){
   app.querySelectorAll("[data-txt]").forEach(t=>t.value=state.ans[t.dataset.txt]||"");
   app.querySelectorAll("[data-sel]").forEach(s=>s.value=state.ans[s.dataset.sel]||"");
   Object.keys(EX).forEach(id=>{if(EX[id].type==="ord"&&document.getElementById("ord-"+id))renderOrd(id)});
+  Object.keys(EX).forEach(id=>{if(EX[id].type==="cloze"&&app.querySelector(`[data-ex="${id}"]`))vaiPasso(id,(state.passo||{})[id]||0)});
+}
+
+/* ---- testo a passi ---- */
+function vaiPasso(id,k){
+  const box=app.querySelector(`[data-ex="${id}"]`),n=EX[id].passi;
+  k=Math.max(0,Math.min(n-1,k));state.passo=state.passo||{};state.passo[id]=k;
+  box.classList.remove("tutto");box.querySelector(".testo-buchi").classList.add("passi");box.querySelector("[data-tutto]").textContent="Leggi tutto il testo";
+  box.querySelectorAll(".pezzo").forEach(p=>p.classList.toggle("on",+p.dataset.p===k));
+  box.querySelector(".passo-n").textContent=`Parte ${k+1} di ${n}`;
+  box.querySelector(`[data-pp="${id}:-1"]`).disabled=k===0;
+  box.querySelector(`[data-pp="${id}:1"]`).disabled=k===n-1;
+  box.querySelector(".result").textContent="";
+  segnaBanca(id);
+}
+function segnaBanca(id){
+  const box=app.querySelector(`[data-ex="${id}"]`),ex=EX[id],usate={};
+  box.querySelectorAll(".buco.ok").forEach(sp=>{usate[ex.items[+sp.dataset.i][1]]=1});
+  box.querySelectorAll(".banca li").forEach(li=>li.classList.toggle("usata",!!usate[li.dataset.w]));
 }
 
 /* ---- ordinamento ---- */
@@ -456,14 +496,20 @@ function renderOrd(id,marks){
 function check(id){
   const box=app.querySelector(`[data-ex="${id}"]`),ex=EX[id];let ok=0,tot;
   if(ex.type==="cloze"){
-    tot=ex.items.length;
-    box.querySelectorAll(".buco").forEach(sp=>{
+    const tuttoT=box.classList.contains("tutto"),sel=tuttoT?".buco":".pezzo.on .buco";
+    tot=box.querySelectorAll(sel).length;
+    box.querySelectorAll(sel).forEach(sp=>{
       const v=sp.querySelector("select").value,it=ex.items[+sp.dataset.i],sg=sp.querySelector(".segno");
       sp.classList.remove("ok","no");
       if(!v){sg.textContent="";return}
       if(v===it[1]){ok++;sp.classList.add("ok");sg.textContent="✓"}else{sp.classList.add("no");sg.textContent="✗"}
     });
-    box.querySelector(".result").textContent=ok===tot?`Tutto giusto: ${ok} su ${tot}. Sei pronto per la lezione di oggi!`:`${ok} ${ok===1?"risposta giusta":"risposte giuste"} su ${tot}. Correggi gli spazi segnati con ✗ e controlla di nuovo.`;
+    segnaBanca(id);
+    let gT=0;box.querySelectorAll(".buco").forEach(sp=>{if(sp.querySelector("select").value===ex.items[+sp.dataset.i][1])gT++});
+    const ultimo=(state.passo||{})[id]===ex.passi-1,tutteOk=gT===ex.items.length;
+    box.querySelector(".result").textContent=ok===tot
+      ?(tutteOk?`Tutto giusto: ${gT} su ${ex.items.length}. Sei pronto per la lezione di oggi!`:tuttoT?`Tutto giusto.`:ultimo?`Giusto! Nel testo ci sono ancora ${ex.items.length-gT} spazi da sistemare: torna indietro o premi «Leggi tutto il testo».`:"Giusto! Premi «Avanti →».")
+      :`${ok} ${ok===1?"risposta giusta":"risposte giuste"} su ${tot}. Correggi gli spazi segnati con ✗ e controlla di nuovo.`;
     return;
   }
   if(ex.type==="sel"){
@@ -482,7 +528,7 @@ function check(id){
 }
 function reset(id){
   const box=app.querySelector(`[data-ex="${id}"]`),ex=EX[id];
-  if(ex.type==="cloze"){box.querySelectorAll(".buco").forEach(sp=>{const sl=sp.querySelector("select");sl.value="";delete state.ans[sl.dataset.sel];sp.classList.remove("ok","no");sp.querySelector(".segno").textContent=""})}
+  if(ex.type==="cloze"){box.querySelectorAll(".buco").forEach(sp=>{const sl=sp.querySelector("select");sl.value="";delete state.ans[sl.dataset.sel];sp.classList.remove("ok","no");sp.querySelector(".segno").textContent=""});vaiPasso(id,0)}
   else if(ex.type==="sel"){box.querySelectorAll("select").forEach(s=>{s.value="";delete state.ans[s.dataset.sel]});box.querySelectorAll(".item").forEach(r=>{r.classList.remove("ok","no");r.querySelector(".fb").textContent=""})}
   else{delete state.ord[id];renderOrd(id)}
   box.querySelector(".result").textContent="";save();
@@ -491,14 +537,20 @@ function reset(id){
 app.addEventListener("click",e=>{
   const c=e.target.closest("[data-check]");if(c)return check(c.dataset.check);
   const r=e.target.closest("[data-reset]");if(r)return reset(r.dataset.reset);
+  const pp=e.target.closest("[data-pp]");if(pp){const [id,d]=pp.dataset.pp.split(":");vaiPasso(id,((state.passo||{})[id]||0)+(+d));save();return;}
+  const tt=e.target.closest("[data-tutto]");if(tt){const id=tt.dataset.tutto,box=app.querySelector(`[data-ex="${id}"]`);
+    if(box.classList.contains("tutto")){vaiPasso(id,(state.passo||{})[id]||0);tt.textContent="Leggi tutto il testo";}
+    else{box.classList.add("tutto");box.querySelector(".testo-buchi").classList.remove("passi");box.querySelector(".result").textContent="";tt.textContent="Torna alle frasi una alla volta";}
+    return;}
   const so=e.target.closest("[data-sol]");if(so){const id=so.dataset.sol,box=app.querySelector(`[data-ex="${id}"]`);
-    box.querySelectorAll(".buco").forEach(sp=>{const sl=sp.querySelector("select");sl.value=EX[id].items[+sp.dataset.i][1];state.ans[sl.dataset.sel]=sl.value});save();check(id);return;}
+    box.querySelectorAll(".buco").forEach(sp=>{const sl=sp.querySelector("select");sl.value=EX[id].items[+sp.dataset.i][1];state.ans[sl.dataset.sel]=sl.value});save();const bx=app.querySelector(`[data-ex="${id}"]`);bx.classList.add("tutto");bx.querySelector(".testo-buchi").classList.remove("passi");bx.querySelector("[data-tutto]").textContent="Torna alle frasi una alla volta";check(id);return;}
   const m=e.target.closest("[data-mv]");
   if(m){const [id,i,d]=m.dataset.mv.split(":");const o=curOrder(id),a=+i,b=a+(+d);[o[a],o[b]]=[o[b],o[a]];state.ord[id]=o;save();renderOrd(id);
     const btn=document.querySelector(`[data-mv="${id}:${b}:${d}"]`)||document.querySelector(`[data-mv="${id}:${b}:${-d}"]`);if(btn)btn.focus();
     app.querySelector(`[data-ex="${id}"] .result`).textContent="";}
 });
-app.addEventListener("change",e=>{const s=e.target.closest("[data-sel]");if(s){state.ans[s.dataset.sel]=s.value;save()}});
+app.addEventListener("change",e=>{const s=e.target.closest("[data-sel]");if(s){state.ans[s.dataset.sel]=s.value;save();
+  const b=s.closest(".buco");if(b){b.classList.remove("ok","no");b.querySelector(".segno").textContent=""}}});
 app.addEventListener("input",e=>{const t=e.target.closest("[data-txt]");if(t){state.ans[t.dataset.txt]=t.value;save()}});
 
 /* ---- tooltip ---- */
