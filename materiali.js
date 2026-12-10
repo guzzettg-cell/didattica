@@ -681,7 +681,9 @@ var MODULI = [
     ],
     attivita: [
       { tipo: "Lezione facile", titolo: "Il clima e gli ambienti", descrizione: "Versione facile di tutto il modulo, organizzata come Geografia facile (Erickson): idea principale con il termometro sulla montagna, carte delle parole, testo sintetico/essenziale, glossario, mappa delle informazioni, dieci cose da sapere.", link: "geografia/terza/clima-e-ambienti/lezioni/clima-e-ambienti-facile.html", uso: ["da-soli"], data: "2026-11-18" },
-      { tipo: "Scheda", titolo: "I biomi della Terra: schede enciclopediche", descrizione: "Otto voci in stile enciclopedia per ragazzi (foresta pluviale, savana, deserto, macchia mediterranea, foresta di latifoglie, prateria, taiga, tundra), con carta d'identità e tavola di confronto.", link: "geografia/terza/clima-e-ambienti/lezioni/biomi-schede.html", uso: ["da-soli"], data: "2026-11-25" }
+      { tipo: "Scheda", titolo: "I biomi della Terra: schede enciclopediche", descrizione: "Otto voci in stile enciclopedia per ragazzi (foresta pluviale, savana, deserto, macchia mediterranea, foresta di latifoglie, prateria, taiga, tundra), con carta d'identità e tavola di confronto.", link: "geografia/terza/clima-e-ambienti/lezioni/biomi-schede.html", uso: ["da-soli"], data: "2026-11-25" },
+      { tipo: "Scheda", titolo: "Gli animali dei biomi", descrizione: "Sei animali per ogni bioma in una galleria di foto: toccando una foto si apre la scheda (dove vive, che cosa mangia, quanto è grande, come si è adattato, rischio di estinzione). Con la scheda su Darwin e il viaggio del Beagle e il gioco «Mettiti alla prova».", link: "geografia/terza/clima-e-ambienti/lezioni/biomi-animali.html", uso: ["da-soli"], data: "2026-12-10" },
+      { tipo: "Scheda", titolo: "Le piante dei biomi", descrizione: "Sei piante per ogni bioma in una galleria di foto: toccando una foto si apre la scheda (dove cresce, com'è fatta, che cosa ci dà, come si è adattata). Con il gioco «Mettiti alla prova».", link: "geografia/terza/clima-e-ambienti/lezioni/biomi-piante.html", uso: ["da-soli"], data: "2026-12-10" }
     ]
   },
   {
