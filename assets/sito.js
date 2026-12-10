@@ -531,7 +531,7 @@ function paginaMateria(id) {
         try { var u = new URL(location); u.hash = ""; history.replaceState(null, "", u.href.replace(/#$/, "")); } catch (e) { }
     }
     var conUda = ELENCO_UDA.filter(function (u) { return (u.materie || []).includes(id); });
-    if (conUda.length) {
+    if (conUda.length && id !== "educazione-civica") {
         var lista_1 = el("ul", { class: "elenco" });
         area.after(el("section", { class: "gruppo sezione-uda" }, el("h2", null, "UDA interdisciplinari"), lista_1));
         conUda.forEach(function (u) { return lista_1.append(schedaUda(u)); });

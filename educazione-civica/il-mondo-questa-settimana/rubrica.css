@@ -1,0 +1,74 @@
+ :root { --accento: var(--educazione-civica); }
+.rubrica-nav { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0; }
+.rubrica-nav a, .rubrica-stampa { padding:10px 16px; border:1px solid var(--accento); border-radius:6px; background:white; color:var(--accento); font:inherit; }
+.rubrica-nota { padding:20px; background:var(--testata); border-left:5px solid var(--accento); }
+.rubrica-griglia { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.rubrica-card { padding:22px; border:1px solid var(--filo); border-radius:6px; }
+.rubrica-card h3 { margin-top:0; font-family:var(--serif); }
+.rubrica-glossario details { padding:12px 0; border-bottom:1px solid var(--filo); }
+summary { cursor:pointer; }
+.rubrica-risposta { min-height:5em; border-bottom:1px solid var(--filo); }
+@media(max-width:600px) { .rubrica-griglia { grid-template-columns:1fr; } }
+@media print { .rubrica-nav,.rubrica-stampa { display:none; } .pagina { margin:0; box-shadow:none; } .testata,.corpo { padding:20px; } .rubrica-card { break-inside:avoid; } details > * { display:block; } }
+.rubrica-tabella-contenitore { overflow-x:auto; }
+.rubrica-tabella { width:100%; border-collapse:collapse; margin:12px 0; }
+.rubrica-tabella caption { text-align:left; font-weight:bold; padding-bottom:8px; }
+.rubrica-tabella th, .rubrica-tabella td { padding:10px 12px; border-bottom:1px solid var(--filo); text-align:left; vertical-align:top; }
+.rubrica-tabella td:first-child { white-space:nowrap; font-weight:bold; }
+.rubrica-evidenza { background:var(--testata); }
+.rubrica-card h4 { margin-top:0; }
+@media print { .rubrica-tabella a::after { content:" (" attr(href) ")"; font-size:0.8em; word-break:break-all; } }
+.pp-archivio { list-style:none; margin:16px 0; padding:0; }
+.pp-voce { display:grid; grid-template-columns:170px minmax(0,1fr); gap:20px; padding:16px 12px; border-bottom:1px solid var(--filo); }
+
+.pp-miniatura { display:flex; flex-direction:column; gap:8px; aspect-ratio:3/4; padding:12px; background:#fbfaf6; border:1px solid var(--filo); box-shadow:2px 3px 0 var(--filo); color:#1a1a1a; text-decoration:none; overflow:hidden; }
+.pp-miniatura:hover, .pp-miniatura:focus { border-color:var(--accento); }
+.pp-miniatura img { width:100%; height:100%; object-fit:cover; object-position:top; }
+.pp-data { padding-bottom:6px; border-bottom:2px solid #1a1a1a; font-size:0.72em; text-transform:uppercase; letter-spacing:0.04em; }
+.pp-apertura { font-family:var(--serif); font-weight:bold; font-size:1.05em; line-height:1.15; }
+.pp-spalla { margin-top:auto; padding-top:6px; border-top:1px solid var(--filo); font-size:0.78em; line-height:1.25; }
+.pp-testo h4 { margin-top:0; }
+@media(max-width:600px) { .pp-voce { grid-template-columns:110px minmax(0,1fr); gap:14px; } .pp-apertura { font-size:0.85em; } .pp-spalla { display:none; } }
+@media print { .pp-voce { break-inside:avoid; } .pp-testo a[href^="http"]::after { content:" (" attr(href) ")"; font-size:0.8em; word-break:break-all; } }
+.pp-sinistra { display:flex; flex-direction:column; gap:8px; }
+.pp-link { font-size:0.85em; font-weight:bold; color:var(--accento); }
+@media print { .pp-link::after { content:" (" attr(href) ")"; font-weight:normal; font-size:0.75em; word-break:break-all; } }
+
+.pp-domanda { font-family:var(--serif); font-size:1.08em; }
+.pp-consegna { margin-bottom:6px; }
+.pp-scelte { list-style:none; margin:0 0 10px; padding:0; }
+.pp-scelte li { margin:4px 0; }
+.pp-scelte label { display:flex; gap:8px; align-items:flex-start; padding:6px 10px; border:1px solid var(--filo); border-radius:6px; background:white; cursor:pointer; }
+.pp-scelte label:has(input:checked) { border-color:var(--accento); box-shadow:inset 4px 0 0 var(--accento); }
+.pp-scelte input { margin-top:0.25em; accent-color:var(--accento); }
+.pp-risposta summary { font-weight:bold; color:var(--accento); }
+.pp-risposta p { margin:8px 0 0; }
+@media(max-width:600px) {
+  .pp-voce { grid-template-columns:100px minmax(0,1fr); column-gap:14px; row-gap:6px; }
+  .pp-testo { display:contents; }
+  .pp-sinistra { grid-column:1; grid-row:1 / span 2; }
+  .pp-testo h4 { grid-column:2; grid-row:1; margin:0; }
+  .pp-domanda { grid-column:2; grid-row:2; margin:0; font-size:1em; }
+  .pp-consegna, .pp-scelte, .pp-risposta { grid-column:1 / -1; }
+  .pp-consegna { margin-top:10px; }
+}
+
+.pp-sfoglia { display:flex; flex-direction:column; gap:6px; }
+.pp-ingrandisci { display:block; padding:0; border:1px solid var(--filo); background:white; box-shadow:2px 3px 0 var(--filo); cursor:zoom-in; aspect-ratio:3/4; overflow:hidden; }
+.pp-ingrandisci img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
+.pp-ingrandisci:focus-visible, .pp-freccia-piccola:focus-visible { outline:3px solid var(--accento); }
+.pp-comandi { display:flex; align-items:center; gap:4px; }
+.pp-testata { flex:1; text-align:center; font-size:0.78em; font-weight:bold; line-height:1.2; }
+.pp-freccia-piccola { width:28px; height:28px; flex:none; border:1px solid var(--accento); border-radius:50%; background:white; color:var(--accento); font-size:1.1em; line-height:1; cursor:pointer; }
+.pp-freccia-piccola[hidden], .pp-freccia[hidden] { display:none; }
+.pp-finestra { max-width:100vw; max-height:100vh; width:100vw; height:100vh; padding:0; border:none; background:transparent; }
+.pp-finestra[open] { display:flex; align-items:center; justify-content:center; gap:12px; }
+.pp-finestra::backdrop { background:rgba(0,0,0,0.85); }
+.pp-finestra figure { margin:0; text-align:center; }
+.pp-finestra img { display:block; max-width:80vw; max-height:88vh; margin:0 auto; background:white; }
+.pp-finestra figcaption { margin-top:8px; color:white; font-weight:bold; }
+.pp-chiudi { position:fixed; top:14px; right:14px; width:44px; height:44px; border:none; border-radius:50%; background:white; font-size:1.6em; cursor:pointer; }
+.pp-freccia { width:52px; height:52px; flex:none; border:none; border-radius:50%; background:white; font-size:2em; line-height:1; cursor:pointer; }
+@media print { .pp-comandi button { display:none; } }
+.pp-giornali { margin:0; padding:0; list-style:none; font-size:0.8em; }
+.pp-giornali[hidden] { display:none; }

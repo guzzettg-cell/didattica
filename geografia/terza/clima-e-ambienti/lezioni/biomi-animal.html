@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gli animali dei biomi · Schede</title>
+<style>
+:root{
+--sfondo:#f3f3ef; --carta:#ffffff; --tenue-bg:#eaf1f2; --ink:#23262a; --tenue:#5a6066; --filo:#dfe2dd;
+--accento:#2b5f6b; --accento-2:#1f4a54; --accento-soft:#e1edef; --box:#fbf6e9;
+--serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+--surface:var(--carta); --line:var(--filo); --soft:var(--tenue-bg); --paper:var(--tenue-bg); --accent:var(--accento); --accent-ink:#fff; --muted:var(--tenue); --card:var(--carta);
+color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+--sfondo:#0f1416; --carta:#161d20; --tenue-bg:#1b2629; --ink:#e7ecee; --tenue:#9aa7ad; --filo:#2a3639;
+--accento:#7cc0cc; --accento-2:#a6d6de; --accento-soft:#1d3237; --box:#22231b; --accent-ink:#0f1416; color-scheme:dark}}
+:root[data-theme="dark"]{
+--sfondo:#0f1416; --carta:#161d20; --tenue-bg:#1b2629; --ink:#e7ecee; --tenue:#9aa7ad; --filo:#2a3639;
+--accento:#7cc0cc; --accento-2:#a6d6de; --accento-soft:#1d3237; --box:#22231b; --accent-ink:#0f1416; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sfondo);color:var(--ink);font:1.08rem/1.65 var(--sans)}
+a{color:var(--accento)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accento);outline-offset:2px}
+.salta{position:absolute;left:1rem;top:-6rem;background:var(--carta);padding:.8rem 1rem;z-index:20}.salta:focus{top:1rem}
+.foglio{max-width:1280px;margin:32px auto;background:var(--carta);border:1px solid var(--filo)}
+header.testata{padding:22px 52px 26px;border-top:9px solid var(--accento);background:var(--tenue-bg)}
+.indietro{display:inline-block;font-size:.92rem;margin:0 18px 18px 0;text-decoration:none;border-bottom:1px solid currentColor}
+.eyebrow{margin:0 0 6px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue);font-weight:700}
+.capitolo{margin:0;font-weight:700;color:var(--accento)}
+h1{font:700 2.6rem/1.08 var(--serif);font-size:clamp(2.1rem,6vw,3.5rem);margin:6px 0 10px}
+.sottotitolo{margin:0;font:italic 1.25rem/1.4 var(--serif);color:var(--tenue)}
+.corpo-lezione{display:grid;grid-template-columns:268px minmax(0,1fr);align-items:start}
+nav.indice{position:sticky;top:12px;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:30px 0 24px 28px;max-height:calc(100vh - 24px);overflow-y:auto}
+.indice-titolo{margin:0 0 2px;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--tenue)}
+.indice-gruppo{margin:8px 0 -4px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--tenue)}
+a.voce{display:flex;align-items:center;min-height:54px;padding:4px 12px 4px 4px;border-radius:999px 8px 8px 999px;background:var(--carta);color:var(--ink);text-decoration:none;font:800 .86rem/1.15 var(--sans);text-transform:uppercase;letter-spacing:.02em;transition:transform .15s,box-shadow .15s}
+a.voce:not([aria-current="true"]){box-shadow:inset 0 0 0 1px var(--filo)}
+a.voce .tondo{margin-right:10px;flex:none;width:46px;height:46px;border-radius:50%;background:var(--tenue-bg);color:var(--c);border:3px solid var(--carta);display:grid;place-items:center}
+a.voce svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a.voce:hover{transform:translateX(4px)}
+a.voce[aria-current="true"]{background:var(--c);color:#fff;transform:translateX(8px);box-shadow:0 0 0 3px var(--carta),0 0 0 5px var(--ink)}
+a.voce[aria-current="true"] .tondo{background:#fff;border-color:#fff}
+a.voce:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+main{padding:10px 52px 40px 40px;min-width:0}
+section.parte{padding:34px 0 8px;scroll-margin-top:56px}
+footer{border-top:1px solid var(--filo);padding:18px 52px;font-size:.86rem;color:var(--tenue)}
+footer p{margin:0 0 6px}
+
+/* ===== testa di ogni bioma ===== */
+.lemma-testa{border-bottom:3px solid var(--c);padding-bottom:10px;margin-bottom:18px}
+.etichetta{display:inline-block;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--tenue);margin:0 0 2px}
+.etichetta .pallino{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-.05em}
+.lemma{font:700 2.4rem/1.1 var(--serif);margin:0}
+.testo{max-width:78ch}
+.testo p{margin:0 0 12px}
+.sfida{font:1.15rem/1.6 var(--serif);margin:0 0 10px;padding:2px 0 2px 16px;border-left:5px solid var(--c);max-width:78ch}
+.sfida b{font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c);display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sfida b{color:var(--ink)}}
+:root[data-theme="dark"] .sfida b{color:var(--ink)}
+.rimando-voce{margin:0 0 22px;font-size:.95rem}
+.rimando-voce a{font-weight:700}
+
+/* ===== le schede degli animali ===== */
+.animali{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+article.animale{border:1px solid var(--filo);border-top:6px solid var(--c);border-radius:6px 6px 14px 14px;background:var(--carta);overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:20px}
+article.animale:target{box-shadow:0 0 0 3px var(--c)}
+.foto-a{margin:0;background:var(--tenue-bg)}
+.foto-a .cornice{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;color:var(--c)}
+.foto-a img{display:block;width:100%;height:100%;object-fit:cover}
+.attesa{font-size:.85rem;color:var(--tenue);padding:10px;text-align:center}
+.attesa svg{display:block;margin:0 auto 6px;width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.foto-a figcaption{font-size:.72rem;color:var(--tenue);padding:4px 12px;border-bottom:1px solid var(--filo);min-height:1.6em}
+.a-corpo{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.a-corpo h3{margin:0;font:700 1.55rem/1.1 var(--serif)}
+.sci{margin:-4px 0 0;font:italic .95rem var(--serif);color:var(--tenue)}
+.stato{align-self:flex-start;margin:0;font:800 .7rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px 6px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;background:var(--tenue-bg)}
+.stato:before{content:"";width:.75em;height:.75em;border-radius:50%;background:var(--sc)}
+.st-LC{--sc:#3f8f46}.st-NT{--sc:#9bb52a}.st-VU{--sc:#e3b21a}.st-EN{--sc:#e0702a}.st-CR{--sc:#c62828}.st-DOM,.st-NE{--sc:#8a9095}
+.stato small{font-weight:600;text-transform:none;letter-spacing:0;font-size:.72rem}
+.a-corpo dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:.93rem;line-height:1.4}
+.a-corpo dt{font:800 .68rem/1.9 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--tenue);white-space:nowrap}
+.a-corpo dd{margin:0}
+.adatt{margin-top:4px;background:var(--box);border:1px solid var(--filo);border-radius:4px 14px 14px 14px;padding:10px 14px 4px}
+.adatt h4{margin:0 0 4px;font:800 .76rem var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--c)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .adatt h4{color:var(--ink)}}
+:root[data-theme="dark"] .adatt h4{color:var(--ink)}
+.adatt p{margin:0 0 8px;font-size:.96rem;line-height:1.5}
+.sap{margin:0;font-size:.92rem;line-height:1.45;color:var(--tenue)}
+.sap b{color:var(--ink);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+
+/* ===== introduzione ===== */
+.legenda{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 14px;margin:10px 0 18px;padding:0;list-style:none}
+.legenda li{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;line-height:1.35}
+.legenda .stato{flex:none}
+.testo h3{font:800 .9rem/1.3 var(--sans);text-transform:uppercase;letter-spacing:.07em;margin:26px 0 8px;display:flex;align-items:center;gap:8px}
+.testo h3:before{content:"";flex:none;width:12px;height:12px;background:var(--c);border-radius:2px}
+.strategie{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:8px 0 6px}
+.strategie div{border:1px solid var(--filo);border-radius:12px;padding:10px 14px}
+.strategie h4{margin:0 0 4px;font:800 .8rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accento)}
+.strategie p{margin:0;font-size:.94rem;line-height:1.45}
+.sapevi{margin:22px 0 8px;background:var(--box);border:1px solid var(--filo);border-radius:4px 16px 16px 16px;padding:14px 18px 6px;max-width:78ch}
+.sapevi h4{margin:0 0 6px;font:800 .82rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accento)}
+
+/* ===== quiz ===== */
+.quiz{border:2px solid var(--c);border-radius:16px;padding:18px 20px;max-width:900px}
+.q-testa{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:800 .8rem var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--tenue);margin-bottom:12px}
+.q-animale{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;align-items:center;margin-bottom:16px}
+.q-animale .cornice{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--tenue-bg);display:grid;place-items:center;color:var(--tenue)}
+.q-animale img{width:100%;height:100%;object-fit:cover;display:block}
+.q-nome{font:700 2rem/1.1 var(--serif);margin:0 0 6px}
+.q-dom{margin:0;font-size:1.05rem}
+.q-scelte{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.q-scelte button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:999px;border:2px solid var(--c);font:800 .82rem/1.15 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);background:var(--carta)}
+.q-scelte button .tondo{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}
+.q-scelte svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.q-scelte button:hover:not([disabled]){background:var(--c);color:#fff}
+.q-scelte button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.q-scelte button[disabled]{cursor:default;opacity:.45}
+.q-scelte button.giusta{opacity:1;background:var(--c);color:#fff;box-shadow:0 0 0 3px var(--carta),0 0 0 6px #3f8f46}
+.q-scelte button.sbagliata{opacity:1;box-shadow:0 0 0 3px var(--carta),0 0 0 6px #c62828}
+.q-esito{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--box);border:1px solid var(--filo)}
+.q-esito p{margin:0 0 8px}
+.q-esito .si{color:#2e7d32;font-weight:800}.q-esito .no{color:#c62828;font-weight:800}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .q-esito .si{color:#7fd08a}:root:not([data-theme="light"]) .q-esito .no{color:#ff8a80}}
+.q-azioni{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-block;border:0;cursor:pointer;padding:10px 18px;border-radius:999px;background:var(--c,#2b5f6b);color:#fff;text-decoration:none;font:800 .86rem/1.2 var(--sans);text-transform:uppercase;letter-spacing:.03em}
+.btn:hover{filter:brightness(1.1)}
+.btn.chiaro{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--filo)}
+.q-fine{text-align:center;padding:10px 0}
+.q-fine .punti{font:700 3rem/1 var(--serif);margin:6px 0}
+
+/* una parte alla volta */
+.una-parte section.parte{min-height:60vh}
+.parte-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--filo)}
+.parte-nav a{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--c,#2b5f6b);color:#fff;text-decoration:none;font:800 .86rem/1.2 var(--sans);text-transform:uppercase;letter-spacing:.03em}
+.parte-nav a.succ{margin-left:auto}
+.parte-nav a:hover{filter:brightness(1.1)}
+.parte-nav a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+@media (max-width:960px){
+html{scroll-padding-bottom:84px}
+.corpo-lezione{display:block}
+nav.indice{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:90;grid-auto-flow:column;grid-auto-columns:max-content;grid-template-columns:none;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;max-height:none;gap:8px;padding:8px 16px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px));background:var(--carta);border-top:1px solid var(--filo);box-shadow:0 -4px 14px rgba(0,0,0,.12)}
+.foglio{margin-bottom:70px}
+.indice-titolo,.indice-gruppo,.indice-testa{display:none}
+a.voce{flex:none;min-height:40px;padding:3px 12px 3px 3px;font-size:.74rem;white-space:nowrap}
+a.voce .tondo{width:34px;height:34px;border-width:2px}
+a.voce svg{width:18px;height:18px}
+a.voce:hover,a.voce[aria-current="true"]{transform:none}
+main{padding:10px 40px 40px}
+}
+@media (max-width:700px){
+.foglio{margin:0;border:0}
+header.testata{padding:16px 16px 20px}
+main{padding:4px 16px 28px}
+footer{padding:16px}
+.lemma{font-size:2rem}
+.animali{grid-template-columns:1fr}
+.q-animale{grid-template-columns:1fr}
+.quiz{padding:14px}
+}
+@media print{
+body{background:#fff}.foglio{border:0;margin:0}nav.indice,.indietro,.parte-nav,#quiz{display:none!important}
+.corpo-lezione{display:block}
+section.parte[hidden]{display:block!important}
+section.parte{break-before:page}
+article.animale{break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* indice riducibile */
+.indice-riduci{display:none}
+@media (min-width:961px){
+.indice-testa{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.indice-riduci{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;border:1px solid var(--filo);background:var(--carta);color:var(--tenue);font:700 1rem/1 system-ui,sans-serif;cursor:pointer;padding:0}
+.indice-riduci:hover{color:var(--ink)}
+.corpo-lezione{transition:grid-template-columns .2s}
+.corpo-lezione.indice-ridotto{grid-template-columns:84px minmax(0,1fr)}
+.indice-ridotto nav.indice{padding-left:16px;padding-right:0;overflow:visible;z-index:20;gap:8px}
+.indice-ridotto .indice-testa{justify-content:center;width:52px}
+.indice-ridotto .indice-titolo,.indice-ridotto .indice-gruppo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.indice-ridotto a.voce{position:relative;width:52px;min-height:52px;padding:4px;justify-content:center;border-radius:999px}
+.indice-ridotto a.voce .tondo{margin-right:0}
+.indice-ridotto a.voce:hover{transform:none}
+.indice-ridotto a.voce .nome{position:absolute;left:62px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#23262a;color:#fff;padding:7px 12px;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .12s;z-index:30}
+.indice-ridotto a.voce:hover .nome,.indice-ridotto a.voce:focus .nome{opacity:1}
+}
+</style>
+<style>
+.zm{position:fixed;top:10px;right:10px;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:100;display:flex;gap:4px;align-items:center;background:var(--surface,var(--card,#fff));border:1px solid var(--line,#ccd);border-radius:999px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.15);font-family:system-ui,sans-serif}
+.zm button{border:0;background:var(--soft,var(--paper,#eef));color:var(--ink,#123);border-radius:999px;min-width:36px;height:36px;font-weight:800;font-size:1rem;cursor:pointer;padding:0 8px;margin:0}
+.zm button:hover{background:var(--accent,#336);color:var(--accent-ink,#fff)}
+.zm button:disabled{opacity:.35;cursor:default}
+.zm button:disabled:hover{background:var(--soft,var(--paper,#eef));color:var(--ink,#123)}
+.zm span{min-width:44px;text-align:center;font-weight:700;font-size:.85rem;color:var(--muted,#567);font-variant-numeric:tabular-nums;cursor:pointer}
+body{padding-top:40px}
+@media print{.zm{display:none!important}body{padding-top:0}}
+</style>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="foglio">
+<header class="testata">
+<a class="indietro" href="../index.html">← Torna a Clima e ambienti: tutte le lezioni</a>
+<a class="indietro" href="biomi-schede.html">I biomi della Terra: schede enciclopediche</a>
+<p class="eyebrow">Geografia · Modulo II · Clima e ambienti</p>
+<p class="capitolo">Schede degli animali</p>
+<h1>Gli animali dei biomi</h1>
+<p class="sottotitolo">Sei animali per ogni bioma: dove vivono, che cosa mangiano e come si sono adattati al loro ambiente</p>
+</header>
+<div class="corpo-lezione">
+<nav class="indice" aria-label="Biomi">
+<div class="indice-testa"><p class="indice-titolo">I biomi</p><button type="button" class="indice-riduci" aria-pressed="false" aria-label="Riduci l'indice alle sole icone" title="Riduci l'indice alle sole icone">«</button></div>
+<!-- le voci dell'indice sono create dallo script, a partire dai dati -->
+</nav>
+<main id="contenuto">
+
+<!-- ======================= INTRODUZIONE ======================= -->
+<section class="parte" id="adattamento" style="--c:#2b5f6b" aria-labelledby="t-adattamento">
+<div class="lemma-testa">
+<p class="etichetta"><span class="pallino"></span>Prima di cominciare</p>
+<h2 class="lemma" id="t-adattamento">Ogni animale al suo posto</h2>
+</div>
+<div class="testo">
+<p class="sfida"><b>La parola chiave</b>Un animale è <strong>adattato</strong> al suo ambiente quando il suo corpo e il suo comportamento gli permettono di sopravvivere proprio lì: trovare cibo e acqua, difendersi, sopportare il caldo o il freddo, far nascere i piccoli.</p>
+<p>Gli adattamenti non si scelgono: si formano lentamente, in moltissime generazioni. Gli individui che per caso nascono con una caratteristica utile in quell'ambiente sopravvivono più facilmente e la trasmettono ai figli. Per questo, in biomi simili di continenti diversi, troviamo animali di specie diverse che però si somigliano nel modo di vivere.</p>
+<h3>Quattro modi per farcela</h3>
+<div class="strategie">
+<div><h4>Il corpo</h4><p>Pellicce spesse o pelo corto, orecchie grandi o piccole, zampe larghe per la neve o per la sabbia.</p></div>
+<div><h4>Il colore</h4><p>Mimetizzarsi per non farsi vedere, oppure colori vivaci per avvisare: «sono velenoso».</p></div>
+<div><h4>Il comportamento</h4><p>Uscire di notte, scavare tane, vivere in branco, fare provviste per l'inverno.</p></div>
+<div><h4>Il tempo</h4><p>Andare in letargo quando il cibo manca, oppure migrare verso luoghi con più erba e acqua.</p></div>
+</div>
+<h3>Come sono fatte le schede</h3>
+<p>Per ogni bioma trovi <strong>sei animali</strong>. Ogni scheda ha una foto, il nome comune e il nome scientifico (in latino, uguale in tutto il mondo), tre informazioni essenziali e il riquadro più importante: <strong>come si è adattato</strong> al suo bioma.</p>
+<p>Sotto il nome c'è un pallino colorato: indica il <strong>rischio di estinzione</strong> della specie secondo la Lista Rossa dell'IUCN, l'organizzazione internazionale che studia lo stato della natura.</p>
+<ul class="legenda">
+<li><span class="stato st-LC">Non a rischio</span></li>
+<li><span class="stato st-NT">Quasi minacciata</span></li>
+<li><span class="stato st-VU">Vulnerabile</span></li>
+<li><span class="stato st-EN">In pericolo</span></li>
+<li><span class="stato st-CR">In pericolo critico</span></li>
+<li><span class="stato st-NE">Non valutata o domestica</span></li>
+</ul>
+<p>Alla fine, nella parte <a href="#quiz">Mettiti alla prova</a>, puoi verificare se riconosci il bioma di ogni animale.</p>
+<div class="sapevi"><h4>Lo sapevi?</h4><p>La Lista Rossa cambia nel tempo: alcune specie, grazie alla protezione, passano a una categoria di rischio più bassa, come l'antilope saiga delle steppe; altre, purtroppo, peggiorano. Le categorie di queste schede sono quelle indicate dall'IUCN negli ultimi anni.</p></div>
+</div>
+</section>
+
+<!-- le sezioni dei biomi sono create dallo script, a partire dai dati -->
+
+<!-- ======================= QUIZ ======================= -->
+<section class="parte" id="quiz" style="--c:#4757a8" aria-labelledby="t-quiz" hidden>
+<div class="lemma-testa">
+<p class="etichetta"><span class="pallino"></span>Per ripassare</p>
+<h2 class="lemma" id="t-quiz">Mettiti alla prova</h2>
+</div>
+<p class="testo">Dieci animali, scelti a caso tra i 48 delle schede. Per ognuno, tocca il bioma in cui vive. Dopo ogni risposta leggi perché: è lì che si impara.</p>
+<div class="quiz" id="q-box" aria-live="polite"></div>
+</section>
+</main>
+</div>
+<footer>
+<p>Foto: caricate da Wikipedia e Wikimedia Commons; sotto ogni foto c'è il collegamento alla pagina del file, con l'autore e la licenza. Se una foto non si carica, la scheda resta comunque leggibile.</p>
+<p>Testi originali, scritti per ragazzi della scuola secondaria di primo grado. Misure e numeri sono indicativi; le categorie di rischio sono quelle della Lista Rossa IUCN (per l'orso marsicano, la Lista Rossa italiana).</p>
+</footer>
+</div>
+<!-- zoom-ctrl v2: ingrandimento di tutta la pagina, uguale in tutto il sito -->
+<div class="zm" role="group" aria-label="Dimensione della pagina">
+<button type="button" data-z="-1" title="Restringi (tasto −)" aria-label="Restringi">A−</button><span data-zv title="Torna al 100%">100%</span><button type="button" data-z="1" title="Allarga (tasto +)" aria-label="Allarga">A+</button><button type="button" data-z="0" title="Dimensione normale (tasto 0)" aria-label="Dimensione normale">↺</button>
+</div>
+<!-- /zoom-ctrl -->
+<script>
+(function(){
+"use strict";
+/* ======================= I DATI =======================
+   Per ogni bioma: id, nome, colore, icona, zona, la «sfida» del bioma e sei animali.
+   Per ogni animale: n nome, s nome scientifico, w titolo su it.wikipedia (per la foto),
+   en titolo su en.wikipedia se quello italiano non ha foto, st rischio IUCN, f:1 se il nome è femminile. */
+var IC={
+ pluviale:'<path d="M12 21v-8"/><path d="M6.5 13a4 4 0 0 1 .8-7.6 5 5 0 0 1 9.4 0 4 4 0 0 1 .8 7.6z"/><path d="M4 16v2M20 16v2M7 19v2M17 19v2"/>',
+ savana:'<path d="M3 9c3-3.5 15-3.5 18 0z"/><path d="M12 9v11M12 13l-4-4M12 12l4-3"/><path d="M2 20h20"/>',
+ deserto:'<path d="M10 21V5a2 2 0 0 1 4 0v16"/><path d="M10 14H7.5A2.5 2.5 0 0 1 5 11.5V8"/><path d="M14 11h2.5A2.5 2.5 0 0 0 19 8.5V6"/><path d="M3 21h18"/>',
+ mediterranea:'<path d="M5 20c4-5 8-9 14-15"/><path d="M8.5 16c-.6-2.6.8-4.8 3-5.4.6 2.6-.8 4.8-3 5.4zM13 11.5c-.6-2.6.8-4.8 3-5.4.6 2.6-.8 4.8-3 5.4zM10 15c2.6.6 4.8-.8 5.4-3-2.6-.6-4.8.8-5.4 3z"/>',
+ latifoglie:'<circle cx="12" cy="9" r="6"/><path d="M12 15v6M9 21h6M12 12l-2.2-2.2M12 13.2l2.6-2.6"/>',
+ prateria:'<path d="M2 20h20"/><path d="M6 20c0-5-1.5-8-3-10M9 20c0-6 1-10 3-13M13 20c0-5 2-8 5-10M17 20c0-4 1-6.5 4-8"/>',
+ taiga:'<path d="M12 3l-5 7h3l-4 6h12l-4-6h3z"/><path d="M12 16v5"/>',
+ tundra:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/>',
+ zampa:'<ellipse cx="12" cy="15.5" rx="4.2" ry="3.6"/><circle cx="6" cy="10" r="1.8"/><circle cx="9.5" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/><circle cx="18" cy="10" r="1.8"/>',
+ quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><path d="M12 17.2v.1"/>'
+};
+var ST={LC:"Specie non a rischio",NT:"Specie quasi minacciata",VU:"Specie vulnerabile",EN:"Specie in pericolo",CR:"Specie in pericolo critico",DOM:"Animale domestico",NE:"Specie non valutata"};
+
+var B=[
+{id:"pluviale",nome:"Foresta pluviale",c:"#1f7a4d",zona:"Zona calda",
+ sfida:"Qui fa caldo e piove tutto l'anno: il cibo non manca mai. Il problema sono lo spazio e la luce. La vita si concentra in alto, sulla volta degli alberi, e la concorrenza tra le specie è fortissima: molti animali vivono sui rami e hanno modi speciali per nascondersi o per farsi notare.",
+ a:[
+ {n:"Giaguaro",s:"Panthera onca",w:"Panthera onca",st:"NT",
+  foto:[{file:"130_Jaguar_crossing_the_river_in_Encontro_das_Águas_State_Park_Photo_by_Giles_Laurent.jpg",autore:"© Giles Laurent, gileslaurent.com",lic:"CC BY-SA 4.0",licUrl:"https://creativecommons.org/licenses/by-sa/4.0/deed.it",dida:"Un giaguaro attraversa a nuoto un fiume nel Pantanal (Brasile)."},
+        {file:"Panthera_onca_,Yaguareté_macho_,_27.09.2023_,_Bioparque_de_Fundacion_Temaiken_,_Escobar_,_Buenos_aires_,_Argentina.jpg",lic:"CC BY-SA 4.0",licUrl:"https://creativecommons.org/licenses/by-sa/4.0/deed.it",dida:"Giaguaro maschio nel bioparco Temaikèn (Argentina)."}],
+  dove:"foreste dell'America centrale e meridionale, soprattutto l'Amazzonia",
+  mangia:"carnivoro: pecari, cervi, capibara, caimani, tartarughe e pesci",
+  misure:"fino a circa 1,8 m senza la coda; può superare i 100 kg",
+  adatt:"Il mantello giallo con macchie a forma di rosa lo rende quasi invisibile tra le luci e le ombre del sottobosco, dove caccia all'agguato. A differenza di molti altri felini ama l'acqua: nuota benissimo e caccia anche lungo i fiumi.",
+  sap:"In proporzione alla taglia ha il morso più potente tra i grandi felini: riesce a rompere il guscio di una tartaruga."},
+ {n:"Gorilla",s:"Gorilla gorilla, Gorilla beringei",w:"Gorilla",st:"CR",
+  dove:"foreste dell'Africa centrale, nel bacino del fiume Congo e sulle montagne vicine",
+  mangia:"quasi solo vegetali: foglie, germogli, steli, frutti",
+  misure:"il maschio arriva a 1,8 m in piedi e a circa 200 kg",
+  adatt:"Vive soprattutto a terra, nel sottobosco, dove trova foglie e germogli in ogni mese dell'anno: nella foresta pluviale non c'è una stagione senza cibo. Vive in gruppi guidati da un maschio adulto, il «dorso argentato». Ogni sera costruisce un nido di rami e foglie per dormire.",
+  sap:"È il più grande dei primati. Le due specie di gorilla sono in pericolo critico a causa della caccia, delle malattie e della distruzione della foresta."},
+ {n:"Orango",s:"Pongo",w:"Pongo",st:"CR",
+  foto:[{file:"Orangutan_and_infant_Sumatra.jpg",lic:"CC BY-SA 4.0",licUrl:"https://creativecommons.org/licenses/by-sa/4.0/deed.it",dida:"Un orango con il suo piccolo, a Sumatra."},
+        {file:"Orangutan_Pongo_pygmeus_pygmeus.jpg",lic:"CC BY-SA 4.0",licUrl:"https://creativecommons.org/licenses/by-sa/4.0/deed.it",dida:"Orango del Borneo."}],
+  dove:"foreste delle isole del Borneo e di Sumatra, nel Sud-est asiatico",
+  mangia:"soprattutto frutti, poi foglie, cortecce e qualche insetto",
+  misure:"il maschio arriva a circa 1,4 m e a 90 kg",
+  adatt:"È il più grande animale che vive quasi sempre sugli alberi. Le braccia lunghissime (aperte superano i 2 metri) e le mani e i piedi adatti ad afferrare gli permettono di spostarsi di ramo in ramo senza scendere a terra.",
+  sap:"Il nome viene dal malese <em>orang hutan</em>, «uomo della foresta». La sua foresta viene abbattuta soprattutto per le piantagioni di palma da olio."},
+ {n:"Bradipo tridattilo",s:"Bradypus variegatus",w:"Bradypus variegatus",st:"LC",
+  dove:"foreste dell'America centrale e meridionale",
+  mangia:"foglie",
+  misure:"circa 60 cm e 4 kg",
+  adatt:"Passa quasi tutta la vita appeso ai rami a testa in giù, grazie a tre lunghi artigli ricurvi per zampa. Le foglie nutrono poco: per risparmiare energia si muove pochissimo e lentamente. Nel pelo crescono minuscole alghe che lo colorano di verde e lo mimetizzano tra le foglie.",
+  sap:"Scende a terra più o meno una volta alla settimana, solo per fare i bisogni."},
+ {n:"Tucano toco",s:"Ramphastos toco",w:"Ramphastos toco",st:"LC",
+  dove:"foreste e boschi dell'America meridionale, soprattutto in Brasile",
+  mangia:"soprattutto frutti, ma anche insetti, uova e piccoli animali",
+  misure:"circa 60 cm, di cui quasi 20 di becco",
+  adatt:"Il grande becco sembra pesante, ma è leggerissimo, perché dentro è fatto come una spugna. Gli serve per raggiungere i frutti in punta ai rami più sottili, che non reggerebbero il suo peso, e lo aiuta anche a disperdere il calore del corpo.",
+  sap:"Per dormire gira la testa all'indietro e appoggia il becco sulla schiena, coprendolo con la coda."},
+ {n:"Rana freccia",s:"Dendrobates tinctorius",w:"Dendrobates tinctorius",st:"LC",f:1,
+  dove:"foreste della Guyana e dell'Amazzonia nord-orientale",
+  mangia:"formiche, termiti e altri piccoli insetti",
+  misure:"4-5 cm",
+  adatt:"I colori vivacissimi sono un avvertimento per i predatori: «attento, sono velenosa». Il veleno, che si trova nella pelle, lo ricava dagli insetti di cui si nutre: le rane allevate nei terrari, che mangiano altro cibo, non sono velenose.",
+  sap:"Alcuni popoli indigeni usavano il veleno di rane di questa famiglia per le punte delle frecce da caccia: da qui il nome «rane freccia»."}
+ ]},
+{id:"savana",nome:"Savana",c:"#97670b",zona:"Zona calda",
+ sfida:"Per molti mesi non piove: l'erba secca e l'acqua diventa rara. Gli erbivori devono spostarsi in cerca di pascoli e di pozze. In una pianura aperta, quasi senza alberi, bisogna saper correre, vedere lontano, vivere in gruppo o mimetizzarsi nell'erba.",
+ a:[
+ {n:"Leone",s:"Panthera leo",w:"Panthera leo",st:"VU",
+  dove:"savane dell'Africa a sud del Sahara; un piccolo gruppo vive in India",
+  mangia:"carnivoro: zebre, gnu, bufali, antilopi",
+  misure:"il maschio può pesare fino a circa 250 kg",
+  adatt:"È l'unico felino che vive in gruppo, il branco. Nella savana aperta le prede vedono arrivare il pericolo da lontano: cacciando insieme, le leonesse riescono a circondarle. Il colore fulvo del mantello si confonde con l'erba secca.",
+  sap:"Il leone passa gran parte della giornata a riposare, anche 20 ore: così risparmia energia nelle ore più calde."},
+ {n:"Elefante africano",s:"Loxodonta africana",w:"Loxodonta africana",st:"EN",
+  dove:"savane e boschi dell'Africa a sud del Sahara",
+  mangia:"erbe, foglie, cortecce e frutti: anche 150 kg al giorno",
+  misure:"fino a 4 m di altezza e 6 tonnellate",
+  adatt:"Le grandi orecchie, piene di vasi sanguigni, funzionano come ventagli: sventolandole raffredda il sangue. Con la proboscide beve e si spruzza acqua e fango per proteggersi dal sole. Nella stagione secca scava con zanne e zampe nei letti dei fiumi asciutti, dove trova l'acqua sotto la sabbia.",
+  sap:"È il più grande animale terrestre. È minacciato dal bracconaggio per l'avorio delle zanne."},
+ {n:"Giraffa",s:"Giraffa camelopardalis",w:"Giraffa camelopardalis",st:"VU",f:1,
+  dove:"savane dell'Africa orientale e meridionale",
+  mangia:"soprattutto foglie di acacia",
+  misure:"fino a 5,5 m di altezza e oltre una tonnellata",
+  adatt:"Il lungo collo le permette di mangiare le foglie più alte delle acacie, dove gli altri erbivori non arrivano. La lingua, lunga circa 45 cm e molto resistente, afferra le foglie in mezzo alle spine. Può restare diversi giorni senza bere, perché ricava acqua dalle foglie.",
+  sap:"Il suo collo, lunghissimo, ha lo stesso numero di vertebre del nostro: sette."},
+ {n:"Zebra",s:"Equus quagga",w:"Equus quagga",st:"NT",f:1,
+  dove:"savane dell'Africa orientale e meridionale",
+  mangia:"erbe",
+  misure:"circa 1,3 m al garrese e 300 kg",
+  adatt:"Vive in grandi branchi e durante la migrazione si sposta insieme agli gnu, seguendo le piogge e l'erba fresca. Quando il branco fugge, le strisce in movimento confondono i predatori; secondo gli studiosi tengono lontane anche le mosche che pungono.",
+  sap:"Non esistono due zebre con le stesse strisce: sono come un'impronta digitale."},
+ {n:"Ghepardo",s:"Acinonyx jubatus",w:"Acinonyx jubatus",st:"VU",
+  dove:"savane dell'Africa; pochissimi esemplari in Iran",
+  mangia:"carnivoro: gazzelle e piccole antilopi",
+  misure:"fino a circa 1,4 m senza la coda e 60 kg",
+  adatt:"È l'animale terrestre più veloce: in pochi secondi raggiunge circa 100 km/h. Il corpo snello, le zampe lunghe e la coda, che fa da timone nelle curve, sono perfetti per la caccia in campo aperto. Caccia di giorno, quando leoni e iene riposano.",
+  sap:"Lo scatto dura poco: dopo una corsa di qualche centinaio di metri deve fermarsi a riprendere fiato."},
+ {n:"Gnu",s:"Connochaetes taurinus",w:"Connochaetes taurinus",st:"LC",
+  dove:"savane dell'Africa orientale e meridionale",
+  mangia:"erbe basse e fresche",
+  misure:"circa 1,4 m al garrese e fino a 250 kg",
+  adatt:"Ogni anno, tra il Serengeti e il Masai Mara, oltre un milione di gnu compie una lunga migrazione circolare seguendo le piogge. Le femmine partoriscono quasi tutte nelle stesse settimane: i piccoli sono così tanti che i predatori non riescono a catturarli tutti, e pochi minuti dopo la nascita sanno già correre.",
+  sap:"Durante la migrazione gli gnu devono attraversare fiumi pieni di coccodrilli."}
+ ]},
+{id:"deserto",nome:"Deserto",c:"#b4531f",zona:"Zona calda",
+ sfida:"L'acqua manca quasi sempre; di giorno fa caldissimo e di notte può fare freddo. Gli animali devono risparmiare acqua, ricavarla dal cibo, ripararsi dal sole e spesso muoversi solo di notte. Anche camminare è difficile: la sabbia è rovente e si sposta.",
+ a:[
+ {n:"Dromedario",s:"Camelus dromedarius",w:"Camelus dromedarius",st:"DOM",
+  dove:"Africa settentrionale e Medio Oriente, allevato dalle persone; selvatico solo in Australia, dove è stato portato",
+  mangia:"erbe secche, foglie e piante spinose",
+  misure:"circa 2 m al garrese e 400-600 kg",
+  adatt:"Può restare più di una settimana senza bere e poi bere oltre 100 litri in pochi minuti. La gobba non contiene acqua ma grasso, una riserva di energia. Ciglia lunghe e narici che si chiudono lo proteggono dalla sabbia; i piedi larghi non affondano.",
+  sap:"Il dromedario ha una gobba sola, il cammello delle steppe dell'Asia ne ha due."},
+ {n:"Fennec",s:"Vulpes zerda",w:"Vulpes zerda",st:"LC",
+  dove:"deserto del Sahara",
+  mangia:"onnivoro: insetti, piccoli roditori, lucertole, uova, radici e frutti",
+  misure:"circa 40 cm più la coda; 1-1,5 kg",
+  adatt:"È la volpe più piccola del mondo e ha le orecchie più grandi in proporzione al corpo, lunghe fino a 15 cm: disperdono il calore e gli fanno sentire le prede sotto la sabbia. Le piante dei piedi sono coperte di pelo, per camminare sulla sabbia bollente. Di giorno resta nella tana ed esce di notte.",
+  sap:"Può vivere a lungo senza bere: ricava l'acqua di cui ha bisogno dal cibo."},
+ {n:"Addax",s:"Addax nasomaculatus",w:"Addax nasomaculatus",st:"CR",
+  dove:"deserto del Sahara, oggi solo in poche zone del Niger e del Ciad",
+  mangia:"erbe e arbusti del deserto",
+  misure:"circa 1 m al garrese; fino a circa 120 kg",
+  adatt:"È l'antilope più adattata al deserto: può vivere quasi senza bere, ricavando l'acqua dalle piante. Il mantello chiaro, quasi bianco d'estate, riflette i raggi del sole; gli zoccoli larghi non affondano nella sabbia.",
+  sap:"In natura ne restano meno di cento: è uno dei mammiferi più rari della Terra, quasi scomparso a causa della caccia."},
+ {n:"Diavolo spinoso",s:"Moloch horridus",w:"Moloch horridus",st:"LC",
+  dove:"deserti dell'Australia",
+  mangia:"formiche, anche migliaia in un solo pasto",
+  misure:"circa 20 cm",
+  adatt:"Il corpo è coperto di spine che lo difendono dai predatori. Tra le squame ha minuscoli canali: l'acqua della rugiada o della sabbia umida su cui cammina risale lungo questi canali fino alla bocca. In pratica riesce a bere… con la pelle.",
+  sap:"Nonostante il nome è una piccola lucertola innocua e lentissima."},
+ {n:"Scarabeo della nebbia",s:"Onymacris unguicularis",w:"Onymacris unguicularis",en:"Onymacris unguicularis",st:"NE",
+  dove:"deserto del Namib, in Namibia, vicino alla costa dell'Oceano Atlantico",
+  mangia:"pezzetti di piante e semi portati dal vento",
+  misure:"circa 2 cm",
+  adatt:"Nel Namib non piove quasi mai, ma di notte dall'oceano arriva la nebbia. All'alba lo scarabeo sale in cima a una duna e si mette a testa in giù, con il dorso rivolto al vento: le goccioline di nebbia si posano sul dorso e scivolano fino alla sua bocca.",
+  sap:"Gli ingegneri studiano il suo dorso per inventare reti che raccolgono acqua dalla nebbia."},
+ {n:"Crotalo ceraste",s:"Crotalus cerastes",w:"Crotalus cerastes",st:"LC",
+  dove:"deserti degli Stati Uniti sud-occidentali e del Messico",
+  mangia:"piccoli roditori e lucertole",
+  misure:"50-80 cm",
+  adatt:"Sulla sabbia rovente si muove «di lato»: solleva il corpo e lo appoggia solo in pochi punti, lasciando tracce a forma di J. Così tocca poco la sabbia calda e non scivola. Sopra gli occhi ha due piccole «corna» di squame. Di giorno si seppellisce nella sabbia all'ombra dei cespugli.",
+  sap:"È un serpente a sonagli: velenoso, avvisa del pericolo agitando la coda."}
+ ]},
+{id:"mediterranea",nome:"Macchia mediterranea",c:"#5c7524",zona:"Zone temperate",
+ sfida:"Gli inverni sono miti, ma l'estate è calda e secca proprio quando servirebbe più acqua. Molti animali sono attivi all'alba, al tramonto o di notte; alcuni rallentano nei mesi più caldi, altri arrivano in primavera dall'Africa. In più, d'estate, c'è il pericolo degli incendi.",
+ a:[
+ {n:"Cinghiale",s:"Sus scrofa",w:"Sus scrofa",st:"LC",
+  dove:"Europa, Asia e Africa settentrionale; in Italia quasi ovunque",
+  mangia:"onnivoro: ghiande, radici, tuberi, frutti, larve, piccoli animali",
+  misure:"fino a 1,8 m; il maschio può superare i 100 kg",
+  adatt:"Con il grugno robusto rovista e scava il terreno per trovare radici, tuberi e larve. Mangia quasi di tutto e si adatta a molti ambienti. Nella macchia fitta trova riparo e d'estate si rotola nel fango per rinfrescarsi e liberarsi dai parassiti.",
+  sap:"Il maiale domestico discende dal cinghiale."},
+ {n:"Istrice",s:"Hystrix cristata",w:"Hystrix cristata",st:"LC",
+  dove:"Italia, soprattutto al Centro e al Sud, e Africa settentrionale",
+  mangia:"vegetali: radici, bulbi, frutti, cortecce",
+  misure:"60-90 cm; fino a circa 20 kg",
+  adatt:"È il roditore più grande d'Italia. Di giorno riposa nelle tane, al riparo dal caldo, ed esce di notte. Quando è in pericolo alza i lunghi aculei e li fa vibrare, con un rumore che spaventa i predatori.",
+  sap:"Non lancia gli aculei, è una leggenda: si staccano facilmente quando qualcosa li tocca."},
+ {n:"Tartaruga di Hermann",s:"Testudo hermanni",w:"Testudo hermanni",st:"NT",f:1,
+  dove:"Europa meridionale, sulle coste del Mediterraneo; in Italia soprattutto in Toscana, Lazio, al Sud e nelle isole",
+  mangia:"erbe, foglie, fiori e frutti",
+  misure:"15-20 cm; circa 1 kg",
+  adatt:"D'inverno va in letargo, sepolta nel terreno. Nei giorni più caldi dell'estate si nasconde all'ombra dei cespugli ed è attiva soprattutto al mattino presto. Il guscio la protegge dai predatori, ma non dal fuoco: gli incendi e la distruzione della macchia sono la sua minaccia principale.",
+  sap:"È protetta dalla legge: non si può prelevare dalla natura."},
+ {n:"Upupa",s:"Upupa epops",w:"Upupa epops",st:"LC",f:1,
+  dove:"Europa, Asia e Africa; in Italia arriva in primavera",
+  mangia:"insetti e larve che cerca nel terreno",
+  misure:"circa 27 cm",
+  adatt:"Con il lungo becco sottile e ricurvo fruga nel terreno e tra le pietre alla ricerca di larve e insetti. È migratrice: arriva in primavera dall'Africa, quando gli insetti abbondano, e riparte in autunno. Quando è agitata apre a ventaglio la cresta di piume.",
+  sap:"Il suo nome imita il verso: «up-up-up»."},
+ {n:"Gruccione",s:"Merops apiaster",w:"Merops apiaster",st:"LC",
+  dove:"Europa meridionale, Africa settentrionale e Asia occidentale; d'inverno in Africa",
+  mangia:"insetti che cattura in volo, soprattutto api, vespe e libellule",
+  misure:"circa 28 cm",
+  adatt:"Caccia in volo nelle giornate calde e assolate, quando gli insetti volano di più. Dopo aver catturato un'ape la sbatte contro un ramo per togliere il pungiglione, poi la inghiotte. Fa il nido in lunghe gallerie scavate nelle scarpate di terra.",
+  sap:"È uno degli uccelli più colorati d'Europa: giallo, azzurro, verde e castano."},
+ {n:"Cicala",s:"Lyristes plebejus",w:"Lyristes plebejus",en:"Lyristes plebejus",st:"NE",f:1,
+  dove:"Europa meridionale e regioni del Mediterraneo",
+  mangia:"succhia la linfa di alberi e arbusti",
+  misure:"3-4 cm",
+  adatt:"Le larve vivono sotto terra per alcuni anni, al riparo dal caldo e dal secco, succhiando la linfa delle radici. L'adulto vive solo poche settimane d'estate e canta proprio nelle ore più calde: solo i maschi cantano, facendo vibrare due membrane sull'addome per attirare le femmine.",
+  sap:"La favola della cicala e della formica è ingiusta: d'estate la cicala non perde tempo, si riproduce."}
+ ]},
+{id:"latifoglie",nome:"Foresta di latifoglie",c:"#9a4d22",zona:"Zone temperate",
+ sfida:"Ci sono quattro stagioni. Estate e autunno sono ricchi di cibo, ma l'inverno è freddo, gli alberi perdono le foglie e il cibo scarseggia. Gli animali devono fare provviste, ingrassare e andare in letargo, oppure migrare verso sud.",
+ a:[
+ {n:"Cervo",s:"Cervus elaphus",w:"Cervus elaphus",st:"LC",
+  dove:"Europa, Asia e Africa settentrionale; in Italia sulle Alpi e sugli Appennini",
+  mangia:"erbe, foglie, germogli, ghiande e cortecce",
+  misure:"il maschio arriva a 1,4 m al garrese e a oltre 200 kg",
+  adatt:"Il maschio porta i palchi, le corna, che cadono ogni anno alla fine dell'inverno e ricrescono più grandi. D'inverno, quando l'erba è sotto la neve, si nutre di rametti e cortecce. In autunno i maschi emettono un forte richiamo, il bramito, per sfidare i rivali.",
+  sap:"Mentre ricrescono, i palchi sono coperti da una pelle morbida chiamata «velluto»."},
+ {n:"Scoiattolo rosso",s:"Sciurus vulgaris",w:"Sciurus vulgaris",st:"LC",
+  dove:"boschi dell'Europa e dell'Asia; in Italia soprattutto al Nord e lungo gli Appennini",
+  mangia:"semi, ghiande, nocciole, pigne, funghi",
+  misure:"circa 22 cm più la coda; 300 g",
+  adatt:"In autunno nasconde ghiande e nocciole nel terreno e nei buchi degli alberi: sono le provviste per l'inverno. Non va in letargo, ma nei giorni più freddi resta nel nido. La lunga coda lo aiuta a stare in equilibrio sui rami e lo copre come una coperta.",
+  sap:"Molti semi nascosti vengono dimenticati e germogliano: così lo scoiattolo aiuta il bosco a crescere."},
+ {n:"Ghiro",s:"Glis glis",w:"Glis glis",st:"LC",
+  dove:"boschi dell'Europa, compresa l'Italia",
+  mangia:"frutti, ghiande, nocciole, faggiole, a volte insetti",
+  misure:"circa 15 cm più la coda; 100-200 g",
+  adatt:"In autunno mangia moltissimo e accumula grasso, poi va in letargo per sei o sette mesi in una tana: il cuore rallenta e la temperatura del corpo si abbassa, così consuma pochissima energia.",
+  sap:"Da qui il modo di dire «dormire come un ghiro». Gli antichi Romani lo allevavano per mangiarlo."},
+ {n:"Picchio rosso maggiore",s:"Dendrocopos major",w:"Dendrocopos major",st:"LC",
+  dove:"boschi dell'Europa e dell'Asia, anche in Italia",
+  mangia:"insetti e larve nel legno; d'inverno anche semi e pigne",
+  misure:"circa 23 cm",
+  adatt:"Con il becco robusto picchia sui tronchi per scavare il nido e per cercare le larve sotto la corteccia; le estrae con una lingua lunghissima e appiccicosa. Le zampe con due dita in avanti e due indietro e la coda rigida gli permettono di restare aggrappato al tronco.",
+  sap:"Il suo cranio è fatto in modo da sopportare i colpi: può picchiare migliaia di volte al giorno."},
+ {n:"Orso bruno marsicano",s:"Ursus arctos marsicanus",w:"Ursus arctos marsicanus",st:"CR",nota:"Lista Rossa italiana",
+  dove:"Appennino centrale, nel Parco Nazionale d'Abruzzo, Lazio e Molise e nelle zone vicine",
+  mangia:"onnivoro: frutti, bacche, ghiande, faggiole, erbe, insetti",
+  misure:"il maschio può arrivare a circa 200 kg",
+  adatt:"In autunno mangia grandi quantità di ghiande, faggiole e frutti per accumulare grasso; poi passa l'inverno nella tana, in un lungo sonno durante il quale non mangia. Il bosco di latifoglie gli fornisce cibo e rifugio.",
+  sap:"Vive solo in Italia e ne restano circa cinquanta-sessanta esemplari."},
+ {n:"Bisonte europeo",s:"Bison bonasus",w:"Bison bonasus",st:"NT",
+  dove:"foresta di Białowieża (Polonia e Bielorussia) e altre riserve d'Europa",
+  mangia:"erbe, foglie, germogli; d'inverno cortecce e rami",
+  misure:"fino a 1,9 m al garrese e quasi una tonnellata",
+  adatt:"È il mammifero terrestre più grande d'Europa. Vive nei boschi radi e nelle radure, dove mangia erbe e foglie; d'inverno si nutre anche di cortecce e rametti e il suo pelo diventa più lungo e folto.",
+  sap:"Nel 1927 era scomparso in natura: è stato salvato partendo da una dozzina di animali rimasti negli zoo."}
+ ]},
+{id:"prateria",nome:"Prateria",c:"#6b7419",zona:"Zone temperate",
+ sfida:"Piove poco e mancano gli alberi: non ci sono nascondigli e il vento soffia forte. Le estati sono calde e gli inverni gelidi. Gli erbivori vivono in branchi e corrono veloci; molti piccoli animali scavano tane sotto terra.",
+ a:[
+ {n:"Bisonte americano",s:"Bison bison",w:"Bison bison",st:"NT",
+  dove:"Grandi Pianure dell'America settentrionale, oggi soprattutto in parchi come Yellowstone",
+  mangia:"erbe",
+  misure:"fino a 1,9 m al garrese e circa una tonnellata",
+  adatt:"Si sposta in branchi per brucare l'erba. Il pelo folto e lanoso su testa e spalle lo protegge dal freddo; d'inverno spazza via la neve con il muso per raggiungere l'erba. Rotolandosi nella polvere si libera degli insetti.",
+  sap:"Nell'Ottocento ne vivevano decine di milioni; la caccia li ridusse a meno di mille."},
+ {n:"Cane della prateria",s:"Cynomys ludovicianus",w:"Cynomys ludovicianus",st:"LC",
+  dove:"Grandi Pianure degli Stati Uniti, del Canada e del Messico",
+  mangia:"erbe, radici e semi",
+  misure:"circa 35 cm; 1 kg",
+  adatt:"Non è un cane, ma un roditore parente dello scoiattolo. Vive in grandi colonie, in reti di gallerie sotterranee che lo riparano dal caldo, dal freddo e dai predatori. Quando una sentinella vede un pericolo lancia un richiamo simile a un abbaio: da qui il nome.",
+  sap:"Le sue colonie, dette «città», possono contenere migliaia di animali."},
+ {n:"Coyote",s:"Canis latrans",w:"Canis latrans",st:"LC",
+  dove:"America settentrionale e centrale",
+  mangia:"onnivoro: roditori, conigli, uccelli, frutti, carcasse",
+  misure:"circa 1 m più la coda; 10-20 kg",
+  adatt:"Ha un udito finissimo: sente i piccoli roditori che si muovono sotto l'erba o sotto la neve e li cattura con un balzo. Mangia quasi di tutto, ed è per questo che si è diffuso in quasi tutta l'America, fino alle periferie delle grandi città.",
+  sap:"Il nome viene dalla lingua degli Aztechi, il nahuatl."},
+ {n:"Cavallo di Przewalski",s:"Equus ferus przewalskii",w:"Equus ferus przewalskii",st:"EN",
+  dove:"steppe della Mongolia, dove è stato reintrodotto; piccoli gruppi in Cina e Kazakistan",
+  mangia:"erbe",
+  misure:"circa 1,3 m al garrese e 300 kg",
+  adatt:"È piccolo e robusto, con il collo corto e la criniera dritta. D'inverno il pelo diventa lungo e folto per resistere al freddo della steppa. Vive in piccoli branchi che si spostano in cerca di erba e di acqua.",
+  sap:"Negli anni Sessanta era scomparso in natura; grazie agli animali degli zoo oggi è tornato a vivere libero in Mongolia."},
+ {n:"Antilope saiga",s:"Saiga tatarica",w:"Saiga tatarica",st:"NT",f:1,
+  dove:"steppe del Kazakistan e della Mongolia",
+  mangia:"erbe, anche piante salate",
+  misure:"circa 75 cm al garrese e 40 kg",
+  adatt:"Il naso grosso e ricadente, simile a una piccola proboscide, filtra la polvere sollevata dalle mandrie d'estate e riscalda l'aria gelida prima che arrivi ai polmoni d'inverno. Compie lunghe migrazioni nella steppa a seconda delle stagioni.",
+  sap:"Negli anni Duemila era quasi scomparsa per la caccia; grazie alla protezione, oggi in Kazakistan se ne contano più di un milione."},
+ {n:"Nandù",s:"Rhea americana",w:"Rhea americana",st:"NT",
+  dove:"pampa e altre praterie dell'America meridionale",
+  mangia:"onnivoro: foglie, semi, insetti, piccoli animali",
+  misure:"fino a circa 1,5 m di altezza e 30-40 kg",
+  adatt:"Non vola, ma nella pampa aperta, dove non ci sono nascondigli, corre velocissimo, fino a circa 60 km/h. Usa le ali come un timone per cambiare direzione all'improvviso e sfuggire ai predatori.",
+  sap:"È il maschio a covare le uova, che più femmine depongono nello stesso nido."}
+ ]},
+{id:"taiga",nome:"Taiga",c:"#24594b",zona:"Zone fredde",
+ sfida:"L'inverno dura sei o sette mesi, è gelido e la neve copre il suolo; l'estate è breve. Gli animali hanno pellicce spesse e zampe adatte alla neve; per superare i mesi in cui il cibo scarseggia vanno in letargo, migrano o cacciano in gruppo.",
+ a:[
+ {n:"Alce",s:"Alces alces",w:"Alces alces",st:"LC",
+  dove:"Canada, Alaska, Scandinavia e Russia",
+  mangia:"foglie, rami, cortecce e piante acquatiche",
+  misure:"fino a oltre 2 m al garrese; il maschio supera i 600 kg",
+  adatt:"Le zampe lunghissime gli permettono di camminare nella neve alta e nelle paludi della taiga. D'estate mangia piante acquatiche, immergendo la testa nei laghi; d'inverno rosicchia rami e cortecce. Il maschio ha grandi corna a forma di pala.",
+  sap:"È il più grande cervo del mondo, ed è anche un ottimo nuotatore."},
+ {n:"Lince",s:"Lynx lynx",w:"Lynx lynx",st:"LC",f:1,
+  dove:"foreste dell'Europa e dell'Asia, soprattutto in Scandinavia e Russia; poche sulle Alpi",
+  mangia:"carnivora: lepri, caprioli, piccoli cervi, uccelli",
+  misure:"circa 1 m; fino a 30 kg",
+  adatt:"Le zampe larghe e pelose funzionano come racchette da neve e non affondano. Ha una vista e un udito finissimi. Caccia all'agguato: si avvicina in silenzio alla preda e poi la raggiunge con un balzo.",
+  sap:"Si riconosce dai ciuffi di pelo nero in cima alle orecchie."},
+ {n:"Lupo",s:"Canis lupus",w:"Canis lupus",st:"LC",
+  dove:"Europa, Asia e America settentrionale; in Italia sugli Appennini e sulle Alpi",
+  mangia:"carnivoro: alci, cervi, caprioli, cinghiali",
+  misure:"circa 1,2 m più la coda; fino a 60 kg",
+  adatt:"Vive e caccia in branco, guidato da una coppia: insieme riesce a catturare prede molto più grandi di lui, come gli alci. D'inverno la pelliccia diventa doppia e folta. Può percorrere decine di chilometri al giorno sulla neve.",
+  sap:"Tutti i cani discendono dal lupo."},
+ {n:"Orso bruno",s:"Ursus arctos",w:"Ursus arctos",st:"LC",
+  dove:"Russia, Scandinavia, Canada e Alaska",
+  mangia:"onnivoro: bacche, radici, pesci come i salmoni, piccoli animali",
+  misure:"da 150 a oltre 500 kg, secondo la regione",
+  adatt:"D'estate e in autunno mangia moltissimo, per esempio i salmoni che risalgono i fiumi e le bacche, per accumulare grasso. Poi passa l'inverno nella tana, in un lungo sonno senza mangiare né bere. Le femmine partoriscono proprio durante l'inverno, nella tana.",
+  sap:"L'orso marsicano dell'Appennino è una sottospecie di questo orso."},
+ {n:"Tigre siberiana",s:"Panthera tigris altaica",w:"Panthera tigris altaica",st:"EN",f:1,
+  dove:"Estremo Oriente della Russia, nella regione del fiume Amur, e zone vicine della Cina",
+  mangia:"carnivora: cervi e cinghiali",
+  misure:"fino a 3 m compresa la coda e oltre 200 kg",
+  adatt:"È la più grande delle tigri. Rispetto alle tigri delle regioni calde ha una pelliccia più lunga e più chiara e uno strato di grasso sul ventre che la protegge dal gelo. Ha bisogno di territori enormi per trovare abbastanza prede.",
+  sap:"Negli anni Quaranta ne restavano poche decine; oggi, protette, sono alcune centinaia."},
+ {n:"Ghiottone",s:"Gulo gulo",w:"Gulo gulo",st:"LC",
+  dove:"taiga e tundra di Scandinavia, Russia, Canada e Alaska",
+  mangia:"carnivoro e spazzino: piccoli animali, carcasse, a volte renne",
+  misure:"circa 80 cm; 10-25 kg",
+  adatt:"Sembra un piccolo orso, ma è parente della donnola, ed è fortissimo per la sua taglia. Le zampe larghe gli permettono di camminare sulla neve; d'inverno trova cibo anche nelle carcasse di animali morti di freddo.",
+  sap:"La sua pelliccia non trattiene il ghiaccio: i popoli del nord la usavano per bordare i cappucci."}
+ ]},
+{id:"tundra",nome:"Tundra",c:"#3d6f93",zona:"Zone fredde",
+ sfida:"Il suolo resta gelato, l'inverno è lungo e buio e non ci sono alberi per ripararsi dal vento. D'estate, per poche settimane, il cibo abbonda. Molti animali hanno pellicce o piume che cambiano colore con le stagioni; altri arrivano solo d'estate.",
+ a:[
+ {n:"Renna",s:"Rangifer tarandus",w:"Rangifer tarandus",st:"VU",f:1,
+  dove:"tundra e taiga di Scandinavia, Russia, Canada, Alaska e Groenlandia (in America si chiama caribù)",
+  mangia:"d'inverno licheni; d'estate erbe e foglie",
+  misure:"circa 1,1 m al garrese; 80-180 kg",
+  adatt:"Gli zoccoli larghi funzionano da racchette sulla neve e da pale per scavare fino ai licheni. Il pelo è fatto di peli cavi, pieni d'aria, che isolano dal freddo. Alcuni branchi di caribù percorrono migliaia di chilometri all'anno, tra la tundra d'estate e la taiga d'inverno.",
+  sap:"È l'unico cervo in cui anche le femmine hanno le corna."},
+ {n:"Bue muschiato",s:"Ovibos moschatus",w:"Ovibos moschatus",st:"LC",
+  dove:"nord del Canada e Groenlandia; riportato anche in Alaska, Norvegia e Siberia",
+  mangia:"erbe, muschi, licheni, salici nani",
+  misure:"circa 1,4 m al garrese; 200-400 kg",
+  adatt:"Il suo pelo è il più lungo tra i mammiferi e arriva quasi a terra; sotto c'è un sottopelo lanoso, il <em>qiviut</em>, molto più caldo della lana di pecora. Quando arrivano i lupi, gli adulti si dispongono in cerchio con le corna verso l'esterno e i piccoli al centro.",
+  sap:"Nonostante il nome è più parente delle capre che dei buoi."},
+ {n:"Volpe artica",s:"Vulpes lagopus",w:"Vulpes lagopus",st:"LC",f:1,
+  dove:"tundra di tutto l'Artico",
+  mangia:"onnivora: lemming, uccelli, uova, carcasse, bacche",
+  misure:"circa 55 cm più la coda; 3-5 kg",
+  adatt:"D'inverno la pelliccia diventa bianca e foltissima e si confonde con la neve; d'estate diventa bruna, come la tundra senza neve. Orecchie piccole, muso corto e pelo anche sotto le zampe riducono la perdita di calore.",
+  sap:"Sente i lemming che si muovono sotto la neve e li cattura tuffandosi con il muso."},
+ {n:"Gufo delle nevi",s:"Bubo scandiacus",w:"Bubo scandiacus",st:"VU",
+  dove:"tundra artica; d'inverno alcuni si spostano più a sud",
+  mangia:"lemming e altri piccoli roditori, uccelli",
+  misure:"circa 60 cm; ali aperte fino a 1,5 m",
+  adatt:"Le piume bianche lo mimetizzano nella neve ed è coperto di piume perfino sulle zampe, fino agli artigli. Nella tundra non ci sono alberi: fa il nido direttamente a terra. Durante l'estate artica, quando il Sole non tramonta, caccia anche di giorno.",
+  sap:"Il numero di uova che depone dipende da quanti lemming ci sono quell'anno."},
+ {n:"Lemming",s:"Lemmus lemmus",w:"Lemmus lemmus",st:"LC",
+  dove:"tundra e montagne della Scandinavia",
+  mangia:"erbe, muschi e carici",
+  misure:"circa 15 cm; 40-130 g",
+  adatt:"D'inverno non va in letargo: vive sotto la neve, in gallerie tra il suolo e la neve, dove fa molto meno freddo che all'aperto e trova ancora muschi ed erbe. È il cibo principale di volpi artiche, gufi delle nevi ed ermellini.",
+  sap:"Non è vero che i lemming si gettano in massa dalle scogliere: è una leggenda. Però ogni tre-quattro anni il loro numero esplode e poi crolla."},
+ {n:"Orso polare",s:"Ursus maritimus",w:"Ursus maritimus",st:"VU",
+  dove:"coste e mari ghiacciati dell'Artico, al confine tra la tundra e la banchisa",
+  mangia:"carnivoro: soprattutto foche",
+  misure:"il maschio arriva a 2,5 m e a 700 kg",
+  adatt:"Il pelo sembra bianco ma è trasparente; sotto, la pelle è nera e assorbe il calore del sole, e uno spesso strato di grasso lo isola dal gelo. Caccia le foche sul ghiaccio del mare: con lo scioglimento dei ghiacci, causato dal riscaldamento globale, ha sempre meno tempo per cacciare.",
+  sap:"È il più grande carnivoro che vive sulla terraferma."}
+ ]}
+];
+
+/* ======================= COSTRUZIONE DELLA PAGINA ======================= */
+function ogni(l,f){ Array.prototype.forEach.call(l,f); }
+function el(tag,attr,html){ var e=document.createElement(tag); if(attr){ for(var k in attr){ if(k==="style") e.setAttribute("style",attr[k]); else e.setAttribute(k,attr[k]); } } if(html!=null) e.innerHTML=html; return e; }
+function svg(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'; }
+function slug(s){ return s.toLowerCase().normalize?s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""):s.toLowerCase().replace(/[^a-z0-9]+/g,"-"); }
+var TUTTI=[];
+var main=document.getElementById("contenuto"), quizSez=document.getElementById("quiz"), nav=document.querySelector("nav.indice");
+
+function voceIndice(id,nome,c,ic){ var a=el("a",{"class":"voce",href:"#"+id,style:"--c:"+c}); a.innerHTML='<span class="tondo">'+svg(ic)+'</span><span class="nome">'+nome+'</span>'; nav.appendChild(a); }
+voceIndice("adattamento","Adattamento","#2b5f6b",IC.zampa);
+var zonaPrec="";
+B.forEach(function(b){
+  if(b.zona!==zonaPrec){ nav.appendChild(el("p",{"class":"indice-gruppo"},b.zona)); zonaPrec=b.zona; }
+  voceIndice(b.id,b.nome,b.c,IC[b.id]);
+  var sx=el("section",{"class":"parte",id:b.id,style:"--c:"+b.c,"aria-labelledby":"t-"+b.id,hidden:""});
+  sx.appendChild(el("div",{"class":"lemma-testa"},'<p class="etichetta"><span class="pallino"></span>'+(b.zona==="Zona calda"?"Bioma della zona calda":b.zona==="Zone temperate"?"Bioma delle zone temperate":"Bioma delle zone fredde")+'</p><h2 class="lemma" id="t-'+b.id+'">'+b.nome+'</h2>'));
+  sx.appendChild(el("p",{"class":"sfida"},"<b>La sfida di questo bioma</b>"+b.sfida));
+  sx.appendChild(el("p",{"class":"rimando-voce"},'Ripassa il bioma: <a href="biomi-schede.html#'+b.id+'">voce «'+b.nome.toLowerCase()+'» nelle schede enciclopediche</a>'));
+  var g=el("div",{"class":"animali"});
+  b.a.forEach(function(a){
+    a.bioma=b; a.id="a-"+slug(a.n); TUTTI.push(a);
+    var art=el("article",{"class":"animale",id:a.id,"aria-labelledby":a.id+"-t"});
+    art.innerHTML=
+      '<figure class="foto-a"><div class="cornice"><div class="attesa">'+svg(IC.zampa)+'Foto in caricamento…</div></div><figcaption>&nbsp;</figcaption></figure>'+
+      '<div class="a-corpo"><h3 id="'+a.id+'-t">'+a.n+'</h3><p class="sci">'+a.s+'</p>'+
+      '<p class="stato st-'+a.st+'">'+ST[a.st]+(a.nota?' <small>('+a.nota+')</small>':'')+'</p>'+
+      '<dl><dt>Dove vive</dt><dd>'+a.dove+'</dd><dt>Che cosa mangia</dt><dd>'+a.mangia+'</dd><dt>Quanto è grande</dt><dd>'+a.misure+'</dd></dl>'+
+      '<div class="adatt"><h4>Come si è adattat'+(a.f?"a":"o")+'</h4><p>'+a.adatt+'</p></div>'+
+      (a.sap?'<p class="sap"><b>Lo sapevi?</b>'+a.sap+'</p>':'')+'</div>';
+    a.card=art; g.appendChild(art);
+  });
+  sx.appendChild(g);
+  main.insertBefore(sx,quizSez);
+});
+nav.appendChild(el("p",{"class":"indice-gruppo"},"Per ripassare"));
+voceIndice("quiz","Mettiti alla prova","#4757a8",IC.quiz);
+
+/* ======================= LE FOTO (da Wikipedia, solo quando servono) ======================= */
+var cache={};
+function prova(lingua,titolo,cb){
+  if(!window.fetch) return cb(null);
+  fetch("https://"+lingua+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(titolo.replace(/ /g,"_")))
+  .then(function(r){ return r.ok?r.json():null; })
+  .then(function(j){
+    if(!j||!j.thumbnail||!j.thumbnail.source) return cb(null);
+    var src=j.thumbnail.source, m=/\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^\/]+)\//.exec(src);
+    cb({grande:src.replace(/\/\d+px-/,"/640px-"),piccola:src,file:m?decodeURIComponent(m[1]):null,pagina:j.content_urls&&j.content_urls.desktop?j.content_urls.desktop.page:null});
+  })["catch"](function(){ cb(null); });
+}
+/* foto scelte su Commons: n = quale foto dell'elenco (0 = scheda, 1 = gioco, se c'è) */
+function fissa(a,n){ var f=a.foto[Math.min(n||0,a.foto.length-1)], u="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f.file);
+  return {grande:u+"?width=960",piccola:u+"?width=640",file:f.file,autore:f.autore,lic:f.lic,licUrl:f.licUrl,dida:f.dida}; }
+function foto(a,cb,n){
+  if(a.foto) return cb(fissa(a,n));
+  if(cache.hasOwnProperty(a.w)) return cb(cache[a.w]);
+  prova("it",a.w,function(r){
+    if(r){ cache[a.w]=r; return cb(r); }
+    prova("en",a.en||a.s.split(",")[0],function(r2){ cache[a.w]=r2||null; cb(cache[a.w]); });
+  });
+}
+function metti(cornice,r,alt,didascalia){
+  if(!r){ cornice.innerHTML='<div class="attesa">'+svg(IC.zampa)+'Foto non disponibile</div>'; if(didascalia) didascalia.innerHTML="&nbsp;"; return; }
+  var im=new Image(); im.alt=alt; im.decoding="async";
+  im.onerror=function(){ if(im.src!==r.piccola){ im.src=r.piccola; } else { metti(cornice,null,alt,didascalia); } };
+  im.src=r.grande; cornice.innerHTML=""; cornice.appendChild(im);
+  if(didascalia){
+    var url=r.file?"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(r.file):r.pagina;
+    didascalia.innerHTML=(r.dida?r.dida+' ':'')+'Foto: '+(r.autore?r.autore+' · ':'')+(r.lic?(r.licUrl?'<a href="'+r.licUrl+'" target="_blank" rel="noopener">'+r.lic+'</a>':r.lic)+' · ':'')+(url?'<a href="'+url+'" target="_blank" rel="noopener">'+(r.file?'Wikimedia Commons':'Wikipedia')+'</a>':(r.file?'Wikimedia Commons':'Wikipedia'))+(r.lic?'':(url?' · <a href="'+url+'" target="_blank" rel="noopener">autore e licenza</a>':''));
+  }
+}
+function caricaSezione(id){
+  B.forEach(function(b){ if(b.id!==id) return;
+    b.a.forEach(function(a){ if(a.caricata) return; a.caricata=true;
+      foto(a,function(r){ metti(a.card.querySelector(".cornice"),r,"Foto: "+a.n,a.card.querySelector("figcaption")); });
+    });
+  });
+}
+window.addEventListener("beforeprint",function(){ B.forEach(function(b){ caricaSezione(b.id); }); });
+
+/* ======================= IL QUIZ ======================= */
+var box=document.getElementById("q-box"), N=10, ordine, k, punti;
+function mescola(v){ v=v.slice(); for(var i=v.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=v[i]; v[i]=v[j]; v[j]=t; } return v; }
+function nuovoQuiz(){ ordine=mescola(TUTTI).slice(0,N); k=0; punti=0; domanda(); }
+function domanda(){
+  var a=ordine[k];
+  box.innerHTML='<div class="q-testa"><span>Animale '+(k+1)+' di '+N+'</span><span>Punti: '+punti+'</span></div>'+
+   '<div class="q-animale"><div class="cornice"><div class="attesa">'+svg(IC.zampa)+'</div></div><div><p class="q-nome">'+a.n+'</p><p class="q-dom">In quale bioma vive?</p></div></div>'+
+   '<div class="q-scelte" role="group" aria-label="Scegli il bioma"></div><div class="q-esito" hidden></div>';
+  foto(a,function(r){ if(ordine[k]===a) metti(box.querySelector(".q-animale .cornice"),r,"Foto: "+a.n,null); },1);
+  var sc=box.querySelector(".q-scelte");
+  B.forEach(function(b){
+    var bt=el("button",{type:"button",style:"--c:"+b.c},'<span class="tondo">'+svg(IC[b.id])+'</span>'+b.nome);
+    bt.onclick=function(){ rispondi(a,b,bt); }; sc.appendChild(bt);
+  });
+}
+function rispondi(a,b,bt){
+  var giusto=(a.bioma===b), es=box.querySelector(".q-esito");
+  ogni(box.querySelectorAll(".q-scelte button"),function(x,i){ x.disabled=true; if(B[i]===a.bioma) x.className="giusta"; });
+  if(!giusto) bt.className="sbagliata"; else punti++;
+  box.querySelector(".q-testa span:last-child").textContent="Punti: "+punti;
+  var prima=(a.adatt.match(/^[^.!?…]*[.!?…]/)||[a.adatt])[0];
+  es.innerHTML='<p>'+(giusto?'<span class="si">Giusto!</span> ':'<span class="no">No.</span> ')+''+a.n+' vive nel bioma <strong>'+a.bioma.nome.toLowerCase()+'</strong>.</p><p>'+prima+'</p>'+
+    '<div class="q-azioni"><button type="button" class="btn" style="--c:#4757a8">'+(k<N-1?'Prossimo animale →':'Vedi il risultato')+'</button><a class="btn chiaro" href="#'+a.id+'">Leggi la scheda</a></div>';
+  es.hidden=false;
+  es.querySelector("button").onclick=function(){ k++; if(k<N) domanda(); else fine(); };
+  es.querySelector("button").focus();
+}
+function fine(){
+  var msg=punti===N?"Perfetto: conosci tutti i biomi!":punti>=7?"Molto bene!":punti>=5?"Buon lavoro: ripassa le schede degli animali che hai sbagliato.":"Riprova dopo aver riletto le schede: guarda soprattutto il riquadro «Come si è adattato».";
+  box.innerHTML='<div class="q-fine"><p class="q-testa" style="justify-content:center">Risultato</p><p class="punti">'+punti+' / '+N+'</p><p>'+msg+'</p><p><button type="button" class="btn" style="--c:#4757a8">Nuova partita</button></p></div>';
+  box.querySelector("button").onclick=nuovoQuiz;
+}
+nuovoQuiz();
+
+/* ======================= UNA PARTE ALLA VOLTA ======================= */
+function ridimensiona(){ try{ window.dispatchEvent(new Event("resize")); }catch(e){ var ev=document.createEvent("Event"); ev.initEvent("resize",true,true); window.dispatchEvent(ev); } }
+var voci=document.querySelectorAll("a.voce");
+var parti=Array.prototype.slice.call(document.querySelectorAll("section.parte"));
+document.documentElement.className+=" una-parte";
+function attiva(id){ ogni(voci,function(v){ var on=v.getAttribute("href")==="#"+id; if(on){ v.setAttribute("aria-current","true"); if(nav.scrollWidth>nav.clientWidth){ nav.scrollLeft=v.offsetLeft-16; } } else v.removeAttribute("aria-current"); }); }
+var vocePer={}; ogni(voci,function(v){ vocePer[v.getAttribute("href").slice(1)]=v; });
+function linkParte(sx,cls,prima,dopo){ var v=vocePer[sx.id], a=document.createElement("a"), nm=v&&v.querySelector(".nome");
+  a.href="#"+sx.id; a.className=cls; if(v&&v.style.getPropertyValue("--c")) a.style.setProperty("--c",v.style.getPropertyValue("--c"));
+  a.textContent=prima+(nm?nm.textContent:sx.id)+dopo; return a; }
+parti.forEach(function(sx,i){ var nv=document.createElement("nav"); nv.className="parte-nav"; nv.setAttribute("aria-label","Altre parti");
+  if(i>0) nv.appendChild(linkParte(parti[i-1],"prec","← ",""));
+  if(i<parti.length-1) nv.appendChild(linkParte(parti[i+1],"succ",""," →"));
+  sx.appendChild(nv); });
+var corrente=null;
+function mostra(id){ caricaSezione(id); if(id===corrente) return false; parti.forEach(function(sx){ sx.hidden=(sx.id!==id); }); corrente=id; attiva(id); ridimensiona(); return true; }
+function parteDi(e){ while(e&&!(e.classList&&e.classList.contains("parte"))) e=e.parentNode; return e; }
+function bersaglio(h){ try{ h=decodeURIComponent(h); }catch(e){} return h?document.getElementById(h):null; }
+function vaiA(t,sx){ if(t===sx){ var f=document.querySelector(".foglio"); window.scrollTo(0,0); if(f&&f.scrollIntoView&&window.scrollY>0) f.scrollIntoView(); } else { setTimeout(function(){ t.scrollIntoView({block:"start"}); },30); } }
+document.addEventListener("click",function(e){ var a=e.target; while(a&&a.tagName!=="A") a=a.parentNode;
+  if(!a||!a.getAttribute) return; var h=a.getAttribute("href")||""; if(h.charAt(0)!=="#") return;
+  var t=bersaglio(h.slice(1)), sx=t&&parteDi(t);
+  if(sx){ e.preventDefault(); mostra(sx.id); try{ history.pushState(null,"",h); }catch(err){} vaiA(t,sx); }
+},true);
+function daIndirizzo(){ var t=bersaglio((location.hash||"").slice(1)), sx=t&&parteDi(t);
+  if(sx){ mostra(sx.id); if(t!==sx) vaiA(t,sx); } else if(!corrente) mostra(parti[0].id); }
+window.addEventListener("hashchange",daIndirizzo); window.addEventListener("popstate",daIndirizzo); daIndirizzo();
+})();
+</script>
+<script>
+/* zoom-ctrl v2: zoom CSS dove esiste, altrimenti una scala equivalente; le regole @media seguono l'ingrandimento;
+   sui telefoni si ferma quando la pagina non ci sta più; proporzioni dei disegni anche sui browser vecchi */
+(function(){
+  var STEPS=[.6,.7,.8,.9,1,1.1,1.25,1.4,1.6,1.8,2,2.3], KEY='ripasso-zoom', html=document.documentElement;
+  var box=document.querySelector('.zm'), out=box.querySelector('[data-z="-1"]'), inn=box.querySelector('[data-z="1"]'), val=box.querySelector('[data-zv]'), rst=box.querySelector('[data-z="0"]');
+  var sup=function(p,v){ try{ return !!(window.CSS&&CSS.supports&&CSS.supports(p,v)); }catch(e){ return false; } };
+  var hasZoom=sup('zoom','2'), hasAR=sup('aspect-ratio','1/1');
+  function parts(){ return Array.prototype.filter.call(document.body.children,function(e){ return !e.matches('.zm,script,style,link,template'); }); }
+  function each(list,fn){ Array.prototype.forEach.call(list,fn); }
+  var MQ=[];
+  each(document.styleSheets,function(sh){
+    var rules; try{ rules=sh.cssRules; }catch(e){ return; } if(!rules) return;
+    var adds=[];
+    for(var r=0;r<rules.length;r++){
+      var R=rules[r]; if(R.type!==4) continue;
+      var m=/^\s*(?:(?:only\s+)?screen\s+and\s+)?\(\s*max-width\s*:\s*(\d+(?:\.\d+)?)px\s*\)\s*$/.exec(R.media.mediaText); if(!m) continue;
+      var n=parseFloat(m[1]), cls='pz-mq-'+String(n).replace('.','_'); if(MQ.indexOf(n)<0) MQ.push(n);
+      for(var k=0;k<R.cssRules.length;k++){ var S=R.cssRules[k]; if(S.type!==1) continue;
+        var sel=S.selectorText.split(',').map(function(x){ x=x.trim();
+          if(/^:root/.test(x)) return 'html.'+cls+x.slice(5); if(/^html(?![\w-])/.test(x)) return 'html.'+cls+x.slice(4); return 'html.'+cls+' '+x; }).join(',');
+        adds.push(sel+'{'+S.style.cssText+'}'); }
+    }
+    adds.forEach(function(t){ try{ sh.insertRule(t,sh.cssRules.length); }catch(e){} });
+  });
+  var W0=0, I0=0;
+  function measure(){ var hz=html.style.zoom; if(hz) html.style.zoom=''; var w=html.clientWidth||window.innerWidth; I0=window.innerWidth||w; if(hz) html.style.zoom=hz; return w; }
+  function vw(){ return W0||(W0=measure()); }
+  function setMQ(z){ var lw=vw()/z; MQ.forEach(function(n){ var c='pz-mq-'+String(n).replace('.','_'); if(lw<=n) html.classList.add(c); else html.classList.remove(c); }); }
+  var AR=[];
+  function grab(txt,media){
+    txt.replace(/([^{}]+)\{([^{}]*)\}/g,function(m,sel,decl){
+      var a=/aspect-ratio\s*:\s*([0-9.]+)\s*(?:\/\s*([0-9.]+))?|aspect-ratio\s*:\s*auto/.exec(decl);
+      if(a&&sel.indexOf('@')<0) AR.push({sel:sel.trim(),media:media,r:a[1]?parseFloat(a[1])/(a[2]?parseFloat(a[2]):1):0});
+      return '';
+    });
+  }
+  if(!hasAR){
+    each(document.querySelectorAll('style'),function(st){
+      var t=st.textContent.replace(/\/\*[\s\S]*?\*\//g,'');
+      t=t.replace(/@media([^{]+)\{((?:[^{}]*\{[^{}]*\})*[^{}]*)\}/g,function(m,q,body){ grab(body,q.trim()); return ''; });
+      grab(t,null);
+    });
+  }
+  function mqOn(q){ var m=/max-width\s*:\s*(\d+(?:\.\d+)?)px/.exec(q); if(m&&/^\s*\(\s*max-width[^)]*\)\s*$/.test(q)) return vw()/STEPS[i]<=parseFloat(m[1]); return matchMedia(q).matches; }
+  function fixAR(){
+    if(hasAR) return;
+    var done=[];
+    AR.forEach(function(rule){
+      if(rule.media&&!mqOn(rule.media)) return;
+      var els; try{ els=document.querySelectorAll(rule.sel); }catch(e){ return; }
+      each(els,function(el){ el.__ar=rule.r; if(done.indexOf(el)<0) done.push(el); });
+    });
+    each(document.querySelectorAll('[data-ar]'),function(el){ var q=String(el.getAttribute('data-ar')).split('/'); var r=parseFloat(q[0])/(q[1]?parseFloat(q[1]):1); if(r>0){ el.__ar=r; if(done.indexOf(el)<0) done.push(el); } });
+    done.forEach(function(el){ if(document.fullscreenElement&&document.fullscreenElement.contains(el)){ el.style.height=''; return; }
+      el.style.height=el.__ar&&el.clientWidth?(el.clientWidth/el.__ar)+'px':''; });
+  }
+  function zmax(){ return Math.max(1,vw()/300); }
+  var i=STEPS.indexOf(1);
+  try{ var z0=parseFloat(localStorage.getItem(KEY)), k=STEPS.indexOf(z0); if(k>=0) i=k; }catch(e){}
+  var want=i;
+  function fixHeights(){ if(hasZoom) return; var z=STEPS[i]; parts().forEach(function(e){ e.style.marginBottom=z===1?'':(e.offsetHeight*(z-1))+'px'; }); }
+  function apply(save){
+    W0=measure(); i=want; while(i>STEPS.indexOf(1)&&STEPS[i]>zmax()+0.001) i--;
+    for(var guard=0;guard<STEPS.length;guard++){ setZ(STEPS[i]);
+      var over=html.scrollWidth>html.clientWidth+2||(window.innerWidth||0)>I0+2;
+      if(!over||i<=STEPS.indexOf(1)) break; i--; }
+    var z=STEPS[i];
+    if(save){ try{ localStorage.setItem(KEY,String(z)); }catch(e){} }
+    val.textContent=Math.round(z*100)+'%'; out.disabled=i===0; inn.disabled=i===STEPS.length-1||STEPS[i+1]>zmax()+0.001||i<want;
+    fixAR(); fixHeights(); refresh();
+  }
+  function setZ(z){
+    parts().forEach(function(e){
+      if(hasZoom) return;
+      if(z===1){ e.style.transform=''; e.style.transformOrigin=''; e.style.width=''; e.style.boxSizing=''; e.style.marginBottom=''; }
+      else { e.style.transformOrigin='50% 0'; e.style.transform='scale('+z+')'; e.style.boxSizing='border-box'; e.style.width=(100/z)+'%'; }
+    });
+    if(hasZoom){ html.style.zoom=z===1?'':String(z); box.style.zoom=z===1?'':String(1/z); }
+    setMQ(z); fixAR();
+  }
+  var busy=false, lastW=measure();
+  function refresh(){ busy=true; try{ var ev; try{ ev=new Event('resize'); }catch(e){ ev=document.createEvent('Event'); ev.initEvent('resize',true,true); } window.dispatchEvent(ev); }finally{ busy=false; } }
+  window.addEventListener('resize',function(){ if(busy) return; var mw=measure(); if(mw!==lastW){ lastW=mw; apply(false); return; } fixAR(); fixHeights(); });
+  if(!hasZoom||!hasAR){ setInterval(function(){ fixAR(); fixHeights(); },1000); }
+  function minus(){ if(i>0){ want=i-1; apply(true); } }
+  function plus(){ if(!inn.disabled){ want=i+1; apply(true); } }
+  function reset(){ want=STEPS.indexOf(1); apply(true); }
+  out.addEventListener('click',minus); inn.addEventListener('click',plus); rst.addEventListener('click',reset); val.addEventListener('click',reset);
+  document.addEventListener('keydown',function(e){
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||'')||(e.target&&e.target.isContentEditable)||e.ctrlKey||e.metaKey||e.altKey) return;
+    if(e.key==='+'||e.key==='='){ e.preventDefault(); plus(); }
+    else if(e.key==='-'){ e.preventDefault(); minus(); }
+    else if(e.key==='0'){ e.preventDefault(); reset(); }
+  });
+  apply(false);
+})();
+</script>
+<script>
+(function(){
+  var corpo=document.querySelector(".corpo-lezione"), nav=document.querySelector("nav.indice"), b=document.querySelector(".indice-riduci");
+  if(!corpo||!nav||!b) return;
+  function metti(r){
+    if(r) corpo.className+=" indice-ridotto"; else corpo.className=corpo.className.replace(/\s*indice-ridotto/g,"");
+    b.setAttribute("aria-pressed",r?"true":"false");
+    b.setAttribute("aria-label",r?"Mostra i nomi delle voci":"Riduci l'indice alle sole icone");
+    b.title=b.getAttribute("aria-label"); b.innerHTML=r?"&raquo;":"&laquo;";
+  }
+  var r=false; try{ r=localStorage.getItem("indice-ridotto")==="1"; }catch(e){}
+  metti(r);
+  b.onclick=function(){ r=!r; metti(r); try{ localStorage.setItem("indice-ridotto",r?"1":"0"); }catch(e){} };
+})();
+</script>
+<script src="../../../../assets/barra.js"></script>
+</body>
+</html>

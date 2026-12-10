@@ -363,15 +363,24 @@ section.parte > .fase:first-child,section.parte > .digressione:first-child{margi
   var video = document.getElementById('video'), cartello = document.getElementById('cartello');
   var lista = document.getElementById('scala'), stato = document.getElementById('stato-scala');
   var bottoni = {};
+  var fermoSu = null; /* tappa su cui il video è stato fermato con il pulsante */
   TAPPE.slice().forEach(function(t){
     var b = el('button', { type:'button', style:'--c:var(' + t.c + ')' });
     b.appendChild(el('i'));
     var s = el('span'); s.appendChild(document.createTextNode(t.nome)); s.appendChild(el('small', null, t.scala));
     b.appendChild(s);
     b.addEventListener('click', function(){
-      /* in andata, un attimo dopo l'arrivo */
+      /* secondo clic sulla tappa su cui il video è fermo: riparte */
+      if (fermoSu === t.id && video.paused){
+        fermoSu = null;
+        var p = video.play(); if (p && p.catch) p.catch(function(){});
+        return;
+      }
+      /* primo clic: in andata, un attimo dopo l'arrivo, e il video si ferma */
+      video.pause();
       try { video.currentTime = Math.min(t.andata + 0.3, (video.duration || 99) - 0.1); } catch(e){}
-      aggiorna();
+      fermoSu = t.id;
+      ultima = null; aggiorna();
     });
     var li = el('li'); li.appendChild(b); lista.appendChild(li); bottoni[t.id] = b;
   });
@@ -389,11 +398,11 @@ section.parte > .fase:first-child,section.parte > .digressione:first-child{margi
     cartello.appendChild(document.createTextNode(t.nome));
     cartello.appendChild(el('small', null, t.scala));
     cartello.classList.remove('nascosto');
-    stato.textContent = 'Ora: ' + t.nome + ' — ' + t.scala + '.';
+    stato.textContent = 'Ora: ' + t.nome + ' — ' + t.scala + '.' + (fermoSu === t.id ? ' Video fermo: clicca di nuovo la tappa per ripartire.' : '');
   }
   video.addEventListener('timeupdate', aggiorna);
   video.addEventListener('seeked', function(){ ultima = null; aggiorna(); });
-  video.addEventListener('play', function(){ ultima = null; aggiorna(); });
+  video.addEventListener('play', function(){ fermoSu = null; ultima = null; aggiorna(); });
 
   /* ---------- ordina le foto del libro ---------- */
   var FOTO = ['La Sicilia', 'L’Italia', 'Il Mar Mediterraneo'];

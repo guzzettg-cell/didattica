@@ -1,0 +1,3 @@
+# Una riga per giornale:  AAAA-MM-GG | Testata | indirizzo dell'immagine
+# Per l'indirizzo: tasto destro sull'immagine > "Copia indirizzo immagine".
+# Poi esegui:  python3 prepara-prime-pagine.py

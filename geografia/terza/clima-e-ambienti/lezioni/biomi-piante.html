@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le piante dei biomi · Schede</title>
+<style>
+:root{
+--sfondo:#f3f3ef; --carta:#ffffff; --tenue-bg:#eaf1f2; --ink:#23262a; --tenue:#5a6066; --filo:#dfe2dd;
+--accento:#2b5f6b; --accento-2:#1f4a54; --accento-soft:#e1edef; --box:#fbf6e9;
+--serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+--surface:var(--carta); --line:var(--filo); --soft:var(--tenue-bg); --paper:var(--tenue-bg); --accent:var(--accento); --accent-ink:#fff; --muted:var(--tenue); --card:var(--carta);
+color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+--sfondo:#0f1416; --carta:#161d20; --tenue-bg:#1b2629; --ink:#e7ecee; --tenue:#9aa7ad; --filo:#2a3639;
+--accento:#7cc0cc; --accento-2:#a6d6de; --accento-soft:#1d3237; --box:#22231b; --accent-ink:#0f1416; color-scheme:dark}}
+:root[data-theme="dark"]{
+--sfondo:#0f1416; --carta:#161d20; --tenue-bg:#1b2629; --ink:#e7ecee; --tenue:#9aa7ad; --filo:#2a3639;
+--accento:#7cc0cc; --accento-2:#a6d6de; --accento-soft:#1d3237; --box:#22231b; --accent-ink:#0f1416; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sfondo);color:var(--ink);font:1.08rem/1.65 var(--sans)}
+a{color:var(--accento)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accento);outline-offset:2px}
+.salta{position:absolute;left:1rem;top:-6rem;background:var(--carta);padding:.8rem 1rem;z-index:20}.salta:focus{top:1rem}
+.foglio{max-width:1280px;margin:32px auto;background:var(--carta);border:1px solid var(--filo)}
+header.testata{padding:22px 52px 26px;border-top:9px solid var(--accento);background:var(--tenue-bg)}
+.indietro{display:inline-block;font-size:.92rem;margin:0 18px 18px 0;text-decoration:none;border-bottom:1px solid currentColor}
+.eyebrow{margin:0 0 6px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue);font-weight:700}
+.capitolo{margin:0;font-weight:700;color:var(--accento)}
+h1{font:700 2.6rem/1.08 var(--serif);font-size:clamp(2.1rem,6vw,3.5rem);margin:6px 0 10px}
+.sottotitolo{margin:0;font:italic 1.25rem/1.4 var(--serif);color:var(--tenue)}
+.corpo-lezione{display:grid;grid-template-columns:268px minmax(0,1fr);align-items:start}
+nav.indice{position:sticky;top:12px;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:30px 0 24px 28px;max-height:calc(100vh - 24px);overflow-y:auto}
+.indice-titolo{margin:0 0 2px;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--tenue)}
+.indice-gruppo{margin:8px 0 -4px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--tenue)}
+a.voce{display:flex;align-items:center;min-height:54px;padding:4px 12px 4px 4px;border-radius:999px 8px 8px 999px;background:var(--carta);color:var(--ink);text-decoration:none;font:800 .86rem/1.15 var(--sans);text-transform:uppercase;letter-spacing:.02em;transition:transform .15s,box-shadow .15s}
+a.voce:not([aria-current="true"]){box-shadow:inset 0 0 0 1px var(--filo)}
+a.voce .tondo{margin-right:10px;flex:none;width:46px;height:46px;border-radius:50%;background:var(--tenue-bg);color:var(--c);border:3px solid var(--carta);display:grid;place-items:center}
+a.voce svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a.voce:hover{transform:translateX(4px)}
+a.voce[aria-current="true"]{background:var(--c);color:#fff;transform:translateX(8px);box-shadow:0 0 0 3px var(--carta),0 0 0 5px var(--ink)}
+a.voce[aria-current="true"] .tondo{background:#fff;border-color:#fff}
+a.voce:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+main{padding:10px 52px 40px 40px;min-width:0}
+section.parte{padding:34px 0 8px;scroll-margin-top:56px}
+footer{border-top:1px solid var(--filo);padding:18px 52px;font-size:.86rem;color:var(--tenue)}
+footer p{margin:0 0 6px}
+
+/* ===== testa di ogni bioma ===== */
+.lemma-testa{border-bottom:3px solid var(--c);padding-bottom:10px;margin-bottom:18px}
+.etichetta{display:inline-block;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--tenue);margin:0 0 2px}
+.etichetta .pallino{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-.05em}
+.lemma{font:700 2.4rem/1.1 var(--serif);margin:0}
+.testo{max-width:78ch}
+.testo p{margin:0 0 12px}
+.sfida{font:1.15rem/1.6 var(--serif);margin:0 0 10px;padding:2px 0 2px 16px;border-left:5px solid var(--c);max-width:78ch}
+.sfida b{font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c);display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sfida b{color:var(--ink)}}
+:root[data-theme="dark"] .sfida b{color:var(--ink)}
+.rimando-voce{margin:0 0 22px;font-size:.95rem}
+.rimando-voce a{font-weight:700}
+
+/* ===== le schede degli animali ===== */
+.animali{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+article.animale{border:1px solid var(--filo);border-top:6px solid var(--c);border-radius:6px 6px 14px 14px;background:var(--carta);overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:20px}
+article.animale:target{box-shadow:0 0 0 3px var(--c)}
+.foto-a{margin:0;background:var(--tenue-bg)}
+.foto-a .cornice{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;color:var(--c)}
+.foto-a img{display:block;width:100%;height:100%;object-fit:cover}
+.attesa{font-size:.85rem;color:var(--tenue);padding:10px;text-align:center}
+.attesa svg{display:block;margin:0 auto 6px;width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.foto-a figcaption{font-size:.72rem;color:var(--tenue);padding:4px 12px;border-bottom:1px solid var(--filo);min-height:1.6em}
+.a-corpo{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.a-corpo h3{margin:0;font:700 1.55rem/1.1 var(--serif)}
+.sci{margin:-4px 0 0;font:italic .95rem var(--serif);color:var(--tenue)}
+.stato{align-self:flex-start;margin:0;font:800 .7rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px 6px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;background:var(--tenue-bg)}
+.stato:before{content:"";width:.75em;height:.75em;border-radius:50%;background:var(--sc)}
+.tipo-albero{--sc:#2e7d32}.tipo-arbusto{--sc:#7a9a2e}.tipo-erba{--sc:#c0a020}.tipo-grassa{--sc:#3f9a8c}.tipo-liana,.tipo-epifita{--sc:#8e5bb5}.tipo-parassita{--sc:#c62828}.tipo-muschio,.tipo-lichene{--sc:#7b8a8f}.tipo-altro{--sc:#b4531f}
+.st-LC{--sc:#3f8f46}.st-NT{--sc:#9bb52a}.st-VU{--sc:#e3b21a}.st-EN{--sc:#e0702a}.st-CR{--sc:#c62828}.st-DOM,.st-NE{--sc:#8a9095}
+.stato small{font-weight:600;text-transform:none;letter-spacing:0;font-size:.72rem}
+.a-corpo dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:.93rem;line-height:1.4}
+.a-corpo dt{font:800 .68rem/1.9 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--tenue);white-space:nowrap}
+.a-corpo dd{margin:0}
+.adatt{margin-top:4px;background:var(--box);border:1px solid var(--filo);border-radius:4px 14px 14px 14px;padding:10px 14px 4px}
+.adatt h4{margin:0 0 4px;font:800 .76rem var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--c)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .adatt h4{color:var(--ink)}}
+:root[data-theme="dark"] .adatt h4{color:var(--ink)}
+.adatt p{margin:0 0 8px;font-size:.96rem;line-height:1.5}
+.sap{margin:0;font-size:.92rem;line-height:1.45;color:var(--tenue)}
+.sap b{color:var(--ink);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+
+/* ===== introduzione ===== */
+.legenda{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 14px;margin:10px 0 18px;padding:0;list-style:none}
+.legenda li{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;line-height:1.35}
+.legenda .stato{flex:none}
+.testo h3{font:800 .9rem/1.3 var(--sans);text-transform:uppercase;letter-spacing:.07em;margin:26px 0 8px;display:flex;align-items:center;gap:8px}
+.testo h3:before{content:"";flex:none;width:12px;height:12px;background:var(--c);border-radius:2px}
+.strategie{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:8px 0 6px}
+.strategie div{border:1px solid var(--filo);border-radius:12px;padding:10px 14px}
+.strategie h4{margin:0 0 4px;font:800 .8rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accento)}
+.strategie p{margin:0;font-size:.94rem;line-height:1.45}
+.sapevi{margin:22px 0 8px;background:var(--box);border:1px solid var(--filo);border-radius:4px 16px 16px 16px;padding:14px 18px 6px;max-width:78ch}
+.sapevi h4{margin:0 0 6px;font:800 .82rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accento)}
+
+/* ===== quiz ===== */
+.quiz{border:2px solid var(--c);border-radius:16px;padding:18px 20px;max-width:900px}
+.q-testa{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:800 .8rem var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--tenue);margin-bottom:12px}
+.q-animale{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;align-items:center;margin-bottom:16px}
+.q-animale .cornice{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--tenue-bg);display:grid;place-items:center;color:var(--tenue)}
+.q-animale img{width:100%;height:100%;object-fit:cover;display:block}
+.q-nome{font:700 2rem/1.1 var(--serif);margin:0 0 6px}
+.q-dom{margin:0;font-size:1.05rem}
+.q-scelte{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.q-scelte button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:999px;border:2px solid var(--c);font:800 .82rem/1.15 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);background:var(--carta)}
+.q-scelte button .tondo{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}
+.q-scelte svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.q-scelte button:hover:not([disabled]){background:var(--c);color:#fff}
+.q-scelte button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.q-scelte button[disabled]{cursor:default;opacity:.45}
+.q-scelte button.giusta{opacity:1;background:var(--c);color:#fff;box-shadow:0 0 0 3px var(--carta),0 0 0 6px #3f8f46}
+.q-scelte button.sbagliata{opacity:1;box-shadow:0 0 0 3px var(--carta),0 0 0 6px #c62828}
+.q-esito{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--box);border:1px solid var(--filo)}
+.q-esito p{margin:0 0 8px}
+.q-esito .si{color:#2e7d32;font-weight:800}.q-esito .no{color:#c62828;font-weight:800}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .q-esito .si{color:#7fd08a}:root:not([data-theme="light"]) .q-esito .no{color:#ff8a80}}
+.q-azioni{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-block;border:0;cursor:pointer;padding:10px 18px;border-radius:999px;background:var(--c,#2b5f6b);color:#fff;text-decoration:none;font:800 .86rem/1.2 var(--sans);text-transform:uppercase;letter-spacing:.03em}
+.btn:hover{filter:brightness(1.1)}
+.btn.chiaro{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--filo)}
+.q-fine{text-align:center;padding:10px 0}
+.q-fine .punti{font:700 3rem/1 var(--serif);margin:6px 0}
+
+/* una parte alla volta */
+.una-parte section.parte{min-height:60vh}
+.parte-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--filo)}
+.parte-nav a{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--c,#2b5f6b);color:#fff;text-decoration:none;font:800 .86rem/1.2 var(--sans);text-transform:uppercase;letter-spacing:.03em}
+.parte-nav a.succ{margin-left:auto}
+.parte-nav a:hover{filter:brightness(1.1)}
+.parte-nav a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+@media (max-width:960px){
+html{scroll-padding-bottom:84px}
+.corpo-lezione{display:block}
+nav.indice{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:90;grid-auto-flow:column;grid-auto-columns:max-content;grid-template-columns:none;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;max-height:none;gap:8px;padding:8px 16px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px));background:var(--carta);border-top:1px solid var(--filo);box-shadow:0 -4px 14px rgba(0,0,0,.12)}
+.foglio{margin-bottom:70px}
+.indice-titolo,.indice-gruppo,.indice-testa{display:none}
+a.voce{flex:none;min-height:40px;padding:3px 12px 3px 3px;font-size:.74rem;white-space:nowrap}
+a.voce .tondo{width:34px;height:34px;border-width:2px}
+a.voce svg{width:18px;height:18px}
+a.voce:hover,a.voce[aria-current="true"]{transform:none}
+main{padding:10px 40px 40px}
+}
+@media (max-width:700px){
+.foglio{margin:0;border:0}
+header.testata{padding:16px 16px 20px}
+main{padding:4px 16px 28px}
+footer{padding:16px}
+.lemma{font-size:2rem}
+.animali{grid-template-columns:1fr}
+.q-animale{grid-template-columns:1fr}
+.quiz{padding:14px}
+}
+@media print{
+body{background:#fff}.foglio{border:0;margin:0}nav.indice,.indietro,.parte-nav,#quiz{display:none!important}
+.corpo-lezione{display:block}
+section.parte[hidden]{display:block!important}
+section.parte{break-before:page}
+article.animale{break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* indice riducibile */
+.indice-riduci{display:none}
+@media (min-width:961px){
+.indice-testa{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.indice-riduci{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;border:1px solid var(--filo);background:var(--carta);color:var(--tenue);font:700 1rem/1 system-ui,sans-serif;cursor:pointer;padding:0}
+.indice-riduci:hover{color:var(--ink)}
+.corpo-lezione{transition:grid-template-columns .2s}
+.corpo-lezione.indice-ridotto{grid-template-columns:84px minmax(0,1fr)}
+.indice-ridotto nav.indice{padding-left:16px;padding-right:0;overflow:visible;z-index:20;gap:8px}
+.indice-ridotto .indice-testa{justify-content:center;width:52px}
+.indice-ridotto .indice-titolo,.indice-ridotto .indice-gruppo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.indice-ridotto a.voce{position:relative;width:52px;min-height:52px;padding:4px;justify-content:center;border-radius:999px}
+.indice-ridotto a.voce .tondo{margin-right:0}
+.indice-ridotto a.voce:hover{transform:none}
+.indice-ridotto a.voce .nome{position:absolute;left:62px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#23262a;color:#fff;padding:7px 12px;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .12s;z-index:30}
+.indice-ridotto a.voce:hover .nome,.indice-ridotto a.voce:focus .nome{opacity:1}
+}
+</style>
+<style>
+.zm{position:fixed;top:10px;right:10px;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:100;display:flex;gap:4px;align-items:center;background:var(--surface,var(--card,#fff));border:1px solid var(--line,#ccd);border-radius:999px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.15);font-family:system-ui,sans-serif}
+.zm button{border:0;background:var(--soft,var(--paper,#eef));color:var(--ink,#123);border-radius:999px;min-width:36px;height:36px;font-weight:800;font-size:1rem;cursor:pointer;padding:0 8px;margin:0}
+.zm button:hover{background:var(--accent,#336);color:var(--accent-ink,#fff)}
+.zm button:disabled{opacity:.35;cursor:default}
+.zm button:disabled:hover{background:var(--soft,var(--paper,#eef));color:var(--ink,#123)}
+.zm span{min-width:44px;text-align:center;font-weight:700;font-size:.85rem;color:var(--muted,#567);font-variant-numeric:tabular-nums;cursor:pointer}
+body{padding-top:40px}
+@media print{.zm{display:none!important}body{padding-top:0}}
+</style>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="foglio">
+<header class="testata">
+<a class="indietro" href="../index.html">← Torna a Clima e ambienti: tutte le lezioni</a>
+<a class="indietro" href="biomi-schede.html">I biomi della Terra: schede enciclopediche</a>
+<a class="indietro" href="biomi-animali.html">Gli animali dei biomi</a>
+<p class="eyebrow">Geografia · Modulo II · Clima e ambienti</p>
+<p class="capitolo">Schede delle piante</p>
+<h1>Le piante dei biomi</h1>
+<p class="sottotitolo">Sei piante per ogni bioma: dove crescono, che cosa ci danno e come si sono adattate al clima</p>
+</header>
+<div class="corpo-lezione">
+<nav class="indice" aria-label="Biomi">
+<div class="indice-testa"><p class="indice-titolo">I biomi</p><button type="button" class="indice-riduci" aria-pressed="false" aria-label="Riduci l'indice alle sole icone" title="Riduci l'indice alle sole icone">«</button></div>
+<!-- le voci dell'indice sono create dallo script, a partire dai dati -->
+</nav>
+<main id="contenuto">
+
+<!-- ======================= INTRODUZIONE ======================= -->
+<section class="parte" id="adattamento" style="--c:#2b5f6b" aria-labelledby="t-adattamento">
+<div class="lemma-testa">
+<p class="etichetta"><span class="pallino"></span>Prima di cominciare</p>
+<h2 class="lemma" id="t-adattamento">Ogni pianta al suo posto</h2>
+</div>
+<div class="testo">
+<p class="sfida"><b>Perché le piante decidono il bioma</b>Una pianta non può spostarsi: deve resistere dove nasce, al caldo e al freddo, alla pioggia o alla siccità. Per questo la vegetazione è lo specchio del clima, e i biomi prendono il nome proprio dalle piante che li formano: foresta, savana, prateria, macchia.</p>
+<p>Le piante di un bioma si sono <strong>adattate</strong> al suo clima in moltissime generazioni. Così, in biomi simili di continenti diversi, crescono piante di specie diverse che però si somigliano: i cactus delle Americhe e le euforbie dell'Africa, per esempio, sembrano quasi uguali.</p>
+<h3>Che cosa serve a una pianta</h3>
+<div class="strategie">
+<div><h4>Acqua</h4><p>Radici profonde o larghe, fusti che fanno da serbatoio, foglie piccole, dure, cerose o pelose che ne perdono poca.</p></div>
+<div><h4>Luce</h4><p>Crescere altissime, arrampicarsi sulle altre piante, vivere sui rami, fiorire prima che gli alberi mettano le foglie.</p></div>
+<div><h4>Resistere al freddo</h4><p>Perdere le foglie d'inverno, avere aghi invece di foglie, crescere basse sotto la neve e al riparo dal vento.</p></div>
+<div><h4>Superare i momenti difficili</h4><p>Restare sotto terra come bulbo o radice, aspettare come seme, avere una corteccia che resiste al fuoco.</p></div>
+</div>
+<h3>Come sono fatte le schede</h3>
+<p>Per ogni bioma trovi <strong>sei piante</strong>. Ogni scheda ha una foto, il nome comune e il nome scientifico, il tipo di pianta, tre informazioni essenziali (dove cresce, com'è fatta, che cosa ci dà) e il riquadro più importante: <strong>come si è adattata</strong> al suo bioma.</p>
+<ul class="legenda">
+<li><span class="stato tipo-albero">Albero</span></li>
+<li><span class="stato tipo-arbusto">Arbusto</span></li>
+<li><span class="stato tipo-erba">Erba</span></li>
+<li><span class="stato tipo-grassa">Pianta grassa</span></li>
+<li><span class="stato tipo-liana">Rampicante o epifita</span></li>
+<li><span class="stato tipo-lichene">Muschio o lichene</span></li>
+</ul>
+<p>Le <strong>epifite</strong> vivono appoggiate sui rami di altre piante senza danneggiarle; le <strong>parassite</strong> invece prendono il nutrimento da un'altra pianta. Alla fine, nella parte <a href="#quiz">Mettiti alla prova</a>, puoi verificare se riconosci il bioma di ogni pianta.</p>
+<div class="sapevi"><h4>Lo sapevi?</h4><p>Molte piante che usiamo ogni giorno vengono da biomi lontani: il cacao e la vaniglia dalla foresta pluviale, il girasole dalla prateria americana, il tulipano dalle steppe dell'Asia, l'olivo dalla macchia mediterranea.</p></div>
+</div>
+</section>
+
+<!-- le sezioni dei biomi sono create dallo script, a partire dai dati -->
+
+<!-- ======================= QUIZ ======================= -->
+<section class="parte" id="quiz" style="--c:#4757a8" aria-labelledby="t-quiz" hidden>
+<div class="lemma-testa">
+<p class="etichetta"><span class="pallino"></span>Per ripassare</p>
+<h2 class="lemma" id="t-quiz">Mettiti alla prova</h2>
+</div>
+<p class="testo">Dieci piante, scelte a caso tra le 48 delle schede. Per ognuna, tocca il bioma in cui cresce. Dopo ogni risposta leggi perché: è lì che si impara.</p>
+<div class="quiz" id="q-box" aria-live="polite"></div>
+</section>
+</main>
+</div>
+<footer>
+<p>Foto: caricate da Wikipedia e Wikimedia Commons; sotto ogni foto c'è il collegamento alla pagina del file, con l'autore e la licenza. Se una foto non si carica, la scheda resta comunque leggibile.</p>
+<p>Testi originali, scritti per ragazzi della scuola secondaria di primo grado. Misure e numeri sono indicativi.</p>
+</footer>
+</div>
+<!-- zoom-ctrl v2: ingrandimento di tutta la pagina, uguale in tutto il sito -->
+<div class="zm" role="group" aria-label="Dimensione della pagina">
+<button type="button" data-z="-1" title="Restringi (tasto −)" aria-label="Restringi">A−</button><span data-zv title="Torna al 100%">100%</span><button type="button" data-z="1" title="Allarga (tasto +)" aria-label="Allarga">A+</button><button type="button" data-z="0" title="Dimensione normale (tasto 0)" aria-label="Dimensione normale">↺</button>
+</div>
+<!-- /zoom-ctrl -->
+<script>
+(function(){
+"use strict";
+/* ======================= I DATI =======================
+   Per ogni bioma: id, nome, colore, icona, zona, la «sfida» del bioma e sei piante.
+   Per ogni pianta: n nome, s nome scientifico, w titolo su it.wikipedia (per la foto),
+   en titolo su en.wikipedia se quello italiano non ha foto, t tipo di pianta, f:1 se il nome è femminile.
+   foto:[{file,autore,lic,licUrl,dida}] per usare foto scelte su Commons (la prima nella scheda, la seconda nel gioco). */
+var IC={
+ pluviale:'<path d="M12 21v-8"/><path d="M6.5 13a4 4 0 0 1 .8-7.6 5 5 0 0 1 9.4 0 4 4 0 0 1 .8 7.6z"/><path d="M4 16v2M20 16v2M7 19v2M17 19v2"/>',
+ savana:'<path d="M3 9c3-3.5 15-3.5 18 0z"/><path d="M12 9v11M12 13l-4-4M12 12l4-3"/><path d="M2 20h20"/>',
+ deserto:'<path d="M10 21V5a2 2 0 0 1 4 0v16"/><path d="M10 14H7.5A2.5 2.5 0 0 1 5 11.5V8"/><path d="M14 11h2.5A2.5 2.5 0 0 0 19 8.5V6"/><path d="M3 21h18"/>',
+ mediterranea:'<path d="M5 20c4-5 8-9 14-15"/><path d="M8.5 16c-.6-2.6.8-4.8 3-5.4.6 2.6-.8 4.8-3 5.4zM13 11.5c-.6-2.6.8-4.8 3-5.4.6 2.6-.8 4.8-3 5.4zM10 15c2.6.6 4.8-.8 5.4-3-2.6-.6-4.8.8-5.4 3z"/>',
+ latifoglie:'<circle cx="12" cy="9" r="6"/><path d="M12 15v6M9 21h6M12 12l-2.2-2.2M12 13.2l2.6-2.6"/>',
+ prateria:'<path d="M2 20h20"/><path d="M6 20c0-5-1.5-8-3-10M9 20c0-6 1-10 3-13M13 20c0-5 2-8 5-10M17 20c0-4 1-6.5 4-8"/>',
+ taiga:'<path d="M12 3l-5 7h3l-4 6h12l-4-6h3z"/><path d="M12 16v5"/>',
+ tundra:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/>',
+ foglia:'<path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15z"/><path d="M5 19l8-8"/>',
+ zampa:'<ellipse cx="12" cy="15.5" rx="4.2" ry="3.6"/><circle cx="6" cy="10" r="1.8"/><circle cx="9.5" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/><circle cx="18" cy="10" r="1.8"/>',
+ quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><path d="M12 17.2v.1"/>'
+};
+var TIPO={albero:"Albero",arbusto:"Arbusto",erba:"Erba",grassa:"Pianta grassa",liana:"Rampicante",epifita:"Epifita",parassita:"Parassita",muschio:"Muschio",lichene:"Lichene",altro:"Pianta unica"};
+
+var B=[
+{id:"pluviale",nome:"Foresta pluviale",c:"#1f7a4d",zona:"Zona calda",
+ sfida:"Acqua e caldo non mancano mai: il vero problema è la luce. Sotto la volta degli alberi arriva pochissimo sole, e ogni pianta deve trovare un modo per raggiungerlo: crescere altissima, arrampicarsi sulle altre, vivere sui rami. Il terreno, poi, è povero: le sostanze nutritive vengono riassorbite in fretta.",
+ a:[
+ {n:"Kapok",s:"Ceiba pentandra",w:"Ceiba pentandra",t:"albero",
+  dove:"foreste pluviali dell'America centrale e meridionale e dell'Africa occidentale",
+  aspetto:"albero gigante, alto fino a 60-70 m, con enormi radici a forma di lama alla base del tronco",
+  uso:"la fibra soffice che avvolge i semi, il kapok, era usata per imbottire cuscini e giubbotti di salvataggio",
+  adatt:"Spunta sopra la volta della foresta e prende tutta la luce del sole. Il terreno è sottile e le radici non vanno in profondità: per non cadere, alla base del tronco si allargano grandi radici a contrafforte, che lo reggono come i muri di sostegno di una torre. I semi, avvolti nella fibra leggera, volano lontano con il vento che soffia sopra gli alberi.",
+  sap:"Per i Maya era l'albero sacro che univa il mondo sotterraneo, la terra e il cielo."},
+ {n:"Rattan",s:"Calamus",w:"Calamus (botanica)",en:"Calamus (palm)",t:"liana",
+  dove:"foreste pluviali del Sud-est asiatico e dell'Africa",
+  aspetto:"palma rampicante con fusti sottili lunghi anche più di 100 m, coperti di spine",
+  uso:"i fusti, flessibili e robusti, servono per mobili e cesti in «midollino» e vimini",
+  adatt:"È una palma che invece di costruire un tronco robusto si arrampica sugli alberi vicini per raggiungere la luce. Le foglie terminano con lunghe fruste piene di uncini, che si agganciano ai rami come un velcro e la tirano verso l'alto.",
+  sap:"È una delle poche palme che non stanno in piedi da sole."},
+ {n:"Vaniglia",s:"Vanilla planifolia",w:"Vanilla planifolia",t:"liana",f:1,
+  dove:"foreste del Messico e dell'America centrale; oggi coltivata anche in Madagascar",
+  aspetto:"orchidea rampicante con foglie carnose e fiori giallo-verdi",
+  uso:"dai frutti, lunghi baccelli fatti seccare, si ricava la spezia della vaniglia",
+  adatt:"È un'orchidea che si arrampica sui tronchi con radici aeree, che si attaccano alla corteccia come ventose: così sale dal sottobosco buio verso la luce. Ogni fiore si apre per un solo giorno.",
+  sap:"Fuori dal Messico mancano le api che la impollinano: nelle piantagioni ogni fiore viene impollinato a mano, uno per uno."},
+ {n:"Bromelia",s:"Bromeliaceae",w:"Bromeliaceae",t:"epifita",f:1,
+  dove:"foreste tropicali dell'America centrale e meridionale",
+  aspetto:"rosetta di foglie dure e lucide, spesso con fiori o brattee rosso vivo",
+  uso:"molte sono coltivate come piante d'appartamento; della stessa famiglia è l'ananas",
+  adatt:"Molte bromelie vivono sui rami degli alberi, dove arriva più luce, senza toccare il terreno. Le foglie, strette una all'altra, formano una piccola vasca che raccoglie l'acqua piovana e le foglie cadute: è da lì che la pianta prende acqua e nutrimento.",
+  sap:"Nelle vasche delle bromelie vivono insetti, ragni e perfino i girini di alcune rane."},
+ {n:"Rafflesia",s:"Rafflesia arnoldii",w:"Rafflesia arnoldii",t:"parassita",f:1,
+  dove:"foreste pluviali di Sumatra e del Borneo",
+  aspetto:"un unico fiore enorme, largo fino a circa 1 m, rosso a macchie bianche; niente foglie né fusto",
+  uso:"nessuno: è una pianta rarissima e protetta, che attira turisti nei parchi",
+  adatt:"Nel sottobosco buio non le serve la luce: vive come parassita dentro una liana e ne succhia il nutrimento, per questo non ha foglie. Il fiore puzza di carne marcia: l'odore attira le mosche, che passando da un fiore all'altro portano il polline.",
+  sap:"Ha il fiore singolo più grande del mondo: può pesare circa 10 kg."},
+ {n:"Cacao",s:"Theobroma cacao",w:"Theobroma cacao",t:"albero",
+  dove:"sottobosco delle foreste dell'America centrale e meridionale; oggi coltivato soprattutto in Africa occidentale",
+  aspetto:"piccolo albero alto 4-8 m, con grandi frutti allungati attaccati direttamente al tronco",
+  uso:"dai semi, fatti fermentare, seccare e tostare, si ottengono il cacao e il cioccolato",
+  adatt:"Cresce all'ombra dei grandi alberi, nel sottobosco umido. I fiori e i frutti spuntano direttamente sul tronco e sui rami più grossi, non in mezzo alle foglie: così sono raggiunti dai minuscoli moscerini che volano basso nel sottobosco e li impollinano.",
+  sap:"Il nome scientifico <em>Theobroma</em> significa in greco «cibo degli dèi». Gli Aztechi usavano i semi di cacao come moneta."}
+ ]},
+{id:"savana",nome:"Savana",c:"#97670b",zona:"Zona calda",
+ sfida:"Per mesi non piove, poi arrivano gli acquazzoni. Le piante devono resistere alla lunga siccità, agli incendi della stagione secca e agli erbivori affamati: c'è chi conserva l'acqua, chi si difende con le spine, chi sopravvive sotto terra con le radici.",
+ a:[
+ {n:"Acacia ad ombrello",s:"Vachellia tortilis",w:"Vachellia tortilis",en:"Vachellia tortilis",t:"albero",f:1,
+  dove:"savane dell'Africa e della penisola arabica",
+  aspetto:"albero alto fino a 20 m, con la chioma piatta a forma di ombrello e rami pieni di spine",
+  uso:"dà ombra al bestiame, legna da ardere e cibo per capre e cammelli",
+  adatt:"Le radici scendono molto in profondità per raggiungere l'acqua anche nella stagione secca. Le foglioline sono piccolissime e perdono poca acqua. Le lunghe spine la difendono dagli erbivori, anche se le giraffe, con la lingua dura, riescono a mangiarne le foglie.",
+  sap:"Quando una giraffa la bruca, alcune acacie rendono le foglie più amare e lo «segnalano» alle vicine con una sostanza nell'aria."},
+ {n:"Baobab",s:"Adansonia digitata",w:"Adansonia digitata",t:"albero",
+  dove:"savane dell'Africa a sud del Sahara",
+  aspetto:"albero alto 20-25 m con un tronco enorme, che può superare i 10 m di diametro; d'inverno sembra avere le radici in aria",
+  uso:"i frutti, detti «pane delle scimmie», si mangiano; con le foglie si cucina, con la corteccia si fanno corde",
+  adatt:"Il tronco, morbido e spugnoso, funziona come un serbatoio: nella stagione delle piogge si gonfia d'acqua, che la pianta usa nei mesi di siccità. In quei mesi perde tutte le foglie per non sprecarne. La corteccia spessa lo protegge dagli incendi.",
+  sap:"Alcuni baobab hanno più di mille anni. Dentro i tronchi cavi sono stati ricavati negozi e perfino una prigione."},
+ {n:"Erba rossa",s:"Themeda triandra",w:"Themeda triandra",en:"Themeda triandra",t:"erba",f:1,
+  dove:"savane dell'Africa, dell'Asia e dell'Australia",
+  aspetto:"graminacea alta fino a 1,5 m, che nella stagione secca diventa rossastra",
+  uso:"è un ottimo pascolo per gli erbivori selvatici e per il bestiame",
+  adatt:"Come le altre erbe della savana, nella stagione secca lascia seccare le foglie, ma le radici e le gemme alla base restano vive sotto terra. Il fuoco brucia solo la parte secca: con le prime piogge l'erba ributta verde in pochi giorni. Senza incendi, anzi, gli arbusti le toglierebbero spazio.",
+  sap:"È una delle erbe più diffuse del Serengeti, dove nutre zebre e gnu durante la migrazione."},
+ {n:"Euforbia candelabro",s:"Euphorbia candelabrum",w:"Euphorbia candelabrum",en:"Euphorbia candelabrum",t:"grassa",f:1,
+  dove:"savane e colline aride dell'Africa orientale",
+  aspetto:"pianta grassa alta fino a 15-20 m, con rami verdi e spinosi rivolti in su come i bracci di un candelabro",
+  uso:"in alcune zone viene piantata come siepe, perché gli animali non la mangiano",
+  adatt:"Conserva l'acqua nei rami carnosi, che sono verdi e fanno il lavoro delle foglie. Le spine e un lattice bianco velenoso la difendono dagli erbivori.",
+  sap:"Somiglia moltissimo a un cactus, ma non lo è: cactus ed euforbie si sono adattati alla siccità in modo simile in continenti diversi."},
+ {n:"Marula",s:"Sclerocarya birrea",w:"Sclerocarya birrea",en:"Sclerocarya birrea",t:"albero",f:1,
+  dove:"savane dell'Africa orientale e meridionale",
+  aspetto:"albero alto fino a 18 m, con frutti gialli grandi come una prugna",
+  uso:"i frutti, ricchissimi di vitamina C, si mangiano e servono per succhi, marmellate e un liquore; dai semi si ricava un olio",
+  adatt:"Nella stagione secca perde le foglie per risparmiare acqua. I frutti maturano quando cadono le prime piogge: elefanti, scimmie e antilopi li mangiano e disperdono i semi lontano con gli escrementi.",
+  sap:"Gli elefanti ne vanno pazzi e percorrono lunghe distanze per raggiungere gli alberi carichi di frutti."},
+ {n:"Pequi",s:"Caryocar brasiliense",w:"Caryocar brasiliense",en:"Caryocar brasiliense",t:"albero",
+  dove:"cerrado, la savana del Brasile centrale",
+  aspetto:"albero contorto alto circa 10 m, con corteccia spessa e frutti verdi tondeggianti",
+  uso:"la polpa gialla e profumata del frutto è un ingrediente tipico della cucina brasiliana",
+  adatt:"Come molti alberi del cerrado, ha la corteccia spessa e piena di sughero, che lo protegge dagli incendi della stagione secca. Le radici profonde raggiungono l'acqua anche quando il suolo in superficie è asciutto.",
+  sap:"Dentro il nocciolo ci sono spine sottilissime: si mangia rosicchiando la polpa con attenzione, senza mordere."}
+ ]},
+{id:"deserto",nome:"Deserto",c:"#b4531f",zona:"Zona calda",
+ sfida:"Piove pochissimo e in modo irregolare, il sole è fortissimo e il terreno si scalda moltissimo. Le piante devono raccogliere in fretta la poca acqua, conservarla e perderne il meno possibile. Alcune aspettano anni sotto forma di seme.",
+ a:[
+ {n:"Saguaro",s:"Carnegiea gigantea",w:"Carnegiea gigantea",t:"grassa",
+  dove:"deserto di Sonora, tra gli Stati Uniti sud-occidentali e il Messico",
+  aspetto:"cactus a colonna alto fino a 12-15 m, con braccia rivolte verso l'alto",
+  uso:"i frutti rossi venivano raccolti dai popoli nativi per farne sciroppi e marmellate",
+  adatt:"Le radici sono poco profonde ma larghissime, e dopo un acquazzone assorbono subito l'acqua. Il fusto ha pieghe come una fisarmonica: quando si riempie d'acqua si gonfia, poi si restringe man mano che la usa. Al posto delle foglie ha spine, che fanno ombra e lo difendono.",
+  sap:"Cresce lentissimo: le prime braccia spuntano dopo 50-70 anni e può vivere 150 anni e più."},
+ {n:"Palma da dattero",s:"Phoenix dactylifera",w:"Phoenix dactylifera",t:"albero",f:1,
+  dove:"oasi del Sahara e del Medio Oriente",
+  aspetto:"palma alta 15-25 m, con un ciuffo di lunghe foglie in cima al tronco",
+  uso:"i datteri sono un cibo prezioso; con le foglie si fanno tetti, stuoie e cesti, con il tronco travi",
+  adatt:"Vive dove l'acqua sotterranea è vicina alla superficie: le radici la raggiungono in profondità, mentre la chioma sopporta il caldo e il sole. All'ombra delle palme crescono alberi da frutto e ortaggi: l'oasi è costruita intorno a lei.",
+  sap:"Si dice che una palma, per essere felice, debba avere «i piedi nell'acqua e la testa nel fuoco»."},
+ {n:"Welwitschia",s:"Welwitschia mirabilis",w:"Welwitschia mirabilis",t:"altro",f:1,
+  dove:"deserto del Namib, in Namibia e Angola",
+  aspetto:"un tronco basso e legnoso da cui escono solo due foglie lunghissime, sfilacciate e attorcigliate",
+  uso:"nessuno: è protetta ed è il simbolo della Namibia, presente nel suo stemma",
+  adatt:"Ha soltanto due foglie, che crescono per tutta la vita dalla base mentre le punte si consumano e si seccano. Una lunga radice scende in profondità a cercare l'acqua. Le foglie, sparse a terra, fanno ombra al suolo e riducono l'evaporazione intorno alla pianta.",
+  sap:"Alcuni esemplari hanno più di mille anni."},
+ {n:"Pietre vive",s:"Lithops",w:"Lithops",t:"grassa",f:1,
+  dove:"deserti e zone aride della Namibia e del Sudafrica",
+  aspetto:"due foglie carnose unite, alte pochi centimetri, colorate come i sassi intorno",
+  uso:"sono coltivate come curiosità dagli appassionati di piante grasse",
+  adatt:"Sembrano sassi: così gli animali assetati non le notano e non le mangiano. Restano quasi tutte sotto terra, al riparo dal sole; solo la cima spunta fuori, con una specie di «finestra» trasparente che lascia entrare la luce dentro la foglia.",
+  sap:"In autunno, tra le due foglie, spunta un fiore giallo o bianco che sembra uscire da una pietra."},
+ {n:"Rosa di Gerico",s:"Anastatica hierochuntica",w:"Anastatica hierochuntica",t:"erba",f:1,
+  dove:"deserti dell'Africa settentrionale e della penisola arabica",
+  aspetto:"piccola pianta alta pochi centimetri, che seccandosi si chiude a palla",
+  uso:"viene venduta come curiosità, perché si «risveglia» nell'acqua",
+  adatt:"Vive pochissimo, solo dopo una pioggia. Quando la pianta muore e si secca, i rami si chiudono a palla e proteggono i semi. Quando torna a piovere i rami si riaprono e la pioggia fa uscire i semi proprio quando il terreno è umido e possono germogliare.",
+  sap:"Anche secca da anni, se messa in acqua si riapre in poche ore."},
+ {n:"Agave",s:"Agave americana",w:"Agave americana",t:"grassa",f:1,
+  dove:"deserti e zone aride del Messico; oggi diffusa anche sulle coste del Mediterraneo",
+  aspetto:"grande rosetta di foglie grigio-azzurre, spesse e spinose, larga fino a 3 m",
+  uso:"dalle foglie si ricavano fibre per corde; da un'altra agave, in Messico, si produce la tequila",
+  adatt:"Le foglie spesse conservano l'acqua e sono coperte da uno strato di cera che ne limita la perdita. Le spine sui margini e in punta tengono lontani gli animali. Fiorisce una sola volta nella vita, dopo molti anni, con un fusto alto anche 8 m, e poi muore.",
+  sap:"La chiamano anche «pianta dei cent'anni», ma in realtà fiorisce dopo dieci-trent'anni."}
+ ]},
+{id:"mediterranea",nome:"Macchia mediterranea",c:"#5c7524",zona:"Zone temperate",
+ sfida:"L'inverno è mite e piovoso, ma l'estate è calda e secca proprio quando la pianta dovrebbe crescere di più. Le piante devono difendersi dalla siccità estiva, e spesso anche dal fuoco: per questo hanno foglie piccole, dure e sempreverdi.",
+ a:[
+ {n:"Leccio",s:"Quercus ilex",w:"Quercus ilex",t:"albero",
+  dove:"coste del Mediterraneo; in Italia lungo le coste, nelle isole e sulle colline del Centro-Sud",
+  aspetto:"quercia sempreverde alta fino a 20-25 m, con foglie piccole, dure, verde scuro sopra e grigie sotto",
+  uso:"legno durissimo usato per attrezzi e carbone; le ghiande nutrivano i maiali",
+  adatt:"Tiene le foglie tutto l'anno, così può crescere anche nei mesi miti dell'inverno, quando c'è acqua. Le foglie sono dure e coriacee e sotto sono coperte di peli fitti, che trattengono l'umidità e riducono la perdita d'acqua nell'estate secca.",
+  sap:"Le foglie dei lecci giovani hanno spesso i margini spinosi, come l'agrifoglio; da grandi diventano lisce."},
+ {n:"Sughera",s:"Quercus suber",w:"Quercus suber",t:"albero",f:1,
+  dove:"Mediterraneo occidentale: Portogallo, Spagna, Sardegna, Sicilia, Toscana e Lazio",
+  aspetto:"quercia sempreverde alta 10-20 m, con una corteccia grigia molto spessa e spugnosa",
+  uso:"la corteccia è il sughero, usato per tappi, pannelli isolanti e pavimenti",
+  adatt:"La corteccia spessa e piena d'aria è un ottimo isolante: protegge il tronco dal calore degli incendi estivi. Dopo il passaggio del fuoco l'albero sopravvive e rimette i rami.",
+  sap:"Il sughero si toglie dal tronco ogni nove-dodici anni senza far morire l'albero, che lo rifà."},
+ {n:"Olivo",s:"Olea europaea",w:"Olea europaea",t:"albero",
+  dove:"coste del Mediterraneo; coltivato in tutte le regioni d'Italia tranne le più fredde",
+  aspetto:"albero dal tronco contorto alto fino a 10 m, con foglie strette, verdi sopra e argentate sotto",
+  uso:"dalle olive si fa l'olio, alimento base della cucina mediterranea",
+  adatt:"Le foglie sono strette e dure; sotto sono argentate perché coperte di minuscole scaglie che riflettono la luce e riducono la perdita d'acqua. Le radici si allargano molto per assorbire tutta la pioggia possibile. Sopporta l'estate secca, ma non il gelo intenso.",
+  sap:"Alcuni olivi in Italia hanno più di mille anni. L'area dove cresce l'olivo è usata per disegnare i confini del clima mediterraneo."},
+ {n:"Mirto",s:"Myrtus communis",w:"Myrtus communis",t:"arbusto",
+  dove:"macchia mediterranea, soprattutto vicino alle coste; molto diffuso in Sardegna",
+  aspetto:"arbusto alto 1-3 m, con foglie piccole e lucide, fiori bianchi profumati e bacche blu scuro",
+  uso:"dalle bacche si fa un liquore tipico della Sardegna; i rametti profumano carni e arrosti",
+  adatt:"Le foglie piccole, dure e lucide perdono poca acqua. Contengono oli essenziali profumati, che le difendono da insetti ed erbivori e, secondo gli studiosi, aiutano a sopportare il caldo.",
+  sap:"Per gli antichi Romani era la pianta di Venere, la dea dell'amore."},
+ {n:"Rosmarino",s:"Salvia rosmarinus",w:"Salvia rosmarinus",t:"arbusto",
+  dove:"zone rocciose e aride vicino alle coste del Mediterraneo",
+  aspetto:"arbusto alto fino a 1-2 m, con foglie ad ago e fiori azzurro-lilla",
+  uso:"è una delle erbe aromatiche più usate in cucina",
+  adatt:"Le foglie sono strettissime e arrotolate ai margini; la parte di sotto è coperta da una peluria bianca. Così l'acqua evapora poco anche sotto il sole d'estate. Il profumo forte viene dagli oli essenziali, che tengono lontani gli animali.",
+  sap:"Il nome viene dal latino <em>ros maris</em>, «rugiada del mare»: cresce volentieri vicino alla costa."},
+ {n:"Cisto",s:"Cistus",w:"Cistus",t:"arbusto",
+  dove:"macchia e gariga di tutto il Mediterraneo",
+  aspetto:"arbusto basso, 50-150 cm, con fiori grandi bianchi o rosa che sembrano di carta stropicciata",
+  uso:"da alcune specie si ricava una resina profumata usata nei profumi",
+  adatt:"È una delle prime piante a tornare dopo un incendio. I suoi semi hanno un rivestimento duro e germogliano meglio proprio dopo il calore del fuoco, quando il terreno è libero e pieno di luce.",
+  sap:"Ogni fiore dura un solo giorno, ma la pianta ne apre moltissimi durante la primavera."}
+ ]},
+{id:"latifoglie",nome:"Foresta di latifoglie",c:"#9a4d22",zona:"Zone temperate",
+ sfida:"Ci sono quattro stagioni. D'estate c'è luce e acqua, ma l'inverno è freddo: il terreno gela e le radici non riescono ad assorbire acqua. Per superarlo gli alberi perdono le foglie e restano «a riposo» fino alla primavera.",
+ a:[
+ {n:"Faggio",s:"Fagus sylvatica",w:"Fagus sylvatica",t:"albero",
+  dove:"Europa centrale e occidentale; in Italia sugli Appennini e sulle Alpi, tra 800 e 1800 m circa",
+  aspetto:"albero alto fino a 30-40 m, con tronco liscio grigio-argento e foglie ovali con il bordo ondulato",
+  uso:"legno per mobili, sedie e attrezzi; un tempo i frutti, le faggiole, nutrivano animali e persone",
+  adatt:"In autunno smette di produrre clorofilla e lascia cadere le foglie, che in inverno si rovinerebbero con il gelo. La chioma è così fitta che sotto arriva pochissima luce: il sottobosco delle faggete è quasi vuoto.",
+  sap:"Alcune faggete italiane, come quelle del Monte Cimino e della Foresta Umbra, sono patrimonio dell'umanità dell'UNESCO."},
+ {n:"Farnia",s:"Quercus robur",w:"Quercus robur",t:"albero",f:1,
+  dove:"Europa; in Italia soprattutto in pianura, come i resti del bosco della Pianura Padana",
+  aspetto:"quercia alta fino a 40 m, con foglie lobate e ghiande attaccate a un lungo picciolo",
+  uso:"legno robustissimo per navi, botti, travi e parquet",
+  adatt:"Perde le foglie in inverno e le rimette tardi in primavera, quando il pericolo di gelate è passato. Le ghiande, ricche di nutrimento, cadono in autunno: animali come ghiandaie e scoiattoli le nascondono e ne dimenticano molte, che germogliano lontano dall'albero.",
+  sap:"Una grande farnia può dare cibo e casa a centinaia di specie di insetti, uccelli e funghi."},
+ {n:"Castagno",s:"Castanea sativa",w:"Castanea sativa",t:"albero",
+  dove:"Europa meridionale; in Italia sulle colline e sulle montagne di tutta la penisola",
+  aspetto:"albero alto fino a 30 m, con foglie lunghe e seghettate e frutti chiusi in un riccio spinoso",
+  uso:"castagne da mangiare e farina di castagne; legno resistente per pali e botti",
+  adatt:"Perde le foglie in autunno, come le altre latifoglie. Le castagne sono protette dal riccio, pieno di spine, che si apre solo quando i semi sono maturi.",
+  sap:"Per secoli la farina di castagne è stata il «pane dei poveri» nelle zone di montagna, dove il grano cresceva male."},
+ {n:"Acero di monte",s:"Acer pseudoplatanus",w:"Acer pseudoplatanus",t:"albero",
+  dove:"boschi di montagna dell'Europa, comprese Alpi e Appennini",
+  aspetto:"albero alto fino a 30 m, con foglie a cinque lobi come una mano aperta",
+  uso:"legno chiaro usato per mobili e strumenti musicali, come il fondo dei violini",
+  adatt:"In autunno le foglie diventano gialle e cadono. I frutti, chiamati samare, hanno due ali: quando si staccano girano come le pale di un elicottero e il vento li porta lontano dall'albero.",
+  sap:"I bambini usano le samare come «nasi finti» o le lanciano per vederle volteggiare."},
+ {n:"Bucaneve",s:"Galanthus nivalis",w:"Galanthus nivalis",t:"erba",
+  dove:"boschi di latifoglie dell'Europa, comprese Alpi e Appennini",
+  aspetto:"piccola pianta alta 10-20 cm, con un fiore bianco a campanella che pende verso il basso",
+  uso:"coltivato nei giardini; è una pianta protetta in molte regioni",
+  adatt:"Fiorisce alla fine dell'inverno, a volte ancora tra la neve, prima che gli alberi rimettano le foglie: in quelle settimane la luce arriva fino al suolo del bosco. Poi, all'ombra degli alberi, la parte sopra terra si secca e la pianta sopravvive come bulbo sotto terra fino all'anno dopo.",
+  sap:"Il fiore pendente protegge il polline dalla pioggia e dalla neve."},
+ {n:"Edera",s:"Hedera helix",w:"Hedera helix",t:"liana",f:1,
+  dove:"boschi, muri e rocce di tutta Europa",
+  aspetto:"rampicante sempreverde, con foglie lucide a forma di cuore o con lobi",
+  uso:"pianta ornamentale per muri e giardini; le bacche sono velenose per le persone",
+  adatt:"Si arrampica sui tronchi e sui muri con piccole radici aggrappanti, per raggiungere la luce senza costruire un tronco. Resta verde d'inverno e fiorisce in autunno: i suoi fiori e le bacche sono cibo per api e uccelli quando il bosco ne offre pochissimo.",
+  sap:"Non è un parassita: si appoggia all'albero, ma prende acqua e nutrimento dal terreno con le sue radici."}
+ ]},
+{id:"prateria",nome:"Prateria",c:"#6b7419",zona:"Zone temperate",
+ sfida:"Piove poco, il vento soffia forte, l'estate è calda e l'inverno gelido. Gli alberi non ce la fanno; vincono le erbe, che tengono la parte più importante sotto terra, in radici fitte e profonde, e ricrescono dopo il pascolo, il fuoco e il gelo.",
+ a:[
+ {n:"Stipa",s:"Stipa pennata",w:"Stipa pennata",en:"Stipa pennata",t:"erba",f:1,
+  dove:"steppe dell'Europa orientale e dell'Asia; in Italia su alcuni prati aridi di montagna",
+  aspetto:"graminacea alta 30-90 cm, con lunghe piume argentate che ondeggiano al vento",
+  uso:"pianta ornamentale nei giardini; nella steppa è pascolo per gli erbivori",
+  adatt:"Ogni seme ha una lunga coda piumosa che il vento trasporta lontano. Quando cade, la coda si attorciglia e si srotola con l'umidità del giorno e della notte, e così il seme si avvita da solo nel terreno, al riparo dal secco e dagli animali.",
+  sap:"In alcune zone la chiamano «lino delle fate» o «capelli d'angelo»."},
+ {n:"Andropogon",s:"Andropogon gerardi",w:"Andropogon gerardi",en:"Andropogon gerardi",t:"erba",
+  dove:"praterie delle Grandi Pianure, in America settentrionale",
+  aspetto:"graminacea alta fino a 2-3 m, che in autunno diventa rossastra",
+  uso:"era il pascolo principale dei bisonti; oggi si usa per ricostruire praterie",
+  adatt:"Le radici scendono fino a 2-3 metri di profondità e formano un fitto intreccio: raggiungono l'acqua nelle estati secche e trattengono il terreno contro il vento. Le gemme restano sotto la superficie, protette dal gelo, dal fuoco e dal pascolo.",
+  sap:"Per la forma della spiga, divisa in tre, in America la chiamano «zampa di tacchino»."},
+ {n:"Girasole",s:"Helianthus annuus",w:"Helianthus annuus",t:"erba",
+  dove:"originario delle praterie dell'America settentrionale; oggi coltivato in tutto il mondo",
+  aspetto:"pianta annuale alta fino a 3 m, con un grande capolino giallo",
+  uso:"dai semi si ricava l'olio di girasole; i semi si mangiano anche tostati",
+  adatt:"Vive un solo anno: cresce in fretta nella stagione calda, fiorisce e lascia migliaia di semi, che superano l'inverno nel terreno. La radice a fittone scende in profondità a cercare l'acqua. Da giovane il fiore segue il Sole da est a ovest.",
+  sap:"Il «fiore» del girasole è in realtà un insieme di centinaia di piccoli fiori disposti a spirale."},
+ {n:"Erba della pampa",s:"Cortaderia selloana",w:"Cortaderia selloana",t:"erba",f:1,
+  dove:"pampa dell'Argentina, dell'Uruguay e del Brasile meridionale",
+  aspetto:"grandi cespi di foglie lunghe e taglienti, con pennacchi argentati alti fino a 3 m",
+  uso:"pianta ornamentale molto usata nei giardini e nei parchi",
+  adatt:"Le foglie lunghe e strette, con i margini taglienti, perdono poca acqua e scoraggiano gli erbivori. Ogni pennacchio produce migliaia di semi leggerissimi che il vento porta lontano.",
+  sap:"Portata in Europa come pianta da giardino, in Italia e in Spagna si è diffusa in natura e toglie spazio alle piante del posto: è una specie invasiva."},
+ {n:"Echinacea",s:"Echinacea purpurea",w:"Echinacea purpurea",t:"erba",f:1,
+  dove:"praterie dell'America settentrionale",
+  aspetto:"pianta alta 60-120 cm, con fiori dai petali rosa-viola e un cuore arancione a forma di cupola",
+  uso:"coltivata nei giardini; i popoli nativi la usavano come pianta medicinale",
+  adatt:"È una pianta perenne: ogni inverno la parte sopra terra muore, ma le radici profonde sopravvivono al gelo e alla siccità e in primavera ributtano. I semi rimasti sui capolini secchi nutrono gli uccelli durante l'inverno.",
+  sap:"Il nome viene dal greco <em>echînos</em>, «riccio», per il cuore del fiore pieno di punte."},
+ {n:"Tulipano selvatico",s:"Tulipa",w:"Tulipa",t:"erba",
+  dove:"steppe e montagne dell'Asia centrale, dal Kazakistan all'Iran",
+  aspetto:"pianta bassa, 10-40 cm, con un solo fiore a coppa rosso, giallo o bianco",
+  uso:"da queste specie selvatiche discendono i tulipani dei giardini",
+  adatt:"Ha un bulbo sotto terra, una riserva di nutrimento. In primavera, quando la steppa è umida, cresce e fiorisce in poche settimane; poi le foglie seccano e il bulbo resta sotto terra, al riparo dall'estate secca e dall'inverno gelido.",
+  sap:"Nel Seicento, in Olanda, i bulbi di tulipano diventarono così di moda che uno solo poteva costare quanto una casa."}
+ ]},
+{id:"taiga",nome:"Taiga",c:"#24594b",zona:"Zone fredde",
+ sfida:"L'inverno dura sei o sette mesi, con molta neve e temperature bassissime; l'estate è breve. Il terreno è povero e acido. Vincono le conifere, alberi che non devono rifare le foglie ogni anno e sopportano il peso della neve.",
+ a:[
+ {n:"Abete rosso",s:"Picea abies",w:"Picea abies",t:"albero",
+  dove:"taiga europea, Alpi e montagne dell'Europa centrale",
+  aspetto:"conifera alta fino a 50 m, a forma di cono, con aghi corti e pigne che pendono verso il basso",
+  uso:"legno per case, mobili, carta; è l'albero di Natale più comune",
+  adatt:"La chioma a cono e i rami flessibili rivolti in basso fanno scivolare la neve senza spezzarsi. Gli aghi, piccoli e coperti di cera, perdono poca acqua e resistono al gelo; restano sull'albero per anni, così in primavera può subito ricominciare a crescere.",
+  sap:"Con il legno di abete rosso della Val di Fiemme si costruiscono le casse dei violini più pregiati."},
+ {n:"Pino silvestre",s:"Pinus sylvestris",w:"Pinus sylvestris",t:"albero",
+  dove:"dalla Scandinavia alla Siberia; in Italia sulle Alpi",
+  aspetto:"conifera alta fino a 35 m, con la parte alta del tronco color arancio e aghi riuniti a due a due",
+  uso:"legno per costruzioni e mobili; resina e catrame",
+  adatt:"Cresce anche su suoli sabbiosi e poverissimi, dove altri alberi non ce la fanno. Gli aghi sono duri e cerosi e resistono al gelo. Nelle zone dove gli incendi sono frequenti, gli alberi adulti hanno una corteccia spessa alla base che li protegge.",
+  sap:"È la conifera più diffusa al mondo."},
+ {n:"Larice siberiano",s:"Larix sibirica",w:"Larix sibirica",t:"albero",
+  dove:"taiga della Siberia e della Russia nord-occidentale",
+  aspetto:"conifera alta fino a 40 m, con aghi morbidi riuniti a ciuffi",
+  uso:"legno durissimo e resistente all'acqua, per case, barche e pali",
+  adatt:"È l'unica conifera che d'inverno perde gli aghi: in autunno diventano gialli e cadono. Così sopporta i freddi più estremi della Siberia orientale, dove l'acqua del terreno resta gelata per mesi e gli aghi si rovinerebbero. Le radici restano in superficie, sopra il permafrost.",
+  sap:"I larici crescono più a nord di qualsiasi altro albero."},
+ {n:"Betulla",s:"Betula pendula",w:"Betula pendula",t:"albero",f:1,
+  dove:"Europa e Asia, dalla Scandinavia alla Siberia; in Italia sulle Alpi",
+  aspetto:"albero snello alto fino a 25 m, con corteccia bianca e rametti pendenti",
+  uso:"legno per mobili e compensato; la corteccia era usata per canoe, scarpe e per scrivere",
+  adatt:"È una latifoglia che vive bene anche al freddo. La corteccia bianca riflette la luce del sole sulla neve e protegge il tronco dagli sbalzi di temperatura. Cresce in fretta nelle radure lasciate dagli incendi o dal taglio, prima che arrivino le conifere.",
+  sap:"In Russia è un simbolo nazionale, protagonista di poesie e canzoni popolari."},
+ {n:"Mirtillo",s:"Vaccinium myrtillus",w:"Vaccinium myrtillus",t:"arbusto",
+  dove:"sottobosco della taiga e dei boschi di montagna dell'Europa e dell'Asia",
+  aspetto:"arbusto basso, 20-60 cm, con foglioline ovali e bacche blu scuro",
+  uso:"le bacche si mangiano fresche o in marmellate e dolci",
+  adatt:"Cresce basso nel sottobosco, dove d'inverno la neve lo copre come una coperta e lo ripara dal gelo più intenso. Ama il terreno acido della taiga. Le bacche sono mangiate da orsi, uccelli e volpi, che spargono i semi.",
+  sap:"Un orso, in autunno, può mangiare decine di migliaia di bacche al giorno per ingrassare prima del letargo."},
+ {n:"Sfagno",s:"Sphagnum",w:"Sphagnum",t:"muschio",
+  dove:"paludi e torbiere della taiga e della tundra",
+  aspetto:"muschio verde o rossastro che forma morbidi tappeti spugnosi",
+  uso:"la torba che si forma dallo sfagno è usata come terriccio e, in alcuni paesi, come combustibile",
+  adatt:"Le sue cellule possono trattenere moltissima acqua, fino a circa venti volte il proprio peso: in estate le torbiere restano umide anche quando non piove. Rende l'acqua intorno a sé acida, e così toglie spazio alle altre piante.",
+  sap:"Le torbiere conservano quasi tutto: vi sono stati trovati corpi di persone vissute migliaia di anni fa."}
+ ]},
+{id:"tundra",nome:"Tundra",c:"#3d6f93",zona:"Zone fredde",
+ sfida:"Sotto la superficie il suolo è sempre gelato, l'estate dura poche settimane e il vento è fortissimo. Non crescono alberi: le piante restano basse e vicine al suolo, crescono lentissime e devono fiorire e fare i semi in pochissimo tempo.",
+ a:[
+ {n:"Lichene delle renne",s:"Cladonia rangiferina",w:"Cladonia rangiferina",t:"lichene",
+  dove:"tundra e taiga di tutto l'Artico",
+  aspetto:"ciuffi grigi e ramificati, alti pochi centimetri, simili a minuscoli cespugli",
+  uso:"è il cibo principale delle renne d'inverno",
+  adatt:"Non è una pianta: un lichene è l'unione di un fungo e di un'alga che vivono insieme. Il fungo trattiene l'acqua e protegge, l'alga produce il nutrimento con la luce. Sopporta il gelo e può seccarsi del tutto, per poi tornare attivo appena si bagna.",
+  sap:"Cresce lentissimo, pochi millimetri all'anno: un pascolo di licheni mangiato dalle renne ha bisogno di decenni per riformarsi."},
+ {n:"Betulla nana",s:"Betula nana",w:"Betula nana",t:"arbusto",f:1,
+  dove:"tundra artica; in Europa anche in alcune torbiere di montagna",
+  aspetto:"arbusto alto 20-100 cm, con foglioline rotonde e seghettate",
+  uso:"pascolo per renne e lepri; legna per il fuoco dei popoli del nord",
+  adatt:"È parente della betulla della taiga, ma resta bassissima e si allarga sul terreno: vicino al suolo il vento è più debole e la neve d'inverno la copre e la protegge dal gelo. In autunno le foglie diventano rosse e cadono.",
+  sap:"Se ne sono trovati resti fossili in Italia: durante le glaciazioni la tundra arrivava molto più a sud."},
+ {n:"Salice artico",s:"Salix arctica",w:"Salix arctica",en:"Salix arctica",t:"arbusto",
+  dove:"tundra di Canada, Alaska, Groenlandia e Siberia",
+  aspetto:"arbusto strisciante, alto spesso meno di 10 cm, con amenti pelosi",
+  uso:"è cibo per buoi muschiati, lepri artiche e caribù",
+  adatt:"Cresce sdraiato sul terreno, dove fa meno freddo e il vento non lo raggiunge. Le foglie e gli amenti sono coperti di lunghi peli che trattengono il calore come una pelliccia. Cresce lentissimo e può vivere molto a lungo.",
+  sap:"Un salice artico grande come un tappetino può avere più di cento anni."},
+ {n:"Camedrio alpino",s:"Dryas octopetala",w:"Dryas octopetala",t:"arbusto",
+  dove:"tundra artica e alte montagne d'Europa, comprese le Alpi",
+  aspetto:"piccolo arbusto strisciante, con foglie dentellate e fiori bianchi a otto petali",
+  uso:"coltivato nei giardini rocciosi",
+  adatt:"Forma tappeti bassi che resistono al vento. I fiori hanno la forma di una piccola parabola e ruotano seguendo il Sole: concentrano il calore al centro, dove gli insetti si fermano a scaldarsi e intanto portano il polline.",
+  sap:"Dal suo nome scientifico, <em>Dryas</em>, prende il nome un periodo freddo di circa 12.000 anni fa, quando la tundra si allargò di nuovo in Europa."},
+ {n:"Papavero artico",s:"Papaver radicatum",w:"Papaver radicatum",en:"Papaver radicatum",t:"erba",
+  dove:"tundra e terre più a nord dell'Artico, fino in Groenlandia",
+  aspetto:"pianta alta 10-15 cm, con un fiore giallo o bianco a coppa",
+  uso:"nessuno: è una delle piante che crescono più a nord nel mondo",
+  adatt:"Il fiore a coppa raccoglie la luce del Sole al centro, come una parabola, e lo gira seguendo il Sole che d'estate non tramonta. Al centro la temperatura è più alta di qualche grado: questo aiuta i semi a maturare e attira gli insetti.",
+  sap:"Fusto e boccioli sono coperti di peli scuri, che assorbono il calore del sole."},
+ {n:"Erioforo",s:"Eriophorum",w:"Eriophorum",t:"erba",
+  dove:"paludi della tundra e torbiere di montagna dell'emisfero nord",
+  aspetto:"pianta alta 20-60 cm, con ciuffi bianchi simili a batuffoli di cotone",
+  uso:"un tempo i ciuffi si usavano per stoppini e imbottiture",
+  adatt:"Vive nei terreni zuppi d'acqua sopra il permafrost. I «batuffoli» bianchi sono i peli attaccati ai semi: il vento li fa volare lontano. Ha radici che resistono al gelo e ogni estate ributtano velocemente.",
+  sap:"Nella tundra, d'estate, interi prati diventano bianchi come se avesse nevicato."}
+ ]}
+];
+
+
+/* ======================= COSTRUZIONE DELLA PAGINA ======================= */
+function ogni(l,f){ Array.prototype.forEach.call(l,f); }
+function el(tag,attr,html){ var e=document.createElement(tag); if(attr){ for(var k in attr){ if(k==="style") e.setAttribute("style",attr[k]); else e.setAttribute(k,attr[k]); } } if(html!=null) e.innerHTML=html; return e; }
+function svg(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'; }
+function slug(s){ return s.toLowerCase().normalize?s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""):s.toLowerCase().replace(/[^a-z0-9]+/g,"-"); }
+var TUTTI=[];
+var main=document.getElementById("contenuto"), quizSez=document.getElementById("quiz"), nav=document.querySelector("nav.indice");
+
+function voceIndice(id,nome,c,ic){ var a=el("a",{"class":"voce",href:"#"+id,style:"--c:"+c}); a.innerHTML='<span class="tondo">'+svg(ic)+'</span><span class="nome">'+nome+'</span>'; nav.appendChild(a); }
+voceIndice("adattamento","Adattamento","#2b5f6b",IC.foglia);
+var zonaPrec="";
+B.forEach(function(b){
+  if(b.zona!==zonaPrec){ nav.appendChild(el("p",{"class":"indice-gruppo"},b.zona)); zonaPrec=b.zona; }
+  voceIndice(b.id,b.nome,b.c,IC[b.id]);
+  var sx=el("section",{"class":"parte",id:b.id,style:"--c:"+b.c,"aria-labelledby":"t-"+b.id,hidden:""});
+  sx.appendChild(el("div",{"class":"lemma-testa"},'<p class="etichetta"><span class="pallino"></span>'+(b.zona==="Zona calda"?"Bioma della zona calda":b.zona==="Zone temperate"?"Bioma delle zone temperate":"Bioma delle zone fredde")+'</p><h2 class="lemma" id="t-'+b.id+'">'+b.nome+'</h2>'));
+  sx.appendChild(el("p",{"class":"sfida"},"<b>La sfida di questo bioma</b>"+b.sfida));
+  sx.appendChild(el("p",{"class":"rimando-voce"},'Ripassa il bioma: <a href="biomi-schede.html#'+b.id+'">voce «'+b.nome.toLowerCase()+'» nelle schede enciclopediche</a>'));
+  var g=el("div",{"class":"animali"});
+  b.a.forEach(function(a){
+    a.bioma=b; a.id="a-"+slug(a.n); TUTTI.push(a);
+    var art=el("article",{"class":"animale",id:a.id,"aria-labelledby":a.id+"-t"});
+    art.innerHTML=
+      '<figure class="foto-a"><div class="cornice"><div class="attesa">'+svg(IC.foglia)+'Foto in caricamento…</div></div><figcaption>&nbsp;</figcaption></figure>'+
+      '<div class="a-corpo"><h3 id="'+a.id+'-t">'+a.n+'</h3><p class="sci">'+a.s+'</p>'+
+      '<p class="stato tipo-'+a.t+'">'+TIPO[a.t]+'</p>'+
+      '<dl><dt>Dove cresce</dt><dd>'+a.dove+'</dd><dt>Com\'è fatt'+(a.f?"a":"o")+'</dt><dd>'+a.aspetto+'</dd><dt>Che cosa ci dà</dt><dd>'+a.uso+'</dd></dl>'+
+      '<div class="adatt"><h4>Come si è adattat'+(a.f?"a":"o")+'</h4><p>'+a.adatt+'</p></div>'+
+      (a.sap?'<p class="sap"><b>Lo sapevi?</b>'+a.sap+'</p>':'')+'</div>';
+    a.card=art; g.appendChild(art);
+  });
+  sx.appendChild(g);
+  main.insertBefore(sx,quizSez);
+});
+nav.appendChild(el("p",{"class":"indice-gruppo"},"Per ripassare"));
+voceIndice("quiz","Mettiti alla prova","#4757a8",IC.quiz);
+
+/* ======================= LE FOTO (da Wikipedia, solo quando servono) ======================= */
+var cache={};
+function prova(lingua,titolo,cb){
+  if(!window.fetch) return cb(null);
+  fetch("https://"+lingua+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(titolo.replace(/ /g,"_")))
+  .then(function(r){ return r.ok?r.json():null; })
+  .then(function(j){
+    if(!j||!j.thumbnail||!j.thumbnail.source) return cb(null);
+    var src=j.thumbnail.source, m=/\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^\/]+)\//.exec(src);
+    cb({grande:src.replace(/\/\d+px-/,"/640px-"),piccola:src,file:m?decodeURIComponent(m[1]):null,pagina:j.content_urls&&j.content_urls.desktop?j.content_urls.desktop.page:null});
+  })["catch"](function(){ cb(null); });
+}
+/* foto scelte su Commons: n = quale foto dell'elenco (0 = scheda, 1 = gioco, se c'è) */
+function fissa(a,n){ var f=a.foto[Math.min(n||0,a.foto.length-1)], u="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f.file);
+  return {grande:u+"?width=960",piccola:u+"?width=640",file:f.file,autore:f.autore,lic:f.lic,licUrl:f.licUrl,dida:f.dida}; }
+function foto(a,cb,n){
+  if(a.foto) return cb(fissa(a,n));
+  if(cache.hasOwnProperty(a.w)) return cb(cache[a.w]);
+  prova("it",a.w,function(r){
+    if(r){ cache[a.w]=r; return cb(r); }
+    prova("en",a.en||a.s.split(",")[0],function(r2){ cache[a.w]=r2||null; cb(cache[a.w]); });
+  });
+}
+function metti(cornice,r,alt,didascalia){
+  if(!r){ cornice.innerHTML='<div class="attesa">'+svg(IC.foglia)+'Foto non disponibile</div>'; if(didascalia) didascalia.innerHTML="&nbsp;"; return; }
+  var im=new Image(); im.alt=alt; im.decoding="async";
+  im.onerror=function(){ if(im.src!==r.piccola){ im.src=r.piccola; } else { metti(cornice,null,alt,didascalia); } };
+  im.src=r.grande; cornice.innerHTML=""; cornice.appendChild(im);
+  if(didascalia){
+    var url=r.file?"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(r.file):r.pagina;
+    didascalia.innerHTML=(r.dida?r.dida+' ':'')+'Foto: '+(r.autore?r.autore+' · ':'')+(r.lic?(r.licUrl?'<a href="'+r.licUrl+'" target="_blank" rel="noopener">'+r.lic+'</a>':r.lic)+' · ':'')+(url?'<a href="'+url+'" target="_blank" rel="noopener">'+(r.file?'Wikimedia Commons':'Wikipedia')+'</a>':(r.file?'Wikimedia Commons':'Wikipedia'))+(r.lic?'':(url?' · <a href="'+url+'" target="_blank" rel="noopener">autore e licenza</a>':''));
+  }
+}
+function caricaSezione(id){
+  B.forEach(function(b){ if(b.id!==id) return;
+    b.a.forEach(function(a){ if(a.caricata) return; a.caricata=true;
+      foto(a,function(r){ metti(a.card.querySelector(".cornice"),r,"Foto: "+a.n,a.card.querySelector("figcaption")); });
+    });
+  });
+}
+window.addEventListener("beforeprint",function(){ B.forEach(function(b){ caricaSezione(b.id); }); });
+
+/* ======================= IL QUIZ ======================= */
+var box=document.getElementById("q-box"), N=10, ordine, k, punti;
+function mescola(v){ v=v.slice(); for(var i=v.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=v[i]; v[i]=v[j]; v[j]=t; } return v; }
+function nuovoQuiz(){ ordine=mescola(TUTTI).slice(0,N); k=0; punti=0; domanda(); }
+function domanda(){
+  var a=ordine[k];
+  box.innerHTML='<div class="q-testa"><span>Pianta '+(k+1)+' di '+N+'</span><span>Punti: '+punti+'</span></div>'+
+   '<div class="q-animale"><div class="cornice"><div class="attesa">'+svg(IC.foglia)+'</div></div><div><p class="q-nome">'+a.n+'</p><p class="q-dom">In quale bioma cresce?</p></div></div>'+
+   '<div class="q-scelte" role="group" aria-label="Scegli il bioma"></div><div class="q-esito" hidden></div>';
+  foto(a,function(r){ if(ordine[k]===a) metti(box.querySelector(".q-animale .cornice"),r,"Foto: "+a.n,null); },1);
+  var sc=box.querySelector(".q-scelte");
+  B.forEach(function(b){
+    var bt=el("button",{type:"button",style:"--c:"+b.c},'<span class="tondo">'+svg(IC[b.id])+'</span>'+b.nome);
+    bt.onclick=function(){ rispondi(a,b,bt); }; sc.appendChild(bt);
+  });
+}
+function rispondi(a,b,bt){
+  var giusto=(a.bioma===b), es=box.querySelector(".q-esito");
+  ogni(box.querySelectorAll(".q-scelte button"),function(x,i){ x.disabled=true; if(B[i]===a.bioma) x.className="giusta"; });
+  if(!giusto) bt.className="sbagliata"; else punti++;
+  box.querySelector(".q-testa span:last-child").textContent="Punti: "+punti;
+  var prima=(a.adatt.match(/^[^.!?…]*[.!?…]/)||[a.adatt])[0];
+  es.innerHTML='<p>'+(giusto?'<span class="si">Giusto!</span> ':'<span class="no">No.</span> ')+''+a.n+' cresce nel bioma <strong>'+a.bioma.nome.toLowerCase()+'</strong>.</p><p>'+prima+'</p>'+
+    '<div class="q-azioni"><button type="button" class="btn" style="--c:#4757a8">'+(k<N-1?'Prossima pianta →':'Vedi il risultato')+'</button><a class="btn chiaro" href="#'+a.id+'">Leggi la scheda</a></div>';
+  es.hidden=false;
+  es.querySelector("button").onclick=function(){ k++; if(k<N) domanda(); else fine(); };
+  es.querySelector("button").focus();
+}
+function fine(){
+  var msg=punti===N?"Perfetto: conosci tutti i biomi!":punti>=7?"Molto bene!":punti>=5?"Buon lavoro: ripassa le schede degli animali che hai sbagliato.":"Riprova dopo aver riletto le schede: guarda soprattutto il riquadro «Come si è adattata».";
+  box.innerHTML='<div class="q-fine"><p class="q-testa" style="justify-content:center">Risultato</p><p class="punti">'+punti+' / '+N+'</p><p>'+msg+'</p><p><button type="button" class="btn" style="--c:#4757a8">Nuova partita</button></p></div>';
+  box.querySelector("button").onclick=nuovoQuiz;
+}
+nuovoQuiz();
+
+/* ======================= UNA PARTE ALLA VOLTA ======================= */
+function ridimensiona(){ try{ window.dispatchEvent(new Event("resize")); }catch(e){ var ev=document.createEvent("Event"); ev.initEvent("resize",true,true); window.dispatchEvent(ev); } }
+var voci=document.querySelectorAll("a.voce");
+var parti=Array.prototype.slice.call(document.querySelectorAll("section.parte"));
+document.documentElement.className+=" una-parte";
+function attiva(id){ ogni(voci,function(v){ var on=v.getAttribute("href")==="#"+id; if(on){ v.setAttribute("aria-current","true"); if(nav.scrollWidth>nav.clientWidth){ nav.scrollLeft=v.offsetLeft-16; } } else v.removeAttribute("aria-current"); }); }
+var vocePer={}; ogni(voci,function(v){ vocePer[v.getAttribute("href").slice(1)]=v; });
+function linkParte(sx,cls,prima,dopo){ var v=vocePer[sx.id], a=document.createElement("a"), nm=v&&v.querySelector(".nome");
+  a.href="#"+sx.id; a.className=cls; if(v&&v.style.getPropertyValue("--c")) a.style.setProperty("--c",v.style.getPropertyValue("--c"));
+  a.textContent=prima+(nm?nm.textContent:sx.id)+dopo; return a; }
+parti.forEach(function(sx,i){ var nv=document.createElement("nav"); nv.className="parte-nav"; nv.setAttribute("aria-label","Altre parti");
+  if(i>0) nv.appendChild(linkParte(parti[i-1],"prec","← ",""));
+  if(i<parti.length-1) nv.appendChild(linkParte(parti[i+1],"succ",""," →"));
+  sx.appendChild(nv); });
+var corrente=null;
+function mostra(id){ caricaSezione(id); if(id===corrente) return false; parti.forEach(function(sx){ sx.hidden=(sx.id!==id); }); corrente=id; attiva(id); ridimensiona(); return true; }
+function parteDi(e){ while(e&&!(e.classList&&e.classList.contains("parte"))) e=e.parentNode; return e; }
+function bersaglio(h){ try{ h=decodeURIComponent(h); }catch(e){} return h?document.getElementById(h):null; }
+function vaiA(t,sx){ if(t===sx){ var f=document.querySelector(".foglio"); window.scrollTo(0,0); if(f&&f.scrollIntoView&&window.scrollY>0) f.scrollIntoView(); } else { setTimeout(function(){ t.scrollIntoView({block:"start"}); },30); } }
+document.addEventListener("click",function(e){ var a=e.target; while(a&&a.tagName!=="A") a=a.parentNode;
+  if(!a||!a.getAttribute) return; var h=a.getAttribute("href")||""; if(h.charAt(0)!=="#") return;
+  var t=bersaglio(h.slice(1)), sx=t&&parteDi(t);
+  if(sx){ e.preventDefault(); mostra(sx.id); try{ history.pushState(null,"",h); }catch(err){} vaiA(t,sx); }
+},true);
+function daIndirizzo(){ var t=bersaglio((location.hash||"").slice(1)), sx=t&&parteDi(t);
+  if(sx){ mostra(sx.id); if(t!==sx) vaiA(t,sx); } else if(!corrente) mostra(parti[0].id); }
+window.addEventListener("hashchange",daIndirizzo); window.addEventListener("popstate",daIndirizzo); daIndirizzo();
+})();
+</script>
+<script>
+/* zoom-ctrl v2: zoom CSS dove esiste, altrimenti una scala equivalente; le regole @media seguono l'ingrandimento;
+   sui telefoni si ferma quando la pagina non ci sta più; proporzioni dei disegni anche sui browser vecchi */
+(function(){
+  var STEPS=[.6,.7,.8,.9,1,1.1,1.25,1.4,1.6,1.8,2,2.3], KEY='ripasso-zoom', html=document.documentElement;
+  var box=document.querySelector('.zm'), out=box.querySelector('[data-z="-1"]'), inn=box.querySelector('[data-z="1"]'), val=box.querySelector('[data-zv]'), rst=box.querySelector('[data-z="0"]');
+  var sup=function(p,v){ try{ return !!(window.CSS&&CSS.supports&&CSS.supports(p,v)); }catch(e){ return false; } };
+  var hasZoom=sup('zoom','2'), hasAR=sup('aspect-ratio','1/1');
+  function parts(){ return Array.prototype.filter.call(document.body.children,function(e){ return !e.matches('.zm,script,style,link,template'); }); }
+  function each(list,fn){ Array.prototype.forEach.call(list,fn); }
+  var MQ=[];
+  each(document.styleSheets,function(sh){
+    var rules; try{ rules=sh.cssRules; }catch(e){ return; } if(!rules) return;
+    var adds=[];
+    for(var r=0;r<rules.length;r++){
+      var R=rules[r]; if(R.type!==4) continue;
+      var m=/^\s*(?:(?:only\s+)?screen\s+and\s+)?\(\s*max-width\s*:\s*(\d+(?:\.\d+)?)px\s*\)\s*$/.exec(R.media.mediaText); if(!m) continue;
+      var n=parseFloat(m[1]), cls='pz-mq-'+String(n).replace('.','_'); if(MQ.indexOf(n)<0) MQ.push(n);
+      for(var k=0;k<R.cssRules.length;k++){ var S=R.cssRules[k]; if(S.type!==1) continue;
+        var sel=S.selectorText.split(',').map(function(x){ x=x.trim();
+          if(/^:root/.test(x)) return 'html.'+cls+x.slice(5); if(/^html(?![\w-])/.test(x)) return 'html.'+cls+x.slice(4); return 'html.'+cls+' '+x; }).join(',');
+        adds.push(sel+'{'+S.style.cssText+'}'); }
+    }
+    adds.forEach(function(t){ try{ sh.insertRule(t,sh.cssRules.length); }catch(e){} });
+  });
+  var W0=0, I0=0;
+  function measure(){ var hz=html.style.zoom; if(hz) html.style.zoom=''; var w=html.clientWidth||window.innerWidth; I0=window.innerWidth||w; if(hz) html.style.zoom=hz; return w; }
+  function vw(){ return W0||(W0=measure()); }
+  function setMQ(z){ var lw=vw()/z; MQ.forEach(function(n){ var c='pz-mq-'+String(n).replace('.','_'); if(lw<=n) html.classList.add(c); else html.classList.remove(c); }); }
+  var AR=[];
+  function grab(txt,media){
+    txt.replace(/([^{}]+)\{([^{}]*)\}/g,function(m,sel,decl){
+      var a=/aspect-ratio\s*:\s*([0-9.]+)\s*(?:\/\s*([0-9.]+))?|aspect-ratio\s*:\s*auto/.exec(decl);
+      if(a&&sel.indexOf('@')<0) AR.push({sel:sel.trim(),media:media,r:a[1]?parseFloat(a[1])/(a[2]?parseFloat(a[2]):1):0});
+      return '';
+    });
+  }
+  if(!hasAR){
+    each(document.querySelectorAll('style'),function(st){
+      var t=st.textContent.replace(/\/\*[\s\S]*?\*\//g,'');
+      t=t.replace(/@media([^{]+)\{((?:[^{}]*\{[^{}]*\})*[^{}]*)\}/g,function(m,q,body){ grab(body,q.trim()); return ''; });
+      grab(t,null);
+    });
+  }
+  function mqOn(q){ var m=/max-width\s*:\s*(\d+(?:\.\d+)?)px/.exec(q); if(m&&/^\s*\(\s*max-width[^)]*\)\s*$/.test(q)) return vw()/STEPS[i]<=parseFloat(m[1]); return matchMedia(q).matches; }
+  function fixAR(){
+    if(hasAR) return;
+    var done=[];
+    AR.forEach(function(rule){
+      if(rule.media&&!mqOn(rule.media)) return;
+      var els; try{ els=document.querySelectorAll(rule.sel); }catch(e){ return; }
+      each(els,function(el){ el.__ar=rule.r; if(done.indexOf(el)<0) done.push(el); });
+    });
+    each(document.querySelectorAll('[data-ar]'),function(el){ var q=String(el.getAttribute('data-ar')).split('/'); var r=parseFloat(q[0])/(q[1]?parseFloat(q[1]):1); if(r>0){ el.__ar=r; if(done.indexOf(el)<0) done.push(el); } });
+    done.forEach(function(el){ if(document.fullscreenElement&&document.fullscreenElement.contains(el)){ el.style.height=''; return; }
+      el.style.height=el.__ar&&el.clientWidth?(el.clientWidth/el.__ar)+'px':''; });
+  }
+  function zmax(){ return Math.max(1,vw()/300); }
+  var i=STEPS.indexOf(1);
+  try{ var z0=parseFloat(localStorage.getItem(KEY)), k=STEPS.indexOf(z0); if(k>=0) i=k; }catch(e){}
+  var want=i;
+  function fixHeights(){ if(hasZoom) return; var z=STEPS[i]; parts().forEach(function(e){ e.style.marginBottom=z===1?'':(e.offsetHeight*(z-1))+'px'; }); }
+  function apply(save){
+    W0=measure(); i=want; while(i>STEPS.indexOf(1)&&STEPS[i]>zmax()+0.001) i--;
+    for(var guard=0;guard<STEPS.length;guard++){ setZ(STEPS[i]);
+      var over=html.scrollWidth>html.clientWidth+2||(window.innerWidth||0)>I0+2;
+      if(!over||i<=STEPS.indexOf(1)) break; i--; }
+    var z=STEPS[i];
+    if(save){ try{ localStorage.setItem(KEY,String(z)); }catch(e){} }
+    val.textContent=Math.round(z*100)+'%'; out.disabled=i===0; inn.disabled=i===STEPS.length-1||STEPS[i+1]>zmax()+0.001||i<want;
+    fixAR(); fixHeights(); refresh();
+  }
+  function setZ(z){
+    parts().forEach(function(e){
+      if(hasZoom) return;
+      if(z===1){ e.style.transform=''; e.style.transformOrigin=''; e.style.width=''; e.style.boxSizing=''; e.style.marginBottom=''; }
+      else { e.style.transformOrigin='50% 0'; e.style.transform='scale('+z+')'; e.style.boxSizing='border-box'; e.style.width=(100/z)+'%'; }
+    });
+    if(hasZoom){ html.style.zoom=z===1?'':String(z); box.style.zoom=z===1?'':String(1/z); }
+    setMQ(z); fixAR();
+  }
+  var busy=false, lastW=measure();
+  function refresh(){ busy=true; try{ var ev; try{ ev=new Event('resize'); }catch(e){ ev=document.createEvent('Event'); ev.initEvent('resize',true,true); } window.dispatchEvent(ev); }finally{ busy=false; } }
+  window.addEventListener('resize',function(){ if(busy) return; var mw=measure(); if(mw!==lastW){ lastW=mw; apply(false); return; } fixAR(); fixHeights(); });
+  if(!hasZoom||!hasAR){ setInterval(function(){ fixAR(); fixHeights(); },1000); }
+  function minus(){ if(i>0){ want=i-1; apply(true); } }
+  function plus(){ if(!inn.disabled){ want=i+1; apply(true); } }
+  function reset(){ want=STEPS.indexOf(1); apply(true); }
+  out.addEventListener('click',minus); inn.addEventListener('click',plus); rst.addEventListener('click',reset); val.addEventListener('click',reset);
+  document.addEventListener('keydown',function(e){
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||'')||(e.target&&e.target.isContentEditable)||e.ctrlKey||e.metaKey||e.altKey) return;
+    if(e.key==='+'||e.key==='='){ e.preventDefault(); plus(); }
+    else if(e.key==='-'){ e.preventDefault(); minus(); }
+    else if(e.key==='0'){ e.preventDefault(); reset(); }
+  });
+  apply(false);
+})();
+</script>
+<script>
+(function(){
+  var corpo=document.querySelector(".corpo-lezione"), nav=document.querySelector("nav.indice"), b=document.querySelector(".indice-riduci");
+  if(!corpo||!nav||!b) return;
+  function metti(r){
+    if(r) corpo.className+=" indice-ridotto"; else corpo.className=corpo.className.replace(/\s*indice-ridotto/g,"");
+    b.setAttribute("aria-pressed",r?"true":"false");
+    b.setAttribute("aria-label",r?"Mostra i nomi delle voci":"Riduci l'indice alle sole icone");
+    b.title=b.getAttribute("aria-label"); b.innerHTML=r?"&raquo;":"&laquo;";
+  }
+  var r=false; try{ r=localStorage.getItem("indice-ridotto")==="1"; }catch(e){}
+  metti(r);
+  b.onclick=function(){ r=!r; metti(r); try{ localStorage.setItem("indice-ridotto",r?"1":"0"); }catch(e){} };
+})();
+</script>
+<script src="../../../../assets/barra.js"></script>
+</body>
+</html>

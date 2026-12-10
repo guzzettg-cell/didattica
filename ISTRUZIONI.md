@@ -254,6 +254,8 @@ man mano che le attivi. Qui ci sono due aggiunte in `assets/barra.js`:
   in basso a sinistra. Quando è accesa:
   - nelle pagine delle materie, accanto a ogni modulo, lezione e attività c'è **＋ classe**;
   - in tutte le altre pagine c'è il pulsante **＋ Aggiungi a una classe** in basso a destra.
+  - nella linguetta del browser la pagina principale si chiama **Docente - SF**; le altre pagine hanno
+    «Docente - SF · » davanti al loro titolo.
   Il pulsante apre la pagina docente del sito delle classi, dove si scelgono le classi, l'unità e le parti.
   L'indirizzo del sito delle classi è nella riga `var CLASSI` della sezione 4.
 
@@ -285,3 +287,18 @@ browser (risposte, testi scritti, punteggi, dizionari scritti dai ragazzi, ingra
 dall'inizio, così un nuovo studente trova le attività pulite. Il primo tocco chiede conferma, il secondo cancella.
 Restano solo il sito salvato per l'uso senza internet e il brano incollato dal docente nelle lezioni sul
 *Barone rampante*. Il pulsante è in `assets/barra.js`.
+
+## Storia, classe prima: «Seguiamo il filo della storia»
+
+La pagina iniziale di storia per la classe prima è `storia/prima/filo-della-storia.html`: una linea del tempo
+con le idee principali dei capitoli (frase essenziale + testo completo che si apre con il **+**) e, a destra,
+i link alle lezioni. I testi sono nostri: dei libri Erickson si usa solo l'organizzazione per capitoli.
+
+- **Testi e link** si modificano nell'elenco `IDEE`, in fondo alla pagina. Un link senza indirizzo
+  (`["lez", "I Longobardi", ""]`) compare grigio con la scritta «in preparazione»: quando la lezione
+  è pronta, si scrive il suo indirizzo (relativo alla cartella `storia/prima/`).
+- **Come si arriva:** in `storia/index.html`, quando si sceglie la classe prima, si apre questa pagina
+  al posto dei moduli (blocco «FILO DELLA STORIA» in cima al file). I moduli della prima restano su
+  `storia/index.html?classe=prima&vista=moduli` (link «Tutti i moduli e le lezioni della prima»).
+- **Per tornare alla versione di prima:** in `storia/index.html` scrivi `var FILO_DELLA_STORIA = false;`
+  (oppure cancella il blocco). La pagina della linea del tempo resta nel sito ma non si apre più da sola.

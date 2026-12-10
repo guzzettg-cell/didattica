@@ -6,6 +6,47 @@
 <title>Storia · Didattica</title>
 <link rel="stylesheet" href="../assets/stile.css">
 <style>:root { --accento: var(--storia); }</style>
+<!-- ===== FILO DELLA STORIA (classe prima) =====================================
+     Quando si sceglie la classe prima, al posto dei moduli si apre la pagina
+     storia/prima/filo-della-storia.html («Seguiamo il filo della storia»).
+     I moduli della prima restano raggiungibili: storia/index.html?classe=prima&vista=moduli
+     PER TORNARE ALLA VERSIONE DI PRIMA: nella riga qui sotto scrivi false al posto di true
+     (oppure cancella tutto il blocco, fino a «fine FILO DELLA STORIA»).
+     Una copia della pagina com'era è in «Claude outputs/storia-index-prima-del-filo.html». -->
+<script>
+var FILO_DELLA_STORIA = true;
+(function () {
+  if (!FILO_DELLA_STORIA) return;
+  var VAI = "prima/filo-della-storia.html";
+  var cerca = location.search;
+  var param = function (n) { var m = new RegExp("[?&]" + n + "=([^&]*)").exec(cerca); return m ? decodeURIComponent(m[1]) : null; };
+  if (param("vista") === "moduli") {
+    /* vista dei moduli: un rimando per tornare alla linea del tempo */
+    document.addEventListener("DOMContentLoaded", function () {
+      if (param("classe") !== "prima") return;
+      var box = document.getElementById("materiali"); if (!box) return;
+      var a = document.createElement("a");
+      a.href = VAI; a.className = "filo-rimando";
+      a.innerHTML = "← Seguiamo il filo della storia: la linea del tempo della prima";
+      a.style.cssText = "display:inline-block;margin:0 0 18px;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;color:var(--storia)";
+      box.parentNode.insertBefore(a, box);
+    });
+    return;
+  }
+  var classe = param("classe");
+  if (!classe) { try { classe = sessionStorage.getItem("filtro-classe"); } catch (e) { } }
+  if (classe === "prima") { location.replace(VAI); return; }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== document && !(t.getAttribute && t.getAttribute("data-classe") === "prima")) t = t.parentNode;
+    if (!t || t === document) return;
+    e.preventDefault(); e.stopPropagation();
+    try { sessionStorage.setItem("filtro-classe", "prima"); } catch (x) { }
+    location.href = VAI;
+  }, true);
+})();
+</script>
+<!-- ===== fine FILO DELLA STORIA ===== -->
 </head>
 <body data-materia="storia" data-base="../">
 <div class="pagina">

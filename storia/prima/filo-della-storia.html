@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguiamo il filo della storia · Storia, classe prima</title>
+<meta name="description" content="Pagina iniziale del percorso di storia della classe prima: una linea del tempo con le idee principali dei capitoli, da leggere di seguito, e accanto le lezioni.">
+<link rel="stylesheet" href="../../assets/stile.css">
+<style>
+/* =============================================================
+   SEGUIAMO IL FILO DELLA STORIA · pagina iniziale di storia, classe prima
+   - I testi delle idee principali sono nell'elenco IDEE, in fondo alla pagina.
+   - Ogni idea: frase essenziale (lead) + testo completo (det), che si apre con il +.
+   - Link alle lezioni: in l, come [tipo, titolo, indirizzo]; senza indirizzo = «in preparazione».
+   - Per tornare alla vecchia pagina di storia con i moduli: vedi storia/index.html
+     (blocco «FILO DELLA STORIA») e ISTRUZIONI.md.
+   ============================================================= */
+:root { --accento: var(--storia); --oro: #a8741a; --oro-bg: #f8eedb; --tinta: #eef3f4; }
+.pagina { max-width: 1080px; }
+.testata .sintesi { margin: 0; max-width: 62ch; font: 400 20px/1.55 var(--serif); }
+.testata .sintesi strong { color: var(--storia); }
+.classi-riga { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 22px; }
+.classi-riga a { text-decoration: none; font-size: 15px; font-weight: 600; padding: 7px 14px; min-height: 40px; display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid var(--filo); background: var(--carta); color: var(--tenue); }
+.classi-riga a[aria-current] { background: var(--storia); border-color: var(--storia); color: #fff; }
+.classi-riga a:hover { border-color: var(--storia); color: var(--storia); }
+.classi-riga a[aria-current]:hover { color: #fff; }
+.indietro { display: inline-flex; margin: 0 0 18px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--filo); background: var(--carta); font-size: 15px; font-weight: 600; text-decoration: none; color: var(--storia); }
+.indietro:hover { background: var(--storia); color: #fff; }
+.prima-di { display: flex; gap: 14px; align-items: center; text-decoration: none; margin-top: 18px; padding: 12px 16px; border: 1px solid var(--filo); border-left: 5px solid var(--oro); background: var(--carta); border-radius: 8px; max-width: 560px; }
+.prima-di:hover { border-color: var(--oro); }
+.prima-di b { display: block; font-size: 16px; }
+.prima-di span { font-size: 15px; color: var(--tenue); }
+.prima-di i { font-style: normal; font-size: 20px; margin-left: auto; color: var(--oro); }
+
+/* tooltip (Medioevo): il riquadro si apre sotto la frase */
+.sintesi { position: relative; }
+.term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help; text-decoration: underline dotted 2px; text-underline-offset: 4px; }
+.tip { display: none; position: absolute; left: 0; top: calc(100% + 8px); width: min(340px, 100%); background: var(--inchiostro); color: #fff; font: 500 16px/1.45 var(--sans); padding: 12px 14px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.2); z-index: 20; }
+.tw:hover .tip, .term:focus-visible + .tip, .tw.open .tip { display: block; }
+
+/* barra con le tappe */
+.tappe { position: sticky; top: 0; z-index: 5; background: var(--carta); border-bottom: 1px solid var(--filo); }
+.tappe .scorri { display: flex; padding: 6px 56px; overflow-x: auto; scrollbar-width: thin; }
+.tappe a { flex: none; text-decoration: none; padding: 6px 14px 6px 0; margin-right: 14px; border-right: 1px solid var(--filo); min-height: 44px; display: flex; flex-direction: column; justify-content: center; color: var(--tenue); }
+.tappe a:last-child { border-right: 0; }
+.tappe a b { font-size: 13px; color: var(--oro); }
+.tappe a span { font-size: 15px; font-weight: 600; line-height: 1.2; }
+.tappe a:hover span, .tappe a.on span { color: var(--storia); }
+.tappe a.on { box-shadow: inset 0 -3px 0 var(--storia); }
+html { scroll-padding-top: 70px; scroll-behavior: smooth; }
+
+/* linea del tempo */
+.mod { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin: 0; padding: 0 0 12px; border-bottom: 2px solid var(--storia); }
+.mod b { font-size: 14px; background: var(--storia); color: #fff; padding: 2px 10px; border-radius: 999px; }
+.mod span { font: 700 19px/1.3 var(--serif); color: var(--storia); }
+.idea { display: grid; grid-template-columns: 108px minmax(0, 1.45fr) minmax(0, 1fr); gap: 0 34px; }
+.data { position: relative; padding: 32px 22px 0 0; text-align: right; font-weight: 700; color: var(--oro); font-size: 16px; line-height: 1.25; border-right: 3px solid var(--filo); }
+.data::after { content: ""; position: absolute; right: -10px; top: 34px; width: 17px; height: 17px; border-radius: 50%; background: var(--carta); border: 4px solid var(--storia); }
+.idea:first-of-type .data { border-image: linear-gradient(to bottom, transparent 34px, var(--filo) 34px) 1; }
+.idea:last-of-type .data { border-image: linear-gradient(to bottom, var(--filo) 50px, transparent 50px) 1; }
+.testo { padding: 26px 0 32px; }
+.quando { display: none; font-weight: 700; color: var(--oro); font-size: 15px; margin-bottom: 4px; }
+.cap { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--tenue); }
+.idea h2 { font: 700 clamp(22px, 2.6vw, 27px)/1.15 var(--serif); margin: 0 0 12px; color: var(--storia); text-wrap: balance; }
+.lead { font: 600 19px/1.55 var(--serif); margin: 0 0 8px; max-width: 60ch; }
+.det { font: 400 17px/1.65 var(--serif); margin: 0 0 10px; max-width: 62ch; color: var(--tenue); }
+.piu { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-left: 4px; vertical-align: 2px; border-radius: 50%; border: 2px solid var(--storia); background: var(--carta); color: var(--storia); cursor: pointer; padding: 0; position: relative; }
+.piu::before { content: ""; position: absolute; inset: -8px; }
+.piu span, .piu span::after { display: block; width: 12px; height: 2px; background: currentColor; border-radius: 1px; }
+.piu span::after { content: ""; transform: rotate(90deg); transition: transform .2s; }
+.piu[aria-expanded=true], .piu:hover { background: var(--storia); color: #fff; }
+.piu[aria-expanded=true] span::after { transform: rotate(0); }
+.maplink { color: var(--storia); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; white-space: nowrap; }
+.maplink:hover { color: var(--oro); }
+.maplink svg, .boxlink svg { width: .85em; height: .85em; margin-left: 4px; vertical-align: -1px; }
+.boxlink { font: inherit; color: var(--storia); background: var(--oro-bg); border: 0; border-radius: 6px; padding: 0 6px; cursor: pointer; text-decoration: underline dotted 2px; text-underline-offset: 4px; }
+.boxlink:hover, .boxlink[aria-expanded=true] { background: var(--oro); color: #fff; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* riquadro GeaCron */
+.lab { margin: 14px 0 16px; padding: 18px 20px; border: 2px solid var(--oro); border-radius: 10px; background: var(--tinta); max-width: 62ch; font-size: 16px; }
+.lab-k { margin: 0; font-size: 13px; font-weight: 700; color: var(--oro); }
+.lab h3 { margin: 2px 0 8px; font: 700 21px/1.2 var(--serif); color: var(--storia); }
+.lab p { margin: 0 0 10px; }
+.lab-s { font-weight: 700; }
+.anni { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.anni li { flex: 1 1 105px; background: var(--carta); border: 1px solid var(--filo); border-radius: 8px; padding: 8px 10px; line-height: 1.25; }
+.anni b { display: block; font-size: 20px; color: var(--storia); }
+.anni span { font-size: 14px; color: var(--tenue); }
+.dom ul { margin: 0 0 14px; padding-left: 20px; }
+.dom li { font: 600 18px/1.5 var(--serif); }
+.vai { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--storia); color: #fff; text-decoration: none; font-weight: 700; }
+.vai:hover { background: var(--oro); }
+
+/* link alle lezioni */
+.lezioni { align-self: start; margin: 26px 0; background: var(--tinta); border-radius: 10px; padding: 14px; }
+.lezioni ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.lezioni a, .lezioni .attesa { display: flex; align-items: center; gap: 12px; text-decoration: none; background: var(--carta); border: 1px solid var(--filo); border-radius: 8px; padding: 9px 12px; min-height: 46px; }
+.lezioni a:hover { border-color: var(--storia); }
+.lezioni .attesa { opacity: .6; }
+.lezioni .attesa em { font-style: normal; font-size: 13px; margin-left: auto; color: var(--tenue); }
+.tag { flex: none; font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 6px; min-width: 82px; text-align: center; }
+.t-lez { background: #dcebee; color: var(--storia); }
+.t-lab { background: var(--oro-bg); color: #7a5410; }
+.t-ese { background: #e2f2e9; color: #1f6b45; }
+.t-map { background: #efe6f7; color: #6b3a96; }
+.lt { font-weight: 500; line-height: 1.3; }
+
+@media (max-width: 820px) {
+  .tappe .scorri { padding: 6px 20px; }
+  .idea { grid-template-columns: 26px minmax(0, 1fr); }
+  .data { grid-row: 1 / 3; padding: 0; font-size: 0; }
+  .testo { padding: 24px 0 10px; }
+  .quando { display: block; }
+  .lezioni { grid-column: 2; margin: 0 0 28px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body data-materia="storia" data-base="../../">
+<div class="pagina">
+  <header class="testata">
+    <a class="indietro" href="../index.html?classe=prima&amp;vista=moduli">← Storia: tutti i moduli della prima</a>
+    <p class="briciole"><a href="../../index.html">Materiali didattici</a> · <a href="../index.html?classe=prima&amp;vista=moduli">Storia</a> · Classe prima</p>
+    <h1>Seguiamo il filo della storia</h1>
+    <p class="sintesi">Tra il II e l'VIII secolo l'Impero romano entra in crisi: <strong>inizia il <span class="tw"><button type="button" class="term" aria-describedby="tip-medioevo" aria-expanded="false">Medioevo</button><span class="tip" role="tooltip" id="tip-medioevo">La parola «Medioevo» vuol dire «età di mezzo»: sono i secoli che vanno dalla caduta di Roma (476) alla scoperta dell'America (1492).</span></span></strong>.</p>
+    <a class="prima-di" href="officine/index.html">
+      <div><b>Prima di cominciare</b><span>I laboratori dello storico: il metodo e il ripasso</span></div><i aria-hidden="true">→</i>
+    </a>
+    <nav class="classi-riga" aria-label="Classe">
+      <a href="../index.html?classe=tutte">Tutte</a>
+      <a href="filo-della-storia.html" aria-current="page">Prima</a>
+      <a href="../index.html?classe=seconda">Seconda</a>
+      <a href="../index.html?classe=terza">Terza</a>
+    </nav>
+  </header>
+
+  <nav class="tappe" aria-label="Tappe del percorso"><div class="scorri" id="tappe"></div></nav>
+
+  <main class="corpo" id="lista"></main>
+
+  <footer class="piede"><a href="../index.html?classe=prima&amp;vista=moduli">Tutti i moduli di storia della classe prima</a> · <a href="../../index.html">Torna a tutte le materie</a></footer>
+</div>
+
+<script>
+(function () {
+  /* ===== TESTI: si modificano qui ===== */
+  var MODULI = { M1: "Dalla fine dell'Impero romano all'inizio del Medioevo" };
+  var IDEE = [
+    { id: "cap1", m: "M1", cap: "Cap. 1", d: "II–V sec.", dl: "II – V secolo", t: "Il mondo antico alla fine dell'Impero romano",
+      lead: "Nel II secolo d.C. l'Impero romano toccò la sua massima estensione, ma un territorio così vasto era difficile da tenere insieme e l'Impero non durò ancora a lungo.",
+      link: { w: "massima estensione", href: "https://commons.wikimedia.org/wiki/File:RomanEmpire_117.svg", title: "Mappa: l'Impero romano alla massima estensione (117 d.C.)" },
+      box: { w: "non durò ancora a lungo", id: "geacron-cap1", titolo: "Guarda il cambiamento sulla carta",
+        intro: "GeaCron è un atlante storico online: scegli un anno e la carta ti mostra come era diviso il mondo in quel momento. Con le frecce puoi andare avanti di un anno, di un decennio o di un secolo e vedere i confini che si spostano.",
+        anni: [["117", "l'Impero alla massima estensione"], ["300", "l'Impero di Diocleziano"], ["400", "i popoli germanici ai confini"], ["476", "la fine dell'Impero d'Occidente"], ["500", "i nuovi regni"]],
+        domande: ["Come è avvenuto questo cambiamento?", "Quali sono le cause?", "Quali sono le conseguenze?"],
+        href: "http://geacron.com/home-it/?lang=it" },
+      det: ["Per controllare e difendere confini lunghissimi servivano un esercito numeroso e moltissimi funzionari, e pagarli costava sempre di più. Per rendere l'Impero più facile da governare, l'imperatore Diocleziano lo divise in due parti: l'Impero romano d'Occidente e l'Impero romano d'Oriente. Più tardi l'imperatore Costantino lo riunì e spostò la capitale a Costantinopoli.",
+            "Tra il III e il V secolo i problemi aumentarono: epidemie di peste, carestie e le incursioni dei popoli germanici, che premevano ai confini. Anche l'antica religione dei Romani perse forza, mentre si diffondeva il cristianesimo, la fede nata dalla predicazione di Gesù di Nazareth."],
+      l: [["lab", "Il ripasso nei laboratori dello storico", "officine/index.html"]] },
+    { id: "cap2", m: "M1", cap: "Cap. 2", d: "III sec.–476", dl: "III secolo – 476", t: "L'arrivo dei popoli germanici e la caduta di Roma",
+      lead: "Dal III secolo i popoli germanici cominciarono a entrare nei territori dell'Impero, finché nel 476 l'Impero romano d'Occidente finì.",
+      det: ["I Germani erano popoli nomadi che vivevano in una vasta zona dell'Europa, dalla Scandinavia fino al Mar Nero: tra loro c'erano i Visigoti, gli Ostrogoti, i Vandali e i Burgundi. Nel 410 i Visigoti di Alarico entrarono a Roma e la misero a sacco. Poi arrivarono gli Unni di Attila, che devastarono l'Italia del Nord, e nel 455 i Vandali di Genserico, che saccheggiarono Roma una seconda volta.",
+            "Nel 476 i soldati deposero l'ultimo imperatore e diedero il potere a un loro generale germanico, Odoacre. Odoacre non volle il titolo di imperatore e riconobbe come sovrano l'imperatore d'Oriente: l'Impero romano d'Occidente non esisteva più."],
+      l: [["lab", "Il ripasso nei laboratori dello storico", "officine/index.html"]] },
+    { id: "cap3", m: "M1", cap: "Cap. 3", d: "476–526", dl: "476 – 526", t: "I regni romano-barbarici",
+      lead: "Caduto l'Impero d'Occidente, i popoli germanici fondarono nuovi regni, detti romano-germanici: in essi si mescolavano le persone, i modi di governare e le culture dei Romani e dei Germani.",
+      det: ["In Italia, dopo il 476, il re era Odoacre, ma il suo regno durò poco: nel 493 Teodorico, re degli Ostrogoti, lo vinse e lo fece uccidere. Per governare, Teodorico si affidò anche a Romani molto colti, come Cassiodoro e Severino Boezio.",
+            "Quando Teodorico morì, nel 526, gli Ostrogoti non riuscirono più a mantenere il potere."],
+      l: [["lez", "Un nuovo scenario europeo", "nuovo-scenario-europeo/regni-romano-barbarici.html"]] },
+    { id: "cap4", m: "M1", cap: "Cap. 4", d: "III–VI sec.", dl: "III – VI secolo", t: "Il monachesimo",
+      lead: "Dal III secolo d.C., in Medio Oriente e in Egitto, alcuni cristiani sentirono il bisogno di abbandonare il mondo e isolarsi dalla società, per pregare in luoghi isolati.",
+      det: ["Nacque così il monachesimo. In Oriente i monaci erano detti eremiti perché si ritiravano a pregare in solitudine. In Europa il monachesimo si diffuse grazie a san Benedetto da Norcia, che fondò il monastero di Montecassino. I monaci benedettini non erano eremiti, non vivevano in solitudine, ma avevano deciso di vivere e pregare insieme, e per questo furono detti cenobiti. Per loro san Benedetto scrisse una «Regola», cioè le norme della vita di ogni giorno nel monastero: il tempo era diviso tra preghiera e lavoro, come dice il motto «Ora et labora» (prega e lavora).",
+            "Nello stesso periodo nacquero anche i monasteri femminili: il primo lo fondò santa Scolastica, sorella di Benedetto, che scrisse anche per lei una Regola simile a quella dei monaci."],
+      l: [["lez", "Il monachesimo", "monachesimo/monachesimo.html"]] },
+    { id: "cap5", m: "M1", cap: "Cap. 5", d: "527–VIII sec.", dl: "527 – VIII secolo", t: "Bizantini, Longobardi e Franchi in Italia",
+      lead: "Nel 527 Giustiniano diventò imperatore d'Oriente e riconquistò l'Italia, che divenne una provincia del suo impero.",
+      det: ["Dopo la guerra Roma era impoverita e la sua gente soffriva la fame: fu papa Gregorio I Magno a soccorrere gli abitanti e a prendersi cura della città.",
+            "Nel 568 arrivarono i Longobardi, che conquistarono il Nord Italia e alcune parti del Sud. Il loro re Rotari fece mettere per iscritto le leggi del suo popolo: è l'Editto di Rotari.",
+            "Nel 728 i Longobardi tentarono di prendere il Lazio, ma papa Gregorio II riuscì a fermarli. Per riappacificarsi con lui, il re Liutprando regalò alla Chiesa il castello di Sutri: da quel momento il papa ebbe anche un territorio da governare, come un sovrano. Quando i Longobardi tornarono ad attaccare, il papa chiamò in aiuto i Franchi: il loro re, Pipino il Breve, scese in Italia e li sconfisse."],
+      l: [["lez", "I Longobardi", ""], ["lez", "L'inizio del potere temporale della Chiesa", ""]] }
+  ];
+  /* ===== fine dei testi ===== */
+
+  var TIPI = { lez: "Lezione", lab: "Laboratorio", ese: "Esercizi", map: "Mappa" };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var ICONA_MAPPA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5 5.5 2l5 1.5L15 2v10.5L10.5 14l-5-1.5L1 14z M5.5 2v10.5 M10.5 3.5V14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  var ICONA_GLOBO = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.7 8h12.6M8 1.7c-2.4 2.6-2.4 10 0 12.6M8 1.7c2.4 2.6 2.4 10 0 12.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+
+  function lead(d) {
+    var t = esc(d.lead);
+    if (d.link) { var w = esc(d.link.w); t = t.replace(w, '<a class="maplink" href="' + esc(d.link.href) + '" target="_blank" rel="noopener" title="' + esc(d.link.title) + '">' + w + ICONA_MAPPA + '<span class="sr">(apre una mappa storica)</span></a>'); }
+    if (d.box) { var b = esc(d.box.w); t = t.replace(b, '<button type="button" class="boxlink" aria-expanded="false" aria-controls="' + d.box.id + '">' + b + ICONA_GLOBO + '</button>'); }
+    return t;
+  }
+  function riquadro(d) {
+    if (!d.box) return "";
+    var b = d.box;
+    return '<div class="lab" id="' + b.id + '" hidden>' +
+      '<p class="lab-k">Lo strumento dello storico: GeaCron</p>' +
+      '<h3>' + esc(b.titolo) + '</h3><p>' + esc(b.intro) + '</p>' +
+      '<p class="lab-s">Apri la carta e prova questi anni, uno dopo l\'altro:</p>' +
+      '<ol class="anni">' + b.anni.map(function (a) { return '<li><b>' + esc(a[0]) + '</b><span>' + esc(a[1]) + '</span></li>'; }).join("") + '</ol>' +
+      '<div class="dom"><p class="lab-s">Ora ragiona da storico:</p><ul>' + b.domande.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join("") + '</ul></div>' +
+      '<a class="vai" href="' + esc(b.href) + '" target="_blank" rel="noopener">Apri GeaCron <span aria-hidden="true">↗</span></a></div>';
+  }
+  function lezioni(d) {
+    return '<aside class="lezioni" aria-label="Lezioni: ' + esc(d.t) + '"><ul>' + d.l.map(function (x) {
+      var dentro = '<span class="tag t-' + x[0] + '">' + TIPI[x[0]] + '</span><span class="lt">' + esc(x[1]) + '</span>';
+      return x[2] ? '<li><a href="' + esc(x[2]) + '">' + dentro + '</a></li>' : '<li><span class="attesa">' + dentro + '<em>in preparazione</em></span></li>';
+    }).join("") + '</ul></aside>';
+  }
+
+  var html = "", ultimo = "";
+  IDEE.forEach(function (d) {
+    if (d.m !== ultimo) { html += '<div class="mod"><b>' + esc(d.m) + '</b><span>' + esc(MODULI[d.m] || "") + '</span></div>'; ultimo = d.m; }
+    html += '<section class="idea" id="' + d.id + '">' +
+      '<div class="data">' + esc(d.dl) + '</div>' +
+      '<div class="testo"><span class="quando">' + esc(d.dl) + '</span><p class="cap">' + esc(d.cap) + '</p>' +
+      '<h2>' + esc(d.t) + '</h2>' +
+      '<p class="lead">' + lead(d) + ' <button type="button" class="piu" aria-expanded="false" aria-controls="det-' + d.id + '" aria-label="Leggi tutto il testo"><span aria-hidden="true"></span></button></p>' +
+      riquadro(d) +
+      '<div id="det-' + d.id + '" hidden>' + [].concat(d.det).map(function (x) { return '<p class="det">' + esc(x) + '</p>'; }).join("") + '</div>' +
+      '</div>' + lezioni(d) + '</section>';
+  });
+  document.getElementById("lista").innerHTML = html;
+  document.getElementById("tappe").innerHTML = IDEE.map(function (d) { return '<a href="#' + d.id + '" data-id="' + d.id + '"><b>' + esc(d.cap) + ' · ' + esc(d.d) + '</b><span>' + esc(d.t) + '</span></a>'; }).join("");
+
+  function apriChiudi(b, testi) {
+    b.addEventListener("click", function () {
+      var el = document.getElementById(b.getAttribute("aria-controls"));
+      var o = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", o); el.hidden = !o;
+      if (testi) b.setAttribute("aria-label", o ? testi[1] : testi[0]);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".piu"), function (b) { apriChiudi(b, ["Leggi tutto il testo", "Nascondi il testo completo"]); });
+  Array.prototype.forEach.call(document.querySelectorAll(".boxlink"), function (b) { apriChiudi(b); });
+
+  var tw = document.querySelector(".tw");
+  if (tw) {
+    var tb = tw.querySelector(".term");
+    var chiudi = function () { tw.classList.remove("open"); tb.setAttribute("aria-expanded", "false"); };
+    tb.addEventListener("click", function (e) { e.stopPropagation(); var o = tw.classList.toggle("open"); tb.setAttribute("aria-expanded", o); });
+    document.addEventListener("click", chiudi);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudi(); });
+  }
+
+  if ("IntersectionObserver" in window) {
+    var barra = document.getElementById("tappe"), voci = barra.querySelectorAll("a");
+    var spia = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(voci, function (v) { v.classList.toggle("on", v.getAttribute("data-id") === e.target.id); });
+        var on = barra.querySelector(".on"); if (on) barra.scrollLeft = on.offsetLeft - 20;
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll(".idea"), function (s) { spia.observe(s); });
+  }
+})();
+</script>
+<script src="../../assets/barra.js"></script>
+</body>
+</html>

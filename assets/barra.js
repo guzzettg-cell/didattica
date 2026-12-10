@@ -456,6 +456,13 @@
     if (!torna || document.querySelector(".torna-classe")) return;
     var a = document.createElement("a");
     a.className = "torna-classe"; a.href = torna; a.textContent = "← Torna alla classe";
+    /* la pagina della classe apre le lezioni in una scheda nuova: qui si prova a chiudere la scheda
+       per tornare a quella dell'indice; se il browser non lo permette, si va alla pagina della classe */
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      try { window.close(); } catch (er) {}
+      setTimeout(function () { location.href = torna; }, 150);
+    });
     document.body.insertBefore(a, document.body.firstChild);
   }
   function avvia() { try { filtra(); } catch (e) {} try { aggiungiTorna(); } catch (e) {} }
@@ -609,6 +616,8 @@
   function avvia() {
     try { segnale(); } catch (e) {}
     try { if (paginaMateria) materia(); else if (home) principale(); else if (rel) pagina(); } catch (e) {}
+    /* titolo nella linguetta del browser: si riconoscono le pagine aperte in modalità docente */
+    try { document.title = home ? "Docente - SF" : "Docente - SF · " + document.title; } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", avvia); else avvia();
 })();
