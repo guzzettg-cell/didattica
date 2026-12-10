@@ -889,6 +889,9 @@ var MODULI = [
     lezioni: [
       { titolo: "La narrazione in prosa", descrizione: "Fabula e intreccio, schema narrativo, sequenze, personaggi e narratore.", attivita: [
           { tipo: "Lezione", titolo: "Come è fatto un racconto", descrizione: "Scheda sul testo narrativo e cinque esercizi con correzione automatica.", link: "italiano/prima/antologia/narrazione-in-prosa.html", uso: ["lim"], data: "2026-10-30" }
+        ] },
+      { titolo: "La favola", descrizione: "Esopo, Fedro e La Fontaine: personaggi-tipo, struttura e morale.", attivita: [
+          { tipo: "Lezione", titolo: "Il lupo e l'agnello", descrizione: "Lettura con glossario, il ruscello da monte a valle, accuse e pretesti, struttura e personaggi, la morale in tre autori, discussione e scrittura.", link: "italiano/prima/antologia/il-lupo-e-l-agnello.html", uso: ["lim", "gruppo"], data: "2026-12-10" }
         ] }
     ]
   },

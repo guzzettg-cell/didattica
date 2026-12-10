@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il lupo e l'agnello · La favola · Prima media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --carta:#f6f0e4;
+  --carta-2:#efe6d4;
+  --inchiostro:#2a2521;
+  --tenue:#6b6157;
+  --linea:#d9ccb4;
+  --lupo:#45566a;
+  --lupo-chiaro:#dfe5ec;
+  --agnello:#b7792f;
+  --agnello-chiaro:#f6e5cc;
+  --acqua:#3a8bb0;
+  --acqua-chiaro:#d8ecf4;
+  --ok:#2f7d4f;
+  --ok-chiaro:#dcefe2;
+  --no:#a8402f;
+  --no-chiaro:#f5ddd7;
+  --nota:#fff7d6;
+  --nota-bordo:#e2c662;
+  --avviso:#fdecea;
+  --avviso-bordo:#d9806f;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:0.7rem;
+}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--carta);color:var(--inchiostro);font-family:var(--sans);line-height:1.55;font-size:1.05rem}
+button{font:inherit;cursor:pointer}
+a{color:var(--acqua)}
+
+/* ---------- barra in alto ---------- */
+.barra{position:sticky;top:0;z-index:20;background:rgba(246,240,228,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
+.barra-in{max-width:62rem;margin:0 auto;padding:.5rem 1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.briciole{font-size:.85rem;color:var(--tenue);flex:1;min-width:12rem}
+.briciole a{color:var(--tenue)}
+.strumenti{display:flex;gap:.35rem;align-items:center}
+.strumenti button,.strumenti span{border:1px solid var(--linea);background:#fff;border-radius:.5rem;padding:.3rem .65rem;font-size:.9rem;color:var(--inchiostro)}
+.strumenti span{min-width:3.6rem;text-align:center;background:transparent;border-color:transparent}
+.strumenti button[aria-pressed="true"]{background:var(--nota-bordo);border-color:var(--nota-bordo)}
+.fasi-nav{max-width:62rem;margin:0 auto;padding:0 1rem .5rem;display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:thin}
+.fasi-nav button{flex:0 0 auto;border:1px solid var(--linea);background:transparent;border-radius:2rem;padding:.2rem .7rem;font-size:.82rem;color:var(--tenue);white-space:nowrap}
+.fasi-nav button.vista{color:var(--inchiostro)}
+.fasi-nav button.attiva{background:var(--inchiostro);color:var(--carta);border-color:var(--inchiostro)}
+
+/* ---------- impaginazione ---------- */
+main{max-width:62rem;margin:0 auto;padding:1.2rem 1rem 6rem}
+.testata{padding:1.5rem 0 1rem}
+.testata h1{font-family:var(--serif);font-size:2.6rem;line-height:1.1;margin:.2rem 0 .4rem;letter-spacing:-.01em}
+.testata p{margin:0;color:var(--tenue);font-size:1.1rem}
+.occhiello{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--agnello);font-weight:700}
+
+.fase{display:none;animation:entra .35s ease}
+.fase.attiva{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fase h2{font-family:var(--serif);font-size:1.9rem;margin:.3rem 0 .2rem;line-height:1.2}
+.fase .num{font-size:.85rem;color:var(--tenue);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.fase .sotto{color:var(--tenue);margin:0 0 1.2rem;font-size:1.05rem}
+h3{font-family:var(--serif);font-size:1.3rem;margin:1.6rem 0 .5rem}
+
+.scheda{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:1.1rem 1.2rem;margin:1rem 0}
+.domanda{border-left:4px solid var(--agnello);background:var(--agnello-chiaro);padding:.8rem 1rem;border-radius:0 var(--r) var(--r) 0;margin:1rem 0}
+.domanda b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--agnello);margin-bottom:.2rem}
+
+/* note per il docente */
+.nota{display:none;background:var(--nota);border:1px dashed var(--nota-bordo);border-radius:var(--r);padding:.8rem 1rem;margin:1rem 0;font-size:.95rem}
+body.con-note .nota{display:block}
+.nota::before{content:"Note per il docente";display:block;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#8a6d00;margin-bottom:.3rem}
+.nota ul{margin:.3rem 0 0;padding-left:1.2rem}
+
+/* avvisi */
+.avvisi{background:var(--avviso);border:1px solid var(--avviso-bordo);border-radius:var(--r);padding:.2rem 1rem;margin:.5rem 0 1.5rem;font-size:.92rem}
+.avvisi summary{cursor:pointer;font-weight:700;padding:.5rem 0;color:var(--no)}
+.avvisi ul{margin:0 0 .8rem;padding-left:1.2rem}
+.avvisi li{margin:.25rem 0}
+
+/* pulsanti */
+.btn{border:1px solid var(--inchiostro);background:var(--inchiostro);color:var(--carta);border-radius:.55rem;padding:.5rem 1rem;font-weight:700}
+.btn.chiaro{background:#fff;color:var(--inchiostro)}
+.btn:disabled{opacity:.45;cursor:default}
+.fila{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.8rem 0}
+.svela{display:none}
+.svela.aperta{display:block;animation:entra .3s ease}
+.esito{font-weight:700;margin:.6rem 0 0;min-height:1.4em}
+.esito.ok{color:var(--ok)} .esito.no{color:var(--no)}
+
+/* fase 1: modi di dire */
+.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.7rem}
+.carta-gira{border:1px solid var(--linea);background:#fff;border-radius:var(--r);padding:.9rem 1rem;text-align:left;min-height:6.2rem;position:relative;transition:background .2s}
+.carta-gira .fronte{font-family:var(--serif);font-size:1.15rem;font-weight:600}
+.carta-gira .retro{display:none;font-size:.95rem;color:var(--inchiostro);margin-top:.35rem}
+.carta-gira.girata{background:var(--carta-2)}
+.carta-gira.girata .retro{display:block}
+.carta-gira .tag{position:absolute;top:.5rem;right:.6rem;font-size:1.2rem}
+
+/* fase 2: testo */
+.testo{font-family:var(--serif);font-size:1.25rem;line-height:1.75;background:#fffdf8;border:1px solid var(--linea);border-radius:var(--r);padding:1.4rem 1.6rem;max-width:44rem}
+.testo h3{margin:0 0 .2rem;font-size:1.5rem}
+.testo .fonte{font-family:var(--sans);font-size:.85rem;color:var(--tenue);margin:0 0 1rem}
+.testo p{margin:0 0 .9rem}
+.g{border-bottom:2px dotted var(--acqua);cursor:help}
+.g:focus{outline:2px solid var(--acqua);outline-offset:2px}
+.testo.lupo-on .bl{background:var(--lupo-chiaro);box-shadow:0 0 0 2px var(--lupo-chiaro)}
+.testo.agnello-on .ba{background:var(--agnello-chiaro);box-shadow:0 0 0 2px var(--agnello-chiaro)}
+.testo .letto{background:var(--acqua-chiaro)}
+.pop{position:absolute;z-index:40;max-width:18rem;background:var(--inchiostro);color:var(--carta);padding:.6rem .8rem;border-radius:.5rem;font-size:.92rem;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.pop b{color:#ffd98a}
+.legenda{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{border:1px solid var(--linea);background:#fff;border-radius:2rem;padding:.25rem .8rem;font-size:.9rem}
+.chip[aria-pressed="true"].c-lupo{background:var(--lupo-chiaro);border-color:var(--lupo)}
+.chip[aria-pressed="true"].c-agnello{background:var(--agnello-chiaro);border-color:var(--agnello)}
+
+/* fase 3: ruscello */
+.scena{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:.5rem;overflow:hidden}
+.scena svg{width:100%;height:auto;display:block}
+.particella{fill:#7a5a35}
+
+/* fase 4: abbinamenti */
+.abbina{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.abbina .col h4{margin:0 0 .5rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+.col-lupo h4{color:var(--lupo)} .col-agnello h4{color:var(--agnello)}
+.voce{display:block;width:100%;text-align:left;border:2px solid var(--linea);background:#fff;border-radius:var(--r);padding:.7rem .9rem;margin:0 0 .55rem;font-family:var(--serif);font-size:1.02rem;transition:all .15s}
+.col-lupo .voce.sel{border-color:var(--lupo);background:var(--lupo-chiaro)}
+.voce.fatta{border-color:var(--ok);background:var(--ok-chiaro);cursor:default}
+.voce.errore{border-color:var(--no);background:var(--no-chiaro)}
+.voce .n{display:inline-block;min-width:1.5rem;font-family:var(--sans);font-weight:700;color:var(--ok)}
+.scala{display:flex;gap:.5rem;align-items:stretch;flex-wrap:wrap;margin:1rem 0}
+.gradino{flex:1;min-width:11rem;background:var(--lupo-chiaro);border-radius:var(--r);padding:.7rem .9rem;font-size:.95rem}
+.gradino b{display:block;font-family:var(--serif);font-size:1.05rem}
+.gradino:nth-child(2){background:#cfd8e2}.gradino:nth-child(3){background:#bcc8d6}.gradino:nth-child(4){background:var(--lupo);color:#fff}
+
+/* fase 5: ordina */
+.ordina{list-style:none;margin:0;padding:0}
+.ordina li{display:flex;gap:.6rem;align-items:center;background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:.6rem .7rem;margin:0 0 .45rem}
+.ordina li .pos{font-weight:700;color:var(--tenue);min-width:1.4rem}
+.ordina li .tx{flex:1}
+.ordina li .frecce{display:flex;flex-direction:column;gap:.15rem}
+.ordina li .frecce button{border:1px solid var(--linea);background:var(--carta);border-radius:.35rem;padding:0 .5rem;line-height:1.3}
+.ordina li.giusto{border-color:var(--ok);background:var(--ok-chiaro)}
+.ordina li.sbagliato{border-color:var(--no);background:var(--no-chiaro)}
+.ordina li .eti{display:none;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ok)}
+.ordina li.giusto .eti{display:block}
+.caratt{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.6rem}
+
+/* fase 6: aggettivi */
+.banco{display:flex;flex-wrap:wrap;gap:.45rem;min-height:2.8rem;padding:.6rem;border:2px dashed var(--linea);border-radius:var(--r);background:#fff}
+.agg{border:1px solid var(--inchiostro);background:#fff;border-radius:2rem;padding:.3rem .85rem;font-size:.98rem}
+.agg.sel{background:var(--inchiostro);color:var(--carta)}
+.agg.ok{border-color:var(--ok);background:var(--ok-chiaro)}
+.agg.no{border-color:var(--no);background:var(--no-chiaro)}
+.agg.aperto{border-color:var(--agnello);border-style:dashed}
+.recinti{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.recinto{border-radius:var(--r);padding:.8rem;min-height:9rem;border:2px solid transparent;text-align:left;width:100%;display:block}
+.recinto h4{margin:0 0 .5rem;font-family:var(--serif);font-size:1.2rem}
+.recinto .dentro{display:flex;flex-wrap:wrap;gap:.4rem}
+.r-lupo{background:var(--lupo-chiaro);border-color:var(--lupo)}
+.r-agnello{background:var(--agnello-chiaro);border-color:var(--agnello)}
+
+/* fase 7: morale e autori */
+.opz{display:block;width:100%;text-align:left;border:2px solid var(--linea);background:#fff;border-radius:var(--r);padding:.7rem .9rem;margin:0 0 .5rem;font-family:var(--serif);font-size:1.05rem}
+.opz.ok{border-color:var(--ok);background:var(--ok-chiaro)}
+.opz.no{border-color:var(--no);background:var(--no-chiaro)}
+.opz .fb{display:none;font-family:var(--sans);font-size:.92rem;margin-top:.3rem}
+.opz.ok .fb,.opz.no .fb{display:block}
+.autori{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem}
+.autore{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:1rem;display:flex;flex-direction:column}
+.autore .chi{font-family:var(--serif);font-size:1.35rem;font-weight:700;margin:0}
+.autore .quando{font-size:.85rem;color:var(--tenue);margin:0 0 .6rem}
+.autore blockquote{margin:.4rem 0;padding:.5rem .8rem;border-left:3px solid var(--linea);font-family:var(--serif);font-size:1rem;background:var(--carta)}
+.autore .lat{font-style:italic}
+.autore .doveM{margin-top:auto;padding-top:.6rem}
+.mini{font-size:.85rem;border:1px solid var(--linea);background:var(--carta);border-radius:.4rem;padding:.2rem .6rem}
+.linea-tempo{display:flex;align-items:center;gap:0;margin:1rem 0 .4rem;font-size:.85rem}
+.linea-tempo div{flex:1;text-align:center;border-top:3px solid var(--agnello);padding-top:.35rem;position:relative}
+.linea-tempo div::before{content:"";position:absolute;top:-.5rem;left:50%;width:.7rem;height:.7rem;margin-left:-.35rem;border-radius:50%;background:var(--agnello)}
+
+/* fase 8 */
+.situazioni{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.8rem}
+.situa{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:1rem}
+.situa h4{margin:0 0 .4rem;font-family:var(--serif);font-size:1.1rem}
+.situa ol{margin:.5rem 0 0;padding-left:1.2rem;font-size:.95rem}
+
+/* fase 9 */
+.consegne{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem}
+.consegna{text-align:left;border:2px solid var(--linea);background:#fff;border-radius:var(--r);padding:.8rem 1rem}
+.consegna[aria-pressed="true"]{border-color:var(--agnello);background:var(--agnello-chiaro)}
+.consegna b{font-family:var(--serif);font-size:1.1rem;display:block}
+textarea{width:100%;min-height:14rem;font-family:var(--serif);font-size:1.1rem;line-height:1.6;padding:1rem;border:1px solid var(--linea);border-radius:var(--r);background:#fffdf8;color:var(--inchiostro)}
+.contatore{font-size:.85rem;color:var(--tenue)}
+
+/* fase 10 */
+.qd{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:1rem;margin:0 0 .8rem}
+.qd p{margin:0 0 .5rem;font-weight:700}
+.qd .opz{font-size:1rem;padding:.5rem .8rem}
+
+/* barra in basso */
+.piede{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(246,240,228,.97);border-top:1px solid var(--linea)}
+.piede-in{max-width:62rem;margin:0 auto;padding:.55rem 1rem;display:flex;gap:.5rem;align-items:center}
+.piede .dove{flex:1;text-align:center;font-size:.9rem;color:var(--tenue)}
+
+@media (max-width:640px){
+  .testata h1{font-size:2rem}
+  .abbina,.recinti{grid-template-columns:1fr}
+  .testo{padding:1rem;font-size:1.15rem}
+}
+@media print{
+  .barra,.piede{display:none}
+  .fase{display:block!important;page-break-after:always}
+  .nota{display:block}
+}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="barra-in">
+    <div class="briciole">
+      <a href="../../index.html?classe=prima">← Italiano: tutti i moduli</a> · Prima · Antologia · La favola
+    </div>
+    <div class="strumenti" aria-label="Strumenti di lettura">
+      <button id="zMeno" title="Rimpicciolisci la pagina" aria-label="Rimpicciolisci">A−</button>
+      <span id="zVal" aria-live="polite">100%</span>
+      <button id="zPiu" title="Ingrandisci la pagina" aria-label="Ingrandisci">A+</button>
+      <button id="schermo" title="Schermo intero (LIM)" aria-label="Schermo intero">⛶</button>
+      <button id="btnNote" aria-pressed="false" title="Mostra le note per il docente">Note</button>
+    </div>
+  </div>
+  <nav class="fasi-nav" id="fasiNav" aria-label="Fasi della lezione"></nav>
+</header>
+
+<main>
+
+<div class="testata">
+  <div class="occhiello">Antologia · La favola</div>
+  <h1>Il lupo e l'agnello</h1>
+  <p>Quando avere ragione non basta: la favola più famosa di Fedro (e di Esopo, e di La Fontaine).</p>
+</div>
+
+<details class="avvisi">
+  <summary>⚠ Da controllare prima di usare la lezione</summary>
+  <ul>
+    <li><b>Testo della favola.</b> È un adattamento in prosa di Fedro, <i>Favole</i> I, 1. Controlla che coincida con la versione dell'antologia in adozione; se è diverso, sostituiscilo nella fase 2 (le parole del glossario sono segnate con <code>class="g"</code>).</li>
+    <li><b>Fase 7.</b> Il latino di Fedro va ricontrollato su un'edizione a stampa (punteggiatura e grafia variano). La versione di Esopo è un riassunto, non una traduzione; le traduzioni di Fedro e La Fontaine sono di servizio.</li>
+    <li><b>Fase 8.</b> Parla di prepotenza e di accuse inventate: valuta le situazioni proposte in base alle dinamiche della classe ed eventualmente sostituiscile.</li>
+    <li><b>Fase 2.</b> «Ascolta» usa la sintesi vocale del dispositivo: su alcuni tablet la voce italiana va scaricata dalle impostazioni. Prova prima in classe.</li>
+    <li><b>Fase 9.</b> I testi scritti restano solo su questo browser: falli copiare sul quaderno o consegnare su Moodle.</li>
+  </ul>
+</details>
+
+<div class="nota">
+  <b>Durata indicativa:</b> 2–3 ore. Fasi 1–4 in una prima lezione (lettura e comprensione); fasi 5–7 nella seconda (forma della favola e morale); fasi 8–10 nella terza (discussione, scrittura, verifica). In prima avete già letto favole di Esopo e Fedro: la fase 7 fa un confronto fra tre versioni della stessa storia, e si può collegare al progetto «Intorno al fuoco» facendo raccontare la favola <i>a voce</i>, senza leggere.
+</div>
+
+<!-- ================= FASE 1 ================= -->
+<section class="fase" data-titolo="Prima di leggere">
+  <div class="num">Fase 1</div>
+  <h2>Lupi e agnelli nelle parole</h2>
+  <p class="sotto">Prima ancora di leggere la favola, la nostra lingua sa già chi sono il lupo e l'agnello. Gira le carte.</p>
+
+  <div class="griglia" id="modi"></div>
+
+  <div class="domanda"><b>Pensiamoci insieme</b>
+    Che immagine del lupo ci danno questi modi di dire? E dell'agnello? Prova a scrivere due aggettivi per ciascuno, prima di leggere la favola.
+  </div>
+
+  <div class="nota">
+    Attivazione delle preconoscenze attraverso il lessico. Obiettivo: arrivare all'idea che nella favola gli animali sono <b>personaggi-tipo</b>, con un carattere fisso che tutti conoscono già. Gli aggettivi scritti qui si riprendono nella fase 6 per vedere se la favola li conferma. Si può fare a coppie: ogni coppia gira due carte e spiega il modo di dire alla classe prima di guardare la soluzione.
+  </div>
+</section>
+
+<!-- ================= FASE 2 ================= -->
+<section class="fase" data-titolo="Leggiamo">
+  <div class="num">Fase 2</div>
+  <h2>Leggiamo la favola</h2>
+  <p class="sotto">Tocca le parole sottolineate a puntini per scoprire che cosa vogliono dire.</p>
+
+  <div class="fila">
+    <button class="btn" id="ascolta">▶ Ascolta</button>
+    <button class="btn chiaro" id="ferma" disabled>■ Ferma</button>
+    <span class="legenda">
+      <button class="chip c-lupo" data-ev="lupo" aria-pressed="false">Che cosa dice il lupo</button>
+      <button class="chip c-agnello" data-ev="agnello" aria-pressed="false">Che cosa dice l'agnello</button>
+    </span>
+  </div>
+
+  <article class="testo" id="testo">
+    <h3>Il lupo e l'agnello</h3>
+    <p class="fonte">da Fedro, <i>Favole</i>, libro I, 1 (adattamento)</p>
+    <p data-par>Un giorno, un lupo e un agnello, spinti entrambi dalla sete, giunsero allo stesso <span class="g" tabindex="0" data-d="Piccolo corso d'acqua, più piccolo di un torrente.">ruscello</span>. Il lupo si fermò nella parte più alta del <span class="g" tabindex="0" data-d="Il percorso dell'acqua che scorre: il fiume, il torrente o il ruscello stesso.">corso d'acqua</span>, vicino a dove la corrente scendeva <span class="g" tabindex="0" data-d="Pulita e trasparente, si vede il fondo.">limpida</span>; molto più in basso, lungo la riva <span class="g" tabindex="0" data-d="Più in basso, nella direzione in cui scorre l'acqua. Il contrario è «a monte».">a valle</span>, si chinò a bere l'agnello.</p>
+    <p data-par>Spinto dalla fame e dalla <span class="g" tabindex="0" data-d="Il comportamento di chi vuole imporsi sugli altri con la forza, senza rispettarli.">prepotenza</span>, il lupo cercò subito un <span class="g" tabindex="0" data-d="Una scusa, un motivo finto usato per nascondere il motivo vero di quello che si fa.">pretesto</span> per litigare e <span class="g" tabindex="0" data-d="Disse con voce minacciosa, come il verso del cane o del lupo che mostra i denti.">ringhiò</span> dall'alto: <span class="bl">«Perché mi sporchi l'acqua proprio mentre sto bevendo?»</span>.</p>
+    <p data-par>L'agnello, tremando, alzò lo sguardo verso di lui e rispose: <span class="ba">«Ti prego, lupo, guarda dove siamo: tu stai in alto e io bevo molto più in basso. L'acqua scorre da te verso di me, non può certo risalire la corrente per venire a <span class="g" tabindex="0" data-d="Rendere torbida, cioè sporca e non più trasparente, mescolando fango e terra.">intorbidare</span> la tua!»</span>.</p>
+    <p data-par>Davanti a quella verità <span class="g" tabindex="0" data-d="Chiara, che si vede subito e non si può negare.">evidente</span>, il lupo non si arrese e cambiò accusa: <span class="bl">«Sei mesi fa hai parlato male di me!»</span>. <span class="ba">«Ma sei mesi fa non ero nemmeno nato!»</span>, <span class="g" tabindex="0" data-d="Rispose subito, a tono, per difendersi.">ribatté</span> l'agnello. <span class="bl">«Allora è stato tuo padre!»</span>, gridò il lupo. E senza più cercare scuse, scese dall'alto, gli saltò addosso e lo <span class="g" tabindex="0" data-d="Fece a pezzi con i denti, come fanno gli animali feroci.">sbranò</span>.</p>
+  </article>
+
+  <div class="domanda"><b>Prime impressioni</b>
+    Come ti ha fatto sentire il finale? Te lo aspettavi? Scrivi una frase sola, poi confrontala con il compagno di banco.
+  </div>
+
+  <div class="nota">
+    <ul>
+      <li>Prima lettura del docente, espressiva; poi lettura a tre voci (narratore, lupo, agnello). I pulsanti «Che cosa dice…» evidenziano le battute: utili per distribuire le parti.</li>
+      <li>Il glossario è volutamente breve: «pretesto» è la parola-chiave della lezione e ritorna nella fase 4.</li>
+      <li>La reazione al finale crudele va accolta senza fretta: è il punto di partenza della fase 7 (perché una favola finisce così?).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= FASE 3 ================= -->
+<section class="fase" data-titolo="Il ruscello">
+  <div class="num">Fase 3</div>
+  <h2>Chi sporca l'acqua di chi?</h2>
+  <p class="sotto">Il lupo accusa l'agnello di sporcargli l'acqua. Facciamo una prova: mettiamo un po' di fango nel ruscello e vediamo dove va.</p>
+
+  <div class="scena">
+    <svg id="svgRuscello" viewBox="0 0 800 380" role="img" aria-label="Un ruscello scende da monte, in alto a sinistra, verso valle, in basso a destra. Il lupo beve in alto, l'agnello in basso.">
+      <defs>
+        <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf3f6"/><stop offset="1" stop-color="#f6f0e4"/></linearGradient>
+        <linearGradient id="prato" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c48a"/><stop offset="1" stop-color="#cfdcae"/></linearGradient>
+      </defs>
+      <rect width="800" height="380" fill="url(#cielo)"/>
+      <path d="M0 40 L240 20 L420 120 L800 230 L800 380 L0 380 Z" fill="url(#prato)"/>
+      <path d="M0 40 L240 20 L180 0 L0 0Z" fill="#8f9a8c" opacity=".55"/>
+      <path id="letto" d="M30 70 C 150 70, 200 130, 300 160 S 480 220, 560 260 S 700 330, 790 350" fill="none" stroke="#9ccbe0" stroke-width="40" stroke-linecap="round"/>
+      <path id="corrente" d="M30 70 C 150 70, 200 130, 300 160 S 480 220, 560 260 S 700 330, 790 350" fill="none" stroke="#5aa7c8" stroke-width="3" stroke-dasharray="14 18" stroke-linecap="round">
+        <animate attributeName="stroke-dashoffset" from="64" to="0" dur="1.4s" repeatCount="indefinite"/>
+      </path>
+      <g id="particelle"></g>
+      <text x="40" y="125" font-family="Atkinson Hyperlegible, sans-serif" font-size="18" fill="#45566a" font-weight="700">MONTE ↑</text>
+      <text x="660" y="300" font-family="Atkinson Hyperlegible, sans-serif" font-size="18" fill="#45566a" font-weight="700">VALLE ↓</text>
+      <g transform="translate(200,100)"><text font-size="46" text-anchor="middle">🐺</text><text y="26" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="15" fill="#2a2521">il lupo</text></g>
+      <g transform="translate(590,240)"><text font-size="42" text-anchor="middle">🐑</text><text y="26" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="15" fill="#2a2521">l'agnello</text></g>
+      <g transform="translate(470,140)" font-family="Atkinson Hyperlegible, sans-serif" font-size="14" fill="#3a8bb0"><text>la corrente scende →</text></g>
+    </svg>
+  </div>
+
+  <div class="fila">
+    <button class="btn" id="fangoAgnello">🐑 Fango dove beve l'agnello</button>
+    <button class="btn chiaro" id="fangoLupo">🐺 Fango dove beve il lupo</button>
+  </div>
+  <p class="esito" id="esitoRuscello" aria-live="polite"></p>
+
+  <div class="domanda"><b>Allora…</b>
+    L'accusa del lupo è vera o falsa? Quale parola del testo lo dimostra? E il lupo lo sapeva già, secondo te?
+    <div class="fila"><button class="btn chiaro" data-svela="sv3">Vedi la risposta</button></div>
+    <div class="svela" id="sv3">L'accusa è <b>falsa</b>: l'acqua scorre da monte a valle, cioè dal lupo verso l'agnello. Lo dice l'agnello stesso: «L'acqua scorre da te verso di me». Il lupo sta «dall'alto» e lo sa benissimo: non cerca la verità, cerca un <b>pretesto</b>.</div>
+  </div>
+
+  <div class="nota">
+    Collegamento con geografia: monte e valle, il corso di un fiume (sorgente, foce). La prova «col fango» rende concreto il ragionamento dell'agnello: è una dimostrazione logica, non un'opinione. Chiedi di ritrovare nel testo tutte le espressioni di luogo (alto, più in basso, a valle, dall'alto, scese…).
+  </div>
+</section>
+
+<!-- ================= FASE 4 ================= -->
+<section class="fase" data-titolo="Accuse e risposte">
+  <div class="num">Fase 4</div>
+  <h2>Tre accuse, due risposte</h2>
+  <p class="sotto">Tocca un'accusa del lupo, poi la risposta che le corrisponde.</p>
+
+  <div class="abbina">
+    <div class="col col-lupo"><h4>Il lupo accusa</h4><div id="accuse"></div></div>
+    <div class="col col-agnello"><h4>L'agnello risponde</h4><div id="risposte"></div></div>
+  </div>
+  <p class="esito" id="esitoAbbina" aria-live="polite"></p>
+
+  <div class="svela" id="dopoAbbina">
+    <h3>La scala delle accuse</h3>
+    <div class="scala">
+      <div class="gradino"><b>1. Adesso, tu</b>«Mi sporchi l'acqua»</div>
+      <div class="gradino"><b>2. Prima, tu</b>«Sei mesi fa hai parlato male di me»</div>
+      <div class="gradino"><b>3. Prima, un altro</b>«È stato tuo padre»</div>
+      <div class="gradino"><b>4. Nessuna scusa</b>«Gli saltò addosso»</div>
+    </div>
+    <div class="domanda"><b>Ragioniamo</b>
+      Ogni volta che l'agnello dimostra di avere ragione, che cosa fa il lupo? Le accuse diventano più vere o più assurde? Che cosa ci fa capire questo sulla decisione del lupo?
+      <div class="fila"><button class="btn chiaro" data-svela="sv4">Vedi la risposta</button></div>
+      <div class="svela" id="sv4">Il lupo non risponde mai agli argomenti dell'agnello: <b>cambia accusa</b>. Le accuse diventano sempre più assurde, finché il lupo rinuncia anche a fingere. La decisione era presa fin dall'inizio («spinto dalla fame»): le accuse erano solo <b>pretesti</b>, scuse per sembrare nel giusto.</div>
+    </div>
+  </div>
+
+  <div class="nota">
+    La terza accusa resta senza risposta: chiedi agli alunni che cosa avrebbe potuto rispondere l'agnello, e perché il testo non glielo lascia fare. È il momento giusto per scrivere alla lavagna la definizione di <b>pretesto</b> con parole loro. Grammatica in contesto: discorso diretto, segni « » e verbi dichiarativi (ringhiò, rispose, ribatté, gridò): si può chiedere di trovarli e di dire che cosa aggiungono rispetto a «disse».
+  </div>
+</section>
+
+<!-- ================= FASE 5 ================= -->
+<section class="fase" data-titolo="Com'è fatta">
+  <div class="num">Fase 5</div>
+  <h2>Com'è fatta una favola</h2>
+  <p class="sotto">Rimetti in ordine le quattro parti della storia con le frecce, poi controlla.</p>
+
+  <ol class="ordina" id="ordina"></ol>
+  <div class="fila"><button class="btn" id="controllaOrdine">Controlla l'ordine</button></div>
+  <p class="esito" id="esitoOrdine" aria-live="polite"></p>
+
+  <h3>Le carte d'identità della favola</h3>
+  <p>Tocca ogni caratteristica per vedere dove si trova nel nostro testo.</p>
+  <div class="caratt" id="caratt"></div>
+
+  <div class="nota">
+    Lo schema in quattro parti (situazione iniziale, problema, sviluppo, conclusione) è lo stesso che userete con fiabe e racconti: qui è facile perché la favola è brevissima. Nella favola manca la descrizione dei personaggi: chiedi perché non serve (li conosciamo già: fase 1). La «morale» resta volutamente fuori da questo elenco: nel nostro testo non c'è, e diventa il problema della fase 7.
+  </div>
+</section>
+
+<!-- ================= FASE 6 ================= -->
+<section class="fase" data-titolo="I personaggi">
+  <div class="num">Fase 6</div>
+  <h2>Il lupo e l'agnello: chi sono?</h2>
+  <p class="sotto">Tocca un aggettivo, poi tocca il riquadro del personaggio giusto. Alla fine controlla.</p>
+
+  <div class="banco" id="banco" aria-label="Aggettivi da sistemare"></div>
+  <div class="recinti">
+    <button class="recinto r-lupo" data-chi="lupo"><h4>🐺 Il lupo</h4><div class="dentro"></div></button>
+    <button class="recinto r-agnello" data-chi="agnello"><h4>🐑 L'agnello</h4><div class="dentro"></div></button>
+  </div>
+  <div class="fila"><button class="btn" id="controllaAgg">Controlla</button><button class="btn chiaro" id="rifaiAgg">Ricomincia</button></div>
+  <p class="esito" id="esitoAgg" aria-live="polite"></p>
+
+  <div class="domanda"><b>Un aggettivo da discutere</b>
+    L'agnello trema, ma risponde al lupo per due volte. È solo <i>timoroso</i>, o anche un po' <i>coraggioso</i>? Trova nel testo le parole che ti danno ragione.
+  </div>
+
+  <div class="nota">
+    «Coraggioso» è volutamente ambiguo (bordo tratteggiato dopo il controllo): l'agnello ha paura ma usa la ragione, e dice la verità al più forte. Riprendi gli aggettivi della fase 1: la favola conferma i personaggi-tipo? Si può aggiungere una colonna «il lupo è anche… / l'agnello è anche…».
+  </div>
+</section>
+
+<!-- ================= FASE 7 ================= -->
+<section class="fase" data-titolo="La morale">
+  <div class="num">Fase 7</div>
+  <h2>La morale che manca</h2>
+  <p class="sotto">Il nostro testo finisce con l'agnello sbranato, e basta. Ma ogni favola ha un insegnamento. Quale sceglieresti?</p>
+
+  <div id="morali"></div>
+
+  <h3>Tre autori, la stessa favola</h3>
+  <p>La storia del lupo e dell'agnello è antichissima: è passata di bocca in bocca e di libro in libro per più di duemila anni.</p>
+  <div class="linea-tempo"><div>VI sec. a.C.<br><b>Esopo</b></div><div>I sec. d.C.<br><b>Fedro</b></div><div>1668<br><b>La Fontaine</b></div></div>
+
+  <div class="autori">
+    <div class="autore">
+      <p class="chi">Esopo</p>
+      <p class="quando">Grecia, VI secolo a.C. · in prosa</p>
+      <p>Nella versione greca il lupo cerca un motivo «ragionevole» e fa tre accuse: l'anno prima l'agnello l'avrebbe insultato, pascolerebbe nel suo prato, berrebbe alla sua fonte. L'agnello risponde che allora non era nato, che non mangia ancora erba e che beve solo il latte della mamma. Il lupo allora dice: «Dovrei restare senza cena solo perché tu sai rispondere a tutto?».</p>
+      <blockquote>Contro chi ha deciso di fare del male, nessuna giusta difesa serve.</blockquote>
+      <p class="doveM"><button class="mini" data-dove="e">Dov'è la morale?</button> <span class="dv" id="dv-e"></span></p>
+    </div>
+    <div class="autore">
+      <p class="chi">Fedro</p>
+      <p class="quando">Roma, I secolo d.C. · in versi latini · <i>Favole</i> I, 1</p>
+      <p>È la versione che abbiamo letto. Ecco l'inizio e la fine nella lingua originale:</p>
+      <blockquote class="lat">Ad rivum eundem lupus et agnus venerant,<br>siti compulsi.</blockquote>
+      <blockquote class="lat">Haec propter illos scripta est homines fabula<br>qui fictis causis innocentes opprimunt.</blockquote>
+      <div class="fila"><button class="mini" data-svela="trFedro">Traduci</button></div>
+      <div class="svela" id="trFedro"><p>«Allo stesso ruscello erano venuti un lupo e un agnello, spinti dalla sete.»<br>«Questa favola è stata scritta per quegli uomini che con false accuse opprimono gli innocenti.»</p></div>
+      <p class="doveM"><button class="mini" data-dove="f">Dov'è la morale?</button> <span class="dv" id="dv-f"></span></p>
+    </div>
+    <div class="autore">
+      <p class="chi">Jean de La Fontaine</p>
+      <p class="quando">Francia, 1668 · in versi francesi</p>
+      <p>Il poeta francese racconta la stessa storia, ma comincia così:</p>
+      <blockquote class="lat">La raison du plus fort est toujours la meilleure.</blockquote>
+      <div class="fila"><button class="mini" data-svela="trLF">Traduci</button></div>
+      <div class="svela" id="trLF"><p>«La ragione del più forte è sempre la migliore.»</p></div>
+      <p class="doveM"><button class="mini" data-dove="l">Dov'è la morale?</button> <span class="dv" id="dv-l"></span></p>
+    </div>
+  </div>
+
+  <div class="domanda"><b>Attenzione, trabocchetto!</b>
+    La Fontaine pensa davvero che il più forte abbia sempre ragione? O sta dicendo un'altra cosa?
+    <div class="fila"><button class="btn chiaro" data-svela="sv7">Vedi la risposta</button></div>
+    <div class="svela" id="sv7">La Fontaine è <b>ironico</b>: non dice che <i>è giusto</i> che il più forte vinca, ma che <i>nel mondo succede così</i>. Il più forte non ha ragione: si <b>prende</b> la ragione. È un'osservazione amara, non un consiglio.</div>
+  </div>
+
+  <div class="nota">
+    <ul>
+      <li>Concetti: la morale può stare <b>alla fine</b> (Esopo, Fedro) o <b>all'inizio</b> (La Fontaine); può non esserci affatto, e allora la ricava il lettore.</li>
+      <li>La risposta A («Chi è più forte ha sempre ragione») è il pensiero del lupo, non l'insegnamento della favola: è il collegamento con l'ironia di La Fontaine.</li>
+      <li>Favola e tradizione orale: la stessa storia attraversa lingue ed epoche (Grecia, Roma, Francia). Si collega al progetto «Intorno al fuoco».</li>
+      <li>Esopo qui è riassunto; il latino di Fedro è da ricontrollare su un'edizione a stampa (vedi avvisi in alto).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= FASE 8 ================= -->
+<section class="fase" data-titolo="Il lupo oggi">
+  <div class="num">Fase 8</div>
+  <h2>Ci sono ancora lupi?</h2>
+  <p class="sotto">Fedro dice che la favola parla «di uomini». Lavorate in gruppo: ogni gruppo prende una situazione.</p>
+
+  <div class="situazioni">
+    <div class="situa"><h4>In cortile</h4>
+      <p>Durante l'intervallo un ragazzo di terza vuole il pallone dei ragazzi di prima. Dice che glielo avevano promesso la settimana prima. Nessuno l'aveva promesso.</p>
+      <ol><li>Chi fa il lupo? Qual è il pretesto?</li><li>Che cosa potrebbero fare i ragazzi di prima?</li><li>E chi guarda la scena?</li></ol></div>
+    <div class="situa"><h4>Nella chat di classe</h4>
+      <p>Qualcuno scrive che una compagna «se la tira» e che «tutti lo sanno». Quando lei chiede che cosa ha fatto, la risposta è: «Lo sai benissimo».</p>
+      <ol><li>Dov'è il lupo? Qual è l'accusa?</li><li>Perché è difficile difendersi da un'accusa vaga?</li><li>Che cosa possono fare gli altri della chat?</li></ol></div>
+    <div class="situa"><h4>Nella storia</h4>
+      <p>Pensate a quello che avete studiato in storia o sentito al telegiornale: un popolo o un potente che ha usato un pretesto per attaccare chi era più debole.</p>
+      <ol><li>Qual era il pretesto?</li><li>Qual era il motivo vero?</li><li>Che cosa ricorda della favola?</li></ol></div>
+  </div>
+
+  <div class="domanda"><b>Una differenza importante</b>
+    Al ruscello ci sono soltanto il lupo e l'agnello. Che cosa sarebbe cambiato se ci fossero stati altri animali a guardare? Nella vita reale, l'agnello è davvero sempre solo?
+  </div>
+
+  <div class="nota">
+    Cooperative learning: gruppi di 3–4 con ruoli (lettore, scrittore, portavoce, custode del tempo); 10 minuti per situazione, poi restituzione. La domanda finale sposta l'attenzione dalla vittima ai <b>testimoni</b>: è il punto educativo della fase, perché evita la conclusione rassegnata «il più forte vince sempre». Le situazioni sono indicative: adattale alla classe (vedi avvisi).
+  </div>
+</section>
+
+<!-- ================= FASE 9 ================= -->
+<section class="fase" data-titolo="Scriviamo">
+  <div class="num">Fase 9</div>
+  <h2>Tocca a te</h2>
+  <p class="sotto">Scegli una consegna e scrivi. Il testo resta salvato su questo dispositivo finché non lo cancelli.</p>
+
+  <div class="consegne" id="consegne">
+    <button class="consegna" data-c="Il ruscello racconta. Racconta la favola dal punto di vista del ruscello, che ha visto tutto. Usa la prima persona («Quel giorno, alla mia riva…»)." aria-pressed="false"><b>Il ruscello racconta</b>Racconta la storia dal punto di vista del testimone che ha visto tutto.</button>
+    <button class="consegna" data-c="Un altro finale. Riscrivi la favola dal momento in cui il lupo dice «Allora è stato tuo padre!». L'agnello deve salvarsi senza magie e senza aiuti improvvisi: solo con l'intelligenza. Aggiungi una morale." aria-pressed="false"><b>Un altro finale</b>L'agnello si salva, ma solo con l'intelligenza. Poi scrivi la morale.</button>
+    <button class="consegna" data-c="Una favola nuova. Inventa una favola con due animali diversi: uno forte che cerca un pretesto e uno debole che ha ragione. Usa il discorso diretto e metti la morale all'inizio, come La Fontaine, o alla fine, come Fedro." aria-pressed="false"><b>Una favola nuova</b>Due animali nuovi, un pretesto, una morale all'inizio o alla fine.</button>
+  </div>
+
+  <div class="scheda" id="scrivi" hidden>
+    <p id="testoConsegna" style="margin-top:0;font-weight:700"></p>
+    <textarea id="area" placeholder="Scrivi qui…" aria-label="Il tuo testo"></textarea>
+    <div class="fila">
+      <span class="contatore" id="conta">0 parole</span>
+      <button class="btn chiaro" id="copia">Copia il testo</button>
+      <button class="btn chiaro" id="cancella">Cancella</button>
+    </div>
+    <p class="esito" id="esitoScrivi" aria-live="polite"></p>
+  </div>
+
+  <div class="domanda"><b>Intorno al fuoco</b>
+    Prima di scrivere, o dopo: racconta la tua favola <i>a voce</i> a un compagno, senza leggere. Che cosa cambia quando una storia si racconta invece di leggerla?
+  </div>
+
+  <div class="nota">
+    Lunghezza indicativa: 120–200 parole. «Il ruscello racconta» lavora sul punto di vista (narratore interno/esterno); «Un altro finale» sulla coerenza logica (vietate le magie: deve vincere un ragionamento, o la presenza di altri, come nella fase 8); «Una favola nuova» sulla struttura completa. Per la consegna: «Copia il testo» e incolla su Moodle, oppure riscrittura sul quaderno.
+  </div>
+</section>
+
+<!-- ================= FASE 10 ================= -->
+<section class="fase" data-titolo="Biglietto d'uscita">
+  <div class="num">Fase 10</div>
+  <h2>Biglietto d'uscita</h2>
+  <p class="sotto">Quattro domande per vedere che cosa ti porti a casa.</p>
+  <div id="uscita"></div>
+  <p class="esito" id="esitoUscita" aria-live="polite"></p>
+  <div class="domanda"><b>E per finire</b>
+    Completa a voce o sul quaderno: «Oggi ho capito che un pretesto è…».
+  </div>
+  <div class="nota">
+    Il punteggio non viene salvato: serve all'alunno. Per raccogliere i dati in modo sistematico si possono ricopiare le domande in un quiz Moodle.
+  </div>
+</section>
+
+</main>
+
+<footer class="piede">
+  <div class="piede-in">
+    <button class="btn chiaro" id="indietro">← Indietro</button>
+    <div class="dove" id="dove"></div>
+    <button class="btn" id="avanti">Avanti →</button>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+  const mescola = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+  const memo = {
+    get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+    del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  };
+
+  /* ---------- zoom ---------- */
+  let zoom = parseInt(memo.get("lupo-zoom")||"100",10);
+  function applicaZoom(){
+    zoom = Math.min(170, Math.max(70, zoom));
+    document.documentElement.style.fontSize = zoom + "%";
+    $("#zVal").textContent = zoom + "%";
+    memo.set("lupo-zoom", String(zoom));
+  }
+  $("#zPiu").onclick = () => { zoom += 10; applicaZoom(); };
+  $("#zMeno").onclick = () => { zoom -= 10; applicaZoom(); };
+  $("#zVal").ondblclick = () => { zoom = 100; applicaZoom(); };
+  applicaZoom();
+
+  $("#schermo").onclick = () => {
+    const d = document;
+    if(!d.fullscreenElement && d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(()=>{});
+    else if(d.exitFullscreen) d.exitFullscreen().catch(()=>{});
+  };
+  $("#btnNote").onclick = function(){
+    const on = document.body.classList.toggle("con-note");
+    this.setAttribute("aria-pressed", on);
+  };
+
+  /* ---------- fasi ---------- */
+  let pop = null;
+  const fasi = $$(".fase");
+  const nav = $("#fasiNav");
+  let corrente = 0;
+  fasi.forEach((f,i) => {
+    const b = document.createElement("button");
+    b.textContent = (i+1) + ". " + f.dataset.titolo;
+    b.onclick = () => vai(i);
+    nav.appendChild(b);
+  });
+  function vai(i, scorri=true){
+    corrente = Math.max(0, Math.min(fasi.length-1, i));
+    fasi.forEach((f,k) => f.classList.toggle("attiva", k===corrente));
+    $$("button", nav).forEach((b,k) => { b.classList.toggle("attiva", k===corrente); if(k===corrente) b.classList.add("vista"); });
+    $$("button", nav)[corrente].scrollIntoView({block:"nearest", inline:"center"});
+    $("#dove").textContent = "Fase " + (corrente+1) + " di " + fasi.length;
+    $("#indietro").disabled = corrente===0;
+    $("#avanti").disabled = corrente===fasi.length-1;
+    chiudiPop();
+    if(scorri) window.scrollTo({top:0, behavior:"smooth"});
+    try{ history.replaceState(null, "", "#fase-" + (corrente+1)); }catch(e){}
+  }
+  $("#indietro").onclick = () => vai(corrente-1);
+  $("#avanti").onclick = () => vai(corrente+1);
+  document.addEventListener("keydown", e => {
+    const t = e.target.tagName;
+    if(t==="TEXTAREA" || t==="INPUT") return;
+    if(e.key==="ArrowRight") vai(corrente+1);
+    if(e.key==="ArrowLeft") vai(corrente-1);
+    if(e.key==="Escape") chiudiPop();
+  });
+  const m = location.hash.match(/fase-(\d+)/);
+  vai(m ? parseInt(m[1],10)-1 : 0, false);
+
+  /* ---------- svela ---------- */
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-svela]");
+    if(!b) return;
+    const box = document.getElementById(b.dataset.svela);
+    if(box){ const ap = box.classList.toggle("aperta"); if(b.classList.contains("btn")) b.textContent = ap ? "Nascondi" : "Vedi la risposta"; }
+  });
+
+  /* ---------- fase 1: modi di dire ---------- */
+  const modi = [
+    ["Avere una fame da lupi","Avere moltissima fame.","🐺"],
+    ["Il lupo perde il pelo ma non il vizio","Chi ha un difetto non cambia davvero: magari cambia aspetto, ma resta com'è.","🐺"],
+    ["Gridare al lupo","Dare un falso allarme. (C'è anche una favola di Esopo su questo!)","🐺"],
+    ["Un lupo travestito da agnello","Una persona cattiva che finge di essere buona e innocua.","🐺🐑"],
+    ["Mite come un agnello","Tranquillo, buono, che non fa male a nessuno.","🐑"],
+    ["Fare l'agnellino","Comportarsi da innocente, a volte facendo finta.","🐑"],
+    ["Essere un agnello in mezzo ai lupi","Trovarsi indifeso tra persone pericolose o prepotenti.","🐺🐑"],
+    ["In bocca al lupo!","Augurio di buona fortuna. (Si risponde «Crepi!» oppure «Viva il lupo!»)","🐺"]
+  ];
+  modi.forEach(([f,r,t]) => {
+    const b = document.createElement("button");
+    b.className = "carta-gira";
+    b.innerHTML = '<span class="tag" aria-hidden="true">'+t+'</span><div class="fronte">'+f+'</div><div class="retro">'+r+'</div>';
+    b.setAttribute("aria-expanded","false");
+    b.onclick = () => { const g = b.classList.toggle("girata"); b.setAttribute("aria-expanded", g); };
+    $("#modi").appendChild(b);
+  });
+
+  /* ---------- fase 2: glossario ---------- */
+  function chiudiPop(){ if(pop){ pop.remove(); pop = null; } }
+  function apriPop(el){
+    chiudiPop();
+    pop = document.createElement("div");
+    pop.className = "pop";
+    pop.setAttribute("role","tooltip");
+    pop.innerHTML = "<b>" + el.textContent + "</b>: " + el.dataset.d;
+    document.body.appendChild(pop);
+    const r = el.getBoundingClientRect();
+    const pw = pop.offsetWidth;
+    let x = r.left + window.scrollX + r.width/2 - pw/2;
+    x = Math.max(8, Math.min(x, document.documentElement.clientWidth - pw - 8));
+    pop.style.left = x + "px";
+    pop.style.top = (r.bottom + window.scrollY + 8) + "px";
+  }
+  document.addEventListener("click", e => {
+    const g = e.target.closest(".g");
+    if(g){ e.stopPropagation(); apriPop(g); return; }
+    if(pop && !e.target.closest(".pop")) chiudiPop();
+  });
+  $$(".g").forEach(g => g.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); apriPop(g); } }));
+
+  $$(".legenda .chip").forEach(c => c.onclick = () => {
+    const on = c.getAttribute("aria-pressed")!=="true";
+    c.setAttribute("aria-pressed", on);
+    $("#testo").classList.toggle(c.dataset.ev + "-on", on);
+  });
+
+  /* lettura ad alta voce */
+  const sint = window.speechSynthesis;
+  const pars = $$("#testo [data-par]");
+  function vociIt(){ return sint ? sint.getVoices().filter(v => /^it/i.test(v.lang)) : []; }
+  function fermaLettura(){ if(sint) sint.cancel(); pars.forEach(p=>p.classList.remove("letto")); $("#ascolta").disabled=false; $("#ferma").disabled=true; }
+  $("#ascolta").onclick = () => {
+    if(!sint){ alert("Questo dispositivo non supporta la lettura ad alta voce."); return; }
+    fermaLettura();
+    const voce = vociIt()[0];
+    $("#ascolta").disabled = true; $("#ferma").disabled = false;
+    pars.forEach((p,i) => {
+      const u = new SpeechSynthesisUtterance(p.textContent.replace(/\s+/g," "));
+      u.lang = "it-IT"; if(voce) u.voice = voce; u.rate = 0.92;
+      u.onstart = () => { pars.forEach(q=>q.classList.remove("letto")); p.classList.add("letto"); };
+      if(i===pars.length-1) u.onend = fermaLettura;
+      sint.speak(u);
+    });
+  };
+  $("#ferma").onclick = fermaLettura;
+  if(sint && sint.onvoiceschanged !== undefined) sint.onvoiceschanged = () => {};
+
+  /* ---------- fase 3: ruscello ---------- */
+  const corso = $("#corrente");
+  const gp = $("#particelle");
+  const LUN = corso.getTotalLength();
+  const posLupo = 0.17, posAgnello = 0.72;
+  function fango(da, chi){
+    const n = 14;
+    for(let k=0;k<n;k++){
+      const c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+      c.setAttribute("r", 3 + Math.random()*4);
+      c.setAttribute("class","particella");
+      gp.appendChild(c);
+      const off = (Math.random()-.5)*22, ritardo = k*90, durata = 3400;
+      let t0 = null;
+      function passo(ts){
+        if(t0===null) t0 = ts;
+        const t = (ts - t0 - ritardo)/durata;
+        if(t < 0){ c.setAttribute("opacity",0); requestAnimationFrame(passo); return; }
+        if(t > 1){ c.remove(); return; }
+        const l = (da + (1-da)*t) * LUN;
+        const p = corso.getPointAtLength(l);
+        c.setAttribute("cx", p.x); c.setAttribute("cy", p.y + off*(0.6+t*0.4));
+        c.setAttribute("opacity", Math.min(0.85, 1.4 - t));
+        requestAnimationFrame(passo);
+      }
+      requestAnimationFrame(passo);
+    }
+    const e = $("#esitoRuscello");
+    e.className = "esito";
+    e.textContent = chi==="agnello"
+      ? "Il fango dell'agnello scende verso valle e si allontana: non arriva mai al lupo."
+      : "Il fango del lupo scende… e arriva proprio dove beve l'agnello!";
+    setTimeout(()=>{ e.classList.add(chi==="agnello" ? "ok" : "no"); }, 50);
+  }
+  $("#fangoAgnello").onclick = () => fango(posAgnello, "agnello");
+  $("#fangoLupo").onclick = () => fango(posLupo, "lupo");
+
+  /* ---------- fase 4: abbinamenti ---------- */
+  const coppie = [
+    ["«Perché mi sporchi l'acqua proprio mentre sto bevendo?»","«L'acqua scorre da te verso di me, non può certo risalire la corrente!»"],
+    ["«Sei mesi fa hai parlato male di me!»","«Ma sei mesi fa non ero nemmeno nato!»"],
+    ["«Allora è stato tuo padre!»","(Nessuna risposta: il lupo smette di cercare scuse e lo sbrana.)"]
+  ];
+  let selAcc = null, fatte = 0;
+  coppie.forEach((c,i) => {
+    const b = document.createElement("button");
+    b.className = "voce"; b.dataset.i = i; b.innerHTML = '<span class="n"></span>' + c[0];
+    b.onclick = () => { if(b.classList.contains("fatta")) return; $$("#accuse .voce").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); selAcc = i; $("#esitoAbbina").textContent=""; };
+    $("#accuse").appendChild(b);
+  });
+  mescola(coppie.map((c,i)=>i)).forEach(i => {
+    const b = document.createElement("button");
+    b.className = "voce"; b.dataset.i = i; b.innerHTML = '<span class="n"></span>' + coppie[i][1];
+    b.onclick = () => {
+      const es = $("#esitoAbbina");
+      if(b.classList.contains("fatta")) return;
+      if(selAcc===null){ es.className="esito no"; es.textContent="Prima tocca un'accusa del lupo."; return; }
+      if(selAcc===i){
+        const acc = $('#accuse .voce[data-i="'+i+'"]');
+        fatte++;
+        [acc,b].forEach(x=>{ x.classList.remove("sel"); x.classList.add("fatta"); x.querySelector(".n").textContent = (i+1)+"."; });
+        selAcc = null;
+        es.className = "esito ok";
+        es.textContent = fatte===coppie.length ? "Tutto giusto! Guarda ora la scala delle accuse." : "Giusto!";
+        if(fatte===coppie.length) $("#dopoAbbina").classList.add("aperta");
+      } else {
+        b.classList.add("errore"); setTimeout(()=>b.classList.remove("errore"), 700);
+        es.className = "esito no"; es.textContent = "Non è la risposta a questa accusa. Rileggi il testo.";
+      }
+    };
+    $("#risposte").appendChild(b);
+  });
+
+  /* ---------- fase 5: ordine e caratteristiche ---------- */
+  const seq = [
+    ["Situazione iniziale","Il lupo e l'agnello arrivano allo stesso ruscello per bere: il lupo in alto, l'agnello più in basso."],
+    ["Problema","Il lupo cerca un pretesto e accusa l'agnello di sporcargli l'acqua."],
+    ["Sviluppo","L'agnello si difende dicendo la verità; il lupo cambia accusa due volte."],
+    ["Conclusione","Il lupo smette di cercare scuse, salta addosso all'agnello e lo sbrana."]
+  ];
+  let ordine;
+  do { ordine = mescola([0,1,2,3]); } while(ordine.join()==="0,1,2,3");
+  function disegnaOrdine(){
+    const ol = $("#ordina"); ol.innerHTML = "";
+    ordine.forEach((k,pos) => {
+      const li = document.createElement("li");
+      li.innerHTML = '<span class="pos">'+(pos+1)+'</span><div class="tx"><span class="eti">'+seq[k][0]+'</span>'+seq[k][1]+'</div><div class="frecce"><button aria-label="Sposta su">▲</button><button aria-label="Sposta giù">▼</button></div>';
+      const [su,giu] = $$("button", li);
+      su.disabled = pos===0; giu.disabled = pos===ordine.length-1;
+      su.onclick = () => { [ordine[pos-1],ordine[pos]]=[ordine[pos],ordine[pos-1]]; disegnaOrdine(); };
+      giu.onclick = () => { [ordine[pos+1],ordine[pos]]=[ordine[pos],ordine[pos+1]]; disegnaOrdine(); };
+      ol.appendChild(li);
+    });
+    $("#esitoOrdine").textContent = "";
+  }
+  disegnaOrdine();
+  $("#controllaOrdine").onclick = () => {
+    let giusti = 0;
+    $$("#ordina li").forEach((li,pos) => {
+      const ok = ordine[pos]===pos; if(ok) giusti++;
+      li.classList.toggle("giusto", ok); li.classList.toggle("sbagliato", !ok);
+    });
+    const e = $("#esitoOrdine");
+    e.className = "esito " + (giusti===4 ? "ok" : "no");
+    e.textContent = giusti===4 ? "Perfetto: ecco le quattro parti della favola." : giusti + " su 4 al posto giusto. Sposta quelle in rosso e riprova.";
+  };
+
+  const caratt = [
+    ["È breve","Tutta la storia sta in quattro paragrafi: nessuna descrizione, nessuna parola in più."],
+    ["I personaggi sono animali","Un lupo e un agnello, che però parlano e ragionano come persone."],
+    ["Gli animali sono personaggi-tipo","Il lupo è il prepotente, l'agnello l'innocente: li conosciamo già (fase 1)."],
+    ["Tempo e luogo sono vaghi","«Un giorno», «un ruscello»: non sappiamo quando né dove. Potrebbe succedere sempre e ovunque."],
+    ["C'è molto dialogo","Il cuore della favola è uno scambio di battute: accuse e risposte."],
+    ["Il finale è rapido","Bastano tre verbi: «scese», «gli saltò addosso», «lo sbranò»."]
+  ];
+  caratt.forEach(([t,d]) => {
+    const b = document.createElement("button");
+    b.className = "carta-gira";
+    b.innerHTML = '<div class="fronte">'+t+'</div><div class="retro">'+d+'</div>';
+    b.onclick = () => b.classList.toggle("girata");
+    $("#caratt").appendChild(b);
+  });
+
+  /* ---------- fase 6: aggettivi ---------- */
+  const agg = [
+    ["prepotente","lupo"],["affamato","lupo"],["bugiardo","lupo"],["violento","lupo"],["ostinato","lupo"],
+    ["mite","agnello"],["timoroso","agnello"],["ragionevole","agnello"],["sincero","agnello"],["indifeso","agnello"],
+    ["coraggioso","aperto"]
+  ];
+  let selAgg = null;
+  function preparaAgg(){
+    $("#banco").innerHTML = ""; $$(".recinto .dentro").forEach(d=>d.innerHTML="");
+    $("#esitoAgg").textContent = ""; selAgg = null;
+    mescola(agg).forEach(([p,chi]) => {
+      const b = document.createElement("button");
+      b.className = "agg"; b.textContent = p; b.dataset.chi = chi;
+      b.onclick = ev => {
+        ev.stopPropagation();
+        if(b.parentElement.id!=="banco"){ $("#banco").appendChild(b); b.classList.remove("ok","no","aperto","sel"); selAgg=null; return; }
+        $$(".agg").forEach(x=>x.classList.remove("sel"));
+        if(selAgg===b){ selAgg=null; return; }
+        b.classList.add("sel"); selAgg = b;
+      };
+      $("#banco").appendChild(b);
+    });
+  }
+  $$(".recinto").forEach(r => r.onclick = () => {
+    if(!selAgg) { const e=$("#esitoAgg"); e.className="esito no"; e.textContent="Prima tocca un aggettivo."; return; }
+    selAgg.classList.remove("sel"); $(".dentro", r).appendChild(selAgg); selAgg = null; $("#esitoAgg").textContent="";
+  });
+  $("#controllaAgg").onclick = () => {
+    let ok=0, tot=0, aperto=false;
+    $$(".recinto").forEach(r => $$(".agg", r).forEach(a => {
+      a.classList.remove("ok","no","aperto");
+      if(a.dataset.chi==="aperto"){ a.classList.add("aperto"); aperto=true; return; }
+      tot++; if(a.dataset.chi===r.dataset.chi){ a.classList.add("ok"); ok++; } else a.classList.add("no");
+    }));
+    const restano = $$("#banco .agg").length;
+    const e = $("#esitoAgg");
+    e.className = "esito " + (ok===tot && restano===0 ? "ok" : "no");
+    let t = ok + " su " + tot + " giusti.";
+    if(restano) t += " Ne mancano ancora " + restano + " da sistemare.";
+    if(aperto) t += " «Coraggioso» non ha una risposta sola: ne parliamo insieme!";
+    e.textContent = t;
+  };
+  $("#rifaiAgg").onclick = preparaAgg;
+  preparaAgg();
+
+  /* ---------- fase 7: morale ---------- */
+  const morali = [
+    ["Chi è più forte ha sempre ragione.", false, "Questo è quello che pensa il lupo! La favola ce lo mostra, ma non vuole insegnarcelo come una cosa giusta. (Tienilo a mente per La Fontaine…)"],
+    ["Chi vuole fare del male a un innocente trova sempre una scusa.", true, "Sì! È molto vicina alla morale scritta da Fedro: le accuse del lupo erano solo pretesti."],
+    ["Non bisogna mai andare a bere dove beve un lupo.", false, "È un consiglio troppo «letterale»: la favola non parla davvero di ruscelli, parla di persone."],
+    ["Bisogna sempre rispondere con educazione.", false, "L'agnello è educato, ma non è questo il punto: anche con la ragione e l'educazione, contro il prepotente non basta."]
+  ];
+  mescola(morali).forEach(([t,giusta,fb]) => {
+    const b = document.createElement("button");
+    b.className = "opz";
+    b.innerHTML = t + '<div class="fb">' + fb + '</div>';
+    b.onclick = () => b.classList.add(giusta ? "ok" : "no");
+    $("#morali").appendChild(b);
+  });
+  const dove = { e:"Alla fine, dopo il racconto.", f:"Alla fine: gli ultimi due versi.", l:"All'inizio! È il primo verso, prima della storia." };
+  $$("[data-dove]").forEach(b => b.onclick = () => { $("#dv-"+b.dataset.dove).textContent = dove[b.dataset.dove]; });
+
+  /* ---------- fase 9: scrittura ---------- */
+  const CHIAVE = "lupo-scrittura";
+  let consegnaAttiva = null;
+  function salvaTutto(){
+    const dati = JSON.parse(memo.get(CHIAVE) || "{}");
+    if(consegnaAttiva!==null) dati[consegnaAttiva] = $("#area").value;
+    dati._ultima = consegnaAttiva;
+    memo.set(CHIAVE, JSON.stringify(dati));
+  }
+  function contaParole(){ const n = ($("#area").value.trim().match(/\S+/g)||[]).length; $("#conta").textContent = n + (n===1?" parola":" parole"); }
+  $$(".consegna").forEach((b,i) => b.onclick = () => {
+    if(consegnaAttiva!==null) salvaTutto();
+    $$(".consegna").forEach(x=>x.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true");
+    consegnaAttiva = i;
+    $("#scrivi").hidden = false;
+    $("#testoConsegna").textContent = b.dataset.c;
+    const dati = JSON.parse(memo.get(CHIAVE) || "{}");
+    $("#area").value = dati[i] || "";
+    contaParole(); $("#esitoScrivi").textContent = "";
+    $("#area").focus();
+  });
+  $("#area").addEventListener("input", () => { contaParole(); salvaTutto(); });
+  $("#copia").onclick = async () => {
+    const e = $("#esitoScrivi");
+    try{ await navigator.clipboard.writeText($("#area").value); e.className="esito ok"; e.textContent="Testo copiato: ora puoi incollarlo su Moodle o in un documento."; }
+    catch(err){ $("#area").select(); e.className="esito no"; e.textContent="Non riesco a copiare da solo: il testo è selezionato, usa Copia dal menu."; }
+  };
+  $("#cancella").onclick = () => {
+    if(!confirm("Vuoi davvero cancellare il testo di questa consegna?")) return;
+    $("#area").value = ""; salvaTutto(); contaParole();
+  };
+  try{
+    const dati = JSON.parse(memo.get(CHIAVE) || "{}");
+    if(typeof dati._ultima === "number") $$(".consegna")[dati._ultima].click();
+  }catch(e){}
+
+  /* ---------- fase 10: biglietto d'uscita ---------- */
+  const uscita = [
+    ["Che cos'è un pretesto?", ["Una scusa per nascondere il motivo vero","Una domanda fatta per curiosità","Una prova che dimostra la verità"], 0],
+    ["Perché l'accusa dell'acqua sporca è falsa?", ["Perché l'agnello non stava bevendo","Perché l'acqua scorre dal lupo verso l'agnello","Perché il lupo non aveva sete"], 1],
+    ["In quale autore la morale sta all'inizio della favola?", ["Esopo","Fedro","La Fontaine"], 2],
+    ["Nella favola, il lupo e l'agnello sono…", ["animali descritti in modo realistico","personaggi-tipo che rappresentano comportamenti umani","personaggi di una fiaba con magie"], 1]
+  ];
+  let risposte = 0, punti = 0;
+  uscita.forEach(([d,opz,giusta]) => {
+    const box = document.createElement("div"); box.className = "qd";
+    box.innerHTML = "<p>"+d+"</p>";
+    opz.forEach((o,k) => {
+      const b = document.createElement("button"); b.className = "opz"; b.textContent = o;
+      b.onclick = () => {
+        if(box.dataset.fatto) return;
+        box.dataset.fatto = "1"; risposte++;
+        b.classList.add(k===giusta ? "ok" : "no");
+        if(k===giusta) punti++; else $$(".opz", box)[giusta].classList.add("ok");
+        if(risposte===uscita.length){
+          const e = $("#esitoUscita");
+          e.className = "esito " + (punti>=3 ? "ok" : "no");
+          e.textContent = "Hai risposto bene a " + punti + " domande su " + uscita.length + "." + (punti===uscita.length ? " Complimenti!" : " Rivedi le fasi in cui hai sbagliato.");
+        }
+      };
+      box.appendChild(b);
+    });
+    $("#uscita").appendChild(box);
+  });
+})();
+</script>
+<script src="../../../assets/barra.js"></script>
+</body>
+</html>
