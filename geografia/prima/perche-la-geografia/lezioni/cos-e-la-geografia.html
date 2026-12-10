@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cos'è la geografia?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blu:#2C5872; --blu-chiaro:#E3EAE6; --sabbia:#EEF1EE; --testo:#1D2A30;
+    --g1:#B3412F; --g2:#2F7A5A; --g3:#6c5ce7; --g4:#d4a017; --grigio:#5B6B70;
+    --fisica:#2F7A5A; --umana:#B3412F;
+    --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+    --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--serif);
+       background:var(--sabbia);color:var(--testo);font-size:19px;line-height:1.55}
+  header{background:var(--blu);color:#fff;padding:28px 20px 22px;text-align:center}
+  header .sopra{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  header h1{margin:.2em 0 0;font-size:2.1rem}
+  nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:#fff;
+      border-bottom:1px solid #e3e0d8;position:sticky;top:0;z-index:5}
+  nav a{color:var(--blu);text-decoration:none;padding:6px 12px;border-radius:20px;background:var(--blu-chiaro);font-size:.9rem}
+  main{max-width:960px;margin:0 auto;padding:20px}
+  section{background:#fff;border-radius:16px;padding:22px 24px;margin:22px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  h1,h2,h3,nav a,.passi a,button,.domanda,.chip{font-family:var(--cond)}
+  h1{font-size:2.6rem!important;letter-spacing:.01em}
+  h2{font-size:1.9rem;color:var(--blu);margin-top:0;display:flex;align-items:center;gap:10px}
+  h2 .n{background:var(--blu);color:#fff;border-radius:50%;width:34px;height:34px;display:inline-flex;
+        align-items:center;justify-content:center;font-size:1rem;flex:none}
+  .domanda{background:var(--blu-chiaro);border-left:6px solid var(--blu);padding:14px 18px;border-radius:8px;
+           font-size:1.35rem;font-weight:700;margin:14px 0}
+  .domanda.grande{font-size:2rem;text-align:center;border-left:none;padding:26px}
+  .nota{font-size:.88rem;color:#55606c;background:#f4f2ec;border-radius:8px;padding:10px 14px}
+  .video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:12px 0}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .frasi{display:grid;gap:10px;margin:12px 0}
+  .frase{background:#fffaf0;border:1px dashed #d8c9a3;border-radius:10px;padding:12px 16px;font-style:italic;
+         cursor:pointer;transition:.2s}
+  .frase.nascosta{color:transparent;text-shadow:0 0 12px rgba(0,0,0,.35);user-select:none}
+  .oscurato{background:#f4f2ec;border-radius:10px;padding:14px 16px;color:#55606c}
+  button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:var(--blu);color:#fff}
+  button.sec{background:var(--blu-chiaro);color:var(--blu)}
+  .riga{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+  input[type=text]{font:inherit;padding:9px 12px;border:2px solid #cfd8e0;border-radius:10px;flex:1;min-width:200px}
+  .chip{display:inline-block;padding:7px 14px;border-radius:20px;background:#fff;border:2px solid #cfd8e0;
+        margin:4px;cursor:pointer;user-select:none;font-weight:600}
+  .chip.sel{border-color:var(--testo);box-shadow:0 0 0 3px rgba(0,0,0,.15);transform:scale(1.05)}
+  .deposito{min-height:60px;padding:8px;border-radius:12px;background:#f7f7f4;border:2px dashed #ddd;margin:10px 0}
+  .cesti{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .cesto{border-radius:12px;padding:10px;min-height:130px;border:3px solid;cursor:pointer;background:#fff}
+  .cesto h3{margin:0 0 6px;font-size:1rem}
+  .cesto .etichetta{transition:.3s}
+  .cesto .etichetta.coperta{filter:blur(6px)}
+  .c1{border-color:var(--g1)} .c1 h3{color:var(--g1)}
+  .c2{border-color:var(--g2)} .c2 h3{color:var(--g2)}
+  .c3{border-color:var(--g3)} .c3 h3{color:var(--g3)}
+  .c4{border-color:var(--g4)} .c4 h3{color:#a57c00}
+  .cf{border-color:var(--fisica)} .cf h3{color:var(--fisica)}
+  .cu{border-color:var(--umana)} .cu h3{color:var(--umana)}
+  .spiega p{margin:.6em 0}
+  .parola{font-weight:700;color:var(--blu)}
+  .etimo{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:18px 0;font-size:1.3rem}
+  .etimo .pezzo{background:var(--blu-chiaro);border-radius:12px;padding:12px 18px;text-align:center}
+  .etimo .pezzo b{display:block;font-size:1.6rem;color:var(--blu)}
+  .due{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+  .ramo{border-radius:12px;padding:14px 16px;color:#fff}
+  .ramo.f{background:var(--fisica)} .ramo.u{background:var(--umana)}
+  .ramo h3{margin:0 0 6px}
+  .coppie{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .coppie .col{display:grid;gap:8px;align-content:start}
+  .carta{padding:10px 14px;border-radius:10px;border:2px solid #cfd8e0;background:#fff;cursor:pointer;text-align:center}
+  .carta.sel{border-color:var(--blu);background:var(--blu-chiaro)}
+  .carta.ok{border-color:var(--g2);background:#e4f3ec;cursor:default}
+  .carta.no{animation:scuoti .35s}
+  @keyframes scuoti{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .vf{display:grid;gap:10px}
+  .vf .item{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+            padding:10px 14px;border-radius:10px;background:#f7f7f4}
+  .vf .item.giusto{background:#e4f3ec} .vf .item.sbagliato{background:#fbe6e0}
+  .vf .item .bt{display:flex;gap:6px}
+  .esito{font-weight:700;margin-top:8px}
+  .quaderno{background:#fffaf0;border:2px solid #e8d9b5;border-radius:12px;padding:16px 18px}
+  .quaderno .vuoto{display:inline-block;min-width:160px;border-bottom:2px solid #a89a78}
+  footer{text-align:center;color:var(--grigio);font-size:.85rem;padding:20px}
+  @media print{nav,button{display:none}section{box-shadow:none;break-inside:avoid}}
+  section{display:none}
+  section.attiva{display:block}
+  nav a.attiva{background:var(--blu);color:#fff}
+  .passi{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:16px;border-top:1px solid #eee}
+  .passi a{text-decoration:none;padding:10px 18px;border-radius:10px;background:var(--blu);color:#fff;font-weight:700}
+  .passi a.indietro{background:var(--blu-chiaro);color:var(--blu)}
+  .passi span{flex:1}
+  @media print{section{display:block}.passi{display:none}}
+  .link-favola{color:var(--blu);font-weight:700;text-decoration:underline dotted}
+  .velo{position:fixed;inset:0;background:rgba(20,30,40,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+  .velo.aperto{display:flex}
+  .finestra{background:#fff;border-radius:16px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:22px 26px;position:relative}
+  .finestra h3{color:var(--blu);margin-top:0}
+  .finestra .chiudi{position:absolute;top:12px;right:12px;padding:6px 12px}
+  .favola p{margin:.6em 0}
+  .ponte{background:var(--blu-chiaro);border-radius:10px;padding:12px 16px;margin-top:14px}
+  .ponte ol{margin:.4em 0;padding-left:1.3em}
+  .interdisc{margin-top:14px;display:inline-block}
+  .nuvola{min-height:60px;padding:8px;border-radius:12px;background:#f7f7f4;border:2px dashed #ddd;margin:10px 0}
+  .lo-sapevi{background:#eef6f1;border-left:6px solid var(--g2);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.95rem}
+  .da-inserire{background:#f4f2ec;border:2px dashed #c9c2b0;border-radius:12px;padding:30px;text-align:center;color:#55606c}
+  .anelli{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;min-height:56px;padding:8px;border-radius:12px;background:#f7f7f4}
+  .anello{background:var(--blu);color:#fff;border-radius:22px;padding:8px 14px;font-weight:600}
+  .freccia{color:var(--blu);font-size:1.4rem;font-weight:700}
+  .mazzo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+  .mazzo .carta.usata{visibility:hidden}
+  .builder{display:grid;gap:8px;margin:10px 0}
+  .builder .passo{display:flex;align-items:center;gap:8px}
+  .builder .passo span{color:var(--blu);font-weight:700;width:28px;text-align:center}
+</style>
+</head>
+<body>
+
+<p class="nav-torna" style="margin:0;padding:10px 20px;font:600 1.05rem var(--cond)"><a href="../index.html" style="color:var(--blu)">← Torna a «Perché la geografia?»</a></p>
+<header>
+  <div class="sopra">Geografia · classe prima · Modulo 1 · Capitolo 1 · Parte 1</div>
+  <h1>Cos'è la geografia?</h1>
+</header>
+
+<nav>
+  <a href="#canzone">1. La canzone del giorno</a>
+  <a href="#brainstorming">2. Le nostre parole</a>
+  <a href="#domanda">3. La domanda</a>
+  <a href="#idea">4. L'idea principale</a>
+  <a href="#fisica-umana">5. Fisica o umana?</a>
+  <a href="#relazioni">6. Tutto è collegato</a>
+  <a href="#verifica">7. Vero o falso?</a>
+</nav>
+
+<main data-succ="cosa-studia-la-geografia.html" data-succ-titolo="Parte 2: Cosa studia la geografia?">
+
+<!-- ============ 1. LA CANZONE DEL GIORNO ============ -->
+<section id="canzone">
+  <h2><span class="n">1</span> La canzone del giorno</h2>
+  <p><strong>883 – «Nord Sud Ovest Est»</strong> (1993)</p>
+
+  <div class="domanda">🎧 Mentre ascolti, rifletti: che cosa c'entra questa canzone con la geografia?</div>
+  <p class="nota">Annota parole, luoghi, immagini, movimenti… tutto quello che secondo te ha a che fare con la geografia.</p>
+
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/oIFZcvTJ7EY?start=4" title="Nord Sud Ovest Est"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <p>📄 Il testo lo puoi leggere qui: <a href="https://www.letras.com/883/14113/" target="_blank" rel="noopener">letras.com – Nord Sud Ovest Est</a></p>
+
+  <h3>Alcune frasi della canzone</h3>
+  <div data-testo-privato="883-nord-sud-ovest-est"></div>
+</section>
+
+<!-- ============ 2. BRAINSTORMING ============ -->
+<section id="brainstorming">
+  <h2><span class="n">2</span> Le nostre parole</h2>
+  <p>Scriviamo tutte le parole che ci sono venute in mente durante l'ascolto.</p>
+  <div class="riga">
+    <input type="text" id="nuovaParola" placeholder="Scrivi una parola e premi Invio">
+    <button id="aggiungi">Aggiungi</button>
+    <button class="sec" id="svuota">Ricomincia</button>
+  </div>
+  <div class="deposito" id="deposito"></div>
+
+  <p><strong>Ora raggruppiamole.</strong> Tocca una parola, poi tocca il gruppo in cui vuoi metterla.
+     Che cosa hanno in comune le parole di ogni gruppo?</p>
+  <div class="cesti" id="cestiBrain">
+    <div class="cesto c1" data-cesto="b1"><h3>Gruppo A <span class="etichetta coperta">· orientarsi e perdersi</span></h3><div class="dentro"></div></div>
+    <div class="cesto c2" data-cesto="b2"><h3>Gruppo B <span class="etichetta coperta">· viaggiare e spostarsi</span></h3><div class="dentro"></div></div>
+    <div class="cesto c3" data-cesto="b3"><h3>Gruppo C <span class="etichetta coperta">· luoghi</span></h3><div class="dentro"></div></div>
+    <div class="cesto c4" data-cesto="b4"><h3>Gruppo D <span class="etichetta coperta">· paesaggi e ambienti</span></h3><div class="dentro"></div></div>
+  </div>
+  <div class="riga"><button class="sec" id="svela">Mostra i nomi dei gruppi</button></div>
+</section>
+
+<!-- ============ 3. LA DOMANDA ============ -->
+<section id="domanda">
+  <h2><span class="n">3</span> La domanda</h2>
+  <p>Abbiamo trovato parole sull'orientarsi, sul viaggiare, sui luoghi e sui paesaggi. Allora…</p>
+  <div class="domanda grande">Cos'è la geografia?</div>
+  <p>Prova a rispondere con una frase, usando almeno due parole dei nostri gruppi.</p>
+  <div class="riga"><input type="text" id="rispostaMia" placeholder="Secondo me la geografia è…"></div>
+  <p class="nota">Tieni da parte la tua risposta: tra poco la confronteremo con l'idea principale della lezione.</p>
+</section>
+
+<!-- ============ 4. IDEA PRINCIPALE ============ -->
+<section id="idea" class="spiega">
+  <h2><span class="n">4</span> L'idea principale</h2>
+
+  <h3>Che cosa vuol dire «geografia»?</h3>
+  <p>La parola viene dal greco antico ed è formata da due pezzi:</p>
+  <div class="etimo">
+    <div class="pezzo"><b>gê</b>la Terra</div>
+    <div>+</div>
+    <div class="pezzo"><b>graphía</b>scrivere, descrivere</div>
+    <div>=</div>
+    <div class="pezzo"><b>geografia</b>descrivere la Terra</div>
+  </div>
+  <p>Il geografo, quindi, osserva il mondo e lo <span class="parola">descrive</span>: con le parole, con le carte, con i numeri, con le immagini.</p>
+
+  <h3>Una scienza antichissima</h3>
+  <p>Fin dall'inizio della loro storia, uomini e donne hanno avuto bisogno di sapere <em>dove</em> si trovavano:
+     <a href="#" class="link-favola" id="apriFavola">dove c'era acqua</a>, quale strada portava al villaggio vicino, da che parte sorgeva il sole.
+     Conoscere e descrivere i luoghi serviva per <span class="parola">orientarsi</span>, viaggiare e vivere meglio.
+     Per questo la geografia è una delle scienze più antiche.</p>
+  <p class="nota">🎧 Ti ricorda qualcosa della canzone? Anche lì qualcuno cerca la sua direzione.</p>
+
+  <h3>Due grandi campi di studio</h3>
+  <div class="due">
+    <div class="ramo f"><h3>🏔️ Geografia fisica</h3>Studia gli elementi <strong>naturali</strong>: montagne, pianure, fiumi, mari, clima, vegetazione.</div>
+    <div class="ramo u"><h3>🏘️ Geografia umana</h3>Studia gli <strong>esseri umani</strong> sulla Terra: dove abitano, come costruiscono città e strade, che lavori fanno.</div>
+  </div>
+
+  <h3>Tutto è collegato</h3>
+  <p>La geografia non studia le cose una per volta: cerca i <span class="parola">collegamenti</span> tra i fenomeni.
+     Per esempio, molte città antiche sono nate vicino a un fiume: il fiume dava acqua, cibo e una via per spostarsi.
+     Città (geografia umana) e fiume (geografia fisica) sono in <strong>relazione</strong>.</p>
+
+  <div class="riga"><button class="sec" id="confronta">Confronta con la tua risposta</button></div>
+  <div id="confronto" class="nota" hidden></div>
+</section>
+
+<!-- ============ 5. FISICA O UMANA ============ -->
+<section id="fisica-umana">
+  <h2><span class="n">5</span> Fisica o umana?</h2>
+  <p>Riprendiamo le parole del nostro brainstorming (e qualcuna in più). Tocca una parola e mettila nel campo giusto.
+     Se una parola sta in mezzo, discutetene in classe!</p>
+  <div class="deposito" id="depositoFU"></div>
+  <div class="cesti">
+    <div class="cesto cf" data-cesto="fisica"><h3>🏔️ Geografia fisica</h3><div class="dentro"></div></div>
+    <div class="cesto cu" data-cesto="umana"><h3>🏘️ Geografia umana</h3><div class="dentro"></div></div>
+    <div class="cesto" style="border-color:#bbb" data-cesto="mezzo"><h3 style="color:#666">🤔 Tutte e due / non so</h3><div class="dentro"></div></div>
+  </div>
+</section>
+
+<!-- ============ 6. RELAZIONI ============ -->
+<section id="relazioni">
+  <h2><span class="n">6</span> Tutto è collegato</h2>
+  <p>Collega ogni elemento <strong>umano</strong> a sinistra con l'elemento <strong>naturale</strong> a destra che lo spiega.
+     Tocca una carta a sinistra, poi quella a destra.</p>
+  <div class="coppie">
+    <div class="col" id="colU"></div>
+    <div class="col" id="colF"></div>
+  </div>
+  <div class="esito" id="esitoCoppie"></div>
+</section>
+
+<!-- ============ 7. VERO O FALSO ============ -->
+<section id="verifica">
+  <h2><span class="n">7</span> Vero o falso?</h2>
+  <div class="vf" id="vf"></div>
+  <div class="riga"><button id="correggi">Correggi</button></div>
+  <div class="esito" id="esitoVF"></div>
+
+  <h3>Per il quaderno</h3>
+  <div class="quaderno">
+    Completa e ricopia:<br><br>
+    La parola geografia significa <span class="vuoto"></span>.
+    La geografia studia sia gli elementi <span class="vuoto"></span> (geografia fisica)
+    sia quelli <span class="vuoto"></span> (geografia umana), e cerca i <span class="vuoto"></span> tra di loro.
+  </div>
+</section>
+
+
+</main>
+
+<div class="velo" id="veloFavola" role="dialog" aria-modal="true" aria-labelledby="titoloFavola">
+  <div class="finestra">
+    <button class="sec chiudi" id="chiudiFavola">✕ Chiudi</button>
+    <h3 id="titoloFavola">Il lupo e l'agnello <small style="color:#55606c;font-weight:400">(da Fedro)</small></h3>
+    <div class="favola">
+      <p>Un giorno, un lupo e un agnello, spinti entrambi dalla sete, giunsero allo stesso ruscello. Il lupo si fermò nella parte più alta del corso d'acqua, vicino a dove la corrente scendeva limpida; molto più in basso, lungo la riva a valle, si chinò a bere l'agnello.</p>
+      <p>Spinto dalla fame e dalla prepotenza, il lupo cercò subito un pretesto per litigare e ringhiò dall'alto: «Perché mi sporchi l'acqua proprio mentre sto bevendo?».</p>
+      <p>L'agnello, tremando, alzò lo sguardo verso di lui e rispose: «Ti prego, lupo, guarda dove siamo: tu stai in alto e io bevo molto più in basso. L'acqua scorre da te verso di me, non può certo risalire la corrente per venire a intorbidare la tua!».</p>
+      <p>Davanti a quella verità evidente, il lupo non si arrese e cambiò accusa: «Sei mesi fa hai parlato male di me!». «Ma sei mesi fa non ero nemmeno nato!», ribatté l'agnello. «Allora è stato tuo padre!», gridò il lupo. E senza più cercare scuse, scese dall'alto, gli saltò addosso e lo sbranò.</p>
+    </div>
+    <div class="ponte">
+      <strong>🧭 Una favola… geografica!</strong>
+      <ol>
+        <li>Perché il lupo e l'agnello vanno proprio al ruscello?</li>
+        <li>Chi beve <em>a monte</em> e chi <em>a valle</em>?</li>
+        <li>L'agnello ha ragione grazie alla geografia: quale ragionamento fa?</li>
+      </ol>
+    </div>
+    <a class="interdisc" href="../../../../italiano/prima/antologia/il-lupo-e-l-agnello.html" id="linkFavoleItaliano">📚 Italiano 1 – Antologia: «Il lupo e l'agnello» →</a>
+  </div>
+</div>
+<footer>didattica.amnesiacreativa.it · Geografia 1</footer>
+
+<script>
+/* ---------- piccola memoria locale (facoltativa) ---------- */
+const CHIAVE="geo1-cosa-studia";
+function leggi(){try{return JSON.parse(localStorage.getItem(CHIAVE))||{}}catch(e){return{}}}
+function salva(s){try{localStorage.setItem(CHIAVE,JSON.stringify(s))}catch(e){}}
+let stato=Object.assign({parole:[],brain:{},fu:{},risposta:""},leggi());
+
+
+/* ---------- selettore a tocco (funziona su LIM e tablet) ---------- */
+function creaSmistatore(idDeposito,selettoreCesti,chiaveStato,paroleFn){
+  let scelta=null;
+  const dep=document.getElementById(idDeposito);
+  const cesti=[...document.querySelectorAll(selettoreCesti)];
+  function disegna(){
+    dep.innerHTML=""; cesti.forEach(c=>c.querySelector(".dentro").innerHTML="");
+    paroleFn().forEach(p=>{
+      const ch=document.createElement("span");
+      ch.className="chip"+(p===scelta?" sel":""); ch.textContent=p;
+      ch.onclick=e=>{e.stopPropagation(); scelta=(scelta===p?null:p); disegna();};
+      const dove=stato[chiaveStato][p];
+      const cesto=cesti.find(c=>c.dataset.cesto===dove);
+      (cesto?cesto.querySelector(".dentro"):dep).appendChild(ch);
+    });
+  }
+  cesti.forEach(c=>c.onclick=()=>{ if(!scelta)return; stato[chiaveStato][scelta]=c.dataset.cesto; scelta=null; salva(stato); disegna(); });
+  dep.onclick=()=>{ if(!scelta)return; delete stato[chiaveStato][scelta]; scelta=null; salva(stato); disegna(); };
+  return disegna;
+}
+
+/* ---------- 2. Brainstorming ---------- */
+const disegnaBrain=creaSmistatore("deposito","#cestiBrain .cesto","brain",()=>stato.parole);
+const input=document.getElementById("nuovaParola");
+function aggiungi(){
+  const p=input.value.trim().toLowerCase(); if(!p)return;
+  if(!stato.parole.includes(p)) stato.parole.push(p);
+  input.value=""; salva(stato); disegnaBrain(); disegnaFU();
+}
+document.getElementById("aggiungi").onclick=aggiungi;
+input.addEventListener("keydown",e=>{if(e.key==="Enter")aggiungi();});
+document.getElementById("svuota").onclick=()=>{
+  if(!stato.parole.length)return;
+  stato={parole:[],brain:{},fu:{},risposta:stato.risposta}; salva(stato); disegnaBrain(); disegnaFU();
+};
+document.getElementById("svela").onclick=()=>document.querySelectorAll("#cestiBrain .etichetta").forEach(e=>e.classList.toggle("coperta"));
+
+/* ---------- 3. Risposta personale ---------- */
+const risp=document.getElementById("rispostaMia");
+risp.value=stato.risposta||"";
+risp.addEventListener("input",()=>{stato.risposta=risp.value; salva(stato);});
+
+/* ---------- 4. Confronto ---------- */
+document.getElementById("confronta").onclick=()=>{
+  const c=document.getElementById("confronto");
+  const r=(stato.risposta||"").trim();
+  c.hidden=false;
+  c.innerHTML=(r?"<strong>La tua risposta:</strong> «"+r.replace(/</g,"&lt;")+"»<br><br>":"")+
+    "<strong>Controlla:</strong> hai parlato di <em>descrivere la Terra</em>? di <em>luoghi</em>? "+
+    "di elementi <em>naturali</em> o <em>umani</em>? di <em>collegamenti</em>? "+
+    "Che cosa aggiungeresti adesso alla tua frase?";
+};
+
+/* ---------- 5. Fisica o umana ---------- */
+const EXTRA=["montagna","fiume","città","autostrada","clima","porto","bosco","fabbrica","mare","confine"];
+const disegnaFU=creaSmistatore("depositoFU","#fisica-umana .cesto","fu",()=>[...new Set([...stato.parole,...EXTRA])]);
+
+/* ---------- 6. Coppie ---------- */
+const COPPIE=[
+  ["⛷️ Impianti da sci","Montagne innevate d'inverno"],
+  ["⚓ Porto","Costa e mare"],
+  ["🏛️ Città antica","Fiume vicino"],
+  ["🌉 Ponte","Corso d'acqua da attraversare"],
+  ["🏖️ Stabilimenti balneari","Spiaggia e clima caldo d'estate"],
+  ["🚇 Galleria","Montagna da attraversare"]
+];
+(function(){
+  const colU=document.getElementById("colU"), colF=document.getElementById("colF");
+  const mescola=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  let selU=null, fatte=0;
+  COPPIE.forEach((c,i)=>{const d=document.createElement("div");d.className="carta";d.textContent=c[0];d.dataset.i=i;
+    d.onclick=()=>{if(d.classList.contains("ok"))return; colU.querySelectorAll(".carta").forEach(x=>x.classList.remove("sel")); d.classList.add("sel"); selU=d;}; colU.appendChild(d);});
+  mescola(COPPIE.map((c,i)=>[c[1],i])).forEach(([t,i])=>{const d=document.createElement("div");d.className="carta";d.textContent=t;
+    d.onclick=()=>{ if(!selU||d.classList.contains("ok"))return;
+      if(+selU.dataset.i===i){selU.classList.remove("sel");selU.classList.add("ok");d.classList.add("ok");selU=null;fatte++;
+        if(fatte===COPPIE.length)document.getElementById("esitoCoppie").textContent="🎉 Bravo! Ogni attività umana è collegata a un elemento naturale.";}
+      else{d.classList.add("no");setTimeout(()=>d.classList.remove("no"),400);} };
+    colF.appendChild(d);});
+})();
+
+/* ---------- 7. Vero o falso ---------- */
+const VF=[
+  ["La parola «geografia» significa «descrizione della Terra».",true],
+  ["La geografia è una scienza nata da pochi anni, con i satelliti.",false],
+  ["Lo studio dei fiumi e delle montagne fa parte della geografia fisica.",true],
+  ["Dove abitano le persone e che lavori fanno è un tema della geografia umana.",true],
+  ["La geografia studia ogni fenomeno da solo, senza collegarlo agli altri.",false],
+  ["Orientarsi e descrivere i luoghi sono bisogni antichissimi degli esseri umani.",true]
+];
+(function(){
+  const box=document.getElementById("vf");
+  VF.forEach(([t],i)=>{const it=document.createElement("div");it.className="item";
+    it.innerHTML='<span>'+t+'</span><span class="bt"><button class="sec" data-v="1">Vero</button><button class="sec" data-v="0">Falso</button></span>';
+    it.querySelectorAll("button").forEach(b=>b.onclick=()=>{it.dataset.r=b.dataset.v;
+      it.querySelectorAll("button").forEach(x=>x.className="sec"); b.className="";});
+    box.appendChild(it);});
+  document.getElementById("correggi").onclick=()=>{let ok=0;
+    box.querySelectorAll(".item").forEach((it,i)=>{it.classList.remove("giusto","sbagliato");
+      if(it.dataset.r===undefined)return; const g=(it.dataset.r==="1")===VF[i][1];
+      it.classList.add(g?"giusto":"sbagliato"); if(g)ok++;});
+    document.getElementById("esitoVF").textContent="Risposte giuste: "+ok+" su "+VF.length;};
+})();
+
+disegnaBrain(); disegnaFU();
+
+/* ---------- finestra della favola ---------- */
+(function(){
+  const velo=document.getElementById("veloFavola");
+  document.getElementById("apriFavola").onclick=e=>{e.preventDefault();velo.classList.add("aperto");};
+  document.getElementById("chiudiFavola").onclick=()=>velo.classList.remove("aperto");
+  velo.onclick=e=>{if(e.target===velo)velo.classList.remove("aperto");};
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")velo.classList.remove("aperto");});
+})();
+
+/* ---------- una parte alla volta, con link avanti/indietro ---------- */
+(function(){
+  const parti=[...document.querySelectorAll("main section")];
+  const voci=[...document.querySelectorAll("nav a")];
+  parti.forEach((s,i)=>{
+    const d=document.createElement("div"); d.className="passi";
+    const m=document.querySelector("main");
+    const titolo=x=>{const c=x.querySelector("h2").cloneNode(true);c.querySelector(".n")?.remove();return c.textContent.trim();};
+    const prec=parti[i-1], succ=parti[i+1];
+    const precEst=!prec&&m.dataset.prec, succEst=!succ&&m.dataset.succ;
+    d.innerHTML=(precEst?'<a class="indietro" href="'+m.dataset.prec+'">← '+m.dataset.precTitolo+'</a>':'')+(prec?'<a class="indietro" href="#'+prec.id+'">← '+titolo(prec)+'</a>':'')+'<span></span>'+(succEst?'<a href="'+m.dataset.succ+'">'+m.dataset.succTitolo+' →</a>':'')+
+                (succ?'<a href="#'+succ.id+'">'+titolo(succ)+' →</a>':'');
+    s.appendChild(d);
+  });
+  function mostra(){
+    const id=(location.hash||"").slice(1);
+    const att=parti.find(s=>s.id===id)||parti[0];
+    parti.forEach(s=>s.classList.toggle("attiva",s===att));
+    voci.forEach(a=>a.classList.toggle("attiva",a.getAttribute("href")==="#"+att.id));
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",mostra); mostra();
+})();
+</script>
+<script src="../../../../assets/barra.js"></script>
+<script src="../../../../assets/testi-privati.js"></script>
+</body>
+</html>

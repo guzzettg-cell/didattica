@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosa studia la geografia?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blu:#2C5872; --blu-chiaro:#E3EAE6; --sabbia:#EEF1EE; --testo:#1D2A30;
+    --g1:#B3412F; --g2:#2F7A5A; --g3:#6c5ce7; --g4:#d4a017; --grigio:#5B6B70;
+    --fisica:#2F7A5A; --umana:#B3412F;
+    --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+    --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--serif);
+       background:var(--sabbia);color:var(--testo);font-size:19px;line-height:1.55}
+  header{background:var(--blu);color:#fff;padding:28px 20px 22px;text-align:center}
+  header .sopra{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  header h1{margin:.2em 0 0;font-size:2.1rem}
+  nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:#fff;
+      border-bottom:1px solid #e3e0d8;position:sticky;top:0;z-index:5}
+  nav a{color:var(--blu);text-decoration:none;padding:6px 12px;border-radius:20px;background:var(--blu-chiaro);font-size:.9rem}
+  main{max-width:960px;margin:0 auto;padding:20px}
+  section{background:#fff;border-radius:16px;padding:22px 24px;margin:22px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  h1,h2,h3,nav a,.passi a,button,.domanda,.chip{font-family:var(--cond)}
+  h1{font-size:2.6rem!important;letter-spacing:.01em}
+  h2{font-size:1.9rem;color:var(--blu);margin-top:0;display:flex;align-items:center;gap:10px}
+  h2 .n{background:var(--blu);color:#fff;border-radius:50%;width:34px;height:34px;display:inline-flex;
+        align-items:center;justify-content:center;font-size:1rem;flex:none}
+  .domanda{background:var(--blu-chiaro);border-left:6px solid var(--blu);padding:14px 18px;border-radius:8px;
+           font-size:1.35rem;font-weight:700;margin:14px 0}
+  .domanda.grande{font-size:2rem;text-align:center;border-left:none;padding:26px}
+  .nota{font-size:.88rem;color:#55606c;background:#f4f2ec;border-radius:8px;padding:10px 14px}
+  .video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:12px 0}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .frasi{display:grid;gap:10px;margin:12px 0}
+  .frase{background:#fffaf0;border:1px dashed #d8c9a3;border-radius:10px;padding:12px 16px;font-style:italic;
+         cursor:pointer;transition:.2s}
+  .frase.nascosta{color:transparent;text-shadow:0 0 12px rgba(0,0,0,.35);user-select:none}
+  .oscurato{background:#f4f2ec;border-radius:10px;padding:14px 16px;color:#55606c}
+  button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:var(--blu);color:#fff}
+  button.sec{background:var(--blu-chiaro);color:var(--blu)}
+  .riga{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+  input[type=text]{font:inherit;padding:9px 12px;border:2px solid #cfd8e0;border-radius:10px;flex:1;min-width:200px}
+  .chip{display:inline-block;padding:7px 14px;border-radius:20px;background:#fff;border:2px solid #cfd8e0;
+        margin:4px;cursor:pointer;user-select:none;font-weight:600}
+  .chip.sel{border-color:var(--testo);box-shadow:0 0 0 3px rgba(0,0,0,.15);transform:scale(1.05)}
+  .deposito{min-height:60px;padding:8px;border-radius:12px;background:#f7f7f4;border:2px dashed #ddd;margin:10px 0}
+  .cesti{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .cesto{border-radius:12px;padding:10px;min-height:130px;border:3px solid;cursor:pointer;background:#fff}
+  .cesto h3{margin:0 0 6px;font-size:1rem}
+  .cesto .etichetta{transition:.3s}
+  .cesto .etichetta.coperta{filter:blur(6px)}
+  .c1{border-color:var(--g1)} .c1 h3{color:var(--g1)}
+  .c2{border-color:var(--g2)} .c2 h3{color:var(--g2)}
+  .c3{border-color:var(--g3)} .c3 h3{color:var(--g3)}
+  .c4{border-color:var(--g4)} .c4 h3{color:#a57c00}
+  .cf{border-color:var(--fisica)} .cf h3{color:var(--fisica)}
+  .cu{border-color:var(--umana)} .cu h3{color:var(--umana)}
+  .spiega p{margin:.6em 0}
+  .parola{font-weight:700;color:var(--blu)}
+  .etimo{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:18px 0;font-size:1.3rem}
+  .etimo .pezzo{background:var(--blu-chiaro);border-radius:12px;padding:12px 18px;text-align:center}
+  .etimo .pezzo b{display:block;font-size:1.6rem;color:var(--blu)}
+  .due{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+  .ramo{border-radius:12px;padding:14px 16px;color:#fff}
+  .ramo.f{background:var(--fisica)} .ramo.u{background:var(--umana)}
+  .ramo h3{margin:0 0 6px}
+  .coppie{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .coppie .col{display:grid;gap:8px;align-content:start}
+  .carta{padding:10px 14px;border-radius:10px;border:2px solid #cfd8e0;background:#fff;cursor:pointer;text-align:center}
+  .carta.sel{border-color:var(--blu);background:var(--blu-chiaro)}
+  .carta.ok{border-color:var(--g2);background:#e4f3ec;cursor:default}
+  .carta.no{animation:scuoti .35s}
+  @keyframes scuoti{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .vf{display:grid;gap:10px}
+  .vf .item{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+            padding:10px 14px;border-radius:10px;background:#f7f7f4}
+  .vf .item.giusto{background:#e4f3ec} .vf .item.sbagliato{background:#fbe6e0}
+  .vf .item .bt{display:flex;gap:6px}
+  .esito{font-weight:700;margin-top:8px}
+  .quaderno{background:#fffaf0;border:2px solid #e8d9b5;border-radius:12px;padding:16px 18px}
+  .quaderno .vuoto{display:inline-block;min-width:160px;border-bottom:2px solid #a89a78}
+  footer{text-align:center;color:var(--grigio);font-size:.85rem;padding:20px}
+  @media print{nav,button{display:none}section{box-shadow:none;break-inside:avoid}}
+  section{display:none}
+  section.attiva{display:block}
+  nav a.attiva{background:var(--blu);color:#fff}
+  .passi{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:16px;border-top:1px solid #eee}
+  .passi a{text-decoration:none;padding:10px 18px;border-radius:10px;background:var(--blu);color:#fff;font-weight:700}
+  .passi a.indietro{background:var(--blu-chiaro);color:var(--blu)}
+  .passi span{flex:1}
+  @media print{section{display:block}.passi{display:none}}
+  .link-favola{color:var(--blu);font-weight:700;text-decoration:underline dotted}
+  .velo{position:fixed;inset:0;background:rgba(20,30,40,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+  .velo.aperto{display:flex}
+  .finestra{background:#fff;border-radius:16px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:22px 26px;position:relative}
+  .finestra h3{color:var(--blu);margin-top:0}
+  .finestra .chiudi{position:absolute;top:12px;right:12px;padding:6px 12px}
+  .favola p{margin:.6em 0}
+  .ponte{background:var(--blu-chiaro);border-radius:10px;padding:12px 16px;margin-top:14px}
+  .ponte ol{margin:.4em 0;padding-left:1.3em}
+  .interdisc{margin-top:14px;display:inline-block}
+  .nuvola{min-height:60px;padding:8px;border-radius:12px;background:#f7f7f4;border:2px dashed #ddd;margin:10px 0}
+  .lo-sapevi{background:#eef6f1;border-left:6px solid var(--g2);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.95rem}
+  .da-inserire{background:#f4f2ec;border:2px dashed #c9c2b0;border-radius:12px;padding:30px;text-align:center;color:#55606c}
+  .anelli{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;min-height:56px;padding:8px;border-radius:12px;background:#f7f7f4}
+  .anello{background:var(--blu);color:#fff;border-radius:22px;padding:8px 14px;font-weight:600}
+  .freccia{color:var(--blu);font-size:1.4rem;font-weight:700}
+  .mazzo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+  .mazzo .carta.usata{visibility:hidden}
+  .builder{display:grid;gap:8px;margin:10px 0}
+  .builder .passo{display:flex;align-items:center;gap:8px}
+  .builder .passo span{color:var(--blu);font-weight:700;width:28px;text-align:center}
+  .scheda{min-height:90px;background:var(--blu-chiaro);border-radius:12px;padding:14px 18px;margin:10px 0}
+  .situazioni{display:grid;gap:8px;margin:10px 0}
+  .situazioni .carta{text-align:left}
+  .situazioni .carta .risp{display:block;font-size:.85rem;font-weight:700;margin-top:4px}
+  .scelte{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .scelte button{color:#fff}
+  .ruota-box{position:relative;width:min(440px,92vw);aspect-ratio:1;margin:14px auto}
+  .ruota-box svg{position:absolute;inset:0;width:100%;height:100%}
+  .ruota-giro{transition:transform 4.5s cubic-bezier(.15,.7,.2,1)}
+  .ruota-giro text{font-weight:700;fill:#fff;pointer-events:none}
+  .scoperte{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .scoperte .chip{color:#fff;border:0}
+  #gira:disabled{opacity:.5;cursor:default}
+  .due{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+  .ramo{border-radius:12px;padding:14px 16px;color:#fff}
+  .ramo.f{background:var(--fisica)} .ramo.u{background:var(--umana)}
+  .ramo h3{margin:0 0 6px;color:#fff}
+  .ramo .rami{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .ramo .rami span{background:rgba(255,255,255,.22);border-radius:14px;padding:3px 10px;font-size:.88rem}
+  .ramo .amiche{margin-top:10px;font-size:.88rem;opacity:.95}
+  .legame{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:14px 0}
+  .legame .polo{border-radius:12px;padding:14px;text-align:center;color:#fff;font-weight:700}
+  .legame .frecce{text-align:center;font-size:.85rem;color:#55606c;line-height:1.3}
+  .legame .frecce b{display:block;font-size:1.6rem;color:var(--testo)}
+  .vf{display:grid;gap:10px}
+  .vf .item{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;border-radius:10px;background:#f7f7f4}
+  .vf .item.giusto{background:#e4f3ec} .vf .item.sbagliato{background:#fbe6e0}
+  .vf .item .bt{display:flex;gap:6px}
+  .territorio{background:#fffaf0;border:2px solid #e8d9b5;border-radius:12px;padding:14px 18px;margin:14px 0}
+</style>
+</head>
+<body>
+
+<p class="nav-torna" style="margin:0;padding:10px 20px;font:600 1.05rem var(--cond)"><a href="../index.html" style="color:var(--blu)">← Torna a «Perché la geografia?»</a></p>
+<header>
+  <div class="sopra">Geografia · classe prima · Modulo 1 · Capitolo 1 · Parte 2</div>
+  <h1>Cosa studia la geografia?</h1>
+</header>
+
+<nav>
+  <a href="#canzone2">1. Alla fiera dell'Est</a>
+  <a href="#relazioni-scienza">2. Una scienza delle relazioni</a>
+  <a href="#catena">3. La tua catena</a>
+  <a href="#interdisciplinare">4. Le relazioni tra le scienze</a>
+  <a href="#fisica-umana2">5. Geografia fisica e umana</a>
+</nav>
+
+<main data-prec="cos-e-la-geografia.html" data-prec-titolo="Parte 1: Cos'è la geografia?" data-succ="perche-la-geografia.html" data-succ-titolo="Parte 3: Perché la geografia?">
+
+<!-- ============ 1. LA CANZONE DEL GIORNO ============ -->
+
+<!-- ============ 1. SECONDA CANZONE ============ -->
+<section id="canzone2">
+  <h2><span class="n">1</span> La canzone del giorno: Alla fiera dell'Est</h2>
+  <p><strong>Angelo Branduardi – «Alla fiera dell'Est»</strong> (1976)</p>
+
+  <div class="domanda">🎧 Mentre ascolti, rifletti: che cosa ci dice questa canzone che può essere importante per lo studio degli ambienti della Terra?</div>
+  <p class="nota">Suggerimento: fai attenzione a <em>come</em> è costruita la canzone. Che cosa succede ogni volta che arriva un personaggio nuovo?</p>
+
+  <div class="video" id="videoFiera" data-youtube="IaeRmVy9fwI"></div>
+  <p id="testoFiera" data-link="" hidden>📄 Il testo lo puoi leggere qui: <a target="_blank" rel="noopener"></a></p>
+
+
+  <div class="lo-sapevi">💡 <strong>Lo sapevi?</strong> Branduardi si è ispirato a un'antica filastrocca che si canta
+    durante la Pasqua ebraica. Le canzoni «a catena» esistono in molte lingue e culture del mondo.</div>
+</section>
+
+<!-- ============ 2. UNA SCIENZA DELLE RELAZIONI ============ -->
+<section id="relazioni-scienza" class="spiega">
+  <h2><span class="n">2</span> Una scienza delle relazioni</h2>
+  <p>Nella canzone ogni personaggio è legato a quello che viene prima: se ne togli uno, la storia non sta più in piedi.</p>
+  <div class="domanda">Anche sulla Terra le cose sono collegate «a catena»?</div>
+
+  <p>Sappiamo già che la geografia <span class="parola">descrive la Terra</span>. Ma non si ferma qui:
+     prova a capire <span class="parola">perché</span> un luogo è fatto in un certo modo, cercando i
+     <span class="parola">collegamenti</span> tra i fenomeni: il clima, i rilievi, le acque, le piante, le persone e le loro attività.
+     Per questo diciamo che la geografia è una <strong>scienza delle relazioni</strong>.</p>
+
+  <h3>⛓️ La catena del Tevere</h3>
+  <p>Ecco una catena geografica che parla di noi. Le carte sono in disordine: tocca quella che viene <strong>per prima</strong>, poi la seconda, e così via.</p>
+  <div class="anelli" id="catenaTevere"></div>
+  <div class="mazzo" id="mazzoTevere"></div>
+  <div class="esito" id="esitoTevere"></div>
+
+  <div class="ponte" id="ponteTevere" hidden>
+    <strong>🤔 E se togliamo un anello?</strong>
+    <ol>
+      <li>Che cosa succederebbe se sull'Appennino smettesse di piovere e nevicare?</li>
+      <li>Roma sarebbe nata proprio lì, senza il fiume?</li>
+      <li>Quali anelli sono <em>naturali</em> (geografia fisica) e quali <em>umani</em> (geografia umana)?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 3. LA TUA CATENA ============ -->
+<section id="catena">
+  <h2><span class="n">3</span> La tua catena</h2>
+  <p>Ora tocca a te: costruisci una catena geografica di almeno <strong>quattro anelli</strong>.
+     Ogni anello deve essere la conseguenza di quello prima.</p>
+  <p class="nota">Puoi partire da qui: <em>il sole</em>, <em>il mare</em>, <em>una montagna</em>, <em>un vulcano</em>, <em>una strada nuova</em>…</p>
+  <div class="builder" id="builder"></div>
+  <div class="riga">
+    <button class="sec" id="altroAnello">+ Aggiungi un anello</button>
+    <button id="mostraCatena">Mostra la catena</button>
+  </div>
+  <div class="anelli" id="catenaMia" hidden></div>
+  <div class="quaderno">
+    Per il quaderno: ricopia la tua catena e sottolinea in <strong style="color:var(--fisica)">verde</strong>
+    gli anelli naturali e in <strong style="color:var(--umana)">rosso</strong> quelli umani.
+  </div>
+</section>
+
+<!-- ============ 4. UNA SCIENZA CHE COLLABORA ============ -->
+<section id="interdisciplinare" class="spiega">
+  <h2><span class="n">4</span> Le relazioni tra le scienze</h2>
+  <div class="domanda">La geografia può capire il mondo da sola?</div>
+  <p>Per capire tutte le relazioni di un ambiente, la geografia da sola non basta: ha bisogno di <strong>lavorare in squadra</strong>
+     con altre scienze, ognuna esperta di qualcosa. Per questo diciamo che la geografia è una scienza
+     <span class="parola">interdisciplinare</span>: <em>inter</em> vuol dire «tra», e le <em>discipline</em> sono le materie di studio.</p>
+
+  <h3>👥 La squadra della geografia</h3>
+  <p>Gira la ruota e scopri chi c'è nella squadra! Il giro continua finché non le avete scoperte tutte e sei.</p>
+  <div class="ruota-box">
+    <svg class="ruota-giro" id="ruotaGiro" viewBox="-125 -125 250 250"></svg>
+    <svg class="ruota-fissa" viewBox="-125 -125 250 250" aria-hidden="true">
+      <polygon points="-11,-127 11,-127 0,-104" fill="#1d2733" stroke="#fff" stroke-width="2"/>
+      <circle r="37" fill="#1f5f8b" stroke="#fff" stroke-width="4"/>
+      <text y="3" text-anchor="middle" font-size="24">🌍</text>
+      <text y="20" text-anchor="middle" font-size="9" fill="#fff" font-weight="700" letter-spacing=".3">Geografia</text>
+    </svg>
+  </div>
+  <div class="riga" style="justify-content:center"><button id="gira">🎡 Gira la ruota!</button></div>
+  <div class="scheda" id="scheda">La ruota aspetta…</div>
+  <div class="scoperte" id="scoperte"></div>
+
+  <h3>📞 Chi chiamiamo?</h3>
+  <p>Torniamo alla catena del Tevere. Per ogni domanda, quale scienza della squadra può aiutare la geografia?
+     Tocca una domanda, poi tocca la scienza giusta.</p>
+  <div class="situazioni" id="situazioni"></div>
+  <div class="scelte" id="scelte"></div>
+  <div class="esito" id="esitoSquadra"></div>
+
+  <div class="lo-sapevi">🏫 <strong>E a scuola?</strong> Anche le tue materie fanno squadra con la geografia:
+    le <strong>scienze</strong> (rocce, clima, esseri viventi), la <strong>matematica</strong> (numeri e grafici),
+    la <strong>storia</strong> (come cambiano le società) e anche l'<strong>italiano</strong> e la <strong>musica</strong>…
+    come hai visto con le canzoni e la favola!</div>
+</section>
+
+<!-- ============ 5. GEOGRAFIA FISICA E UMANA ============ -->
+<section id="fisica-umana2" class="spiega">
+  <h2><span class="n">5</span> Geografia fisica e umana: un legame nei due sensi</h2>
+  <div class="domanda">Come sono collegate la natura e le persone?</div>
+  <h3>🏔️ 🏘️ Due grandi famiglie</h3>
+  <p>Ricordi? La geografia si divide in due grandi parti. Ora le conosciamo meglio.</p>
+  <div class="due">
+    <div class="ramo f">
+      <h3>🏔️ Geografia fisica</h3>
+      Studia la Terra com'è fatta dalla <strong>natura</strong>: mari, montagne, pianure, fiumi e laghi.
+      Si chiede come sono nati e come cambiano nel tempo. Studia anche il clima, i terremoti e i maremoti,
+      le piante (<strong>flora</strong>) e gli animali (<strong>fauna</strong>) di ogni ambiente.
+      <div class="amiche">Le sue scienze amiche: 🌦️ meteorologia · ⛏️ geologia · 🌿 ecologia</div>
+    </div>
+    <div class="ramo u">
+      <h3>🏘️ Geografia umana</h3>
+      Studia le <strong>persone</strong> che abitano la Terra: quante sono, dove vivono, che lingue parlano,
+      in che cosa credono. Ha tante «figlie»:
+      <div class="rami">
+        <span>🏙️ urbana: le città</span>
+        <span>💶 economica: lavori, prodotti, commerci</span>
+        <span>🏛️ politica: gli Stati e come sono organizzati</span>
+      </div>
+      <div class="amiche">Le sue scienze amiche: 📜 storia · 📊 statistica · 🪘 etnologia</div>
+    </div>
+  </div>
+  <p class="nota">🎡 Hai notato? Sulla ruota, tre scienze aiutano soprattutto la geografia fisica e tre la geografia umana.</p>
+
+  <h3>🔁 Un legame nei due sensi</h3>
+  <p>Geografia fisica e geografia umana non si possono separare, perché natura e persone si influenzano a vicenda.</p>
+  <div class="legame">
+    <div class="polo" style="background:var(--fisica)">🌿 Natura</div>
+    <div class="frecce">la natura <em>condiziona</em> le persone<b>⇄</b>le persone <em>trasformano</em> la natura</div>
+    <div class="polo" style="background:var(--umana)">👥 Persone</div>
+  </div>
+  <p>Roma è nata vicino al Tevere perché il fiume dava acqua e una via per le barche: qui è la <strong>natura</strong> che decide.
+     Ma nell'Ottocento il Tevere straripava spesso e allagava la città, così i romani hanno costruito degli argini altissimi,
+     i <strong>muraglioni</strong>: qui sono le <strong>persone</strong> che cambiano il fiume.</p>
+
+  <h3>👉 Da che parte va la freccia?</h3>
+  <p>Per ogni frase, decidi: è la natura che condiziona le persone, o sono le persone che trasformano la natura?</p>
+  <div class="vf" id="frecce"></div>
+  <div class="esito" id="esitoFrecce"></div>
+
+  <div class="territorio">🗺️ <strong>Una parola nuova: il territorio.</strong>
+    Quando un ambiente è abitato, usato e trasformato da un gruppo di persone, i geografi lo chiamano <strong>territorio</strong>.
+    Il quartiere dove abiti, la tua città, la tua regione sono territori.</div>
+</section>
+
+
+</main>
+<footer>didattica.amnesiacreativa.it · Geografia 1</footer>
+<script>
+/* ---------- piccola memoria locale (facoltativa) ---------- */
+const CHIAVE="geo1-cosa-studia-2";
+function leggi(){try{return JSON.parse(localStorage.getItem(CHIAVE))||{}}catch(e){return{}}}
+function salva(s){try{localStorage.setItem(CHIAVE,JSON.stringify(s))}catch(e){}}
+let stato=Object.assign({parole:[],brain:{},fu:{},risposta:""},leggi());
+
+/* ---------- 8. Seconda canzone ---------- */
+(function(){
+  const v=document.getElementById("videoFiera"), id=v.dataset.youtube;
+  if(id){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Alla fiera dell\'Est" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>';}
+  else{v.className="da-inserire";v.textContent="🎬 Video da inserire";}
+  const t=document.getElementById("testoFiera");
+  if(t.dataset.link){const a=t.querySelector("a");a.href=t.dataset.link;a.textContent="testo di «Alla fiera dell'Est»";t.hidden=false;}
+})();
+
+/* ---------- 9. La catena del Tevere ---------- */
+(function(){
+  const CATENA=[
+    "🌧️ Sull'Appennino piove e nevica",
+    "💧 L'acqua scende a valle e forma un grande fiume: il Tevere",
+    "🌊 Il Tevere attraversa la pianura e arriva al mare",
+    "🛶 Vicino al fiume si trovano acqua, pesci e una via per le barche",
+    "🏛️ Sui colli vicino al fiume nasce Roma",
+    "🌆 Oggi Roma è una grande città attraversata dal Tevere"
+  ];
+  const catena=document.getElementById("catenaTevere"), mazzo=document.getElementById("mazzoTevere");
+  let prossimo=0;
+  const ordine=CATENA.map((t,i)=>[Math.random(),t,i]).sort((a,b)=>a[0]-b[0]);
+  ordine.forEach(([_,t,i])=>{const d=document.createElement("div");d.className="carta";d.textContent=t;
+    d.onclick=()=>{ if(d.classList.contains("usata"))return;
+      if(i===prossimo){
+        if(prossimo>0){const f=document.createElement("span");f.className="freccia";f.textContent="→";catena.appendChild(f);}
+        const a=document.createElement("span");a.className="anello";a.textContent=t;catena.appendChild(a);
+        d.classList.add("usata");prossimo++;
+        if(prossimo===CATENA.length){document.getElementById("esitoTevere").textContent="🎉 Catena completa! Ogni anello dipende da quello prima.";
+          document.getElementById("ponteTevere").hidden=false;}
+      }else{d.classList.add("no");setTimeout(()=>d.classList.remove("no"),400);} };
+    mazzo.appendChild(d);});
+})();
+
+/* ---------- 10. La tua catena ---------- */
+(function(){
+  const b=document.getElementById("builder");
+  function passo(){const n=b.children.length+1;const r=document.createElement("div");r.className="passo";
+    r.innerHTML='<span>'+n+'</span><input type="text" placeholder="'+(n===1?"Primo anello…":"…e quindi…")+'">';b.appendChild(r);}
+  for(let i=0;i<4;i++)passo();
+  document.getElementById("altroAnello").onclick=passo;
+  document.getElementById("mostraCatena").onclick=()=>{
+    const out=document.getElementById("catenaMia");out.innerHTML="";
+    const v=[...b.querySelectorAll("input")].map(i=>i.value.trim()).filter(Boolean);
+    v.forEach((t,i)=>{if(i){const f=document.createElement("span");f.className="freccia";f.textContent="→";out.appendChild(f);}
+      const a=document.createElement("span");a.className="anello";a.textContent=t;out.appendChild(a);});
+    out.hidden=!v.length;};
+})();
+
+/* ---------- 4. La squadra della geografia ---------- */
+(function(){
+  const S=[
+    {k:"meteo",n:"Meteorologia",i:"🌦️",c:"#4a90c2",t:"Studia il <strong>tempo atmosferico</strong> e il <strong>clima</strong>: piogge, venti, temperature. Ci aiuta a capire che clima ha un ambiente."},
+    {k:"eco",n:"Ecologia",i:"🌿",c:"#3d8b6e",t:"Studia i rapporti tra gli <strong>esseri viventi</strong> (piante, animali, persone) e l'<strong>ambiente</strong> in cui vivono."},
+    {k:"geo",n:"Geologia",i:"⛏️",c:"#a0743c",t:"Studia le <strong>rocce</strong> e com'è fatta la Terra dentro e fuori: montagne, vulcani, terremoti."},
+    {k:"storia",n:"Storia",i:"📜",c:"#c0603f",t:"Studia come sono cambiate nel <strong>tempo</strong> le società umane e i luoghi in cui hanno vissuto."},
+    {k:"stat",n:"Statistica",i:"📊",c:"#6c5ce7",t:"Raccoglie e confronta i <strong>numeri</strong> (abitanti, temperature, produzioni) per capire come cambia un fenomeno."},
+    {k:"etno",n:"Etnologia",i:"🪘",c:"#d4a017",t:"Studia i <strong>popoli</strong>: le loro tradizioni, le feste, i modi di vivere, di abitare e di lavorare."}
+  ];
+  const ruota=document.getElementById("ruotaGiro"), scheda=document.getElementById("scheda"), scop=document.getElementById("scoperte");
+  const R=120, N=S.length, A=360/N;
+  const pt=(r,a)=>[(r*Math.sin(a*Math.PI/180)).toFixed(2),(-r*Math.cos(a*Math.PI/180)).toFixed(2)];
+  let svg="";
+  S.forEach((s,i)=>{
+    const a0=i*A,a1=(i+1)*A,mid=a0+A/2,[x0,y0]=pt(R,a0),[x1,y1]=pt(R,a1);
+    svg+='<path d="M0,0 L'+x0+','+y0+' A'+R+','+R+' 0 0,1 '+x1+','+y1+' Z" fill="'+s.c+'" stroke="#fff" stroke-width="3"/>';
+    const giu=mid>90&&mid<270, rot=r=>giu?' transform="rotate(180 0 '+(-r)+')"':'';
+    svg+='<g transform="rotate('+mid+')">'+
+         '<text x="0" y="-97" text-anchor="middle" dominant-baseline="middle" font-size="12"'+rot(97)+'>'+s.n+'</text>'+
+         '<text x="0" y="-67" text-anchor="middle" dominant-baseline="middle" font-size="20"'+rot(67)+'>'+s.i+'</text></g>';
+  });
+  svg+='<circle r="'+R+'" fill="none" stroke="#1d2733" stroke-width="3"/>';
+  ruota.innerHTML=svg;
+  let giro=0, viste=new Set(), uscita=null;
+  const btn=document.getElementById("gira");
+  btn.onclick=()=>{
+    if(viste.size===N){viste.clear();scop.innerHTML="";}
+    const libere=S.map((_,i)=>i).filter(i=>!viste.has(i));
+    uscita=libere[Math.floor(Math.random()*libere.length)];
+    const voluto=(360-(uscita*A+A/2))%360, jitter=(Math.random()-.5)*A*.6;
+    const ora=((giro%360)+360)%360;
+    giro+=360*5+((voluto-ora+360)%360)+jitter;
+    btn.disabled=true; scheda.textContent="🎡 La ruota gira…";
+    ruota.style.transform="rotate("+giro+"deg)";
+  };
+  ruota.addEventListener("transitionend",()=>{
+    const s=S[uscita]; viste.add(uscita); btn.disabled=false;
+    scheda.innerHTML='<strong style="color:'+s.c+'">'+s.i+' '+s.n+'</strong><br>'+s.t;
+    const c=document.createElement("span");c.className="chip";c.style.background=s.c;c.textContent=s.i+" "+s.n;scop.appendChild(c);
+    btn.textContent=viste.size===N?"🎉 Tutte scoperte! Ricomincia":"🎡 Gira ancora! ("+viste.size+"/"+N+")";
+  });
+
+  const Q=[
+    ["Quanta pioggia cade ogni anno sull'Appennino, dove nasce il Tevere?","meteo"],
+    ["Di che rocce sono fatti i colli su cui è nata Roma?","geo"],
+    ["Quali pesci e uccelli vivono oggi lungo il Tevere? Il fiume è inquinato?","eco"],
+    ["Perché gli antichi scelsero proprio quei colli per fondare la città?","storia"],
+    ["Quanti abitanti aveva Roma cento anni fa, e quanti ne ha oggi?","stat"],
+    ["Quali feste e tradizioni legate al fiume avevano i romani di una volta?","etno"]
+  ];
+  const box=document.getElementById("situazioni"), scelte=document.getElementById("scelte");
+  let sel=null, fatte=0;
+  Q.forEach(([t,k])=>{const d=document.createElement("div");d.className="carta";d.innerHTML=t;d.dataset.k=k;
+    d.onclick=()=>{if(d.classList.contains("ok"))return;box.querySelectorAll(".carta").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");sel=d;};
+    box.appendChild(d);});
+  S.forEach(s=>{const b=document.createElement("button");b.style.background=s.c;b.textContent=s.i+" "+s.n;
+    b.onclick=()=>{if(!sel)return;
+      if(sel.dataset.k===s.k){sel.classList.remove("sel");sel.classList.add("ok");
+        const r=document.createElement("span");r.className="risp";r.style.color=s.c;r.textContent="→ "+s.n;sel.appendChild(r);sel=null;
+        if(++fatte===Q.length)document.getElementById("esitoSquadra").textContent="🎉 Squadra al completo! Ogni scienza ha aiutato la geografia a capire il Tevere e Roma.";}
+      else{const x=sel;x.classList.add("no");setTimeout(()=>x.classList.remove("no"),400);} };
+    scelte.appendChild(b);});
+})();
+
+/* ---------- 4b. Da che parte va la freccia ---------- */
+(function(){
+  const F=[
+    ["In montagna d'inverno nevica molto: nascono gli impianti da sci.","n"],
+    ["A Roma si costruiscono i muraglioni per fermare le piene del Tevere.","u"],
+    ["Nell'Agro Pontino si prosciugano le paludi per coltivare i campi.","u"],
+    ["I porti nascono dove il mare è profondo e la costa è riparata dal vento.","n"],
+    ["Si scava una galleria nella montagna per far passare l'autostrada.","u"],
+    ["Nel deserto vivono pochissime persone perché manca l'acqua.","n"]
+  ];
+  const box=document.getElementById("frecce"); let ok=0;
+  F.forEach(([t,k])=>{const it=document.createElement("div");it.className="item";
+    it.innerHTML='<span>'+t+'</span><span class="bt"><button class="sec" data-k="n">🌿 → 👥</button><button class="sec" data-k="u">👥 → 🌿</button></span>';
+    it.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+      if(it.classList.contains("giusto"))return;
+      if(b.dataset.k===k){it.classList.remove("sbagliato");it.classList.add("giusto");b.className="";
+        if(++ok===F.length)document.getElementById("esitoFrecce").textContent="🎉 Perfetto! Le frecce vanno in tutte e due le direzioni.";}
+      else{it.classList.add("sbagliato");}
+    });
+    box.appendChild(it);});
+})();
+
+/* ---------- una parte alla volta, con link avanti/indietro ---------- */
+(function(){
+  const parti=[...document.querySelectorAll("main section")];
+  const voci=[...document.querySelectorAll("nav a")];
+  parti.forEach((s,i)=>{
+    const d=document.createElement("div"); d.className="passi";
+    const m=document.querySelector("main");
+    const titolo=x=>{const c=x.querySelector("h2").cloneNode(true);c.querySelector(".n")?.remove();return c.textContent.trim();};
+    const prec=parti[i-1], succ=parti[i+1];
+    const precEst=!prec&&m.dataset.prec, succEst=!succ&&m.dataset.succ;
+    d.innerHTML=(precEst?'<a class="indietro" href="'+m.dataset.prec+'">← '+m.dataset.precTitolo+'</a>':'')+(prec?'<a class="indietro" href="#'+prec.id+'">← '+titolo(prec)+'</a>':'')+'<span></span>'+(succEst?'<a href="'+m.dataset.succ+'">'+m.dataset.succTitolo+' →</a>':'')+
+                (succ?'<a href="#'+succ.id+'">'+titolo(succ)+' →</a>':'');
+    s.appendChild(d);
+  });
+  function mostra(){
+    const id=(location.hash||"").slice(1);
+    const att=parti.find(s=>s.id===id)||parti[0];
+    parti.forEach(s=>s.classList.toggle("attiva",s===att));
+    voci.forEach(a=>a.classList.toggle("attiva",a.getAttribute("href")==="#"+att.id));
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",mostra); mostra();
+})();
+</script>
+<script src="../../../../assets/barra.js"></script>
+</body>
+</html>

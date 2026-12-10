@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perché la geografia?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blu:#2C5872; --blu-chiaro:#E3EAE6; --sabbia:#EEF1EE; --testo:#1D2A30;
+    --g1:#B3412F; --g2:#2F7A5A; --g3:#6c5ce7; --g4:#d4a017; --grigio:#5B6B70;
+    --fisica:#2F7A5A; --umana:#B3412F;
+    --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+    --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--serif);
+       background:var(--sabbia);color:var(--testo);font-size:19px;line-height:1.55}
+  header{background:var(--blu);color:#fff;padding:28px 20px 22px;text-align:center}
+  header .sopra{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  header h1{margin:.2em 0 0;font-size:2.1rem}
+  nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:#fff;
+      border-bottom:1px solid #e3e0d8;position:sticky;top:0;z-index:5}
+  nav a{color:var(--blu);text-decoration:none;padding:6px 12px;border-radius:20px;background:var(--blu-chiaro);font-size:.9rem}
+  main{max-width:960px;margin:0 auto;padding:20px}
+  section{background:#fff;border-radius:16px;padding:22px 24px;margin:22px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  h1,h2,h3,nav a,.passi a,button,.domanda,.chip{font-family:var(--cond)}
+  h1{font-size:2.6rem!important;letter-spacing:.01em}
+  h2{font-size:1.9rem;color:var(--blu);margin-top:0;display:flex;align-items:center;gap:10px}
+  h2 .n{background:var(--blu);color:#fff;border-radius:50%;width:34px;height:34px;display:inline-flex;
+        align-items:center;justify-content:center;font-size:1rem;flex:none}
+  .domanda{background:var(--blu-chiaro);border-left:6px solid var(--blu);padding:14px 18px;border-radius:8px;
+           font-size:1.35rem;font-weight:700;margin:14px 0}
+  .domanda.grande{font-size:2rem;text-align:center;border-left:none;padding:26px}
+  .nota{font-size:.88rem;color:#55606c;background:#f4f2ec;border-radius:8px;padding:10px 14px}
+  .video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:12px 0}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .frasi{display:grid;gap:10px;margin:12px 0}
+  .frase{background:#fffaf0;border:1px dashed #d8c9a3;border-radius:10px;padding:12px 16px;font-style:italic;
+         cursor:pointer;transition:.2s}
+  .frase.nascosta{color:transparent;text-shadow:0 0 12px rgba(0,0,0,.35);user-select:none}
+  .oscurato{background:#f4f2ec;border-radius:10px;padding:14px 16px;color:#55606c}
+  button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:var(--blu);color:#fff}
+  button.sec{background:var(--blu-chiaro);color:var(--blu)}
+  .riga{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+  input[type=text]{font:inherit;padding:9px 12px;border:2px solid #cfd8e0;border-radius:10px;flex:1;min-width:200px}
+  .chip{display:inline-block;padding:7px 14px;border-radius:20px;background:#fff;border:2px solid #cfd8e0;
+        margin:4px;cursor:pointer;user-select:none;font-weight:600}
+  .chip.sel{border-color:var(--testo);box-shadow:0 0 0 3px rgba(0,0,0,.15);transform:scale(1.05)}
+  .deposito{min-height:60px;padding:8px;border-radius:12px;background:#f7f7f4;border:2px dashed #ddd;margin:10px 0}
+  .cesti{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .cesto{border-radius:12px;padding:10px;min-height:130px;border:3px solid;cursor:pointer;background:#fff}
+  .cesto h3{margin:0 0 6px;font-size:1rem}
+  .cesto .etichetta{transition:.3s}
+  .cesto .etichetta.coperta{filter:blur(6px)}
+  .c1{border-color:var(--g1)} .c1 h3{color:var(--g1)}
+  .c2{border-color:var(--g2)} .c2 h3{color:var(--g2)}
+  .c3{border-color:var(--g3)} .c3 h3{color:var(--g3)}
+  .c4{border-color:var(--g4)} .c4 h3{color:#a57c00}
+  .cf{border-color:var(--fisica)} .cf h3{color:var(--fisica)}
+  .cu{border-color:var(--umana)} .cu h3{color:var(--umana)}
+  .spiega p{margin:.6em 0}
+  .parola{font-weight:700;color:var(--blu)}
+  .etimo{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:18px 0;font-size:1.3rem}
+  .etimo .pezzo{background:var(--blu-chiaro);border-radius:12px;padding:12px 18px;text-align:center}
+  .etimo .pezzo b{display:block;font-size:1.6rem;color:var(--blu)}
+  .due{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+  .ramo{border-radius:12px;padding:14px 16px;color:#fff}
+  .ramo.f{background:var(--fisica)} .ramo.u{background:var(--umana)}
+  .ramo h3{margin:0 0 6px}
+  .coppie{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .coppie .col{display:grid;gap:8px;align-content:start}
+  .carta{padding:10px 14px;border-radius:10px;border:2px solid #cfd8e0;background:#fff;cursor:pointer;text-align:center}
+  .carta.sel{border-color:var(--blu);background:var(--blu-chiaro)}
+  .carta.ok{border-color:var(--g2);background:#e4f3ec;cursor:default}
+  .carta.no{animation:scuoti .35s}
+  @keyframes scuoti{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .vf{display:grid;gap:10px}
+  .vf .item{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+            padding:10px 14px;border-radius:10px;background:#f7f7f4}
+  .vf .item.giusto{background:#e4f3ec} .vf .item.sbagliato{background:#fbe6e0}
+  .vf .item .bt{display:flex;gap:6px}
+  .esito{font-weight:700;margin-top:8px}
+  .quaderno{background:#fffaf0;border:2px solid #e8d9b5;border-radius:12px;padding:16px 18px}
+  .quaderno .vuoto{display:inline-block;min-width:160px;border-bottom:2px solid #a89a78}
+  footer{text-align:center;color:var(--grigio);font-size:.85rem;padding:20px}
+  @media print{nav,button{display:none}section{box-shadow:none;break-inside:avoid}}
+  section{display:none}
+  section.attiva{display:block}
+  nav a.attiva{background:var(--blu);color:#fff}
+  .passi{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:16px;border-top:1px solid #eee}
+  .passi a{text-decoration:none;padding:10px 18px;border-radius:10px;background:var(--blu);color:#fff;font-weight:700}
+  .passi a.indietro{background:var(--blu-chiaro);color:var(--blu)}
+  .passi span{flex:1}
+  @media print{section{display:block}.passi{display:none}}
+  .link-favola{color:var(--blu);font-weight:700;text-decoration:underline dotted}
+  .velo{position:fixed;inset:0;background:rgba(20,30,40,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+  .velo.aperto{display:flex}
+  .finestra{background:#fff;border-radius:16px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:22px 26px;position:relative}
+  .finestra h3{color:var(--blu);margin-top:0}
+  .finestra .chiudi{position:absolute;top:12px;right:12px;padding:6px 12px}
+  .favola p{margin:.6em 0}
+  .ponte{background:var(--blu-chiaro);border-radius:10px;padding:12px 16px;margin-top:14px}
+  .ponte ol{margin:.4em 0;padding-left:1.3em}
+  .interdisc{margin-top:14px;display:inline-block}
+  .nuvola{min-height:60px;padding:8px;border-radius:12px;background:#f7f7f4;border:2px dashed #ddd;margin:10px 0}
+  .lo-sapevi{background:#eef6f1;border-left:6px solid var(--g2);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.95rem}
+  .da-inserire{background:#f4f2ec;border:2px dashed #c9c2b0;border-radius:12px;padding:30px;text-align:center;color:#55606c}
+  .anelli{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;min-height:56px;padding:8px;border-radius:12px;background:#f7f7f4}
+  .anello{background:var(--blu);color:#fff;border-radius:22px;padding:8px 14px;font-weight:600}
+  .freccia{color:var(--blu);font-size:1.4rem;font-weight:700}
+  .mazzo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+  .mazzo .carta.usata{visibility:hidden}
+  .builder{display:grid;gap:8px;margin:10px 0}
+  .builder .passo{display:flex;align-items:center;gap:8px}
+  .builder .passo span{color:var(--blu);font-weight:700;width:28px;text-align:center}
+  .scheda{min-height:90px;background:var(--blu-chiaro);border-radius:12px;padding:14px 18px;margin:10px 0}
+  .situazioni{display:grid;gap:8px;margin:10px 0}
+  .situazioni .carta{text-align:left}
+  .situazioni .carta .risp{display:block;font-size:.85rem;font-weight:700;margin-top:4px}
+  .scelte{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .scelte button{color:#fff}
+  .ruota-box{position:relative;width:min(440px,92vw);aspect-ratio:1;margin:14px auto}
+  .ruota-box svg{position:absolute;inset:0;width:100%;height:100%}
+  .ruota-giro{transition:transform 4.5s cubic-bezier(.15,.7,.2,1)}
+  .ruota-giro text{font-weight:700;fill:#fff;pointer-events:none}
+  .scoperte{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .scoperte .chip{color:#fff;border:0}
+  #gira:disabled{opacity:.5;cursor:default}
+  .due{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+  .ramo{border-radius:12px;padding:14px 16px;color:#fff}
+  .ramo.f{background:var(--fisica)} .ramo.u{background:var(--umana)}
+  .ramo h3{margin:0 0 6px;color:#fff}
+  .ramo .rami{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .ramo .rami span{background:rgba(255,255,255,.22);border-radius:14px;padding:3px 10px;font-size:.88rem}
+  .ramo .amiche{margin-top:10px;font-size:.88rem;opacity:.95}
+  .legame{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:14px 0}
+  .legame .polo{border-radius:12px;padding:14px;text-align:center;color:#fff;font-weight:700}
+  .legame .frecce{text-align:center;font-size:.85rem;color:#55606c;line-height:1.3}
+  .legame .frecce b{display:block;font-size:1.6rem;color:var(--testo)}
+  .vf{display:grid;gap:10px}
+  .vf .item{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;border-radius:10px;background:#f7f7f4}
+  .vf .item.giusto{background:#e4f3ec} .vf .item.sbagliato{background:#fbe6e0}
+  .vf .item .bt{display:flex;gap:6px}
+  .territorio{background:#fffaf0;border:2px solid #e8d9b5;border-radius:12px;padding:14px 18px;margin:14px 0}
+  .cat{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;justify-content:center}
+  .cat button{color:#fff}
+  .gioco .carta{text-align:left}
+  .gioco .carta .risp{display:block;font-size:.85rem;font-weight:700;margin-top:4px}
+  .definizione{font-family:Georgia,serif;font-size:1.15rem;background:#f4f7fb;border-left:6px solid var(--blu);border-radius:8px;padding:16px 20px;margin:14px 0}
+  .definizione small{display:block;font-family:inherit;font-size:.8rem;color:#55606c;margin-top:8px}
+  .finestra-mia{display:grid;gap:10px;margin:12px 0}
+  .finestra-mia input{width:100%}
+  .finestra-mia label{font-weight:700;display:block;margin-bottom:4px}
+  .tre{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+  .tre .c{border-radius:12px;padding:14px;background:#f7f7f4;border-top:6px solid}
+  .suggerimenti .chip{cursor:pointer}
+</style>
+</head>
+<body>
+
+<p class="nav-torna" style="margin:0;padding:10px 20px;font:600 1.05rem var(--cond)"><a href="../index.html" style="color:var(--blu)">← Torna a «Perché la geografia?»</a></p>
+<header>
+  <div class="sopra">Geografia · classe prima · Modulo 1 · Capitolo 1 · Parte 3</div>
+  <h1>Perché la geografia?</h1>
+</header>
+
+<nav>
+  <a href="#canzone3">1. Todo cambia</a>
+  <a href="#paesaggio">2. Paesaggio e ambiente</a>
+  <a href="#antropici">3. I paesaggi umani</a>
+  <a href="#cambia">4. Il paesaggio cambia</a>
+  <a href="#convenzione">5. Il paesaggio siamo noi</a>
+</nav>
+
+<main data-prec="cosa-studia-la-geografia.html" data-prec-titolo="Parte 2: Cosa studia la geografia?">
+
+<!-- ============ 1. TODO CAMBIA ============ -->
+<section id="canzone3">
+  <h2><span class="n">1</span> La canzone del giorno: Todo cambia</h2>
+  <p><strong>«Todo cambia»</strong>, scritta da Julio Numhauser (1982), nella versione di <strong>Mercedes Sosa</strong> (1984)</p>
+
+  <div class="domanda">🎧 Mentre ascolti, rifletti: che cosa ci dice questa canzone che può essere importante per lo studio dei paesaggi e degli ambienti della Terra?</div>
+  <p class="nota">La canzone è in spagnolo, ma non spaventarti: c'è una parola che si ripete sempre. La riconosci? Che cosa vuol dire?</p>
+
+  <div class="video" id="videoTodo" data-youtube="0khKL3tTOTs"></div>
+  <p id="testoTodo" data-link="https://www.le3.it/cc/canto.php?idCanti=3717" hidden>📄 Il testo in spagnolo e la traduzione italiana li puoi leggere qui: <a target="_blank" rel="noopener"></a></p>
+
+  <div class="lo-sapevi">💡 <strong>Lo sapevi?</strong> L'autore, Julio Numhauser, è un cantautore cileno. Ha scritto questa canzone
+    in Svezia, dove viveva lontano dal suo Paese. Mercedes Sosa, la cantante, era argentina.
+    Trova Cile, Argentina e Svezia sul planisfero: quanta strada c'è tra loro?</div>
+</section>
+
+<!-- ============ 2. PAESAGGIO E AMBIENTE ============ -->
+<section id="paesaggio" class="spiega">
+  <h2><span class="n">2</span> Paesaggio e ambiente</h2>
+  <div class="domanda">Ambiente e paesaggio sono la stessa cosa?</div>
+  <p>Non proprio. L'<span class="parola">ambiente</span> è l'insieme degli elementi di un luogo, naturali e umani, e delle relazioni tra loro:
+     il clima, il suolo, le acque, le piante, gli animali, le persone.
+     Il <span class="parola">paesaggio</span> è <strong>come ci appare</strong> quell'ambiente: è quello che vedi quando ti guardi intorno.</p>
+
+  <div class="due">
+    <div class="ramo f"><h3>🏔️ Paesaggio naturale</h3>
+      Non si vedono, o quasi, i segni delle persone. Pensa ai ghiacci dell'Antartide o alla foresta amazzonica.</div>
+    <div class="ramo u"><h3>🏙️ Paesaggio antropico</h3>
+      <em>Antropico</em> viene dal greco <em>ánthropos</em>, «essere umano». Le persone hanno lasciato segni evidenti:
+      case, strade, campi, fabbriche. Pensa al centro di Roma.</div>
+  </div>
+  <p class="nota">🇮🇹 In Italia è difficile trovare un paesaggio del tutto naturale: quasi ovunque c'è un sentiero, un rifugio, un muretto…</p>
+</section>
+
+<!-- ============ 3. I PAESAGGI ANTROPICI ============ -->
+<section id="antropici" class="spiega">
+  <h2><span class="n">3</span> I paesaggi umani</h2>
+  <div class="domanda">Quanti tipi di paesaggio hanno creato le persone?</div>
+  <p>Trasformando l'ambiente, gli esseri umani hanno creato paesaggi diversi. I tre più importanti sono:</p>
+  <div class="tre">
+    <div class="c" style="border-color:#c0603f"><strong>🏙️ Urbano</strong><br>Il paesaggio delle città: strade, palazzi, piazze, monumenti, parchi.</div>
+    <div class="c" style="border-color:#6c5ce7"><strong>🏭 Industriale</strong><br>Fabbriche, capannoni, magazzini, porti: i luoghi dove si producono le merci.</div>
+    <div class="c" style="border-color:#d4a017"><strong>🌾 Agricolo</strong><br>Campi coltivati, vigneti, uliveti, serre, frutteti, pascoli.</div>
+  </div>
+
+  <h3>🔎 Che paesaggio è?</h3>
+  <p>Tocca una descrizione, poi tocca il tipo di paesaggio giusto.</p>
+  <div class="situazioni gioco" id="giocoPaesaggi"></div>
+  <div class="cat" id="catPaesaggi"></div>
+  <div class="esito" id="esitoPaesaggi"></div>
+</section>
+
+<!-- ============ 4. IL PAESAGGIO CAMBIA ============ -->
+<section id="cambia" class="spiega">
+  <h2><span class="n">4</span> Il paesaggio cambia</h2>
+  <div class="domanda">Todo cambia… anche il paesaggio?</div>
+  <p>Sì: nessun paesaggio resta uguale per sempre. A cambiarlo sono due tipi di <span class="parola">fattori</span>:</p>
+  <div class="due">
+    <div class="ramo f"><h3>🌧️ Fattori naturali</h3>
+      L'acqua dei fiumi e del mare, la pioggia, il vento, il ghiaccio consumano e modellano le rocce.
+      Lavorano piano piano, per <strong>migliaia di anni</strong>: i loro cambiamenti sono <strong>lenti</strong>.</div>
+    <div class="ramo u"><h3>🚜 Fattori antropici</h3>
+      Sono gli interventi delle persone, che adattano l'ambiente ai loro bisogni: costruire, coltivare, scavare.
+      Possono cambiare un paesaggio in pochi anni: i loro cambiamenti sono di solito <strong>rapidi</strong>.</div>
+  </div>
+
+  <h3>⏳ Lento o rapido?</h3>
+  <p>Tocca un cambiamento, poi decidi chi l'ha causato.</p>
+  <div class="situazioni gioco" id="giocoCambi"></div>
+  <div class="cat" id="catCambi"></div>
+  <div class="esito" id="esitoCambi"></div>
+
+  <p class="nota">📷 Pensa alla tua via o al tuo quartiere: com'era cinquant'anni fa? Chiedi ai nonni, o cerca una vecchia foto.</p>
+</section>
+
+<!-- ============ 5. LA CONVENZIONE EUROPEA DEL PAESAGGIO ============ -->
+<section id="convenzione" class="spiega">
+  <h2><span class="n">5</span> Il paesaggio siamo noi</h2>
+  <div class="domanda">Un paesaggio è solo quello che vediamo?</div>
+  <p>Nel 2000, a Firenze, molti Paesi europei hanno firmato un accordo per proteggere i paesaggi:
+     la <strong>Convenzione europea del paesaggio</strong>. Ecco come definisce il paesaggio:</p>
+  <div class="definizione">«"Paesaggio" designa una determinata parte di territorio, così come è percepita dalle popolazioni,
+    il cui carattere deriva dall'azione di fattori naturali e/o umani e dalle loro interrelazioni.»
+    <small>Convenzione europea del paesaggio, articolo 1</small></div>
+  <p>Le parole importanti sono <span class="parola">«così come è percepita»</span>: un paesaggio non è solo un insieme di montagne,
+     case e campi. È anche quello che <strong>sentiamo</strong> guardandolo: le emozioni, i ricordi, i pensieri.
+     Per questo un paesaggio può renderci felici o tristi, e cambia la qualità della nostra vita.</p>
+  <p class="nota">🎧 Ripensa a «Todo cambia»: chi canta vive lontano dalla sua terra, ma la porta dentro di sé.</p>
+
+  <h3>🪟 Il paesaggio dalla mia finestra</h3>
+  <p>Affacciati alla finestra di casa (o della classe) e osserva.</p>
+  <div class="finestra-mia">
+    <div><label>👀 Tre cose che vedo</label><input type="text" data-f="vedo" placeholder="…"></div>
+    <div><label>🌿 Un elemento naturale</label><input type="text" data-f="naturale" placeholder="…"></div>
+    <div><label>🏠 Un elemento antropico</label><input type="text" data-f="antropico" placeholder="…"></div>
+    <div><label>💭 Che cosa provo guardandolo</label><input type="text" data-f="provo" placeholder="…"></div>
+    <div><label>🔧 Una cosa che vorrei cambiare (o proteggere)</label><input type="text" data-f="cambio" placeholder="…"></div>
+  </div>
+
+  <div class="domanda grande">Perché la geografia?</div>
+  <p>Abbiamo ascoltato tre canzoni. Ognuna ci ha dato una risposta:</p>
+  <div class="tre">
+    <div class="c" style="border-color:var(--blu)"><strong>🧭 Nord Sud Ovest Est</strong><br>per <strong>orientarci</strong> e sapere dove siamo.</div>
+    <div class="c" style="border-color:var(--fisica)"><strong>⛓️ Alla fiera dell'Est</strong><br>per capire i <strong>collegamenti</strong> tra natura e persone.</div>
+    <div class="c" style="border-color:var(--umana)"><strong>🔄 Todo cambia</strong><br>per capire come i luoghi <strong>cambiano</strong>, e prendercene cura.</div>
+  </div>
+  <p><strong>E tu?</strong> Completa la frase. Puoi toccare un suggerimento per cominciare.</p>
+  <div class="suggerimenti" id="suggerimenti"></div>
+  <div class="riga"><input type="text" id="perche" placeholder="Secondo me la geografia serve per…"></div>
+</section>
+
+</main>
+<footer>didattica.amnesiacreativa.it · Geografia 1</footer>
+<script>
+/* ---------- piccola memoria locale (facoltativa) ---------- */
+const CHIAVE="geo1-cosa-studia-3";
+function leggi(){try{return JSON.parse(localStorage.getItem(CHIAVE))||{}}catch(e){return{}}}
+function salva(s){try{localStorage.setItem(CHIAVE,JSON.stringify(s))}catch(e){}}
+let stato=Object.assign({parole:[],brain:{},fu:{},risposta:""},leggi());
+
+
+/* ---------- video e testo ---------- */
+(function(){
+  const v=document.getElementById("videoTodo"), id=v.dataset.youtube;
+  if(id){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Todo cambia" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>';}
+  else{v.className="da-inserire";v.textContent="🎬 Video da inserire";}
+  const t=document.getElementById("testoTodo");
+  if(t.dataset.link){const a=t.querySelector("a");a.href=t.dataset.link;a.textContent="«Todo cambia» – testo e traduzione";t.hidden=false;}
+})();
+
+/* ---------- gioco: tocca una carta, poi la categoria ---------- */
+function giocoCategorie(idCarte,idCat,idEsito,CAT,ITEMS,fine){
+  const box=document.getElementById(idCarte), cat=document.getElementById(idCat);
+  let sel=null, fatte=0;
+  ITEMS.forEach(([t,k])=>{const d=document.createElement("div");d.className="carta";d.textContent=t;d.dataset.k=k;
+    d.onclick=()=>{if(d.classList.contains("ok"))return;box.querySelectorAll(".carta").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");sel=d;};
+    box.appendChild(d);});
+  CAT.forEach(c=>{const b=document.createElement("button");b.style.background=c.col;b.textContent=c.n;
+    b.onclick=()=>{if(!sel)return;
+      if(sel.dataset.k===c.k){sel.classList.remove("sel");sel.classList.add("ok");
+        const r=document.createElement("span");r.className="risp";r.style.color=c.col;r.textContent="→ "+c.n;sel.appendChild(r);sel=null;
+        if(++fatte===ITEMS.length)document.getElementById(idEsito).textContent=fine;}
+      else{const x=sel;x.classList.add("no");setTimeout(()=>x.classList.remove("no"),400);} };
+    cat.appendChild(b);});
+}
+
+giocoCategorie("giocoPaesaggi","catPaesaggi","esitoPaesaggi",
+  [{k:"nat",n:"🏔️ Naturale",col:"#3d8b6e"},{k:"urb",n:"🏙️ Urbano",col:"#c0603f"},{k:"ind",n:"🏭 Industriale",col:"#6c5ce7"},{k:"agr",n:"🌾 Agricolo",col:"#b8860b"}],
+  [["Un'alta parete di ghiaccio cade a picco nel mare: nessuna casa, nessuna strada.","nat"],
+   ["Gru, container e navi da carico riempiono il porto.","ind"],
+   ["Sulle colline si alternano filari di viti e file di ulivi.","agr"],
+   ["Una piazza con una fontana, palazzi antichi, autobus e turisti.","urb"],
+   ["In pianura, lunghe serre di plastica luccicano al sole.","agr"],
+   ["Ciminiere e grandi capannoni accanto all'autostrada.","ind"],
+   ["Una foresta così fitta che il sole quasi non arriva a terra.","nat"],
+   ["Un quartiere di palazzi alti, con negozi, scuole e una fermata della metro.","urb"]],
+  "🎉 Bravo! Ora sai riconoscere i paesaggi a colpo d'occhio.");
+
+giocoCategorie("giocoCambi","catCambi","esitoCambi",
+  [{k:"n",n:"🌧️ Fattore naturale (lento)",col:"#3d8b6e"},{k:"a",n:"🚜 Fattore antropico (rapido)",col:"#c0603f"}],
+  [["Un fiume scava pian piano una valle profonda.","n"],
+   ["Si costruisce un nuovo quartiere al posto di un prato.","a"],
+   ["Il vento leviga una roccia fino a darle una forma strana.","n"],
+   ["Le paludi dell'Agro Pontino vengono prosciugate per farne campi coltivati.","a"],
+   ["Un ghiacciaio scende lentamente e modella la montagna.","n"],
+   ["Si scava una galleria per la metropolitana.","a"]],
+  "🎉 Esatto! La natura lavora con calma, le persone di fretta.");
+
+/* ---------- finestra e risposta finale ---------- */
+(function(){
+  if(!stato.fin)stato.fin={};
+  document.querySelectorAll(".finestra-mia input, #perche").forEach(i=>{
+    const k=i.dataset.f||"perche"; i.value=stato.fin[k]||"";
+    i.addEventListener("input",()=>{stato.fin[k]=i.value;salva(stato);});
+  });
+  const S=["orientarmi","capire i luoghi","conoscere chi li abita","viaggiare","proteggere i paesaggi","capire perché le cose cambiano"];
+  const box=document.getElementById("suggerimenti"), inp=document.getElementById("perche");
+  S.forEach(s=>{const c=document.createElement("span");c.className="chip";c.textContent=s;
+    c.onclick=()=>{const base=inp.value.trim()||"Secondo me la geografia serve per";
+      inp.value=base+(base.endsWith("per")?" ":", ")+s; inp.dispatchEvent(new Event("input"));};
+    box.appendChild(c);});
+})();
+
+/* ---------- una parte alla volta, con link avanti/indietro ---------- */
+(function(){
+  const parti=[...document.querySelectorAll("main section")];
+  const voci=[...document.querySelectorAll("nav a")];
+  parti.forEach((s,i)=>{
+    const d=document.createElement("div"); d.className="passi";
+    const m=document.querySelector("main");
+    const titolo=x=>{const c=x.querySelector("h2").cloneNode(true);c.querySelector(".n")?.remove();return c.textContent.trim();};
+    const prec=parti[i-1], succ=parti[i+1];
+    const precEst=!prec&&m.dataset.prec, succEst=!succ&&m.dataset.succ;
+    d.innerHTML=(precEst?'<a class="indietro" href="'+m.dataset.prec+'">← '+m.dataset.precTitolo+'</a>':'')+(prec?'<a class="indietro" href="#'+prec.id+'">← '+titolo(prec)+'</a>':'')+'<span></span>'+(succEst?'<a href="'+m.dataset.succ+'">'+m.dataset.succTitolo+' →</a>':'')+
+                (succ?'<a href="#'+succ.id+'">'+titolo(succ)+' →</a>':'');
+    s.appendChild(d);
+  });
+  function mostra(){
+    const id=(location.hash||"").slice(1);
+    const att=parti.find(s=>s.id===id)||parti[0];
+    parti.forEach(s=>s.classList.toggle("attiva",s===att));
+    voci.forEach(a=>a.classList.toggle("attiva",a.getAttribute("href")==="#"+att.id));
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",mostra); mostra();
+})();
+</script>
+<script src="../../../../assets/barra.js"></script>
+</body>
+</html>

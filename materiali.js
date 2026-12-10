@@ -72,7 +72,29 @@ var MODULI = [
     libri: ["paesaggi"],
     descrizione: "Prima di cominciare: che cosa studia la geografia, perché è utile e come si studia. La Terra vista da fuori, le foto più famose, astronauti, cosmonauti e taikonauti. Libro: pp. XI, A2–A3.",
     link: "geografia/prima/perche-la-geografia/index.html",
-    lezioni: [],
+    lezioni: [
+      {
+        titolo: "Cos'è la geografia?",
+        descrizione: "Si comincia con la canzone «Nord Sud Ovest Est» (883): orientarsi e perdersi, viaggi, luoghi. Brainstorming, l'idea principale (descrivere la Terra, geografia fisica e umana, i collegamenti), il lupo e l'agnello di Fedro, giochi e frase per il quaderno.",
+        link: "geografia/prima/perche-la-geografia/lezioni/cos-e-la-geografia.html", uso: ["lim"],
+        data: "2026-12-10",
+        attivita: []
+      },
+      {
+        titolo: "Cosa studia la geografia?",
+        descrizione: "Con «Alla fiera dell'Est» (Branduardi): una scienza delle relazioni. La catena del Tevere, la tua catena, la ruota della fortuna delle scienze amiche, geografia fisica e umana e il loro legame nei due sensi.",
+        link: "geografia/prima/perche-la-geografia/lezioni/cosa-studia-la-geografia.html", uso: ["lim"],
+        data: "2026-12-10",
+        attivita: []
+      },
+      {
+        titolo: "Perché la geografia?",
+        descrizione: "Con «Todo cambia» (Mercedes Sosa): paesaggio e ambiente, paesaggi naturali e antropici, fattori naturali e antropici, la Convenzione europea del paesaggio e il paesaggio dalla mia finestra.",
+        link: "geografia/prima/perche-la-geografia/lezioni/perche-la-geografia.html", uso: ["lim"],
+        data: "2026-12-10",
+        attivita: []
+      }
+    ],
     attivita: [
       { tipo: "Questionario", titolo: "Il tuo rapporto con la geografia", link: "geografia/prima/perche-la-geografia/attivita/il-tuo-rapporto-con-la-geografia.html", uso: ["da-soli"], data: "2026-10-16" },
       { tipo: "Scheda", titolo: "Che cosa studia la geografia", link: "geografia/prima/perche-la-geografia/attivita/che-cosa-studia-la-geografia.html", uso: ["lim"], data: "2026-10-16" },
