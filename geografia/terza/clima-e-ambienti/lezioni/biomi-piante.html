@@ -134,6 +134,34 @@ article.animale:target{box-shadow:0 0 0 3px var(--c)}
 .q-fine{text-align:center;padding:10px 0}
 .q-fine .punti{font:700 3rem/1 var(--serif);margin:6px 0}
 
+/* ===== galleria di foto e scheda in primo piano ===== */
+.galleria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:960px}
+@media (max-width:560px){.galleria{grid-template-columns:1fr}}
+button.tessera{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border:1px solid var(--filo);border-top:5px solid var(--c);border-radius:6px 6px 14px 14px;overflow:hidden;background:var(--carta);transition:transform .15s,box-shadow .15s}
+button.tessera:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.14)}
+button.tessera:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.tessera .cornice{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:var(--tenue-bg);color:var(--c)}
+.tessera .cornice img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.tessera:hover .cornice img{transform:scale(1.05)}
+.tessera .t-nome{padding:10px 16px 12px;font:700 1.45rem/1.2 var(--serif);color:var(--ink)}
+.suggerimento{margin:0 0 14px;font-size:.92rem;color:var(--tenue)}
+.schede-stampa{display:none}
+.velo{position:fixed;inset:0;z-index:200;background:rgba(15,20,22,.72);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:24px 14px 40px;-webkit-overflow-scrolling:touch}
+.velo-box{--vz:1;width:min(100%,calc(760px * var(--vz)));margin:auto 0}
+.velo-posto article.animale{zoom:var(--vz)}
+.velo-posto .foto-a .cornice{aspect-ratio:3/2}
+.velo-barra .vz{width:auto;min-width:44px;padding:0 10px;border-radius:999px;font-size:.95rem}
+.velo-barra .vz-val{min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+.velo-barra{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:#fff;font:700 .9rem var(--sans)}
+.velo-barra .conta{flex:1;text-align:center}
+.velo-barra button{border:0;cursor:pointer;width:44px;height:44px;border-radius:50%;background:#fff;color:#23262a;font:800 1.25rem/1 var(--sans);display:grid;place-items:center}
+.velo-barra button:hover{background:var(--accento-soft)}
+.velo-barra button:disabled{opacity:.35;cursor:default}
+.velo-barra button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.velo article.animale{box-shadow:0 10px 40px rgba(0,0,0,.4)}
+body.velo-aperto{overflow:hidden}
+@media print{.velo,.galleria,.suggerimento{display:none!important}.schede-stampa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+
 /* una parte alla volta */
 .una-parte section.parte{min-height:60vh}
 .parte-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--filo)}
@@ -237,7 +265,7 @@ body{padding-top:40px}
 <div><h4>Superare i momenti difficili</h4><p>Restare sotto terra come bulbo o radice, aspettare come seme, avere una corteccia che resiste al fuoco.</p></div>
 </div>
 <h3>Come sono fatte le schede</h3>
-<p>Per ogni bioma trovi <strong>sei piante</strong>. Ogni scheda ha una foto, il nome comune e il nome scientifico, il tipo di pianta, tre informazioni essenziali (dove cresce, com'è fatta, che cosa ci dà) e il riquadro più importante: <strong>come si è adattata</strong> al suo bioma.</p>
+<p>Per ogni bioma trovi le foto di <strong>sei piante</strong>: tocca una foto per aprire la sua scheda. Ogni scheda ha una foto, il nome comune e il nome scientifico, il tipo di pianta, tre informazioni essenziali (dove cresce, com'è fatta, che cosa ci dà) e il riquadro più importante: <strong>come si è adattata</strong> al suo bioma.</p>
 <ul class="legenda">
 <li><span class="stato tipo-albero">Albero</span></li>
 <li><span class="stato tipo-arbusto">Arbusto</span></li>
@@ -626,7 +654,12 @@ function ogni(l,f){ Array.prototype.forEach.call(l,f); }
 function el(tag,attr,html){ var e=document.createElement(tag); if(attr){ for(var k in attr){ if(k==="style") e.setAttribute("style",attr[k]); else e.setAttribute(k,attr[k]); } } if(html!=null) e.innerHTML=html; return e; }
 function svg(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'; }
 function slug(s){ return s.toLowerCase().normalize?s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""):s.toLowerCase().replace(/[^a-z0-9]+/g,"-"); }
-var TUTTI=[];
+var TUTTI=[], perId={};
+function tessera(a){
+  var t=el("button",{type:"button","class":"tessera",style:"--c:"+a.bioma.c,"aria-label":"Apri la scheda: "+a.n});
+  t.innerHTML='<span class="cornice"><span class="attesa">'+svg(IC.foglia)+'</span></span><span class="t-nome">'+a.n+'</span>';
+  t.onclick=function(){ apri(a); }; a.tile=t; return t;
+}
 var main=document.getElementById("contenuto"), quizSez=document.getElementById("quiz"), nav=document.querySelector("nav.indice");
 
 function voceIndice(id,nome,c,ic){ var a=el("a",{"class":"voce",href:"#"+id,style:"--c:"+c}); a.innerHTML='<span class="tondo">'+svg(ic)+'</span><span class="nome">'+nome+'</span>'; nav.appendChild(a); }
@@ -639,7 +672,8 @@ B.forEach(function(b){
   sx.appendChild(el("div",{"class":"lemma-testa"},'<p class="etichetta"><span class="pallino"></span>'+(b.zona==="Zona calda"?"Bioma della zona calda":b.zona==="Zone temperate"?"Bioma delle zone temperate":"Bioma delle zone fredde")+'</p><h2 class="lemma" id="t-'+b.id+'">'+b.nome+'</h2>'));
   sx.appendChild(el("p",{"class":"sfida"},"<b>La sfida di questo bioma</b>"+b.sfida));
   sx.appendChild(el("p",{"class":"rimando-voce"},'Ripassa il bioma: <a href="biomi-schede.html#'+b.id+'">voce «'+b.nome.toLowerCase()+'» nelle schede enciclopediche</a>'));
-  var g=el("div",{"class":"animali"});
+  sx.appendChild(el("p",{"class":"suggerimento"},"Tocca una foto per aprire la scheda completa."));
+  var g=el("div",{"class":"galleria"}), stampa=el("div",{"class":"schede-stampa"});
   b.a.forEach(function(a){
     a.bioma=b; a.id="a-"+slug(a.n); TUTTI.push(a);
     var art=el("article",{"class":"animale",id:a.id,"aria-labelledby":a.id+"-t"});
@@ -650,9 +684,10 @@ B.forEach(function(b){
       '<dl><dt>Dove cresce</dt><dd>'+a.dove+'</dd><dt>Com\'è fatt'+(a.f?"a":"o")+'</dt><dd>'+a.aspetto+'</dd><dt>Che cosa ci dà</dt><dd>'+a.uso+'</dd></dl>'+
       '<div class="adatt"><h4>Come si è adattat'+(a.f?"a":"o")+'</h4><p>'+a.adatt+'</p></div>'+
       (a.sap?'<p class="sap"><b>Lo sapevi?</b>'+a.sap+'</p>':'')+'</div>';
-    a.card=art; g.appendChild(art);
+    a.card=art; a.segnaposto=document.createComment(a.id); stampa.appendChild(a.segnaposto); stampa.appendChild(art);
+    perId[a.id]=a; g.appendChild(tessera(a));
   });
-  sx.appendChild(g);
+  sx.appendChild(g); sx.appendChild(stampa);
   main.insertBefore(sx,quizSez);
 });
 nav.appendChild(el("p",{"class":"indice-gruppo"},"Per ripassare"));
@@ -694,11 +729,51 @@ function metti(cornice,r,alt,didascalia){
 function caricaSezione(id){
   B.forEach(function(b){ if(b.id!==id) return;
     b.a.forEach(function(a){ if(a.caricata) return; a.caricata=true;
-      foto(a,function(r){ metti(a.card.querySelector(".cornice"),r,"Foto: "+a.n,a.card.querySelector("figcaption")); });
+      foto(a,function(r){ metti(a.card.querySelector(".cornice"),r,"Foto: "+a.n,a.card.querySelector("figcaption")); metti(a.tile.querySelector(".cornice"),r,"Foto: "+a.n,null); });
     });
   });
 }
 window.addEventListener("beforeprint",function(){ B.forEach(function(b){ caricaSezione(b.id); }); });
+
+/* ======================= LA SCHEDA IN PRIMO PIANO ======================= */
+var velo=el("div",{"class":"velo",role:"dialog","aria-modal":"true","aria-label":"Scheda",hidden:""});
+velo.innerHTML='<div class="velo-box"><div class="velo-barra"><button type="button" data-v="-1" aria-label="Scheda precedente">‹</button><span class="conta"></span><button type="button" data-v="1" aria-label="Scheda successiva">›</button><button type="button" class="vz" data-z="-1" aria-label="Restringi la scheda" title="Restringi la scheda">A−</button><span class="vz-val">100%</span><button type="button" class="vz" data-z="1" aria-label="Allarga la scheda" title="Allarga la scheda">A+</button><button type="button" data-v="x" aria-label="Chiudi la scheda">✕</button></div><div class="velo-posto"></div></div>';
+document.body.appendChild(velo);
+var aperta=null, primaDi=null, VZ=[.8,.9,1,1.15,1.3,1.5,1.75,2], vzi=2;
+try{ var vz0=VZ.indexOf(parseFloat(localStorage.getItem("scheda-zoom"))); if(vz0>=0) vzi=vz0; }catch(e){}
+function zoomScheda(d){ vzi=Math.max(0,Math.min(VZ.length-1,vzi+d)); var z=VZ[vzi];
+  velo.querySelector(".velo-box").style.setProperty("--vz",z);
+  velo.querySelector(".vz-val").textContent=Math.round(z*100)+"%";
+  velo.querySelector('[data-z="-1"]').disabled=(vzi===0); velo.querySelector('[data-z="1"]').disabled=(vzi===VZ.length-1);
+  try{ localStorage.setItem("scheda-zoom",String(z)); }catch(e){} }
+zoomScheda(0);
+function rimetti(){ if(aperta){ aperta.segnaposto.parentNode.insertBefore(aperta.card,aperta.segnaposto.nextSibling); } }
+function apri(a){
+  caricaSezione(a.bioma.id);
+  if(!aperta) primaDi=document.activeElement;
+  rimetti(); aperta=a;
+  velo.querySelector(".velo-posto").appendChild(a.card);
+  var l=a.bioma.a, i=l.indexOf(a);
+  velo.querySelector(".conta").textContent=a.bioma.nome+" · "+(i+1)+" di "+l.length;
+  velo.querySelector('[data-v="-1"]').disabled=(i===0);
+  velo.querySelector('[data-v="1"]').disabled=(i===l.length-1);
+  velo.setAttribute("aria-label","Scheda: "+a.n);
+  velo.hidden=false; document.body.classList.add("velo-aperto"); velo.scrollTop=0;
+  velo.querySelector('[data-v="x"]').focus();
+}
+function chiudi(){ if(!aperta) return; rimetti(); var t=aperta.tile; aperta=null; velo.hidden=true; document.body.classList.remove("velo-aperto"); if(t&&t.offsetParent) t.focus(); else if(primaDi&&primaDi.focus) primaDi.focus(); }
+function sposta(d){ if(!aperta) return; var l=aperta.bioma.a, i=l.indexOf(aperta)+d; if(i>=0&&i<l.length) apri(l[i]); }
+velo.addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button[data-v]"):null;
+  var bz=e.target.closest?e.target.closest("button[data-z]"):null; if(bz){ zoomScheda(+bz.getAttribute("data-z")); return; }
+  if(b){ var v=b.getAttribute("data-v"); if(v==="x") chiudi(); else sposta(+v); return; }
+  if(e.target===velo||e.target.classList.contains("velo-box")) chiudi(); });
+document.addEventListener("keydown",function(e){ if(!aperta) return;
+  if(e.key==="Escape"){ e.preventDefault(); chiudi(); }
+  else if(e.key==="ArrowRight"){ e.preventDefault(); sposta(1); }
+  else if(e.key==="ArrowLeft"){ e.preventDefault(); sposta(-1); }
+  else if(e.key==="+"||e.key==="="){ e.preventDefault(); e.stopImmediatePropagation(); zoomScheda(1); }
+  else if(e.key==="-"){ e.preventDefault(); e.stopImmediatePropagation(); zoomScheda(-1); } },true);
+window.addEventListener("beforeprint",chiudi);
 
 /* ======================= IL QUIZ ======================= */
 var box=document.getElementById("q-box"), N=10, ordine, k, punti;
@@ -750,17 +825,17 @@ parti.forEach(function(sx,i){ var nv=document.createElement("nav"); nv.className
   if(i<parti.length-1) nv.appendChild(linkParte(parti[i+1],"succ",""," →"));
   sx.appendChild(nv); });
 var corrente=null;
-function mostra(id){ caricaSezione(id); if(id===corrente) return false; parti.forEach(function(sx){ sx.hidden=(sx.id!==id); }); corrente=id; attiva(id); ridimensiona(); return true; }
+function mostra(id){ caricaSezione(id); if(aperta) chiudi(); if(id===corrente) return false; parti.forEach(function(sx){ sx.hidden=(sx.id!==id); }); corrente=id; attiva(id); ridimensiona(); return true; }
 function parteDi(e){ while(e&&!(e.classList&&e.classList.contains("parte"))) e=e.parentNode; return e; }
 function bersaglio(h){ try{ h=decodeURIComponent(h); }catch(e){} return h?document.getElementById(h):null; }
 function vaiA(t,sx){ if(t===sx){ var f=document.querySelector(".foglio"); window.scrollTo(0,0); if(f&&f.scrollIntoView&&window.scrollY>0) f.scrollIntoView(); } else { setTimeout(function(){ t.scrollIntoView({block:"start"}); },30); } }
 document.addEventListener("click",function(e){ var a=e.target; while(a&&a.tagName!=="A") a=a.parentNode;
   if(!a||!a.getAttribute) return; var h=a.getAttribute("href")||""; if(h.charAt(0)!=="#") return;
   var t=bersaglio(h.slice(1)), sx=t&&parteDi(t);
-  if(sx){ e.preventDefault(); mostra(sx.id); try{ history.pushState(null,"",h); }catch(err){} vaiA(t,sx); }
+  if(sx){ e.preventDefault(); mostra(sx.id); try{ history.pushState(null,"",h); }catch(err){} if(perId[t.id]){ vaiA(sx,sx); apri(perId[t.id]); } else vaiA(t,sx); }
 },true);
 function daIndirizzo(){ var t=bersaglio((location.hash||"").slice(1)), sx=t&&parteDi(t);
-  if(sx){ mostra(sx.id); if(t!==sx) vaiA(t,sx); } else if(!corrente) mostra(parti[0].id); }
+  if(sx){ mostra(sx.id); if(perId[t.id]) apri(perId[t.id]); else if(t!==sx) vaiA(t,sx); } else if(!corrente) mostra(parti[0].id); }
 window.addEventListener("hashchange",daIndirizzo); window.addEventListener("popstate",daIndirizzo); daIndirizzo();
 })();
 </script>

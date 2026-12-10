@@ -265,6 +265,10 @@ var MODULI = [
     titolo: "Popolazioni e città",
     descrizione: "Quanti siamo, dove viviamo, come cambia la popolazione; le città, le culture e il paesaggio. Secondo quadrimestre, in collegamento con Storia.",
     lezioni: [
+      { titolo: "Il ragazzo della via Gluck: le città cambiano", descrizione: "Lezione extra di apertura, in collegamento con Italiano. Ascolto guidato della canzone di Celentano (1966) e racconto su un luogo che cambia: perché una città cresce, che cosa si guadagna e che cosa si perde. Versione breve in 2 ore o percorso completo in 5 incontri.", link: "geografia/prima/popolazione-citta/via-gluck-guida.html", attivita: [
+          { tipo: "Guida alla lezione", titolo: "Il ragazzo della via Gluck: versione breve (2 ore) e percorso completo (5 incontri)", descrizione: "Ascolto guidato, momenti di geografia, scaletta, personaggi, sequenze, griglia di valutazione.", link: "geografia/prima/popolazione-citta/via-gluck-guida.html", uso: ["lim"], data: "2026-12-10" },
+          { tipo: "Scheda", titolo: "Schede: ascolto, scaletta, personaggi e luogo, sequenze", descrizione: "Da stampare: quattro schede.", link: "geografia/prima/popolazione-citta/via-gluck-schede.html", uso: ["da-soli"], data: "2026-12-10" }
+        ] },
       { titolo: "La popolazione, le città e la società", libri: ["paesaggi"], pagine: "B2–B7", attivita: [] },
       { titolo: "La popolazione italiana", dipartimento: true, libri: ["paesaggi"], pagine: "B45–B61", descrizione: "Quanti sono gli italiani, dove vivono, come cambia la popolazione; più culture, lingue e religioni.", attivita: [] },
       { titolo: "Cultura e paesaggio", libri: ["paesaggi"], pagine: "B71–B76", descrizione: "Dossier.", attivita: [] }
@@ -901,7 +905,10 @@ var MODULI = [
         ] },
       { titolo: "Il riassunto", attivita: [] },
       { titolo: "Il testo descrittivo", attivita: [] },
-      { titolo: "Il testo narrativo", attivita: [] },
+      { titolo: "Il testo narrativo", attivita: [
+          { tipo: "Guida alla lezione", titolo: "«Il bandito e il campione»: dalla canzone al racconto (50 minuti, anche per una supplenza)", descrizione: "La canzone di De Gregori su Girardengo e Sante Pollastri: ascolto guidato, storia e leggenda, due vite a confronto, scaletta e racconto breve.", link: "italiano/prima/laboratorio-di-scrittura/bandito-campione-guida.html", uso: ["lim"], data: "2026-12-10" },
+          { tipo: "Scheda", titolo: "Scheda: Il bandito e il campione", descrizione: "Da stampare: confronto, scaletta e foglio per il racconto.", link: "italiano/prima/laboratorio-di-scrittura/bandito-campione-scheda.html", uso: ["da-soli"], data: "2026-12-10" }
+        ] },
       { titolo: "Il testo argomentativo", attivita: [] },
       { titolo: "L'analisi del testo narrativo", attivita: [] }
     ]
