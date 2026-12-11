@@ -70,10 +70,12 @@ var MODULI = [
     titolo: "Il laboratorio del geografo",
     /* revisione: true,*/
     libri: ["paesaggi"],
-    descrizione: "Prima di cominciare: che cosa studia la geografia, perché è utile e come si studia. La Terra vista da fuori, le foto più famose, astronauti, cosmonauti e taikonauti. Libro: pp. XI, A2–A3.",
+    /* descrizione tolta per il momento:
+    descrizione: "Prima di cominciare: che cosa studia la geografia, perché è utile e come si studia. La Terra vista da fuori, le foto più famose, astronauti, cosmonauti e taikonauti. Libro: pp. XI, A2–A3.", */
     link: "geografia/prima/perche-la-geografia/lezioni/cos-e-la-geografia.html",
     lezioni: [
       {
+        titoletto: "Che cosa dobbiamo capire – La teoria",
         titolo: "Cos'è la geografia?",
         descrizione: "Si comincia con la canzone «Nord Sud Ovest Est» (883): orientarsi e perdersi, viaggi, luoghi. Brainstorming, l'idea principale (descrivere la Terra, geografia fisica e umana, i collegamenti), il lupo e l'agnello di Fedro, giochi e frase per il quaderno.",
         link: "geografia/prima/perche-la-geografia/lezioni/cos-e-la-geografia.html", uso: ["lim"],
@@ -93,6 +95,23 @@ var MODULI = [
         link: "geografia/prima/perche-la-geografia/lezioni/perche-la-geografia.html", uso: ["lim"],
         data: "2026-12-10",
         attivita: []
+      },
+      {
+        titoletto: "Come facciamo a capire – Gli strumenti",
+        titolo: "Dove siamo?",
+        descrizione: "Con «Gli uccelli» (Battiato): guardare la Terra dall'alto, la migrazione, il cambio di prospettiva. La scala degli strumenti, il video delle parole chiave; il Sole e i punti cardinali, le stelle, il reticolato geografico e le coordinate.",
+        link: "geografia/prima/perche-la-geografia/lezioni/come-facciamo-a-capire.html", uso: ["lim"],
+        data: "2026-12-11",
+        attivita: []
+      },
+      {
+        titolo: "Vicino, lontano",
+        libri: ["paesaggi"],
+        pagine: "A1",
+        descrizione: "Che cosa vuol dire «scala»: il volo dalla nostra scuola, in via Col di Lana, fino alla Terra intera. Scala locale, regionale, nazionale, planetaria.",
+        link: "geografia/prima/perche-la-geografia/lezioni/vicino-lontano.html", uso: ["lim"],
+        data: "2026-11-06",
+        attivita: []
       }
     ],
     attivita: [
@@ -111,15 +130,6 @@ var MODULI = [
     descrizione: "Orientarsi, leggere le carte, usare dati e grafici. Primo quadrimestre, in collegamento con Scienze. Si comincia dalla pagina del modulo: le mappe del video, che portano a tutte le lezioni.",
     link: "geografia/prima/strumenti/index.html",
     lezioni: [
-      {
-        titolo: "Vicino, lontano",
-        libri: ["paesaggi"],
-        pagine: "A1",
-        descrizione: "Che cosa vuol dire «scala»: il volo dalla nostra scuola, in via Col di Lana, fino alla Terra intera. Scala locale, regionale, nazionale, planetaria.",
-        link: "geografia/prima/strumenti/vicino-lontano.html", uso: ["lim"],
-        data: "2026-11-06",
-        attivita: []
-      },
       {
         titolo: "L'orientamento e i suoi strumenti",
         dipartimento: true,

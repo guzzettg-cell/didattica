@@ -306,6 +306,8 @@ function paginaMateria(id) {
     if (lezioni.length) {
       const ol = el("ol", { class: "lezioni" });
       lezioni.forEach((lez, i) => {
+        /* titoletto di gruppo prima della lezione (campo «titoletto» in materiali.js) */
+        if (lez.titoletto) ol.append(el("li", { class: "titoletto-lezioni" }, lez.titoletto));
         const titolo = lez.link
           ? el("a", { href: BASE + lez.link }, lez.titolo)
           : lez.titolo;
@@ -330,6 +332,10 @@ function paginaMateria(id) {
         }
         ol.append(li);
       });
+      /* titoletto in fondo, per un gruppo di lezioni ancora da preparare */
+      if (mod.titolettoFinale) ol.append(
+        el("li", { class: "titoletto-lezioni" }, mod.titolettoFinale),
+        el("li", { class: "lezione" }, el("p", { class: "attesa" }, "In preparazione")));
       dentro.append(ol);
     } else if (!(mod.attivita || []).length) {
       dentro.append(el("p", { class: "attesa" }, "Le lezioni di questo modulo sono in preparazione."));
@@ -338,8 +344,11 @@ function paginaMateria(id) {
     if ((mod.attivita || []).length) {
       const ul = el("ul", { class: "attivita-elenco" });
       mod.attivita.forEach(a => ul.append(rigaAttivita(a)));
+      /* se il modulo usa i titoletti, anche le attività comuni hanno il loro */
+      const conTitoletti = mod.titolettoFinale || (mod.lezioni || []).some(l => l.titoletto);
+      if (conTitoletti) dentro.append(el("p", { class: "titoletto-lezioni" }, "Per tutto il modulo"));
       dentro.append(el("div", { class: "fine-modulo" + (mod.revisione ? " in-standby" : "") },
-        el("h4", null, (mod.lezioni || []).length ? "Per tutto il modulo" : "Attività"), ul));
+        conTitoletti ? null : el("h4", null, (mod.lezioni || []).length ? "Per tutto il modulo" : "Attività"), ul));
     }
     box.append(dentro);
     return box;

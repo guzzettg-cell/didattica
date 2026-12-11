@@ -410,6 +410,8 @@ function paginaMateria(id) {
         if (lezioni.length) {
             var ol_1 = el("ol", { class: "lezioni" });
             lezioni.forEach(function (lez, i) {
+                if (lez.titoletto)
+                    ol_1.append(el("li", { class: "titoletto-lezioni" }, lez.titoletto));
                 var titolo = lez.link
                     ? el("a", { href: BASE + lez.link }, lez.titolo)
                     : lez.titolo;
@@ -427,6 +429,8 @@ function paginaMateria(id) {
                 }
                 ol_1.append(li);
             });
+            if (mod.titolettoFinale)
+                ol_1.append(el("li", { class: "titoletto-lezioni" }, mod.titolettoFinale), el("li", { class: "lezione" }, el("p", { class: "attesa" }, "In preparazione")));
             dentro.append(ol_1);
         }
         else if (!(mod.attivita || []).length) {
@@ -435,7 +439,10 @@ function paginaMateria(id) {
         if ((mod.attivita || []).length) {
             var ul_2 = el("ul", { class: "attivita-elenco" });
             mod.attivita.forEach(function (a) { return ul_2.append(rigaAttivita(a)); });
-            dentro.append(el("div", { class: "fine-modulo" + (mod.revisione ? " in-standby" : "") }, el("h4", null, (mod.lezioni || []).length ? "Per tutto il modulo" : "Attività"), ul_2));
+            var conTitoletti = mod.titolettoFinale || (mod.lezioni || []).some(function (l) { return l.titoletto; });
+            if (conTitoletti)
+                dentro.append(el("p", { class: "titoletto-lezioni" }, "Per tutto il modulo"));
+            dentro.append(el("div", { class: "fine-modulo" + (mod.revisione ? " in-standby" : "") }, conTitoletti ? null : el("h4", null, (mod.lezioni || []).length ? "Per tutto il modulo" : "Attività"), ul_2));
         }
         box.append(dentro);
         return box;

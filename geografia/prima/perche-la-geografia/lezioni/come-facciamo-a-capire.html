@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dove siamo? – Geografia 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blu:#2C5872; --blu-chiaro:#E3EAE6; --sabbia:#EEF1EE; --testo:#1D2A30;
+    --g1:#B3412F; --g2:#2F7A5A; --g3:#6c5ce7; --g4:#d4a017; --grigio:#5B6B70;
+    --fisica:#2F7A5A; --umana:#B3412F;
+    --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+    --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--serif);
+       background:var(--sabbia);color:var(--testo);font-size:19px;line-height:1.55}
+  header{background:var(--blu);color:#fff;padding:28px 20px 22px;text-align:center}
+  header .sopra{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  header h1{margin:.2em 0 0;font-size:2.1rem}
+  nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:#fff;
+      border-bottom:1px solid #e3e0d8;position:sticky;top:0;z-index:5}
+  nav a{color:var(--blu);text-decoration:none;padding:6px 12px;border-radius:20px;background:var(--blu-chiaro);font-size:.9rem}
+  main{max-width:960px;margin:0 auto;padding:20px}
+  section{background:#fff;border-radius:16px;padding:22px 24px;margin:22px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  h1,h2,h3,nav a,.passi a,button,.domanda,.chip{font-family:var(--cond)}
+  h1{font-size:2.6rem!important;letter-spacing:.01em}
+  h2{font-size:1.9rem;color:var(--blu);margin-top:0;display:flex;align-items:center;gap:10px}
+  h2 .n{background:var(--blu);color:#fff;border-radius:50%;width:34px;height:34px;display:inline-flex;
+        align-items:center;justify-content:center;font-size:1rem;flex:none}
+  .domanda{background:var(--blu-chiaro);border-left:6px solid var(--blu);padding:14px 18px;border-radius:8px;
+           font-size:1.35rem;font-weight:700;margin:14px 0}
+  .domanda.grande{font-size:2rem;text-align:center;border-left:none;padding:26px}
+  .nota{font-size:.88rem;color:#55606c;background:#f4f2ec;border-radius:8px;padding:10px 14px}
+  .video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:12px 0}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .frasi{display:grid;gap:10px;margin:12px 0}
+  .frase{background:#fffaf0;border:1px dashed #d8c9a3;border-radius:10px;padding:12px 16px;font-style:italic;
+         cursor:pointer;transition:.2s}
+  .frase.nascosta{color:transparent;text-shadow:0 0 12px rgba(0,0,0,.35);user-select:none}
+  .oscurato{background:#f4f2ec;border-radius:10px;padding:14px 16px;color:#55606c}
+  button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:var(--blu);color:#fff}
+  button.sec{background:var(--blu-chiaro);color:var(--blu)}
+  .riga{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+  input[type=text]{font:inherit;padding:9px 12px;border:2px solid #cfd8e0;border-radius:10px;flex:1;min-width:200px}
+  .chip{display:inline-block;padding:7px 14px;border-radius:20px;background:#fff;border:2px solid #cfd8e0;
+        margin:4px;cursor:pointer;user-select:none;font-weight:600}
+  .chip.sel{border-color:var(--testo);box-shadow:0 0 0 3px rgba(0,0,0,.15);transform:scale(1.05)}
+  .deposito{min-height:60px;padding:8px;border-radius:12px;background:#f7f7f4;border:2px dashed #ddd;margin:10px 0}
+  .cesti{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .cesto{border-radius:12px;padding:10px;min-height:130px;border:3px solid;cursor:pointer;background:#fff}
+  .cesto h3{margin:0 0 6px;font-size:1rem}
+  .cesto .etichetta{transition:.3s}
+  .cesto .etichetta.coperta{filter:blur(6px)}
+  .c1{border-color:var(--g1)} .c1 h3{color:var(--g1)}
+  .c2{border-color:var(--g2)} .c2 h3{color:var(--g2)}
+  .c3{border-color:var(--g3)} .c3 h3{color:var(--g3)}
+  .c4{border-color:var(--g4)} .c4 h3{color:#a57c00}
+  .cf{border-color:var(--fisica)} .cf h3{color:var(--fisica)}
+  .cu{border-color:var(--umana)} .cu h3{color:var(--umana)}
+  .spiega p{margin:.6em 0}
+  .parola{font-weight:700;color:var(--blu)}
+  .etimo{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:18px 0;font-size:1.3rem}
+  .etimo .pezzo{background:var(--blu-chiaro);border-radius:12px;padding:12px 18px;text-align:center}
+  .etimo .pezzo b{display:block;font-size:1.6rem;color:var(--blu)}
+  .due{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+  .ramo{border-radius:12px;padding:14px 16px;color:#fff}
+  .ramo.f{background:var(--fisica)} .ramo.u{background:var(--umana)}
+  .ramo h3{margin:0 0 6px}
+  .coppie{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .coppie .col{display:grid;gap:8px;align-content:start}
+  .carta{padding:10px 14px;border-radius:10px;border:2px solid #cfd8e0;background:#fff;cursor:pointer;text-align:center}
+  .carta.sel{border-color:var(--blu);background:var(--blu-chiaro)}
+  .carta.ok{border-color:var(--g2);background:#e4f3ec;cursor:default}
+  .carta.no{animation:scuoti .35s}
+  @keyframes scuoti{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .vf{display:grid;gap:10px}
+  .vf .item{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+            padding:10px 14px;border-radius:10px;background:#f7f7f4}
+  .vf .item.giusto{background:#e4f3ec} .vf .item.sbagliato{background:#fbe6e0}
+  .vf .item .bt{display:flex;gap:6px}
+  .esito{font-weight:700;margin-top:8px}
+  .quaderno{background:#fffaf0;border:2px solid #e8d9b5;border-radius:12px;padding:16px 18px}
+  .quaderno .vuoto{display:inline-block;min-width:160px;border-bottom:2px solid #a89a78}
+  footer{text-align:center;color:var(--grigio);font-size:.85rem;padding:20px}
+  @media print{nav,button{display:none}section{box-shadow:none;break-inside:avoid}}
+  section{display:none}
+  section.attiva{display:block}
+  nav a.attiva{background:var(--blu);color:#fff}
+  .passi{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:16px;border-top:1px solid #eee}
+  .passi a{text-decoration:none;padding:10px 18px;border-radius:10px;background:var(--blu);color:#fff;font-weight:700}
+  .passi a.indietro{background:var(--blu-chiaro);color:var(--blu)}
+  .passi span{flex:1}
+  @media print{section{display:block}.passi{display:none}}
+  .link-favola{color:var(--blu);font-weight:700;text-decoration:underline dotted}
+  .velo{position:fixed;inset:0;background:rgba(20,30,40,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+  .velo.aperto{display:flex}
+  .finestra{background:#fff;border-radius:16px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:22px 26px;position:relative}
+  .finestra h3{color:var(--blu);margin-top:0}
+  .finestra .chiudi{position:absolute;top:12px;right:12px;padding:6px 12px}
+  .favola p{margin:.6em 0}
+  .ponte{background:var(--blu-chiaro);border-radius:10px;padding:12px 16px;margin-top:14px}
+  .ponte ol{margin:.4em 0;padding-left:1.3em}
+  .interdisc{margin-top:14px;display:inline-block}
+  .nuvola{min-height:60px;padding:8px;border-radius:12px;background:#f7f7f4;border:2px dashed #ddd;margin:10px 0}
+  .lo-sapevi{background:#eef6f1;border-left:6px solid var(--g2);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.95rem}
+  .da-inserire{background:#f4f2ec;border:2px dashed #c9c2b0;border-radius:12px;padding:30px;text-align:center;color:#55606c}
+  .anelli{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;min-height:56px;padding:8px;border-radius:12px;background:#f7f7f4}
+  .anello{background:var(--blu);color:#fff;border-radius:22px;padding:8px 14px;font-weight:600}
+  .freccia{color:var(--blu);font-size:1.4rem;font-weight:700}
+  .mazzo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+  .mazzo .carta.usata{visibility:hidden}
+  .builder{display:grid;gap:8px;margin:10px 0}
+  .builder .passo{display:flex;align-items:center;gap:8px}
+  .builder .passo span{color:var(--blu);font-weight:700;width:28px;text-align:center}
+  .impianto{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;max-width:1300px;margin:0 auto;padding:0 20px}
+  .indice-lezioni{position:sticky;top:16px;align-self:start;display:grid;gap:14px;padding-top:22px}
+  .indice-lezioni .tit{font:700 .95rem var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--grigio);margin:0}
+  .indice-lezioni a.lez{display:grid;gap:.3rem;background:#FAFBF9;border:1px solid #C9D2CE;border-radius:8px;padding:1rem 1.2rem;text-decoration:none;color:inherit;transition:.15s}
+  .indice-lezioni a.lez:hover{border-color:var(--blu)}
+  .indice-lezioni a.lez .n{font:700 1rem var(--cond);color:var(--blu)}
+  .indice-lezioni a.lez b{font:700 1.35rem/1.15 var(--cond)}
+  .indice-lezioni a.lez .d{color:var(--grigio);font-size:.95rem;line-height:1.45}
+  .indice-lezioni a.lez.qui{border:2px solid var(--blu);background:var(--blu-chiaro);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .indice-lezioni .altre{font:600 1rem var(--cond);color:var(--blu)}
+  .impianto main{max-width:none;margin:0;padding:20px 0}
+  .impianto nav{border-radius:0 0 12px 12px}
+  @media (max-width:900px){
+    .impianto{grid-template-columns:1fr;padding:0 12px}
+    .indice-lezioni{position:static;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);overflow-x:auto;padding-bottom:6px}
+    .indice-lezioni .tit,.indice-lezioni .altre{display:none}
+    .indice-lezioni a.lez .d{display:none}
+  }
+  @media print{.indice-lezioni{display:none}.impianto{display:block}}
+  .nuvola-voti{min-height:140px;padding:18px;border-radius:12px;background:#f7f7f4;border:2px dashed #ddd;margin:10px 0;
+    display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center}
+  .nuvola-voti .vuota{color:var(--grigio);font-style:italic}
+  .nuvola-voti .pv{position:relative;cursor:pointer;user-select:none;font-family:var(--cond);font-weight:700;line-height:1.05;
+    transition:font-size .25s,transform .15s}
+  .nuvola-voti .pv:active{transform:scale(.93)}
+  .nuvola-voti .pv sup{font-size:.8rem;font-family:var(--serif);font-weight:700;color:#fff;background:var(--testo);border-radius:9px;padding:0 6px;margin-left:3px;vertical-align:super}
+  .nuvola-voti .pv.pop{animation:pop .3s}
+  @keyframes pop{50%{transform:scale(1.2)}}
+  .podio{font-family:var(--cond);font-size:1.5rem;font-weight:700;margin:10px 0;padding-left:2.2rem}
+  .podio li span{color:var(--grigio);font-size:1rem;font-weight:600}
+
+  /* intestazione: percorso sopra, banner a due colonne (modulo | parte) */
+  .testata-su{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:6px 20px;padding:10px max(20px,calc((100% - 1260px)/2));font:600 1.05rem var(--cond)}
+  .testata-su a{color:var(--blu)}
+  .testata-su .percorso{margin:0;text-align:center;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grigio)}
+  header.banner{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:20px;text-align:left;padding:26px max(20px,calc((100% - 1260px)/2))}
+  header.banner .modulo{color:#fff;text-decoration:none;font:700 clamp(2.4rem,4.5vw,3.4rem)/1.05 var(--cond)}
+  header.banner .modulo:hover{text-decoration:underline}
+  header.banner h1{font-size:1.9rem!important;font-weight:600;line-height:1.1;opacity:.92;margin:0;text-align:left;border-left:2px solid rgba(255,255,255,.35);padding-left:22px}
+  @media (max-width:900px){.testata-su{grid-template-columns:1fr}.testata-su .percorso{text-align:left}}
+  @media (max-width:700px){header.banner{grid-template-columns:1fr;gap:6px}header.banner h1{text-align:left;border-left:0;padding-left:0}}
+  /* sfida tra 2-3 parole */
+  .et-sfida{font-family:var(--cond);font-weight:600}
+  .quante{min-width:44px}
+  .quante[aria-pressed="true"]{background:var(--blu);color:#fff}
+  .sfida{background:var(--blu-chiaro);border-radius:14px;padding:16px 18px;margin:12px 0}
+  .domanda-sfida{font:700 1.4rem var(--cond);margin:0 0 12px;text-align:center}
+  .sfidanti{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .sfidante{position:relative;font:700 clamp(1.6rem,3vw,2.4rem)/1.1 var(--cond);background:#fff;color:var(--testo);
+    border:3px solid var(--blu);border-radius:14px;padding:26px 14px;text-align:center;cursor:pointer;transition:transform .12s}
+  .sfidante:active{transform:scale(.96)}
+  .sfidante .tacche{display:block;margin-top:8px;font:700 1rem var(--serif);color:var(--grigio)}
+  .sfidante.pop{animation:pop .3s}
+  .piede-sfida{justify-content:space-between;margin-bottom:0}
+  #contaSfida{font-family:var(--cond);font-weight:600;color:var(--grigio)}
+  .nuvola-voti .pv{cursor:default}
+  /* carte girevoli (spunti dalla canzone) */
+  .indice-lezioni .tit + .lez{margin-top:-4px}
+  .girevoli{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .gira{perspective:900px;min-height:230px;cursor:pointer;border:0;padding:0;background:none;text-align:left;font:inherit;color:inherit}
+  .gira .dentro-carta{position:relative;width:100%;height:100%;min-height:230px;transition:transform .5s;transform-style:preserve-3d}
+  .gira.girata .dentro-carta{transform:rotateY(180deg)}
+  .gira .faccia{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .gira .fronte{background:var(--blu);color:#fff}
+  .gira .fronte .ic{font-size:2.2rem;line-height:1}
+  .gira .fronte b{font:700 1.45rem/1.1 var(--cond)}
+  .gira .fronte .dom{font-size:1rem;opacity:.95}
+  .gira .fronte .giu{margin-top:auto;font:600 .9rem var(--cond);opacity:.8}
+  .gira .retro{background:#fff;border:3px solid var(--blu);transform:rotateY(180deg);font-size:.98rem;line-height:1.45}
+  .gira .retro b{font:700 1.2rem var(--cond);color:var(--blu)}
+  /* scala degli strumenti */
+  .scala{list-style:none;margin:16px 0 8px;padding:0;display:flex;align-items:flex-end;gap:8px}
+  .scala li{flex:1}
+  .scala button{width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;
+    background:var(--blu-chiaro);color:var(--testo);border:2px solid transparent;border-radius:12px 12px 4px 4px;padding:10px 6px;font:700 1.05rem/1.1 var(--cond)}
+  .scala button .ic{font-size:1.8rem}
+  .scala button[aria-pressed="true"]{background:var(--blu);color:#fff}
+  .riquadro-idea{background:#fff;border:2px solid var(--blu-chiaro);border-radius:12px;padding:14px 18px;min-height:90px}
+  .riquadro-idea .vuota{color:var(--grigio);font-style:italic}
+  .riquadro-idea h4{margin:0 0 6px;font:700 1.35rem var(--cond);color:var(--blu)}
+  .riquadro-idea p{margin:.3em 0}
+  .tre{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+  .tre .pezzo{background:var(--blu-chiaro);border-radius:12px;padding:12px 16px;text-align:center}
+  .tre .pezzo b{display:block;font:700 1.5rem var(--cond);color:var(--blu)}
+  /* quale strumento */
+  .prova{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .prova li{background:#f7f7f4;border-radius:12px;padding:12px 16px;display:grid;gap:8px}
+  .prova .sit{font-weight:600}
+  .prova .opz{display:flex;flex-wrap:wrap;gap:6px}
+  .prova .opz button{background:#fff;color:var(--testo);border:2px solid #cfd8e0;font-size:.95rem;padding:6px 12px}
+  .prova .opz button.ok{background:var(--g2);border-color:var(--g2);color:#fff}
+  .prova .opz button.ko{border-color:var(--g1);color:var(--g1);text-decoration:line-through}
+  .prova .perche{font-size:.92rem;color:#3c4a50}
+  @media (max-width:700px){.scala{flex-direction:column;align-items:stretch}}
+  .serve{margin:8px 0 12px;padding-left:1.4rem;display:grid;gap:4px}
+  a.bottone{display:inline-block;font:600 1.05rem var(--cond);background:var(--blu);color:#fff;text-decoration:none;border-radius:10px;padding:9px 16px}
+  a.bottone.sec{background:var(--blu-chiaro);color:var(--blu)}
+  .nota-breve{font-size:.9rem;color:var(--grigio)}
+  .video-pk{border-radius:12px;overflow:hidden;margin:10px 0}
+  .video-pk iframe{display:block;width:100%;height:clamp(520px,62vw,680px);border:0}
+  .cardinali{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
+  .cardinali .pc{background:var(--blu-chiaro);border-radius:12px;padding:12px 14px;display:grid;gap:4px}
+  .cardinali .pc b{font:700 1.6rem var(--cond);color:var(--blu)}
+  .griglia-coord svg{width:100%;max-width:760px;display:block;margin:8px auto}
+  .griglia-coord .pt{fill:#fff;stroke:var(--blu);stroke-width:2.5;cursor:pointer}
+  .griglia-coord .pt:hover{fill:var(--blu-chiaro)}
+  .griglia-coord .pt.ok{fill:var(--g2);stroke:var(--g2)}
+  .griglia-coord .pt.ko{fill:var(--g1);stroke:var(--g1)}
+  .obiettivo{font:700 1.35rem var(--cond);color:var(--blu)}
+  .indice-lezioni .in-prep{display:grid;gap:.3rem;border:1px dashed #C9D2CE;border-radius:8px;padding:1rem 1.2rem;color:var(--grigio)}
+  .indice-lezioni .in-prep .n{font:700 1rem var(--cond)}
+  .indice-lezioni .in-prep b{font:700 1.2rem/1.15 var(--cond)}
+</style>
+</head>
+<body>
+
+<div class="testata-su"><a href="../../../index.html?classe=prima">← Geografia · prima: tutti i moduli</a><p class="percorso">Geografia · classe prima · Modulo 1 · Capitolo 2 · Parte 1</p></div>
+<header class="banner">
+  <a class="modulo" href="../index.html">Il laboratorio del geografo</a>
+  <h1>Dove siamo?</h1>
+</header>
+<div class="impianto">
+  <aside class="indice-lezioni" aria-label="Le lezioni dell'introduzione">
+    <p class="tit">La teoria</p>
+    <a class="lez" href="cos-e-la-geografia.html"><span class="n">Parte 1 · Nord Sud Ovest Est</span><b>Cos'è la geografia?</b><span class="d">Orientarsi e perdersi, viaggi e luoghi; l'idea principale, geografia fisica e umana, il lupo e l'agnello.</span></a>
+    <a class="lez" href="cosa-studia-la-geografia.html"><span class="n">Parte 2 · Alla fiera dell'Est</span><b>Cosa studia la geografia?</b><span class="d">Una scienza delle relazioni: la catena del Tevere, la ruota delle scienze amiche, il legame tra natura e persone.</span></a>
+    <a class="lez" href="perche-la-geografia.html"><span class="n">Parte 3 · Todo cambia</span><b>Perché la geografia?</b><span class="d">Paesaggio e ambiente, paesaggi umani, come cambia il paesaggio, la Convenzione europea del paesaggio.</span></a>
+    <p class="tit">Gli strumenti</p>
+    <a class="lez qui" aria-current="page" href="come-facciamo-a-capire.html"><span class="n">Parte 1 · Gli uccelli</span><b>Dove siamo?</b><span class="d">Il Sole e i punti cardinali, le stelle, il reticolato geografico e le coordinate.</span></a>
+    <div class="in-prep"><span class="n">Parte 2 · L'isola che non c'è</span><b>Come disegniamo la Terra?</b><span class="d">In preparazione</span></div>
+    <div class="in-prep"><span class="n">Parte 3</span><b>Come descriviamo la Terra e chi ci abita?</b><span class="d">In preparazione</span></div>
+    <a class="altre" href="../index.html#attivita">Altre attività dell'introduzione →</a>
+  </aside>
+  <div class="corpo">
+
+<nav>
+  <a href="#canzone">1. La canzone del giorno</a>
+  <a href="#brainstorming">2. Le nostre parole</a>
+  <a href="#spunti">3. Voliamo con gli uccelli</a>
+  <a href="#domanda">4. La domanda</a>
+  <a href="#idea">5. L'idea principale</a>
+  <a href="#video">6. Il video delle parole chiave</a>
+  <a href="#punti">7. I punti cardinali</a>
+  <a href="#reticolato">8. Il reticolato e le coordinate</a>
+  <a href="#verifica">9. Vero o falso?</a>
+</nav>
+
+<main data-prec="perche-la-geografia.html" data-prec-titolo="La teoria · Parte 3: Perché la geografia?">
+
+<!-- ============ 1. LA CANZONE DEL GIORNO ============ -->
+<section id="canzone">
+  <h2><span class="n">1</span> La canzone del giorno</h2>
+  <p><strong>Franco Battiato – «Gli uccelli»</strong> (1981)</p>
+
+  <div class="domanda">🎧 Mentre ascolti, rifletti: che cosa c'entra questa canzone con la geografia?</div>
+  <p class="nota">Annota parole, immagini, movimenti… tutto quello che secondo te ha a che fare con la geografia. Prova anche a chiudere gli occhi: che cosa vedi?</p>
+
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/S1AbSS9ME98" title="Gli uccelli"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <p>📄 Il testo lo puoi leggere qui: <a href="https://genius.com/Franco-battiato-gli-uccelli-lyrics" target="_blank" rel="noopener">Genius – Gli uccelli</a></p>
+
+  <h3>Alcune frasi della canzone</h3>
+  <div data-testo-privato="battiato-gli-uccelli"></div>
+</section>
+
+<!-- ============ 2. BRAINSTORMING ============ -->
+<section id="brainstorming">
+  <h2><span class="n">2</span> Le nostre parole</h2>
+  <p>Scriviamo tutte le parole che ci sono venute in mente durante l'ascolto.</p>
+  <div class="riga">
+    <input type="text" id="nuovaParola" placeholder="Scrivi una parola e premi Invio">
+    <button id="aggiungi">Aggiungi</button>
+    <button class="sec" id="svuota">Ricomincia</button>
+  </div>
+  <div class="nuvola-voti" id="nuvolaVoti" aria-live="polite"></div>
+
+  <p><strong>Ora sfidiamoci!</strong> Estraiamo a caso alcune parole e confrontiamole: quale è <strong>più importante per la geografia</strong>?
+     Ognuno sceglie la sua e le dà un voto: ogni voto fa crescere la parola nella nuvola.</p>
+  <div class="riga">
+    <span class="et-sfida">Parole in gara:</span>
+    <button class="sec quante" data-n="2" aria-pressed="true">2</button>
+    <button class="sec quante" data-n="3" aria-pressed="false">3</button>
+    <button id="nuovaSfida">🎲 Nuova sfida</button>
+  </div>
+  <div class="sfida" id="sfida" hidden>
+    <p class="domanda-sfida">Quale di queste parole è più importante per la geografia?</p>
+    <div class="sfidanti" id="sfidanti"></div>
+    <div class="riga piede-sfida">
+      <span id="contaSfida"></span>
+      <button class="sec" id="annullaVoto" disabled>↩ Annulla l'ultimo voto</button>
+    </div>
+  </div>
+  <div class="riga">
+    <button class="sec" id="azzeraVoti">Azzera i voti</button>
+    <button id="classifica">🏆 Le più geografiche</button>
+  </div>
+  <ol class="podio" id="podio" hidden></ol>
+</section>
+
+<!-- ============ 3. SPUNTI ============ -->
+<section id="spunti">
+  <h2><span class="n">3</span> Voliamo con gli uccelli</h2>
+  <p>Nella canzone ci sono sei immagini che portano dritte alla geografia. Leggete l'immagine, discutete in classe la domanda, poi girate la carta.</p>
+  <div class="girevoli" id="girevoli"></div>
+</section>
+
+<!-- ============ 4. LA DOMANDA ============ -->
+<section id="domanda">
+  <h2><span class="n">4</span> La domanda</h2>
+  <p>Gli uccelli vedono la Terra dall'alto e trovano la strada anche per migliaia di chilometri. Noi non sappiamo volare… Allora…</p>
+  <div class="domanda grande">Dove siamo? E come facciamo a saperlo?</div>
+  <p>Prova a rispondere con una frase: quali <strong>strumenti</strong> usiamo per orientarci e per sapere dove si trova un luogo?</p>
+  <div class="riga"><input type="text" id="rispostaMia" placeholder="Per sapere dove siamo usiamo…"></div>
+  <p class="nota">Tieni da parte la tua risposta: tra poco la confronteremo con l'idea principale della lezione.</p>
+
+  <h3>A che cosa ci serviranno gli strumenti?</h3>
+  <p>Chiediti: a quali domande saprò rispondere? Quali problemi riuscirò a risolvere? Per esempio, a che serve…</p>
+  <ul class="serve">
+    <li>🧭 orientarsi in un luogo che non conosci?</li>
+    <li>🧳 conoscere un luogo prima di andarci per un viaggio?</li>
+    <li>📊 avere informazioni su una popolazione o su un territorio?</li>
+    <li>🏞️ vedere un paesaggio senza esserci stati?</li>
+  </ul>
+  <p class="nota">Tieni a mente queste domande: ti aiuteranno a dare un significato agli argomenti che studieremo.</p>
+</section>
+
+<!-- ============ 5. IDEA PRINCIPALE ============ -->
+<section id="idea" class="spiega">
+  <h2><span class="n">5</span> L'idea principale</h2>
+  <p>Il geografo usa molti <span class="parola">strumenti</span>, che servono per:</p>
+  <ul class="serve">
+    <li>orientarci e muoverci nello spazio;</li>
+    <li>descrivere i territori e i paesaggi che attraversiamo e visitiamo;</li>
+    <li>conoscere meglio il nostro pianeta e chi lo abita.</li>
+  </ul>
+  <p>Gli esseri umani li hanno inventati un po' alla volta.
+     Tocca i gradini della scala: si sale dal più antico al più moderno, e ogni volta si vede la Terra un po' più «dall'alto».</p>
+  <ol class="scala" id="scala"></ol>
+  <div class="riquadro-idea" id="spiegaScala"><span class="vuota">Tocca un gradino per leggere la spiegazione.</span></div>
+
+  <p class="nota">🧭 In questa prima parte saliamo sul primo gradino: <strong>orientarsi</strong> con il Sole e le stelle e trovare la <strong>posizione</strong> di un luogo. Le carte saranno la Parte 2; foto, satelliti, grafici e Internet la Parte 3.</p>
+  <div class="riga"><button class="sec" id="confronta">Confronta con la tua risposta</button></div>
+  <div id="confronto" class="nota" hidden></div>
+
+</section>
+
+<!-- ============ 6. IL VIDEO ============ -->
+<section id="video">
+  <h2><span class="n">6</span> Il video delle parole chiave</h2>
+  <p>Guarda il video introduttivo <strong>Gli strumenti della geografia</strong> con il quaderno aperto.
+     Il video si ferma 12 volte: a ogni pausa scrivi sul quaderno la <span class="parola">parola chiave</span> che hai sentito, poi premi «Continua».</p>
+  <div class="video-pk">
+    <iframe src="video-parole-chiave.html" title="Gli strumenti della geografia: video con le parole chiave"
+            allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <p class="nota-breve">Video · 3 minuti · Premi «▶ Avvia» sotto il video; con «⛶ Schermo intero» le pause restano visibili.
+     Se non parte, <a href="https://www.youtube.com/watch?v=L8EoFlA_xtc" target="_blank" rel="noopener">aprilo su YouTube</a>.</p>
+  <p class="nota">Le parole chiave che scrivi ti serviranno alla fine, per costruire la mappa del modulo.</p>
+</section>
+
+<!-- ============ 7. I PUNTI CARDINALI ============ -->
+<section id="punti">
+  <h2><span class="n">7</span> I punti cardinali</h2>
+  <p>Il primo punto di riferimento usato dagli esseri umani per orientarsi è stato il <span class="parola">Sole</span>.
+     Guardando dove si trova il Sole troviamo i quattro <span class="parola">punti cardinali</span>, le direzioni fondamentali:</p>
+  <div class="cardinali">
+    <div class="pc"><b>Est</b><span>☀️↑ dove il Sole <strong>sorge</strong></span></div>
+    <div class="pc"><b>Ovest</b><span>☀️↓ dove il Sole <strong>tramonta</strong></span></div>
+    <div class="pc"><b>Sud</b><span>☀️ dove il Sole si trova <strong>a mezzogiorno</strong>, nel punto più alto del cielo</span></div>
+    <div class="pc"><b>Nord</b><span>⭐ la direzione <strong>opposta</strong> al Sud</span></div>
+  </div>
+  <p>I punti cardinali ci permettono di capire dove siamo e dove dobbiamo andare. <strong>E di notte?</strong>
+     I viaggiatori si orientavano con le <span class="parola">stelle</span>: nel nostro emisfero la Stella polare indica il Nord… proprio come fanno gli uccelli migratori!</p>
+  <h3>Dove guardo?</h3>
+  <p>Per ogni situazione scegli il punto cardinale giusto. Se serve, alzatevi in piedi e provate a girarvi!</p>
+  <ol class="prova" id="provaPC"></ol>
+  <div class="esito" id="esitoPC" aria-live="polite"></div>
+</section>
+
+<!-- ============ 8. IL RETICOLATO E LE COORDINATE ============ -->
+<section id="reticolato">
+  <h2><span class="n">8</span> Il reticolato e le coordinate</h2>
+  <p>Il Sole, i punti cardinali e le stelle ci fanno orientare, ma non ci dicono la <strong>posizione esatta</strong> di un luogo.
+     Per questo gli studiosi hanno inventato il <span class="parola">reticolato geografico</span>: una griglia immaginaria di linee che avvolgono la Terra.</p>
+  <div class="due">
+    <div class="ramo f"><h3>↔️ Paralleli</h3>Sono le linee <strong>orizzontali</strong>. Il più grande è l'<strong>Equatore</strong>, che divide la Terra in due metà, gli emisferi Nord e Sud.
+      La distanza di un luogo dall'Equatore si chiama <strong>latitudine</strong>.</div>
+    <div class="ramo u"><h3>↕️ Meridiani</h3>Sono le linee <strong>verticali</strong>. Quello di riferimento passa per <strong>Greenwich</strong>, vicino a Londra.
+      La distanza di un luogo da Greenwich si chiama <strong>longitudine</strong>.</div>
+  </div>
+  <p>Latitudine e longitudine sono le <span class="parola">coordinate geografiche</span> e si misurano in <strong>gradi</strong> (°).
+     Per esempio, Roma si trova circa a 42° di latitudine Nord e 12° di longitudine Est.</p>
+  <h3>Trova il punto</h3>
+  <p>Leggi le coordinate e tocca il punto giusto della griglia. Attento: prima la latitudine (Nord o Sud), poi la longitudine (Est o Ovest).</p>
+  <div class="riga"><span class="obiettivo" id="obiettivo"></span><button class="sec" id="nuovoPunto">🎲 Altro punto</button></div>
+  <div class="griglia-coord" id="grigliaCoord"></div>
+  <div class="esito" id="esitoCoord" aria-live="polite"></div>
+</section>
+
+<!-- ============ 9. VERO O FALSO ============ -->
+<section id="verifica">
+  <h2><span class="n">9</span> Vero o falso?</h2>
+  <div class="vf" id="vf"></div>
+  <div class="riga"><button id="correggi">Correggi</button></div>
+  <div class="esito" id="esitoVF"></div>
+
+  <h3>Per il quaderno</h3>
+  <div class="quaderno">
+    Completa e ricopia:<br><br>
+    Il Sole sorge a <span class="vuoto"></span> e tramonta a <span class="vuoto"></span>; a mezzogiorno si trova a <span class="vuoto"></span>.
+    Di notte ci si orienta con le <span class="vuoto"></span>.
+    Per trovare la posizione esatta di un luogo usiamo le coordinate geografiche: la <span class="vuoto"></span> (la distanza dall'Equatore)
+    e la <span class="vuoto"></span> (la distanza dal meridiano di Greenwich).
+  </div>
+</section>
+
+</main>
+  </div>
+</div>
+<footer>didattica.amnesiacreativa.it · Geografia 1</footer>
+
+<script>
+/* ---------- piccola memoria locale (facoltativa) ---------- */
+const CHIAVE="geo1-come-facciamo-a-capire";
+function leggi(){try{return JSON.parse(localStorage.getItem(CHIAVE))||{}}catch(e){return{}}}
+function salva(s){try{localStorage.setItem(CHIAVE,JSON.stringify(s))}catch(e){}}
+let stato=Object.assign({parole:[],brain:{},fu:{},risposta:""},leggi());
+
+
+/* ---------- 2. Brainstorming ---------- */
+/* nuvola di parole: cresce con i voti dati nelle sfide */
+if(!stato.voti)stato.voti={};
+if(!stato.uscite)stato.uscite={};
+const COLORI=["#2C5872","#B3412F","#2F7A5A","#6c5ce7","#a57c00","#1D2A30"];
+function disegnaBrain(){
+  const box=document.getElementById("nuvolaVoti"); box.innerHTML="";
+  if(!stato.parole.length){box.innerHTML='<span class="vuota">Qui compariranno le vostre parole…</span>';return;}
+  stato.parole.forEach((p,i)=>{
+    const v=stato.voti[p]||0, s=document.createElement("span");
+    s.className="pv"; s.style.color=COLORI[i%COLORI.length];
+    s.style.fontSize=Math.min(1.15+v*0.3,4.2)+"rem";
+    s.textContent=p; if(v){const n=document.createElement("sup");n.textContent=v;s.appendChild(n);}
+    s.dataset.p=p; box.appendChild(s);
+  });
+}
+function mostraPodio(){
+  const ol=document.getElementById("podio"); ol.innerHTML="";
+  const top=stato.parole.filter(p=>(stato.voti[p]||0)>0).sort((a,b)=>(stato.voti[b]||0)-(stato.voti[a]||0)).slice(0,5);
+  if(!top.length){ol.innerHTML='<li>Nessun voto ancora: fate qualche sfida!</li>';}
+  top.forEach(p=>{const li=document.createElement("li");li.innerHTML=p.replace(/</g,"&lt;")+' <span>('+stato.voti[p]+(stato.voti[p]===1?" voto":" voti")+')</span>';ol.appendChild(li);});
+  ol.hidden=false;
+}
+/* la sfida: 2 o 3 parole a caso, preferendo quelle uscite meno volte */
+let quante=2, inGara=[], votiSfida={}, ultimi=[], sfidaN=0;
+document.querySelectorAll(".quante").forEach(b=>b.onclick=()=>{
+  quante=+b.dataset.n; document.querySelectorAll(".quante").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+function estrai(){
+  const pool=stato.parole.slice(); if(pool.length<2)return null;
+  const n=Math.min(quante,pool.length);
+  for(let t=0;t<20;t++){
+    const ord=pool.map(p=>[(stato.uscite[p]||0)+Math.random()*1.5,p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,n);
+    if(ord.slice().sort().join("|")!==inGara.slice().sort().join("|")||t===19)return ord;
+  }
+}
+function disegnaSfida(){
+  const box=document.getElementById("sfidanti"); box.innerHTML="";
+  inGara.forEach(p=>{
+    const b=document.createElement("button"); b.type="button"; b.className="sfidante";
+    b.innerHTML=p.replace(/</g,"&lt;")+'<span class="tacche"></span>';
+    b.onclick=()=>vota(p,b); box.appendChild(b); aggiornaTacche(b,p);
+  });
+  aggiornaConta();
+}
+function aggiornaTacche(b,p){const v=votiSfida[p]||0;b.querySelector(".tacche").textContent=v?("✋ "+v+(v===1?" voto":" voti")):"\u00a0";}
+function aggiornaConta(){
+  const tot=Object.values(votiSfida).reduce((a,b)=>a+b,0);
+  document.getElementById("contaSfida").textContent="Sfida "+sfidaN+" · voti dati: "+tot;
+  document.getElementById("annullaVoto").disabled=!ultimi.length;
+}
+function vota(p,b){
+  stato.voti[p]=(stato.voti[p]||0)+1; votiSfida[p]=(votiSfida[p]||0)+1; ultimi.push(p); salva(stato);
+  disegnaBrain(); aggiornaTacche(b,p); aggiornaConta();
+  b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+  const w=[...document.querySelectorAll('#nuvolaVoti .pv')].find(x=>x.dataset.p===p); if(w)w.classList.add("pop");
+  if(!document.getElementById("podio").hidden)mostraPodio();
+}
+document.getElementById("nuovaSfida").onclick=()=>{
+  const g=estrai(), sf=document.getElementById("sfida");
+  if(!g){sf.hidden=false;document.getElementById("sfidanti").innerHTML='<p>Servono almeno due parole: scrivetele qui sopra!</p>';document.getElementById("contaSfida").textContent="";return;}
+  inGara=g; g.forEach(p=>stato.uscite[p]=(stato.uscite[p]||0)+1); salva(stato);
+  votiSfida={}; ultimi=[]; sfidaN++; sf.hidden=false; disegnaSfida();
+};
+document.getElementById("annullaVoto").onclick=()=>{
+  const p=ultimi.pop(); if(!p)return;
+  stato.voti[p]=Math.max(0,(stato.voti[p]||0)-1); votiSfida[p]=Math.max(0,(votiSfida[p]||0)-1); salva(stato);
+  disegnaBrain(); disegnaSfida(); if(!document.getElementById("podio").hidden)mostraPodio();
+};
+document.getElementById("azzeraVoti").onclick=()=>{stato.voti={};stato.uscite={};votiSfida={};ultimi=[];sfidaN=0;inGara=[];salva(stato);disegnaBrain();document.getElementById("sfida").hidden=true;document.getElementById("podio").hidden=true;};
+document.getElementById("classifica").onclick=mostraPodio;
+const input=document.getElementById("nuovaParola");
+function aggiungi(){
+  const p=input.value.trim().toLowerCase(); if(!p)return;
+  if(!stato.parole.includes(p)) stato.parole.push(p);
+  input.value=""; salva(stato); disegnaBrain(); disegnaFU();
+}
+document.getElementById("aggiungi").onclick=aggiungi;
+input.addEventListener("keydown",e=>{if(e.key==="Enter")aggiungi();});
+document.getElementById("svuota").onclick=()=>{
+  if(!stato.parole.length)return;
+  stato={parole:[],brain:{},fu:{},voti:{},uscite:{},risposta:stato.risposta}; votiSfida={};ultimi=[];sfidaN=0;inGara=[]; salva(stato); disegnaBrain(); disegnaFU(); document.getElementById("podio").hidden=true; document.getElementById("sfida").hidden=true;
+};
+
+function disegnaFU(){}
+
+/* ---------- 3. Carte girevoli: gli spunti della canzone ---------- */
+const SPUNTI=[
+  ["☁️","Le nuvole","Gli uccelli volano tra le nuvole. Che cosa ci dicono le nuvole sul tempo che farà?",
+   "<b>Il tempo e il clima</b><br>Le nuvole portano pioggia e neve: osservarle serve a prevedere il tempo. Oggi i satelliti le fotografano dall'alto: sono le immagini che vedi nelle previsioni del meteo."],
+  ["✈️","Meglio degli aeroplani","Gli uccelli volano senza motore e senza carte. Come hanno fatto le persone a vedere la Terra dall'alto?",
+   "<b>Vedere dall'alto</b><br>Prima si saliva su montagne e torri; poi sono arrivati le mongolfiere, gli aerei e infine i satelliti. Ogni passo ha cambiato il modo di disegnare le carte."],
+  ["🪐","Il sistema solare","La canzone guarda ancora più in alto, fino ai pianeti. Che posto ha la Terra nel sistema solare?",
+   "<b>Il Sole, primo punto di riferimento</b><br>La Terra è uno dei pianeti che girano intorno al Sole. Il Sole sorge sempre dalla stessa parte, a Est: per questo è stato il primo strumento per orientarsi."],
+  ["🧭","La migrazione","Ogni anno molti uccelli percorrono migliaia di chilometri e tornano nello stesso posto. Come fanno a non perdersi?",
+   "<b>Orientarsi</b><br>Gli uccelli migratori usano il Sole di giorno, le stelle di notte e il campo magnetico della Terra, come una bussola interna. Anche le persone migrano: per lavoro, per studio, per fuggire da una guerra."],
+  ["🍂","Il cambio di stagione","Gli uccelli partono in autunno e tornano in primavera. Perché cambiano le stagioni?",
+   "<b>La Terra si muove</b><br>Le stagioni dipendono dal giro della Terra intorno al Sole e dall'inclinazione del suo asse. Cambiano la luce, la temperatura e il cibo: per questo molti animali si spostano."],
+  ["🦅","Il cambio di prospettiva","Che cosa vede un uccello che noi, da terra, non vediamo?",
+   "<b>A volo d'uccello</b><br>Dall'alto si capisce la forma di un luogo: dove sono le strade, i fiumi, le case. Le carte geografiche sono proprio disegni della Terra vista dall'alto, come la vedrebbe un uccello."]
+];
+(function(){
+  const box=document.getElementById("girevoli");
+  SPUNTI.forEach(([ic,t,dom,retro])=>{
+    const b=document.createElement("button"); b.type="button"; b.className="gira"; b.setAttribute("aria-pressed","false");
+    b.innerHTML='<div class="dentro-carta"><div class="faccia fronte"><span class="ic">'+ic+'</span><b>'+t+'</b><span class="dom">'+dom+'</span><span class="giu">Tocca per girare ↻</span></div>'+
+      '<div class="faccia retro">'+retro+'</div></div>';
+    b.onclick=()=>{b.classList.toggle("girata");b.setAttribute("aria-pressed",b.classList.contains("girata"));};
+    box.appendChild(b);
+  });
+})();
+
+/* ---------- 4. Risposta personale ---------- */
+const risp=document.getElementById("rispostaMia");
+risp.value=stato.risposta||"";
+risp.addEventListener("input",()=>{stato.risposta=risp.value; salva(stato);});
+
+/* ---------- 5. La scala degli strumenti ---------- */
+const SCALA=[
+  ["☀️","Il Sole","Il primo punto di riferimento",
+   "<p>Il Sole sorge a Est e tramonta a Ovest; a mezzogiorno, da noi, si trova a Sud.</p><p>Con il Sole si trovano i <span class=\"parola\">punti cardinali</span>: Nord, Sud, Est, Ovest. Di notte si usavano le stelle; poi è arrivata la bussola.</p>"],
+  ["🗺️","Le carte","Disegnare il territorio",
+   "<p>Da migliaia di anni le persone disegnano i luoghi in cui vivono e viaggiano.</p><p>Una <span class=\"parola\">carta geografica</span> è un disegno <strong>ridotto, approssimato e simbolico</strong> di un territorio, piccolo come un quartiere o grande come il mondo.</p>"],
+  ["📷","Le fotografie","L'immagine reale",
+   "<p>Con la fotografia, e poi con le foto scattate da mongolfiere e aerei, si è avuta per la prima volta un'immagine <strong>reale e precisa</strong> di un territorio.</p><p>La foto mostra tutto, anche quello che la carta tralascia; ma non ha la legenda e non dice i nomi dei luoghi.</p>"],
+  ["🛰️","I satelliti","La Terra vista dallo spazio",
+   "<p>I satelliti girano intorno alla Terra e la fotografano di continuo. Le <span class=\"parola\">immagini satellitari</span> servono per fare le carte, per il meteo, per controllare boschi, ghiacciai e città.</p><p>È lo sguardo più «da uccello» di tutti… anzi, molto più in alto!</p>"],
+  ["📱","Google Maps e Google Earth","Gli strumenti online",
+   "<p>Oggi sul telefono abbiamo carte e immagini satellitari insieme: possiamo passare dalla carta alla foto, cercare un indirizzo, calcolare un percorso.</p><p>Ma per usarli bene servono le stesse cose di sempre: sapere dove sono i punti cardinali e saper leggere una carta.</p>"]
+];
+(function(){
+  const ol=document.getElementById("scala"), out=document.getElementById("spiegaScala");
+  SCALA.forEach(([ic,t,sott,testo],i)=>{
+    const li=document.createElement("li"), b=document.createElement("button");
+    b.type="button"; b.style.minHeight=(70+i*26)+"px"; b.setAttribute("aria-pressed","false");
+    b.innerHTML='<span class="ic">'+ic+'</span>'+t;
+    b.onclick=()=>{ol.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+      out.innerHTML='<h4>'+ic+' '+t+' · '+sott+'</h4>'+testo;};
+    li.appendChild(b); ol.appendChild(li);
+  });
+})();
+
+document.getElementById("confronta").onclick=()=>{
+  const c=document.getElementById("confronto");
+  const r=(stato.risposta||"").trim();
+  c.hidden=false;
+  c.innerHTML=(r?"<strong>La tua risposta:</strong> «"+r.replace(/</g,"&lt;")+"»<br><br>":"")+
+    "<strong>Controlla:</strong> hai parlato del <em>Sole</em> e dei <em>punti cardinali</em>? delle <em>stelle</em>? "+
+    "delle <em>carte</em>, dei <em>satelliti</em> o di <em>Google Maps</em>? Che cosa aggiungeresti adesso alla tua frase?";
+};
+
+/* ---------- 7. Dove guardo? ---------- */
+(function(){
+  const PC=["Nord","Est","Sud","Ovest"];
+  const SIT=[
+    ["Ti alzi presto e guardi il Sole che sorge. Verso dove guardi?",1,"Il Sole sorge a Est."],
+    ["A Ostia guardi il Sole che tramonta sul mare. Verso dove guardi?",3,"Il Sole tramonta a Ovest."],
+    ["È mezzogiorno e guardi il Sole, nel punto più alto del cielo. Verso dove guardi?",2,"A mezzogiorno il Sole si trova a Sud."],
+    ["Di notte trovi la Stella polare. Verso dove guardi?",0,"Nel nostro emisfero la Stella polare indica il Nord."],
+    ["Il Sole sorge alla tua destra. Verso dove sei girato?",0,"Se l'Est è a destra, davanti a te c'è il Nord."],
+    ["A mezzogiorno hai il Sole alle spalle. Verso dove guardi?",0,"Il Sole è a Sud, dietro di te: davanti hai il Nord."]
+  ];
+  const ol=document.getElementById("provaPC"); let fatte=0, giuste=0;
+  SIT.forEach(([sit,g,perche])=>{
+    const li=document.createElement("li"); let finito=false, errore=false;
+    li.innerHTML='<span class="sit">'+sit+'</span><div class="opz"></div><span class="perche" hidden>'+perche+'</span>';
+    PC.forEach((p,k)=>{const b=document.createElement("button");b.type="button";b.textContent=p;
+      b.onclick=()=>{ if(finito)return;
+        if(k===g){b.className="ok";finito=true;fatte++;if(!errore)giuste++;li.querySelector(".perche").hidden=false;
+          if(fatte===SIT.length)document.getElementById("esitoPC").textContent="🧭 Hai indovinato al primo colpo "+giuste+" situazioni su "+SIT.length+".";}
+        else{b.className="ko";b.disabled=true;errore=true;} };
+      li.querySelector(".opz").appendChild(b);});
+    ol.appendChild(li);
+  });
+})();
+
+/* ---------- 8. Trova il punto ---------- */
+(function(){
+  const LON=[-90,-60,-30,0,30,60,90], LAT=[60,30,0,-30,-60];
+  const X=lo=>70+(lo+90)*3, Y=la=>40+(60-la)*2.4;
+  const nome=(la,lo)=>(la===0?"0° (Equatore)":Math.abs(la)+"° "+(la>0?"Nord":"Sud"))+" · "+(lo===0?"0° (Greenwich)":Math.abs(lo)+"° "+(lo>0?"Est":"Ovest"));
+  let s='<svg viewBox="0 0 680 370" role="img" aria-label="Griglia di paralleli e meridiani">';
+  s+='<rect x="70" y="40" width="540" height="288" rx="10" fill="#dceaf2"/>';
+  LAT.forEach(la=>{const eq=la===0;s+='<line x1="70" x2="610" y1="'+Y(la)+'" y2="'+Y(la)+'" stroke="'+(eq?'#2F7A5A':'#7f9aa8')+'" stroke-width="'+(eq?3:1.5)+'"/>'+
+    '<text x="62" y="'+(Y(la)+5)+'" text-anchor="end" font-size="14" fill="#1D2A30">'+(la===0?"0°":Math.abs(la)+"°"+(la>0?"N":"S"))+'</text>';});
+  LON.forEach(lo=>{const gr=lo===0;s+='<line y1="40" y2="328" x1="'+X(lo)+'" x2="'+X(lo)+'" stroke="'+(gr?'#B3412F':'#7f9aa8')+'" stroke-width="'+(gr?3:1.5)+'"/>'+
+    '<text y="350" x="'+X(lo)+'" text-anchor="middle" font-size="14" fill="#1D2A30">'+(lo===0?"0°":Math.abs(lo)+"°"+(lo>0?"E":"O"))+'</text>';});
+  s+='<text x="606" y="'+(Y(0)-8)+'" text-anchor="end" font-size="13" font-weight="700" fill="#2F7A5A">Equatore</text>';
+  s+='<text x="'+(X(0)+6)+'" y="56" font-size="13" font-weight="700" fill="#B3412F">Greenwich</text>';
+  s+='<text x="340" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1D2A30">NORD ↑</text>';
+  LAT.forEach(la=>LON.forEach(lo=>{s+='<circle class="pt" data-la="'+la+'" data-lo="'+lo+'" cx="'+X(lo)+'" cy="'+Y(la)+'" r="11"/>';}));
+  s+='</svg>';
+  const box=document.getElementById("grigliaCoord"); box.innerHTML=s;
+  const ob=document.getElementById("obiettivo"), es=document.getElementById("esitoCoord");
+  let meta=null, punti=0, tentativi=0;
+  function nuovo(){
+    box.querySelectorAll(".pt").forEach(c=>c.classList.remove("ok","ko"));
+    let la,lo; do{la=LAT[Math.floor(Math.random()*LAT.length)];lo=LON[Math.floor(Math.random()*LON.length)];}while(meta&&la===meta[0]&&lo===meta[1]);
+    meta=[la,lo]; ob.textContent="📍 Trova: "+nome(la,lo); es.textContent=tentativi?("Punti trovati: "+punti+" su "+tentativi):"";
+  }
+  box.querySelectorAll(".pt").forEach(c=>c.addEventListener("click",()=>{
+    const la=+c.dataset.la, lo=+c.dataset.lo;
+    if(la===meta[0]&&lo===meta[1]){c.classList.add("ok");punti++;tentativi++;es.textContent="✅ Giusto! Punti trovati: "+punti+" su "+tentativi;setTimeout(nuovo,1100);}
+    else{c.classList.add("ko");tentativi++;es.textContent="❌ Questo punto è "+nome(la,lo)+". Riprova!";setTimeout(()=>c.classList.remove("ko"),900);}
+  }));
+  document.getElementById("nuovoPunto").onclick=nuovo; nuovo();
+})();
+
+/* ---------- 9. Vero o falso ---------- */
+const VF=[
+  ["Il Sole sorge a Est e tramonta a Ovest.",true],
+  ["A mezzogiorno il Sole si trova a Nord.",false],
+  ["Di notte i viaggiatori si orientavano con le stelle.",true],
+  ["I paralleli sono linee verticali.",false],
+  ["L'Equatore è il parallelo più grande e divide la Terra in due emisferi.",true],
+  ["La longitudine è la distanza di un luogo dal meridiano di Greenwich.",true],
+  ["Latitudine e longitudine si misurano in chilometri.",false]
+];
+(function(){
+  const box=document.getElementById("vf");
+  VF.forEach(([t])=>{const it=document.createElement("div");it.className="item";
+    it.innerHTML='<span>'+t+'</span><span class="bt"><button class="sec" data-v="1">Vero</button><button class="sec" data-v="0">Falso</button></span>';
+    it.querySelectorAll("button").forEach(b=>b.onclick=()=>{it.dataset.r=b.dataset.v;
+      it.querySelectorAll("button").forEach(x=>x.className="sec"); b.className="";});
+    box.appendChild(it);});
+  document.getElementById("correggi").onclick=()=>{let ok=0;
+    box.querySelectorAll(".item").forEach((it,i)=>{it.classList.remove("giusto","sbagliato");
+      if(it.dataset.r===undefined)return; const g=(it.dataset.r==="1")===VF[i][1];
+      it.classList.add(g?"giusto":"sbagliato"); if(g)ok++;});
+    document.getElementById("esitoVF").textContent="Risposte giuste: "+ok+" su "+VF.length;};
+})();
+
+disegnaBrain();
+
+/* ---------- una parte alla volta, con link avanti/indietro ---------- */
+(function(){
+  const parti=[...document.querySelectorAll("main section")];
+  const voci=[...document.querySelectorAll("nav a")];
+  parti.forEach((s,i)=>{
+    const d=document.createElement("div"); d.className="passi";
+    const m=document.querySelector("main");
+    const titolo=x=>{const c=x.querySelector("h2").cloneNode(true);c.querySelector(".n")?.remove();return c.textContent.trim();};
+    const prec=parti[i-1], succ=parti[i+1];
+    const precEst=!prec&&m.dataset.prec, succEst=!succ&&m.dataset.succ;
+    d.innerHTML=(precEst?'<a class="indietro" href="'+m.dataset.prec+'">← '+m.dataset.precTitolo+'</a>':'')+(prec?'<a class="indietro" href="#'+prec.id+'">← '+titolo(prec)+'</a>':'')+'<span></span>'+(succEst?'<a href="'+m.dataset.succ+'">'+m.dataset.succTitolo+' →</a>':'')+
+                (succ?'<a href="#'+succ.id+'">'+titolo(succ)+' →</a>':'');
+    s.appendChild(d);
+  });
+  function mostra(){
+    const id=(location.hash||"").slice(1);
+    const att=parti.find(s=>s.id===id)||parti[0];
+    parti.forEach(s=>s.classList.toggle("attiva",s===att));
+    voci.forEach(a=>a.classList.toggle("attiva",a.getAttribute("href")==="#"+att.id));
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",mostra); mostra();
+})();
+</script>
+<script src="../../../../assets/barra.js"></script>
+<script src="../../../../assets/testi-privati.js"></script>
+</body>
+</html>
