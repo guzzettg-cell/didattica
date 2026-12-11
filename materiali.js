@@ -67,11 +67,11 @@ var MODULI = [
     classe: "prima",
     percorso: "intro",
     etichetta: "Introduzione",
-    titolo: "Perché la geografia?",
+    titolo: "Il laboratorio del geografo",
     /* revisione: true,*/
     libri: ["paesaggi"],
     descrizione: "Prima di cominciare: che cosa studia la geografia, perché è utile e come si studia. La Terra vista da fuori, le foto più famose, astronauti, cosmonauti e taikonauti. Libro: pp. XI, A2–A3.",
-    link: "geografia/prima/perche-la-geografia/index.html",
+    link: "geografia/prima/perche-la-geografia/lezioni/cos-e-la-geografia.html",
     lezioni: [
       {
         titolo: "Cos'è la geografia?",
