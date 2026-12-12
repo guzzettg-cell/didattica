@@ -8,3 +8,12 @@ geografia/prima/strumenti/video/*.m4v
 # Testi protetti dal diritto d'autore: restano solo sul computer (e sulla chiavetta per la LIM), non vanno mai online.
 # Le pagine li mostrano se il file c'è; online compare un riquadro «testo letto in classe». Vedi ISTRUZIONI.md.
 privati/
+
+# Il programma per sincronizzare il sito: resta solo sul Mac
+Sincronizza il sito.command
+
+# File personali o di passaggio: restano solo sul Mac, non vanno sul sito
+Codici PDP – Quadro 10.html
+leopardi-ripasso-nuove-fasi.zip
+elenco-offline copia.json
+@Pagina docente.webloc
