@@ -112,6 +112,15 @@ var MODULI = [
         link: "geografia/prima/perche-la-geografia/lezioni/vicino-lontano.html", uso: ["lim"],
         data: "2026-11-06",
         attivita: []
+      },
+      {
+        titolo: "Come disegniamo la Terra?",
+        libri: ["paesaggi"],
+        pagine: "A8–A13",
+        descrizione: "Con «L'isola che non c'è» (Bennato): le carte ridotte, approssimate e simboliche, la legenda, dal globo alla carta, la riduzione in scala, carte fisiche, politiche e tematiche, le curve di livello. Progetto: la carta della mia isola che non c'è.",
+        link: "geografia/prima/perche-la-geografia/lezioni/come-disegniamo-la-terra.html", uso: ["lim"],
+        data: "2026-12-12",
+        attivita: []
       }
     ],
     attivita: [

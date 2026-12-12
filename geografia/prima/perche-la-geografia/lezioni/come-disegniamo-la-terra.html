@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come disegniamo la Terra? – Geografia 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blu:#2C5872; --blu-chiaro:#E3EAE6; --sabbia:#EEF1EE; --testo:#1D2A30;
+    --g1:#B3412F; --g2:#2F7A5A; --g3:#6c5ce7; --g4:#d4a017; --grigio:#5B6B70;
+    --fisica:#2F7A5A; --umana:#B3412F;
+    --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+    --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--serif);
+       background:var(--sabbia);color:var(--testo);font-size:19px;line-height:1.55}
+  header{background:var(--blu);color:#fff;padding:28px 20px 22px;text-align:center}
+  header .sopra{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  header h1{margin:.2em 0 0;font-size:2.1rem}
+  nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:#fff;
+      border-bottom:1px solid #e3e0d8;position:sticky;top:0;z-index:5}
+  nav a{color:var(--blu);text-decoration:none;padding:6px 12px;border-radius:20px;background:var(--blu-chiaro);font-size:.9rem}
+  main{max-width:960px;margin:0 auto;padding:20px}
+  section{background:#fff;border-radius:16px;padding:22px 24px;margin:22px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  h1,h2,h3,nav a,.passi a,button,.domanda,.chip{font-family:var(--cond)}
+  h1{font-size:2.6rem!important;letter-spacing:.01em}
+  h2{font-size:1.9rem;color:var(--blu);margin-top:0;display:flex;align-items:center;gap:10px}
+  h2 .n{background:var(--blu);color:#fff;border-radius:50%;width:34px;height:34px;display:inline-flex;
+        align-items:center;justify-content:center;font-size:1rem;flex:none}
+  .domanda{background:var(--blu-chiaro);border-left:6px solid var(--blu);padding:14px 18px;border-radius:8px;
+           font-size:1.35rem;font-weight:700;margin:14px 0}
+  .domanda.grande{font-size:2rem;text-align:center;border-left:none;padding:26px}
+  .nota{font-size:.88rem;color:#55606c;background:#f4f2ec;border-radius:8px;padding:10px 14px}
+  .video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:12px 0}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .frasi{display:grid;gap:10px;margin:12px 0}
+  .frase{background:#fffaf0;border:1px dashed #d8c9a3;border-radius:10px;padding:12px 16px;font-style:italic;
+         cursor:pointer;transition:.2s}
+  .frase.nascosta{color:transparent;text-shadow:0 0 12px rgba(0,0,0,.35);user-select:none}
+  .oscurato{background:#f4f2ec;border-radius:10px;padding:14px 16px;color:#55606c}
+  button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:var(--blu);color:#fff}
+  button.sec{background:var(--blu-chiaro);color:var(--blu)}
+  .riga{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+  input[type=text]{font:inherit;padding:9px 12px;border:2px solid #cfd8e0;border-radius:10px;flex:1;min-width:200px}
+  .chip{display:inline-block;padding:7px 14px;border-radius:20px;background:#fff;border:2px solid #cfd8e0;
+        margin:4px;cursor:pointer;user-select:none;font-weight:600}
+  .chip.sel{border-color:var(--testo);box-shadow:0 0 0 3px rgba(0,0,0,.15);transform:scale(1.05)}
+  .deposito{min-height:60px;padding:8px;border-radius:12px;background:#f7f7f4;border:2px dashed #ddd;margin:10px 0}
+  .cesti{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .cesto{border-radius:12px;padding:10px;min-height:130px;border:3px solid;cursor:pointer;background:#fff}
+  .cesto h3{margin:0 0 6px;font-size:1rem}
+  .cesto .etichetta{transition:.3s}
+  .cesto .etichetta.coperta{filter:blur(6px)}
+  .c1{border-color:var(--g1)} .c1 h3{color:var(--g1)}
+  .c2{border-color:var(--g2)} .c2 h3{color:var(--g2)}
+  .c3{border-color:var(--g3)} .c3 h3{color:var(--g3)}
+  .c4{border-color:var(--g4)} .c4 h3{color:#a57c00}
+  .cf{border-color:var(--fisica)} .cf h3{color:var(--fisica)}
+  .cu{border-color:var(--umana)} .cu h3{color:var(--umana)}
+  .spiega p{margin:.6em 0}
+  .parola{font-weight:700;color:var(--blu)}
+  .etimo{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:18px 0;font-size:1.3rem}
+  .etimo .pezzo{background:var(--blu-chiaro);border-radius:12px;padding:12px 18px;text-align:center}
+  .etimo .pezzo b{display:block;font-size:1.6rem;color:var(--blu)}
+  .due{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+  .ramo{border-radius:12px;padding:14px 16px;color:#fff}
+  .ramo.f{background:var(--fisica)} .ramo.u{background:var(--umana)}
+  .ramo h3{margin:0 0 6px}
+  .coppie{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .coppie .col{display:grid;gap:8px;align-content:start}
+  .carta{padding:10px 14px;border-radius:10px;border:2px solid #cfd8e0;background:#fff;cursor:pointer;text-align:center}
+  .carta.sel{border-color:var(--blu);background:var(--blu-chiaro)}
+  .carta.ok{border-color:var(--g2);background:#e4f3ec;cursor:default}
+  .carta.no{animation:scuoti .35s}
+  @keyframes scuoti{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .vf{display:grid;gap:10px}
+  .vf .item{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+            padding:10px 14px;border-radius:10px;background:#f7f7f4}
+  .vf .item.giusto{background:#e4f3ec} .vf .item.sbagliato{background:#fbe6e0}
+  .vf .item .bt{display:flex;gap:6px}
+  .esito{font-weight:700;margin-top:8px}
+  .quaderno{background:#fffaf0;border:2px solid #e8d9b5;border-radius:12px;padding:16px 18px}
+  .quaderno .vuoto{display:inline-block;min-width:160px;border-bottom:2px solid #a89a78}
+  footer{text-align:center;color:var(--grigio);font-size:.85rem;padding:20px}
+  @media print{nav,button{display:none}section{box-shadow:none;break-inside:avoid}}
+  section{display:none}
+  section.attiva{display:block}
+  nav a.attiva{background:var(--blu);color:#fff}
+  .passi{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:16px;border-top:1px solid #eee}
+  .passi a{text-decoration:none;padding:10px 18px;border-radius:10px;background:var(--blu);color:#fff;font-weight:700}
+  .passi a.indietro{background:var(--blu-chiaro);color:var(--blu)}
+  .passi span{flex:1}
+  @media print{section{display:block}.passi{display:none}}
+  .link-favola{color:var(--blu);font-weight:700;text-decoration:underline dotted}
+  .velo{position:fixed;inset:0;background:rgba(20,30,40,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+  .velo.aperto{display:flex}
+  .finestra{background:#fff;border-radius:16px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:22px 26px;position:relative}
+  .finestra h3{color:var(--blu);margin-top:0}
+  .finestra .chiudi{position:absolute;top:12px;right:12px;padding:6px 12px}
+  .favola p{margin:.6em 0}
+  .ponte{background:var(--blu-chiaro);border-radius:10px;padding:12px 16px;margin-top:14px}
+  .ponte ol{margin:.4em 0;padding-left:1.3em}
+  .interdisc{margin-top:14px;display:inline-block}
+  .nuvola{min-height:60px;padding:8px;border-radius:12px;background:#f7f7f4;border:2px dashed #ddd;margin:10px 0}
+  .lo-sapevi{background:#eef6f1;border-left:6px solid var(--g2);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.95rem}
+  .da-inserire{background:#f4f2ec;border:2px dashed #c9c2b0;border-radius:12px;padding:30px;text-align:center;color:#55606c}
+  .anelli{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;min-height:56px;padding:8px;border-radius:12px;background:#f7f7f4}
+  .anello{background:var(--blu);color:#fff;border-radius:22px;padding:8px 14px;font-weight:600}
+  .freccia{color:var(--blu);font-size:1.4rem;font-weight:700}
+  .mazzo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+  .mazzo .carta.usata{visibility:hidden}
+  .builder{display:grid;gap:8px;margin:10px 0}
+  .builder .passo{display:flex;align-items:center;gap:8px}
+  .builder .passo span{color:var(--blu);font-weight:700;width:28px;text-align:center}
+  .impianto{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;max-width:1300px;margin:0 auto;padding:0 20px}
+  .indice-lezioni{position:sticky;top:16px;align-self:start;display:grid;gap:14px;padding-top:22px}
+  .indice-lezioni .tit{font:700 .95rem var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--grigio);margin:0}
+  .indice-lezioni a.lez{display:grid;gap:.3rem;background:#FAFBF9;border:1px solid #C9D2CE;border-radius:8px;padding:1rem 1.2rem;text-decoration:none;color:inherit;transition:.15s}
+  .indice-lezioni a.lez:hover{border-color:var(--blu)}
+  .indice-lezioni a.lez .n{font:700 1rem var(--cond);color:var(--blu)}
+  .indice-lezioni a.lez b{font:700 1.35rem/1.15 var(--cond)}
+  .indice-lezioni a.lez .d{color:var(--grigio);font-size:.95rem;line-height:1.45}
+  .indice-lezioni a.lez.qui{border:2px solid var(--blu);background:var(--blu-chiaro);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .indice-lezioni .altre{font:600 1rem var(--cond);color:var(--blu)}
+  .impianto main{max-width:none;margin:0;padding:20px 0}
+  .impianto nav{border-radius:0 0 12px 12px}
+  @media (max-width:900px){
+    .impianto{grid-template-columns:1fr;padding:0 12px}
+    .indice-lezioni{position:static;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);overflow-x:auto;padding-bottom:6px}
+    .indice-lezioni .tit,.indice-lezioni .altre{display:none}
+    .indice-lezioni a.lez .d{display:none}
+  }
+  @media print{.indice-lezioni{display:none}.impianto{display:block}}
+  .nuvola-voti{min-height:140px;padding:18px;border-radius:12px;background:#f7f7f4;border:2px dashed #ddd;margin:10px 0;
+    display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center}
+  .nuvola-voti .vuota{color:var(--grigio);font-style:italic}
+  .nuvola-voti .pv{position:relative;cursor:pointer;user-select:none;font-family:var(--cond);font-weight:700;line-height:1.05;
+    transition:font-size .25s,transform .15s}
+  .nuvola-voti .pv:active{transform:scale(.93)}
+  .nuvola-voti .pv sup{font-size:.8rem;font-family:var(--serif);font-weight:700;color:#fff;background:var(--testo);border-radius:9px;padding:0 6px;margin-left:3px;vertical-align:super}
+  .nuvola-voti .pv.pop{animation:pop .3s}
+  @keyframes pop{50%{transform:scale(1.2)}}
+  .podio{font-family:var(--cond);font-size:1.5rem;font-weight:700;margin:10px 0;padding-left:2.2rem}
+  .podio li span{color:var(--grigio);font-size:1rem;font-weight:600}
+
+  /* intestazione: percorso sopra, banner a due colonne (modulo | parte) */
+  .testata-su{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:6px 20px;padding:10px max(20px,calc((100% - 1260px)/2));font:600 1.05rem var(--cond)}
+  .testata-su a{color:var(--blu)}
+  .testata-su .percorso{margin:0;text-align:center;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grigio)}
+  header.banner{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:20px;text-align:left;padding:26px max(20px,calc((100% - 1260px)/2))}
+  header.banner .modulo{color:#fff;text-decoration:none;font:700 clamp(2.4rem,4.5vw,3.4rem)/1.05 var(--cond)}
+  header.banner .modulo:hover{text-decoration:underline}
+  header.banner h1{font-size:1.9rem!important;font-weight:600;line-height:1.1;opacity:.92;margin:0;text-align:left;border-left:2px solid rgba(255,255,255,.35);padding-left:22px}
+  @media (max-width:900px){.testata-su{grid-template-columns:1fr}.testata-su .percorso{text-align:left}}
+  @media (max-width:700px){header.banner{grid-template-columns:1fr;gap:6px}header.banner h1{text-align:left;border-left:0;padding-left:0}}
+  /* sfida tra 2-3 parole */
+  .et-sfida{font-family:var(--cond);font-weight:600}
+  .quante{min-width:44px}
+  .quante[aria-pressed="true"]{background:var(--blu);color:#fff}
+  .sfida{background:var(--blu-chiaro);border-radius:14px;padding:16px 18px;margin:12px 0}
+  .domanda-sfida{font:700 1.4rem var(--cond);margin:0 0 12px;text-align:center}
+  .sfidanti{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .sfidante{position:relative;font:700 clamp(1.6rem,3vw,2.4rem)/1.1 var(--cond);background:#fff;color:var(--testo);
+    border:3px solid var(--blu);border-radius:14px;padding:26px 14px;text-align:center;cursor:pointer;transition:transform .12s}
+  .sfidante:active{transform:scale(.96)}
+  .sfidante .tacche{display:block;margin-top:8px;font:700 1rem var(--serif);color:var(--grigio)}
+  .sfidante.pop{animation:pop .3s}
+  .piede-sfida{justify-content:space-between;margin-bottom:0}
+  #contaSfida{font-family:var(--cond);font-weight:600;color:var(--grigio)}
+  .nuvola-voti .pv{cursor:default}
+  /* carte girevoli (spunti dalla canzone) */
+  .indice-lezioni .tit + .lez{margin-top:-4px}
+  .girevoli{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .gira{perspective:900px;min-height:230px;cursor:pointer;border:0;padding:0;background:none;text-align:left;font:inherit;color:inherit}
+  .gira .dentro-carta{position:relative;width:100%;height:100%;min-height:230px;transition:transform .5s;transform-style:preserve-3d}
+  .gira.girata .dentro-carta{transform:rotateY(180deg)}
+  .gira .faccia{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .gira .fronte{background:var(--blu);color:#fff}
+  .gira .fronte .ic{font-size:2.2rem;line-height:1}
+  .gira .fronte b{font:700 1.45rem/1.1 var(--cond)}
+  .gira .fronte .dom{font-size:1rem;opacity:.95}
+  .gira .fronte .giu{margin-top:auto;font:600 .9rem var(--cond);opacity:.8}
+  .gira .retro{background:#fff;border:3px solid var(--blu);transform:rotateY(180deg);font-size:.98rem;line-height:1.45}
+  .gira .retro b{font:700 1.2rem var(--cond);color:var(--blu)}
+  /* scala degli strumenti */
+  .scala{list-style:none;margin:16px 0 8px;padding:0;display:flex;align-items:flex-end;gap:8px}
+  .scala li{flex:1}
+  .scala button{width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;
+    background:var(--blu-chiaro);color:var(--testo);border:2px solid transparent;border-radius:12px 12px 4px 4px;padding:10px 6px;font:700 1.05rem/1.1 var(--cond)}
+  .scala button .ic{font-size:1.8rem}
+  .scala button[aria-pressed="true"]{background:var(--blu);color:#fff}
+  .riquadro-idea{background:#fff;border:2px solid var(--blu-chiaro);border-radius:12px;padding:14px 18px;min-height:90px}
+  .riquadro-idea .vuota{color:var(--grigio);font-style:italic}
+  .riquadro-idea h4{margin:0 0 6px;font:700 1.35rem var(--cond);color:var(--blu)}
+  .riquadro-idea p{margin:.3em 0}
+  .tre{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+  .tre .pezzo{background:var(--blu-chiaro);border-radius:12px;padding:12px 16px;text-align:center}
+  .tre .pezzo b{display:block;font:700 1.5rem var(--cond);color:var(--blu)}
+  /* quale strumento */
+  .prova{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .prova li{background:#f7f7f4;border-radius:12px;padding:12px 16px;display:grid;gap:8px}
+  .prova .sit{font-weight:600}
+  .prova .opz{display:flex;flex-wrap:wrap;gap:6px}
+  .prova .opz button{background:#fff;color:var(--testo);border:2px solid #cfd8e0;font-size:.95rem;padding:6px 12px}
+  .prova .opz button.ok{background:var(--g2);border-color:var(--g2);color:#fff}
+  .prova .opz button.ko{border-color:var(--g1);color:var(--g1);text-decoration:line-through}
+  .prova .perche{font-size:.92rem;color:#3c4a50}
+  @media (max-width:700px){.scala{flex-direction:column;align-items:stretch}}
+  .serve{margin:8px 0 12px;padding-left:1.4rem;display:grid;gap:4px}
+  a.bottone{display:inline-block;font:600 1.05rem var(--cond);background:var(--blu);color:#fff;text-decoration:none;border-radius:10px;padding:9px 16px}
+  a.bottone.sec{background:var(--blu-chiaro);color:var(--blu)}
+  .nota-breve{font-size:.9rem;color:var(--grigio)}
+  .video-pk{border-radius:12px;overflow:hidden;margin:10px 0}
+  .video-pk iframe{display:block;width:100%;height:clamp(520px,62vw,680px);border:0}
+  .cardinali{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
+  .cardinali .pc{background:var(--blu-chiaro);border-radius:12px;padding:12px 14px;display:grid;gap:4px}
+  .cardinali .pc b{font:700 1.6rem var(--cond);color:var(--blu)}
+  .griglia-coord svg{width:100%;max-width:760px;display:block;margin:8px auto}
+  .griglia-coord .pt{fill:#fff;stroke:var(--blu);stroke-width:2.5;cursor:pointer}
+  .griglia-coord .pt:hover{fill:var(--blu-chiaro)}
+  .griglia-coord .pt.ok{fill:var(--g2);stroke:var(--g2)}
+  .griglia-coord .pt.ko{fill:var(--g1);stroke:var(--g1)}
+  .obiettivo{font:700 1.35rem var(--cond);color:var(--blu)}
+  .indice-lezioni .in-prep{display:grid;gap:.3rem;border:1px dashed #C9D2CE;border-radius:8px;padding:1rem 1.2rem;color:var(--grigio)}
+  .indice-lezioni .in-prep .n{font:700 1rem var(--cond)}
+  .indice-lezioni .in-prep b{font:700 1.2rem/1.15 var(--cond)}
+  /* Parte 2: schede delle attività e lista dell'isola */
+  .tappe{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0}
+  .tappa{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;background:var(--blu-chiaro);
+         border-left:6px solid var(--blu);color:var(--testo);text-decoration:none;font-size:.95rem}
+  .tappa:hover{background:#d6e2dc}
+  .tappa.sec{border-left-color:var(--g4);background:#f7f2e3}
+  .tappa .et{font:600 .85rem/1.2 var(--cond);letter-spacing:.04em;text-transform:uppercase;color:var(--grigio)}
+  .tappa b{font:700 1.3rem/1.15 var(--cond);color:var(--blu)}
+  .lista-isola{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+  .lista-isola li{display:flex;gap:10px;align-items:flex-start;background:#fffaf0;border:1px solid #e9dfc4;border-radius:10px;padding:10px 14px}
+  .lista-isola input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--g2)}
+  .lista-isola label{cursor:pointer}
+  .link-video{display:inline-block;margin-top:8px;font-weight:700;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="testata-su"><a href="../../../index.html?classe=prima">← Geografia · prima: tutti i moduli</a><p class="percorso">Geografia · classe prima · Modulo 1 · Capitolo 2 · Parte 2</p></div>
+<header class="banner">
+  <a class="modulo" href="../index.html">Il laboratorio del geografo</a>
+  <h1>Come disegniamo la Terra?</h1>
+</header>
+<div class="impianto">
+  <aside class="indice-lezioni" aria-label="Le lezioni dell'introduzione">
+    <p class="tit">La teoria</p>
+    <a class="lez" href="cos-e-la-geografia.html"><span class="n">Parte 1 · Nord Sud Ovest Est</span><b>Cos'è la geografia?</b><span class="d">Orientarsi e perdersi, viaggi e luoghi; l'idea principale, geografia fisica e umana, il lupo e l'agnello.</span></a>
+    <a class="lez" href="cosa-studia-la-geografia.html"><span class="n">Parte 2 · Alla fiera dell'Est</span><b>Cosa studia la geografia?</b><span class="d">Una scienza delle relazioni: la catena del Tevere, la ruota delle scienze amiche, il legame tra natura e persone.</span></a>
+    <a class="lez" href="perche-la-geografia.html"><span class="n">Parte 3 · Todo cambia</span><b>Perché la geografia?</b><span class="d">Paesaggio e ambiente, paesaggi umani, come cambia il paesaggio, la Convenzione europea del paesaggio.</span></a>
+    <p class="tit">Gli strumenti</p>
+    <a class="lez" href="come-facciamo-a-capire.html"><span class="n">Parte 1 · Gli uccelli</span><b>Dove siamo?</b><span class="d">Il Sole e i punti cardinali, le stelle, il reticolato geografico e le coordinate.</span></a>
+    <a class="lez qui" aria-current="page" href="come-disegniamo-la-terra.html"><span class="n">Parte 2 · L'isola che non c'è</span><b>Come disegniamo la Terra?</b><span class="d">Le carte: ridotte, approssimate e simboliche, la scala, carte fisiche, politiche e tematiche; la mia isola.</span></a>
+    <div class="in-prep"><span class="n">Parte 3</span><b>Come descriviamo la Terra e chi ci abita?</b><span class="d">In preparazione</span></div>
+    <a class="altre" href="../index.html#attivita">Altre attività dell'introduzione →</a>
+  
+  </aside>
+  <div class="corpo">
+
+<nav>
+  <a href="#canzone">1. La canzone del giorno</a>
+  <a href="#brainstorming">2. Le nostre parole</a>
+  <a href="#spunti">3. In rotta verso l'isola</a>
+  <a href="#domanda">4. La domanda</a>
+  <a href="#idea">5. L'idea principale</a>
+  <a href="#carte">6. Le carte geografiche</a>
+  <a href="#scala-sez">7. La riduzione in scala</a>
+  <a href="#tipi">8. Tanti tipi di carte</a>
+  <a href="#isola">9. La mia isola che non c'è</a>
+  <a href="#verifica">10. Vero o falso?</a>
+</nav>
+
+<main data-prec="come-facciamo-a-capire.html" data-prec-titolo="Gli strumenti · Parte 1: Dove siamo?">
+
+<!-- ============ 1. LA CANZONE DEL GIORNO ============ -->
+<section id="canzone">
+  <h2><span class="n">1</span> La canzone del giorno</h2>
+  <p><strong>Edoardo Bennato – «L'isola che non c'è»</strong> (1980)</p>
+
+  <div class="domanda">🎧 Mentre ascolti, rifletti: che cosa c'entra questa canzone con le carte geografiche?</div>
+  <p class="nota">La canzone si ispira a <em>Peter Pan</em>, il romanzo di James Matthew Barrie. Annota parole, immagini, indicazioni di strada… tutto quello che secondo te ha a che fare con la geografia.</p>
+
+  <p><a class="bottone" href="https://www.youtube.com/results?search_query=Edoardo+Bennato+L%27isola+che+non+c%27%C3%A8" target="_blank" rel="noopener">▶ Ascolta la canzone su YouTube</a></p>
+
+  <h3>Alcune frasi della canzone</h3>
+  <div data-testo-privato="bennato-isola-che-non-ce" data-fonte="Da: Edoardo Bennato, «L'isola che non c'è» (1980)."></div>
+</section>
+
+<!-- ============ 2. BRAINSTORMING ============ -->
+<section id="brainstorming">
+  <h2><span class="n">2</span> Le nostre parole</h2>
+  <p>Scriviamo tutte le parole che ci sono venute in mente durante l'ascolto.</p>
+  <div class="riga">
+    <input type="text" id="nuovaParola" placeholder="Scrivi una parola e premi Invio">
+    <button id="aggiungi">Aggiungi</button>
+    <button class="sec" id="svuota">Ricomincia</button>
+  </div>
+  <div class="nuvola-voti" id="nuvolaVoti" aria-live="polite"></div>
+
+  <p><strong>Ora sfidiamoci!</strong> Estraiamo a caso alcune parole e confrontiamole: quale è <strong>più importante per disegnare una carta</strong>?
+     Ognuno sceglie la sua e le dà un voto: ogni voto fa crescere la parola nella nuvola.</p>
+  <div class="riga">
+    <span class="et-sfida">Parole in gara:</span>
+    <button class="sec quante" data-n="2" aria-pressed="true">2</button>
+    <button class="sec quante" data-n="3" aria-pressed="false">3</button>
+    <button id="nuovaSfida">🎲 Nuova sfida</button>
+  </div>
+  <div class="sfida" id="sfida" hidden>
+    <p class="domanda-sfida">Quale di queste parole è più importante per disegnare una carta?</p>
+    <div class="sfidanti" id="sfidanti"></div>
+    <div class="riga piede-sfida">
+      <span id="contaSfida"></span>
+      <button class="sec" id="annullaVoto" disabled>↩ Annulla l'ultimo voto</button>
+    </div>
+  </div>
+  <div class="riga">
+    <button class="sec" id="azzeraVoti">Azzera i voti</button>
+    <button id="classifica">🏆 Le più geografiche</button>
+  </div>
+  <ol class="podio" id="podio" hidden></ol>
+</section>
+
+<!-- ============ 3. SPUNTI ============ -->
+<section id="spunti">
+  <h2><span class="n">3</span> In rotta verso l'isola</h2>
+  <p>La canzone e la storia di Peter Pan ci portano dritti alle carte geografiche. Leggete la carta, discutete in classe la domanda, poi giratela.</p>
+  <div class="girevoli" id="girevoli"></div>
+</section>
+
+<!-- ============ 4. LA DOMANDA ============ -->
+<section id="domanda">
+  <h2><span class="n">4</span> La domanda</h2>
+  <p>Per arrivare all'isola che non c'è, la canzone ci dà solo indicazioni vaghe: una stella, una direzione… e poi «la strada la trovi da te». Per i luoghi veri, invece, ci serve qualcosa di più preciso.</p>
+  <div class="domanda grande">La Terra è enorme e rotonda, il foglio è piccolo e piatto: come facciamo a disegnarla?</div>
+  <p>Prova a rispondere con una frase: tu come faresti?</p>
+  <div class="riga"><input type="text" id="rispostaMia" placeholder="Per disegnare la Terra su un foglio…"></div>
+  <p class="nota">Tieni da parte la tua risposta: tra poco la confronteremo con l'idea principale della lezione.</p>
+
+  <h3>A che cosa ci servirà saper leggere una carta?</h3>
+  <p>Chiediti: a quali domande saprò rispondere? Per esempio, a che serve…</p>
+  <ul class="serve">
+    <li>📏 sapere quanti chilometri ci sono tra due città, prima di partire?</li>
+    <li>⛰️ capire se un sentiero sale molto o poco, prima di fare una gita?</li>
+    <li>🔣 capire che cosa vuol dire un simbolo su una carta che non hai mai visto?</li>
+    <li>🗺️ scegliere la carta giusta per quello che vuoi sapere?</li>
+  </ul>
+</section>
+
+<!-- ============ 5. IDEA PRINCIPALE ============ -->
+<section id="idea" class="spiega">
+  <h2><span class="n">5</span> L'idea principale</h2>
+  <p>Una <span class="parola">carta geografica</span> è un disegno della Terra, o di una sua parte, vista dall'alto. Per disegnarla il cartografo deve fare tre cose: la <strong>rimpicciolisce</strong>, la <strong>semplifica</strong> e la <strong>traduce in simboli</strong>.
+     Per questo ogni carta è <strong>ridotta, approssimata e simbolica</strong>.</p>
+  <p>Tocca i gradini: si sale dal globo fino alla carta finita.</p>
+  <ol class="scala" id="scala"></ol>
+  <div class="riquadro-idea" id="spiegaScala"><span class="vuota">Tocca un gradino per leggere la spiegazione.</span></div>
+
+  <p class="nota">🗺️ In questa seconda parte studiamo le <strong>carte</strong>: che cosa sono, la scala, i tipi di carte. Nella Parte 1 abbiamo imparato a orientarci; nella Parte 3 vedremo fotografie, dati e grafici.</p>
+  <div class="riga"><button class="sec" id="confronta">Confronta con la tua risposta</button></div>
+  <div id="confronto" class="nota" hidden></div>
+</section>
+
+<!-- ============ 6. LE CARTE GEOGRAFICHE ============ -->
+<section id="carte">
+  <h2><span class="n">6</span> Le carte geografiche</h2>
+  <p class="nota-breve">Libro: pp. A8–A9</p>
+  <p>Ogni carta è <span class="parola">ridotta</span>, perché un territorio non entra in un foglio con le sue misure vere;
+     <span class="parola">approssimata</span>, perché non può mostrare tutto e perché la Terra è curva e il foglio è piatto;
+     <span class="parola">simbolica</span>, perché usa simboli e colori che si leggono nella <strong>legenda</strong>.</p>
+
+  <h3>Ridotta, approssimata o simbolica?</h3>
+  <p>Leggi ogni frase e scegli quale proprietà della carta descrive.</p>
+  <ol class="prova" id="provaProprieta"></ol>
+  <div class="esito" id="esitoProprieta" aria-live="polite"></div>
+
+  <h3>Le attività</h3>
+  <div class="tappe">
+    <a class="tappa" href="../../carte-geografiche/attivita/che-cos-e-una-carta.html"><span class="et">Attività 1 · 📽 Alla LIM</span><b>Che cos'è una carta?</b><span>Ridotta, approssimata e simbolica; carte nautiche, celesti e catastali; le carte digitali.</span></a>
+    <a class="tappa" href="../../carte-geografiche/attivita/leggere-una-carta.html"><span class="et">Attività 2 · 📽 Alla LIM</span><b>Leggere una carta</b><span>La legenda, i simboli e le tre proprietà di una carta, su una regione inventata.</span></a>
+    <a class="tappa" href="../../metodo-e-strumenti/lezioni/proiezioni.html"><span class="et">Attività 3 · 📽 Alla LIM</span><b>Dal globo alla carta</b><span>Perché una superficie curva non si stende su un foglio senza deformarla: le proiezioni.</span></a>
+    <a class="tappa sec" href="../../carte-geografiche/attivita/storia-della-cartografia.html"><span class="et">Approfondimento · 👤 Da soli</span><b>La storia della cartografia</b><span>Come sono cambiate le carte nei secoli, dalle tavolette di argilla a oggi.</span></a>
+  </div>
+</section>
+
+<!-- ============ 7. LA RIDUZIONE IN SCALA ============ -->
+<section id="scala-sez">
+  <h2><span class="n">7</span> La riduzione in scala</h2>
+  <p class="nota-breve">Libro: pp. A10–A11</p>
+  <p>La <span class="parola">scala</span> dice quante volte la realtà è stata rimpicciolita. In una carta in scala <strong>1 : 100 000</strong>, 1 cm sulla carta corrisponde a 100 000 cm nella realtà, cioè a <strong>1 km</strong>.
+     Le carte a <strong>grande scala</strong> mostrano un territorio piccolo con molti dettagli; quelle a <strong>piccola scala</strong> un territorio ampio con pochi dettagli.</p>
+  <p class="nota">Ti ricordi «Vicino, lontano»? Lì la scala era quanto territorio vediamo; qui diventa un numero che ci permette di misurare.</p>
+
+  <h3>Calcolo lampo</h3>
+  <ol class="prova" id="provaScala"></ol>
+  <div class="esito" id="esitoScala" aria-live="polite"></div>
+
+  <h3>L'attività</h3>
+  <div class="tappe">
+    <a class="tappa" href="../../metodo-e-strumenti/lezioni/la-riduzione-in-scala.html"><span class="et">Lezione · 📽 Alla LIM</span><b>La riduzione in scala</b><span>Tre unità: disegnare un campo in scala sul foglio a quadretti; misurare le distanze con il righello sulla carta di Lorenia; grande o piccola scala.</span></a>
+  </div>
+</section>
+
+<!-- ============ 8. TANTI TIPI DI CARTE ============ -->
+<section id="tipi">
+  <h2><span class="n">8</span> Tanti tipi di carte</h2>
+  <p class="nota-breve">Libro: pp. A12–A13</p>
+  <div class="due">
+    <div class="ramo f"><h3>⛰️ Carte fisiche</h3>Mostrano gli <strong>elementi naturali</strong>: monti, pianure, fiumi, laghi, mari. L'altezza dei rilievi si disegna con le <strong>curve di livello</strong> e le <strong>tinte altimetriche</strong>.</div>
+    <div class="ramo u"><h3>🏙️ Carte politiche</h3>Mostrano gli <strong>elementi umani</strong>: confini, Stati e regioni, città, strade e ferrovie.</div>
+  </div>
+  <p>Le <span class="parola">carte tematiche</span> mostrano invece <strong>un fenomeno</strong>: la pioggia, la popolazione, le coltivazioni… Negli atlanti si trovano spesso carte <strong>fisico-politiche</strong>, che uniscono le prime due.</p>
+
+  <h3>Fisica, politica o tematica?</h3>
+  <ol class="prova" id="provaTipi"></ol>
+  <div class="esito" id="esitoTipi" aria-live="polite"></div>
+
+  <h3>Le attività</h3>
+  <div class="tappe">
+    <a class="tappa" href="../../carte-geografiche/attivita/fisica-politica-o-tematica.html"><span class="et">Attività 1 · 📽 Alla LIM</span><b>Fisica, politica o tematica?</b><span>La stessa regione disegnata in cinque modi, la carta misteriosa e lo smistamento.</span></a>
+    <a class="tappa" href="../../carte-geografiche/attivita/le-curve-di-livello.html"><span class="et">Attività 2 · 📽 Alla LIM</span><b>Le curve di livello</b><span>Una montagna tagliata a fette, il profilo e l'isola da colorare con le tinte altimetriche.</span></a>
+  </div>
+</section>
+
+<!-- ============ 9. LA MIA ISOLA CHE NON C'È ============ -->
+<section id="isola">
+  <h2><span class="n">9</span> La mia isola che non c'è</h2>
+  <p>La regione di Lorenia e l'isola delle curve di livello non esistono, ma sono disegnate con regole vere. Ora tocca a te:
+     inventa un'isola e disegnane la <strong>carta fisico-politica</strong> su un foglio a quadretti, usando tutto quello che hai imparato.</p>
+  <div class="lo-sapevi">📚 <strong>Lo sapevi?</strong> Robert Louis Stevenson disegnò prima la mappa di un'isola inventata, giocando con il figliastro, e solo dopo scrisse <em>L'isola del tesoro</em>. E per secoli le carte vere hanno mostrato <strong>isole fantasma</strong>, che nessuno aveva mai visto davvero.</div>
+
+  <h3>Che cosa deve avere la tua carta</h3>
+  <p>Spunta ogni voce quando l'hai fatta.</p>
+  <ul class="lista-isola" id="listaIsola"></ul>
+  <div class="esito" id="esitoIsola" aria-live="polite"></div>
+  <p class="nota">Consiglio: con la scala 1 : 100 000 ogni quadretto da 1 cm vale 1 km. Un'isola lunga 18 quadretti è lunga 18 km nella realtà.</p>
+</section>
+
+<!-- ============ 10. VERO O FALSO ============ -->
+<section id="verifica">
+  <h2><span class="n">10</span> Vero o falso?</h2>
+  <div class="vf" id="vf"></div>
+  <div class="riga"><button id="correggi">Correggi</button></div>
+  <div class="esito" id="esitoVF"></div>
+
+  <h3>Per il quaderno</h3>
+  <div class="quaderno">
+    Completa e ricopia:<br><br>
+    Una carta geografica è ridotta, approssimata e <span class="vuoto"></span>.
+    La <span class="vuoto"></span> indica quante volte la realtà è stata rimpicciolita: le carte a <span class="vuoto"></span> scala mostrano un territorio piccolo con molti dettagli.
+    Il significato dei simboli si legge nella <span class="vuoto"></span>.
+    Le carte <span class="vuoto"></span> mostrano gli elementi naturali, le carte <span class="vuoto"></span> gli elementi umani, le carte <span class="vuoto"></span> un fenomeno.
+    Le <span class="vuoto"></span> uniscono i punti che hanno la stessa altitudine.
+  </div>
+</section>
+
+</main>
+  </div>
+</div>
+<footer>didattica.amnesiacreativa.it · Geografia 1</footer>
+
+<script>
+/* ---------- piccola memoria locale (facoltativa) ---------- */
+const CHIAVE="geo1-come-disegniamo-la-terra";
+function leggi(){try{return JSON.parse(localStorage.getItem(CHIAVE))||{}}catch(e){return{}}}
+function salva(s){try{localStorage.setItem(CHIAVE,JSON.stringify(s))}catch(e){}}
+let stato=Object.assign({parole:[],brain:{},fu:{},risposta:""},leggi());
+
+
+/* ---------- 2. Brainstorming ---------- */
+/* nuvola di parole: cresce con i voti dati nelle sfide */
+if(!stato.voti)stato.voti={};
+if(!stato.uscite)stato.uscite={};
+const COLORI=["#2C5872","#B3412F","#2F7A5A","#6c5ce7","#a57c00","#1D2A30"];
+function disegnaBrain(){
+  const box=document.getElementById("nuvolaVoti"); box.innerHTML="";
+  if(!stato.parole.length){box.innerHTML='<span class="vuota">Qui compariranno le vostre parole…</span>';return;}
+  stato.parole.forEach((p,i)=>{
+    const v=stato.voti[p]||0, s=document.createElement("span");
+    s.className="pv"; s.style.color=COLORI[i%COLORI.length];
+    s.style.fontSize=Math.min(1.15+v*0.3,4.2)+"rem";
+    s.textContent=p; if(v){const n=document.createElement("sup");n.textContent=v;s.appendChild(n);}
+    s.dataset.p=p; box.appendChild(s);
+  });
+}
+function mostraPodio(){
+  const ol=document.getElementById("podio"); ol.innerHTML="";
+  const top=stato.parole.filter(p=>(stato.voti[p]||0)>0).sort((a,b)=>(stato.voti[b]||0)-(stato.voti[a]||0)).slice(0,5);
+  if(!top.length){ol.innerHTML='<li>Nessun voto ancora: fate qualche sfida!</li>';}
+  top.forEach(p=>{const li=document.createElement("li");li.innerHTML=p.replace(/</g,"&lt;")+' <span>('+stato.voti[p]+(stato.voti[p]===1?" voto":" voti")+')</span>';ol.appendChild(li);});
+  ol.hidden=false;
+}
+/* la sfida: 2 o 3 parole a caso, preferendo quelle uscite meno volte */
+let quante=2, inGara=[], votiSfida={}, ultimi=[], sfidaN=0;
+document.querySelectorAll(".quante").forEach(b=>b.onclick=()=>{
+  quante=+b.dataset.n; document.querySelectorAll(".quante").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+function estrai(){
+  const pool=stato.parole.slice(); if(pool.length<2)return null;
+  const n=Math.min(quante,pool.length);
+  for(let t=0;t<20;t++){
+    const ord=pool.map(p=>[(stato.uscite[p]||0)+Math.random()*1.5,p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,n);
+    if(ord.slice().sort().join("|")!==inGara.slice().sort().join("|")||t===19)return ord;
+  }
+}
+function disegnaSfida(){
+  const box=document.getElementById("sfidanti"); box.innerHTML="";
+  inGara.forEach(p=>{
+    const b=document.createElement("button"); b.type="button"; b.className="sfidante";
+    b.innerHTML=p.replace(/</g,"&lt;")+'<span class="tacche"></span>';
+    b.onclick=()=>vota(p,b); box.appendChild(b); aggiornaTacche(b,p);
+  });
+  aggiornaConta();
+}
+function aggiornaTacche(b,p){const v=votiSfida[p]||0;b.querySelector(".tacche").textContent=v?("✋ "+v+(v===1?" voto":" voti")):"\u00a0";}
+function aggiornaConta(){
+  const tot=Object.values(votiSfida).reduce((a,b)=>a+b,0);
+  document.getElementById("contaSfida").textContent="Sfida "+sfidaN+" · voti dati: "+tot;
+  document.getElementById("annullaVoto").disabled=!ultimi.length;
+}
+function vota(p,b){
+  stato.voti[p]=(stato.voti[p]||0)+1; votiSfida[p]=(votiSfida[p]||0)+1; ultimi.push(p); salva(stato);
+  disegnaBrain(); aggiornaTacche(b,p); aggiornaConta();
+  b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+  const w=[...document.querySelectorAll('#nuvolaVoti .pv')].find(x=>x.dataset.p===p); if(w)w.classList.add("pop");
+  if(!document.getElementById("podio").hidden)mostraPodio();
+}
+document.getElementById("nuovaSfida").onclick=()=>{
+  const g=estrai(), sf=document.getElementById("sfida");
+  if(!g){sf.hidden=false;document.getElementById("sfidanti").innerHTML='<p>Servono almeno due parole: scrivetele qui sopra!</p>';document.getElementById("contaSfida").textContent="";return;}
+  inGara=g; g.forEach(p=>stato.uscite[p]=(stato.uscite[p]||0)+1); salva(stato);
+  votiSfida={}; ultimi=[]; sfidaN++; sf.hidden=false; disegnaSfida();
+};
+document.getElementById("annullaVoto").onclick=()=>{
+  const p=ultimi.pop(); if(!p)return;
+  stato.voti[p]=Math.max(0,(stato.voti[p]||0)-1); votiSfida[p]=Math.max(0,(votiSfida[p]||0)-1); salva(stato);
+  disegnaBrain(); disegnaSfida(); if(!document.getElementById("podio").hidden)mostraPodio();
+};
+document.getElementById("azzeraVoti").onclick=()=>{stato.voti={};stato.uscite={};votiSfida={};ultimi=[];sfidaN=0;inGara=[];salva(stato);disegnaBrain();document.getElementById("sfida").hidden=true;document.getElementById("podio").hidden=true;};
+document.getElementById("classifica").onclick=mostraPodio;
+const input=document.getElementById("nuovaParola");
+function aggiungi(){
+  const p=input.value.trim().toLowerCase(); if(!p)return;
+  if(!stato.parole.includes(p)) stato.parole.push(p);
+  input.value=""; salva(stato); disegnaBrain(); disegnaFU();
+}
+document.getElementById("aggiungi").onclick=aggiungi;
+input.addEventListener("keydown",e=>{if(e.key==="Enter")aggiungi();});
+document.getElementById("svuota").onclick=()=>{
+  if(!stato.parole.length)return;
+  stato={parole:[],brain:{},fu:{},voti:{},uscite:{},risposta:stato.risposta}; votiSfida={};ultimi=[];sfidaN=0;inGara=[]; salva(stato); disegnaBrain(); disegnaFU(); document.getElementById("podio").hidden=true; document.getElementById("sfida").hidden=true;
+};
+
+function disegnaFU(){}
+
+/* ---------- 3. Carte girevoli: gli spunti della canzone ---------- */
+const SPUNTI=[
+  ["⭐","Una stella e una direzione","La canzone dà la strada con una stella e una direzione. Basterebbero per arrivare in un posto vero?",
+   "<b>Indicazioni o carta?</b><br>Le indicazioni a parole funzionano solo per chi conosce già la strada. Una carta, con il Nord, la scala e la legenda, permette a chiunque di trovare un luogo, anche senza esserci mai stato."],
+  ["🏝️","Un'isola che non c'è","Esistono luoghi che non sono su nessuna carta? E luoghi che sono sulle carte ma non esistono?",
+   "<b>Le isole fantasma</b><br>Sandy Island, segnata a lungo su molte carte nautiche, è proprio un'isola che non c'è. <span class=\"link-video\" role=\"link\" tabindex=\"0\" data-link=\"https://www.youtube.com/watch?v=j5V8fOOMHWE\">▶ Guarda la storia su YouTube</span>"],
+  ["🧚","L'isola di Peter Pan","Nel romanzo di Barrie ogni bambino ha la sua isola, diversa da quella degli altri. Come sarebbe la tua?",
+   "<b>Le carte dei luoghi inventati</b><br>Molti scrittori hanno descritto terre inventate: Stevenson l'isola del tesoro, Tolkien la Terra di Mezzo. Anche un luogo inventato va disegnato con le parole che si usano per le carte vere."],
+  ["📏","Quanto è grande?","Se l'isola esistesse e ne avessimo la carta, come faremmo a sapere quanto è lunga?",
+   "<b>La scala</b><br>Ogni carta è rimpicciolita sempre dello stesso numero di volte: la scala. Basta un righello e una moltiplicazione per sapere le distanze vere."],
+  ["⛰️","Monti su un foglio piatto","Come si può disegnare una montagna alta su un foglio che è piatto?",
+   "<b>Curve di livello e colori</b><br>Si immagina di tagliare la montagna a fette, sempre alla stessa altezza, e di disegnare il contorno di ogni fetta: sono le curve di livello. Poi si colora: verde la pianura, giallo la collina, marrone la montagna."],
+  ["🌍","Una palla su un foglio","Prova a sbucciare un'arancia e a stendere la buccia sul tavolo: che cosa succede?",
+   "<b>Le deformazioni</b><br>La buccia si strappa o si deforma: non si può stendere una superficie curva su un piano senza cambiarla. Per questo ogni carta del mondo è un po' deformata, e ognuna sceglie che cosa sacrificare."]
+];
+(function(){
+  const box=document.getElementById("girevoli");
+  SPUNTI.forEach(([ic,t,dom,retro])=>{
+    const b=document.createElement("button"); b.type="button"; b.className="gira"; b.setAttribute("aria-pressed","false");
+    b.innerHTML='<div class="dentro-carta"><div class="faccia fronte"><span class="ic">'+ic+'</span><b>'+t+'</b><span class="dom">'+dom+'</span><span class="giu">Tocca per girare ↻</span></div>'+
+      '<div class="faccia retro">'+retro+'</div></div>';
+    b.onclick=e=>{
+      const l=e.target.closest("[data-link]");
+      if(l&&b.classList.contains("girata")){window.open(l.dataset.link,"_blank","noopener");return;}
+      b.classList.toggle("girata");b.setAttribute("aria-pressed",b.classList.contains("girata"));};
+    b.querySelectorAll("[data-link]").forEach(l=>l.addEventListener("keydown",e=>{
+      if(e.key==="Enter"){e.preventDefault();e.stopPropagation();window.open(l.dataset.link,"_blank","noopener");}}));
+    box.appendChild(b);
+  });
+})();
+
+/* ---------- 4. Risposta personale ---------- */
+const risp=document.getElementById("rispostaMia");
+risp.value=stato.risposta||"";
+risp.addEventListener("input",()=>{stato.risposta=risp.value; salva(stato);});
+
+/* ---------- 5. Dal globo alla carta: i gradini ---------- */
+const SCALA=[
+  ["🌍","Il globo","La Terra in piccolo",
+   "<p>Il <span class=\"parola\">globo</span> è il modello più fedele della Terra: ha la sua forma rotonda e ne rispetta forme, distanze e superfici.</p><p>Però non entra in tasca, non si può piegare e mostra solo poca parte della Terra alla volta.</p>"],
+  ["📏","Ridotta","Rimpicciolire tutto allo stesso modo",
+   "<p>Per stare su un foglio, il territorio va rimpicciolito, e tutto <strong>dello stesso numero di volte</strong>. Quel numero è la <span class=\"parola\">scala</span>.</p><p>Più il territorio è grande, più va rimpicciolito.</p>"],
+  ["✂️","Approssimata","Scegliere e semplificare",
+   "<p>Una carta non può mostrare tutto: un fiume si disegna con il suo andamento generale, non con ogni curva; le case di un paese diventano un punto.</p><p>E poiché la Terra è curva e il foglio è piatto, ogni carta è anche un po' <strong>deformata</strong>.</p>"],
+  ["🔣","Simbolica","Tradurre in simboli",
+   "<p>Città, strade, confini e montagne diventano <strong>simboli e colori</strong>: un cerchio per una città, una linea per una strada, l'azzurro per l'acqua.</p><p>Il significato dei simboli si legge nella <span class=\"parola\">legenda</span>.</p>"],
+  ["🗺️","La carta","Pronta per essere letta",
+   "<p>Ecco la <span class=\"parola\">carta geografica</span>: un disegno <strong>ridotto, approssimato e simbolico</strong> di un territorio.</p><p>Secondo che cosa mostra può essere <strong>fisica</strong>, <strong>politica</strong> o <strong>tematica</strong>.</p>"]
+];
+(function(){
+  const ol=document.getElementById("scala"), out=document.getElementById("spiegaScala");
+  SCALA.forEach(([ic,t,sott,testo],i)=>{
+    const li=document.createElement("li"), b=document.createElement("button");
+    b.type="button"; b.style.minHeight=(70+i*26)+"px"; b.setAttribute("aria-pressed","false");
+    b.innerHTML='<span class="ic">'+ic+'</span>'+t;
+    b.onclick=()=>{ol.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+      out.innerHTML='<h4>'+ic+' '+t+' · '+sott+'</h4>'+testo;};
+    li.appendChild(b); ol.appendChild(li);
+  });
+})();
+
+document.getElementById("confronta").onclick=()=>{
+  const c=document.getElementById("confronto");
+  const r=(stato.risposta||"").trim();
+  c.hidden=false;
+  c.innerHTML=(r?"<strong>La tua risposta:</strong> «"+r.replace(/</g,"&lt;")+"»<br><br>":"")+
+    "<strong>Controlla:</strong> hai parlato di <em>rimpicciolire</em> la Terra? di <em>scegliere</em> che cosa disegnare? "+
+    "di <em>simboli</em> e <em>colori</em>? Che cosa aggiungeresti adesso alla tua frase?";
+};
+
+/* ---------- prove a scelta (sezioni 6, 7, 8) ---------- */
+function prova(idOl,idEsito,opzioni,items,fine){
+  const ol=document.getElementById(idOl); let fatte=0, giuste=0;
+  items.forEach(([sit,g,perche,opz])=>{
+    const scelte=opz||opzioni;
+    const li=document.createElement("li"); let finito=false, errore=false;
+    li.innerHTML='<span class="sit">'+sit+'</span><div class="opz"></div><span class="perche" hidden>'+perche+'</span>';
+    scelte.forEach((p,k)=>{const b=document.createElement("button");b.type="button";b.textContent=p;
+      b.onclick=()=>{ if(finito)return;
+        if(k===g){b.className="ok";finito=true;fatte++;if(!errore)giuste++;li.querySelector(".perche").hidden=false;
+          if(fatte===items.length)document.getElementById(idEsito).textContent=fine+" Al primo colpo: "+giuste+" su "+items.length+".";}
+        else{b.className="ko";b.disabled=true;errore=true;} };
+      li.querySelector(".opz").appendChild(b);});
+    ol.appendChild(li);
+  });
+}
+prova("provaProprieta","esitoProprieta",["Ridotta","Approssimata","Simbolica"],[
+  ["Sulla carta l'Italia è lunga meno di 30 cm, nella realtà più di 1000 km.",0,"Il territorio è stato rimpicciolito: la carta è ridotta."],
+  ["Un piccolo cerchio rosso indica una città.",2,"Un simbolo prende il posto della città vera: la carta è simbolica."],
+  ["Il fiume è disegnato con il suo andamento generale, senza tutte le curve.",1,"Il cartografo ha semplificato: la carta è approssimata."],
+  ["Il colore azzurro indica il mare e i laghi.",2,"Anche i colori sono simboli, spiegati nella legenda."],
+  ["Sulla carta dell'Italia le case e le vie di un paese non si vedono.",1,"La carta non può mostrare tutto: sceglie e semplifica."],
+  ["Sul planisfero la Groenlandia sembra grande quasi come l'Africa, ma è molto più piccola.",1,"La Terra è curva e il foglio piatto: ogni carta del mondo è un po' deformata."],
+  ["Tutti gli elementi sono rimpiccioliti dello stesso numero di volte.",0,"È la riduzione in scala."]
+],"🗺️");
+prova("provaScala","esitoScala",[],[
+  ["Scala 1 : 100 000. Sulla carta misuri 3 cm. Quanto è la distanza vera?",1,"1 cm = 100 000 cm = 1 km, quindi 3 cm = 3 km.",["0,3 km","3 km","30 km"]],
+  ["Scala 1 : 1 000 000. Sulla carta misuri 5 cm. Quanto è la distanza vera?",1,"1 cm = 1 000 000 cm = 10 km, quindi 5 cm = 50 km.",["5 km","50 km","500 km"]],
+  ["Quale carta è a grande scala?",0,"Il numero dopo i due punti è più piccolo: la scuola è poco rimpicciolita e si vedono molti dettagli.",["La pianta della scuola, 1 : 500","La carta d'Italia, 1 : 5 000 000"]],
+  ["Più è grande il numero dopo i due punti…",0,"1 : 5 000 000 vuol dire rimpicciolito cinque milioni di volte: è una carta a piccola scala.",["più la realtà è rimpicciolita","meno la realtà è rimpicciolita"]],
+  ["La tua isola sul foglio è lunga 20 cm, in scala 1 : 100 000. Quanto è lunga davvero?",1,"Ogni centimetro vale 1 km: 20 cm = 20 km.",["2 km","20 km","200 km"]]
+],"📏");
+prova("provaTipi","esitoTipi",["Fisica","Politica","Tematica"],[
+  ["Mostra i confini delle regioni e i capoluoghi.",1,"Confini e città sono elementi umani: carta politica."],
+  ["Mostra montagne, pianure e fiumi con le tinte altimetriche.",0,"Rilievi e acque sono elementi naturali: carta fisica."],
+  ["Mostra quanta pioggia cade in un anno nelle diverse zone.",2,"Rappresenta un solo fenomeno: carta tematica."],
+  ["Mostra gli Stati d'Europa, ognuno di un colore diverso.",1,"Gli Stati e i loro confini sono elementi umani: carta politica."],
+  ["Mostra il Monte Bianco con le curve di livello.",0,"Le curve di livello descrivono i rilievi: carta fisica."],
+  ["Mostra quante persone abitano in ogni regione.",2,"La popolazione è un fenomeno: carta tematica."]
+],"🧭");
+
+/* ---------- 9. La mia isola: lista di controllo ---------- */
+(function(){
+  const VOCI=[
+    "Ho dato un nome all'isola e ho disegnato la costa su un foglio a quadretti.",
+    "Ho scelto la scala e l'ho scritta in due modi: numerica (per esempio 1 : 100 000) e grafica.",
+    "Ho disegnato la freccia del Nord o la rosa dei venti.",
+    "Ho disegnato almeno due rilievi con le curve di livello (una ogni 100 m) e ho scritto la quota delle cime.",
+    "Ho colorato i rilievi con le tinte altimetriche: verde, giallo, marrone.",
+    "Ho disegnato almeno un fiume e un lago.",
+    "Ho messo almeno tre centri abitati, con simboli diversi secondo la grandezza, e una strada che li collega.",
+    "Ho preparato la legenda con tutti i simboli e i colori che ho usato.",
+    "Ho calcolato quanto è lunga davvero l'isola e quanto distano le due città più lontane.",
+    "Ho scritto tre righe per raccontare com'è la vita sulla mia isola."
+  ];
+  if(!stato.isola)stato.isola={};
+  const ul=document.getElementById("listaIsola"), es=document.getElementById("esitoIsola");
+  function conta(){const n=VOCI.filter((_,i)=>stato.isola[i]).length;
+    es.textContent=n===VOCI.length?"🏝️ La tua carta è completa! Scambiala con un compagno: riesce a leggerla senza il tuo aiuto?":("Fatto: "+n+" su "+VOCI.length);}
+  VOCI.forEach((v,i)=>{
+    const li=document.createElement("li"), id="isola"+i;
+    li.innerHTML='<input type="checkbox" id="'+id+'"><label for="'+id+'">'+v+'</label>';
+    const c=li.querySelector("input"); c.checked=!!stato.isola[i];
+    c.onchange=()=>{stato.isola[i]=c.checked; salva(stato); conta();};
+    ul.appendChild(li);
+  });
+  conta();
+})();
+
+/* ---------- 10. Vero o falso ---------- */
+const VF=[
+  ["Una carta geografica è un disegno ridotto, approssimato e simbolico di un territorio.",true],
+  ["Nella scala 1 : 1000, 1 cm sulla carta corrisponde a 1000 metri nella realtà.",false],
+  ["Le carte a grande scala mostrano un territorio piccolo con molti dettagli.",true],
+  ["Il planisfero è una carta a grande scala.",false],
+  ["Il significato dei simboli di una carta si trova nella legenda.",true],
+  ["Le curve di livello uniscono i punti che hanno la stessa altitudine.",true],
+  ["Una carta tematica rappresenta soprattutto rilievi e fiumi.",false],
+  ["Si può disegnare tutta la Terra su un foglio piatto senza nessuna deformazione.",false]
+];
+(function(){
+  const box=document.getElementById("vf");
+  VF.forEach(([t])=>{const it=document.createElement("div");it.className="item";
+    it.innerHTML='<span>'+t+'</span><span class="bt"><button class="sec" data-v="1">Vero</button><button class="sec" data-v="0">Falso</button></span>';
+    it.querySelectorAll("button").forEach(b=>b.onclick=()=>{it.dataset.r=b.dataset.v;
+      it.querySelectorAll("button").forEach(x=>x.className="sec"); b.className="";});
+    box.appendChild(it);});
+  document.getElementById("correggi").onclick=()=>{let ok=0;
+    box.querySelectorAll(".item").forEach((it,i)=>{it.classList.remove("giusto","sbagliato");
+      if(it.dataset.r===undefined)return; const g=(it.dataset.r==="1")===VF[i][1];
+      it.classList.add(g?"giusto":"sbagliato"); if(g)ok++;});
+    document.getElementById("esitoVF").textContent="Risposte giuste: "+ok+" su "+VF.length;};
+})();
+
+disegnaBrain();
+
+/* ---------- una parte alla volta, con link avanti/indietro ---------- */
+(function(){
+  const parti=[...document.querySelectorAll("main section")];
+  const voci=[...document.querySelectorAll("nav a")];
+  parti.forEach((s,i)=>{
+    const d=document.createElement("div"); d.className="passi";
+    const m=document.querySelector("main");
+    const titolo=x=>{const c=x.querySelector("h2").cloneNode(true);c.querySelector(".n")?.remove();return c.textContent.trim();};
+    const prec=parti[i-1], succ=parti[i+1];
+    const precEst=!prec&&m.dataset.prec, succEst=!succ&&m.dataset.succ;
+    d.innerHTML=(precEst?'<a class="indietro" href="'+m.dataset.prec+'">← '+m.dataset.precTitolo+'</a>':'')+(prec?'<a class="indietro" href="#'+prec.id+'">← '+titolo(prec)+'</a>':'')+'<span></span>'+(succEst?'<a href="'+m.dataset.succ+'">'+m.dataset.succTitolo+' →</a>':'')+
+                (succ?'<a href="#'+succ.id+'">'+titolo(succ)+' →</a>':'');
+    s.appendChild(d);
+  });
+  function mostra(){
+    const id=(location.hash||"").slice(1);
+    const att=parti.find(s=>s.id===id)||parti[0];
+    parti.forEach(s=>s.classList.toggle("attiva",s===att));
+    voci.forEach(a=>a.classList.toggle("attiva",a.getAttribute("href")==="#"+att.id));
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",mostra); mostra();
+})();
+</script>
+<script src="../../../../assets/barra.js"></script>
+<script src="../../../../assets/testi-privati.js"></script>
+</body>
+</html>
