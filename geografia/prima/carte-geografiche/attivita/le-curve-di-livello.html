@@ -148,6 +148,9 @@ details > :not(summary){margin-top:8px}
 .pal button i{display:block;height:18px;border-radius:3px;border:1px solid #0003}
 .pal button[aria-pressed="true"]{outline:3px solid var(--hot);outline-offset:1px;background:var(--surface);color:var(--ink)}
 </style>
+<!-- Le parti con class="solo-docente" (risposte per l'insegnante) si vedono solo con la modalità docente accesa: ?docente=1 -->
+<style>html:not(.docente) .solo-docente{display:none!important}</style>
+<script>try{var dq=/[?&]docente=([01])/.exec(location.search);if(dq?dq[1]==="1":localStorage.getItem("scuolafacile-docente")==="1")document.documentElement.classList.add("docente")}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -218,7 +221,7 @@ details > :not(summary){margin-top:8px}
         <li><b>Sfumo</b>: ombre in grigio che fanno sembrare i rilievi in rilievo, come se il sole li illuminasse di lato.</li>
       </ul>
       <p class="book"><b>Sul libro</b>Pag. A13, figura E: la Sardegna del sud con curve di livello e tinte altimetriche. Qual è il rilievo più alto? Quanto è alto?</p>
-      <details><summary>Risposta per l'insegnante</summary><p>Sulla carta sono segnati il Monte Linas (1236 m) e il Monte Is Caravius (1116 m): il più alto è il Monte Linas.</p></details>
+      <details class="solo-docente"><summary>Risposta per l'insegnante</summary><p>Sulla carta sono segnati il Monte Linas (1236 m) e il Monte Is Caravius (1116 m): il più alto è il Monte Linas.</p></details>
     </section>
   </div>
 </div>

@@ -152,6 +152,9 @@ details > :not(summary){margin-top:8px}
 .mc.ok .why b{color:var(--ok)}.mc.no .why b{color:var(--no)}
 .mc button.sel{font-weight:700;border-color:var(--ink)}
 </style>
+<!-- Le parti con class="solo-docente" (risposte per l'insegnante) si vedono solo con la modalità docente accesa: ?docente=1 -->
+<style>html:not(.docente) .solo-docente{display:none!important}</style>
+<script>try{var dq=/[?&]docente=([01])/.exec(location.search);if(dq?dq[1]==="1":localStorage.getItem("scuolafacile-docente")==="1")document.documentElement.classList.add("docente")}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -204,7 +207,7 @@ details > :not(summary){margin-top:8px}
         <li>Con quale simbolo sono indicate le capitali? E le cime delle montagne?</li>
         <li>Trova nell'Atlante una carta tematica: quale fenomeno rappresenta?</li>
       </ol>
-      <details><summary>Risposte per l'insegnante</summary><p>1. Fisico-politiche. 2. Le capitali con un quadrato, le cime con un triangolo (pag. A13, esercizio 1). 3. Risposta libera.</p></details>
+      <details class="solo-docente"><summary>Risposte per l'insegnante</summary><p>1. Fisico-politiche. 2. Le capitali con un quadrato, le cime con un triangolo (pag. A13, esercizio 1). 3. Risposta libera.</p></details>
     </section>
   </div>
 </div>

@@ -139,6 +139,9 @@ select.ok{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)} select.no{borde
 .carroll{border-left:4px solid var(--hot);padding:8px 12px;background:var(--soft);border-radius:0 8px 8px 0;font-size:.95rem}
 .carroll q{font-style:italic}
 </style>
+<!-- Le parti con class="solo-docente" (risposte per l'insegnante) si vedono solo con la modalità docente accesa: ?docente=1 -->
+<style>html:not(.docente) .solo-docente{display:none!important}</style>
+<script>try{var dq=/[?&]docente=([01])/.exec(location.search);if(dq?dq[1]==="1":localStorage.getItem("scuolafacile-docente")==="1")document.documentElement.classList.add("docente")}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -170,6 +173,7 @@ select.ok{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)} select.no{borde
       </div>
     </div>
     <div data-testo-privato="borges-rigore-della-scienza" data-fonte="Jorge Luis Borges, «Del rigore della scienza», nella raccolta L'artefice."></div>
+    <p class="testo-online">📄 A casa puoi leggere il racconto in italiano qui: <a href="https://mimesisjournals.com/ojs/index.php/scenari/article/view/5887/4440" target="_blank" rel="noopener">«Del rigore della scienza»</a>. Si apre un saggio di Silvia Capodivacca: il racconto è il brano nella prima pagina che comincia con «In quell'Impero…». Il resto del saggio non serve.</p>
 
     <h3>Parliamone</h3>
     <div class="discuti">
@@ -177,7 +181,7 @@ select.ok{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)} select.no{borde
       <div class="d"><p>2. Perché alla fine quella carta non serviva a niente? Prova a immaginare di doverla usare.</p><textarea aria-label="Risposta 2"></textarea></div>
       <div class="d"><p>3. Allora come deve essere una carta, per essere utile? Scrivi almeno due caratteristiche.</p><textarea aria-label="Risposta 3"></textarea></div>
     </div>
-    <details><summary>Risposte possibili, per l'insegnante</summary>
+    <details class="solo-docente"><summary>Risposte possibili, per l'insegnante</summary>
       <p>1. Hanno disegnato una carta grande quanto l'Impero, che coincideva con il territorio punto per punto: ogni cosa vera aveva il suo posto, alla sua grandezza.</p>
       <p>2. Una carta così non si può aprire, portare con sé, guardare tutta insieme: per vederla bisognerebbe percorrerla, come il territorio stesso. Non aiuta a orientarsi né a capire. Infatti fu abbandonata e ne rimasero solo brandelli nel deserto.</p>
       <p>3. Deve essere <strong>più piccola</strong> del territorio (ridotta), deve <strong>scegliere</strong> che cosa mostrare (approssimata), deve usare <strong>segni</strong> facili da leggere (simbolica). Il paradosso del racconto: la carta «perfetta» è la più inutile. Le tre parole si scoprono nelle carte girevoli qui sotto.</p>
@@ -367,7 +371,7 @@ select.ok{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)} select.no{borde
     <div class="domanda"><p>1. Scrivi le tre proprietà di una carta geografica e, per ciascuna, un esempio.</p><textarea aria-label="Domanda 1"></textarea></div>
     <div class="domanda"><p>2. Un compagno dice: «Sulla carta il fiume è quasi dritto, ma io l'ho visto: fa tantissime curve. La carta è sbagliata!» Che cosa gli rispondi?</p><textarea aria-label="Domanda 2"></textarea></div>
     <div class="domanda"><p>3. Devi andare a una festa in un quartiere che non conosci. Useresti una carta stampata o una carta digitale? Perché?</p><textarea aria-label="Domanda 3"></textarea></div>
-    <details><summary>Risposte per l'insegnante</summary>
+    <details class="solo-docente"><summary>Risposte per l'insegnante</summary>
       <p>1. Ridotta (un intero quartiere sta in un foglio), approssimata (non ci sono tutti gli alberi), simbolica (le città sono cerchi, il mare è azzurro).</p>
       <p>2. La carta non è sbagliata: è <strong>approssimata</strong>. Disegna l'andamento generale del fiume, non tutte le sue curve (p. A8, punto 2). Criterio: usa la parola «approssimata» e la spiega.</p>
       <p>3. Di solito la carta digitale: è aggiornata, mostra le strade, i mezzi pubblici e il traffico, e si consulta sullo smartphone. Criterio: almeno un motivo preso da p. A9.</p>

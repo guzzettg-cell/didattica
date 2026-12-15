@@ -156,6 +156,9 @@ details > :not(summary){margin-top:8px}
 .mark{fill:none;stroke-width:3.5}
 .mark.ok{stroke:#1f8a4c}.mark.no{stroke:#d43c2c}
 </style>
+<!-- Le parti con class="solo-docente" (risposte per l'insegnante) si vedono solo con la modalità docente accesa: ?docente=1 -->
+<style>html:not(.docente) .solo-docente{display:none!important}</style>
+<script>try{var dq=/[?&]docente=([01])/.exec(location.search);if(dq?dq[1]==="1":localStorage.getItem("scuolafacile-docente")==="1")document.documentElement.classList.add("docente")}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -205,7 +208,7 @@ details > :not(summary){margin-top:8px}
       <li>A quale regione appartiene Novi Ligure?</li>
       <li>Che colore ha il mare vicino alla costa? E più al largo? Perché cambia?</li>
     </ol>
-    <details>
+    <details class="solo-docente">
       <summary>Risposte per l'insegnante</summary>
       <p>1. Genova, segnata con il simbolo delle città oltre 500 000 abitanti; poi le città fino a 100 000 abitanti come La Spezia e Savona. 2. Al Piemonte: si trova a nord del confine di regione. 3. Azzurro chiaro vicino alla costa, più scuro al largo: le tinte indicano che il mare diventa più profondo.</p>
     </details>
