@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Il paese delle indicazioni</title>
+<script>/* aperta nella finestra di una lezione: nascondo i link di navigazione, si torna con CHIUDI */
+if(window.self!==window.top){var st=document.createElement("style");st.textContent=".lnav,.nav-su,a.continua{display:none!important}";document.head.appendChild(st);}
+/* avvisa la lezione che l'attività è conclusa: si attiva il tasto «CHIUDI e vai avanti» */
+function segnalaFine(){ if(window.self!==window.top){ try{ window.parent.postMessage({tipo:"attivita-finita"},"*"); }catch(e){} } }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
@@ -431,6 +435,7 @@ input[type=text]{font:inherit;font-size:1rem;width:100%;padding:9px 12px;border:
   function renderFacing(){ $('facing').innerHTML = 'Davanti al pallino: <b>' + DIR[st.f] + '</b>'; }
   function renderTabs(){
     const t = $('tabs'); t.textContent = '';
+    if (st.done.every(Boolean)) segnalaFine();   // tutte le missioni completate
     MISSIONS.forEach((ms,i) => {
       const b = document.createElement('button');
       b.className = 'tab'; b.type = 'button'; b.setAttribute('role','tab'); b.id = 'tab'+i;

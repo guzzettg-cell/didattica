@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L'orientamento e i suoi strumenti</title>
+<script>/* aperta nella finestra di una lezione: nascondo i link di navigazione, si torna con CHIUDI */
+if(window.self!==window.top){var st=document.createElement("style");st.textContent=".lnav,.nav-su,a.continua{display:none!important}";document.head.appendChild(st);}
+/* avvisa la lezione che l'attività è conclusa: si attiva il tasto «CHIUDI e vai avanti» */
+function segnalaFine(){ if(window.self!==window.top){ try{ window.parent.postMessage({tipo:"attivita-finita"},"*"); }catch(e){} } }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -228,7 +232,7 @@ summary:focus-visible{outline:3px solid var(--ocean);outline-offset:4px}
 
 <header class="copertina">
   <div class="wrap">
-    <p class="nav-su"><a href="../../index.html?classe=prima#modulo-prima-i">← Geografia, classe prima</a></p>
+    <p class="nav-su"><a href="../perche-la-geografia/lezioni/come-facciamo-a-capire.html#orientamento">← Dove siamo? Come ci siamo arrivati?</a></p>
     <div>
       <p class="sopra">Paesaggi vicini e lontani · pagine A4–A5</p>
       <h1>Dove sono? Dove devo andare?</h1>
@@ -470,11 +474,12 @@ body{padding-top:40px}
 <script id="script-ripasso">
 (function(){
 const esercizi={"ripasso-parole": {"r0": ["0", "La frase dice dove ti trovi in questo momento."], "r1": ["1", "La destinazione è il luogo che vuoi raggiungere."], "r2": ["2", "Pensa a dove devi dirigerti, non al punto in cui sei."], "r3": ["1", "Un riferimento utile è riconoscibile, abbastanza stabile e comprensibile anche agli altri."]}, "ripasso-cardinali": {"r0": ["1", "Ricostruisci la rosa dei venti: nord in alto, est a destra."], "r1": ["0", "Cerca il punto cardinale opposto al nord."], "r2": ["2", "Est e ovest sono opposti."], "r3": ["1", "Unisci i nomi dei due punti cardinali tra cui si trova."]}, "ripasso-percorso": {"r0": ["1", "Sulla carta il parco è sopra la piazza e la freccia indica il nord."], "r1": ["2", "La biblioteca è a destra della scuola; usa il nord indicato sulla carta."], "r2": ["0", "Segui prima la strada verticale sotto la biblioteca."], "r3": ["1", "Dalla scuola il primo tratto porta al parco, il secondo al luogo successivo."]}, "ripasso-cielo": {"r0": ["1", "Ripensa alla direzione in cui vediamo sorgere il Sole: il punto preciso cambia durante l’anno."], "r1": ["0", "È la parte del cielo in cui il Sole raggiunge la maggiore altezza quotidiana. Il mezzogiorno solare non coincide sempre con le 12 dell’orologio."], "r2": ["2", "Rileggi la parte del libro sull’orientamento notturno nell’emisfero nord."], "r3": ["0", "Distingui il movimento che osserviamo nel cielo dalla rotazione del nostro pianeta."]}};
+const fatti=new Set();   /* conclusione: tutti gli esercizi con correzione sono giusti */
 Object.entries(esercizi).forEach(function([id,risposte]){
  const form=document.getElementById(id),esito=form.querySelector('.ripasso-esito');
  form.addEventListener('submit',function(event){event.preventDefault();let corrette=0,mancanti=0;
  Object.entries(risposte).forEach(function([name,[attesa,indizio]]){const campo=form.elements.namedItem(name),v=campo.value,ok=v===attesa;campo.setAttribute('aria-invalid',String(!ok));document.getElementById(id+'-'+name+'-aiuto').textContent=ok?'Corretto.':v?indizio:'Scegli una risposta prima di controllare.';if(ok)corrette++;if(!v)mancanti++;});
- const totale=Object.keys(risposte).length;esito.textContent=corrette===totale?'Tutte le risposte sono corrette. Prova ora a spiegare a voce il tuo ragionamento.':corrette+' risposte corrette su '+totale+'. '+(mancanti?'Completa le risposte mancanti. ':'')+'Leggi gli indizi sotto le domande da rivedere e riprova.';
+ const totale=Object.keys(risposte).length;if(corrette===totale){fatti.add(id);if(fatti.size===Object.keys(esercizi).length)segnalaFine();}esito.textContent=corrette===totale?'Tutte le risposte sono corrette. Prova ora a spiegare a voce il tuo ragionamento.':corrette+' risposte corrette su '+totale+'. '+(mancanti?'Completa le risposte mancanti. ':'')+'Leggi gli indizi sotto le domande da rivedere e riprova.';
  });
  form.addEventListener('change',function(event){const campo=event.target;if(!campo.name)return;campo.removeAttribute('aria-invalid');document.getElementById(id+'-'+campo.name+'-aiuto').textContent='';esito.textContent='';});
  form.addEventListener('reset',function(){Object.keys(risposte).forEach(function(name){form.elements.namedItem(name).removeAttribute('aria-invalid');document.getElementById(id+'-'+name+'-aiuto').textContent='';});esito.textContent='';});

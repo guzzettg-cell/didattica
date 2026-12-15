@@ -111,6 +111,8 @@
   .freccia{color:var(--blu);font-size:1.4rem;font-weight:700}
   .mazzo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
   .mazzo .carta.usata{visibility:hidden}
+  .scelte-catena{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}
+  .scelte-catena .chip.fatta::after{content:" ✓";color:var(--g2)}
   .builder{display:grid;gap:8px;margin:10px 0}
   .builder .passo{display:flex;align-items:center;gap:8px}
   .builder .passo span{color:var(--blu);font-weight:700;width:28px;text-align:center}
@@ -192,7 +194,7 @@
     <a class="lez qui" aria-current="page" href="cosa-studia-la-geografia.html"><span class="n">Parte 2 · Alla fiera dell'Est</span><b>Cosa studia la geografia?</b><span class="d">Una scienza delle relazioni: la catena del Tevere, la ruota delle scienze amiche, il legame tra natura e persone.</span></a>
     <a class="lez" href="perche-la-geografia.html"><span class="n">Parte 3 · Todo cambia</span><b>Perché la geografia?</b><span class="d">Paesaggio e ambiente, paesaggi umani, come cambia il paesaggio, la Convenzione europea del paesaggio.</span></a>
     <p class="tit">Gli strumenti</p>
-    <a class="lez" href="come-facciamo-a-capire.html"><span class="n">Parte 1 · Gli uccelli</span><b>Dove siamo?</b><span class="d">Il Sole e i punti cardinali, le stelle, il reticolato geografico e le coordinate.</span></a>
+    <a class="lez" href="come-facciamo-a-capire.html"><span class="n">Parte 1 · Gli uccelli</span><b>Dove siamo? Come ci siamo arrivati?</b><span class="d">Il Sole e i punti cardinali, le stelle, il reticolato geografico e le coordinate.</span></a>
     <a class="lez" href="come-disegniamo-la-terra.html"><span class="n">Parte 2 · L'isola che non c'è</span><b>Come disegniamo la Terra?</b><span class="d">Le carte: ridotte, approssimate e simboliche, la scala, carte fisiche, politiche e tematiche; la mia isola.</span></a>
     <div class="in-prep"><span class="n">Parte 3</span><b>Come descriviamo la Terra e chi ci abita?</b><span class="d">In preparazione</span></div>
     <a class="altre" href="../index.html#attivita">Altre attività dell'introduzione →</a>
@@ -201,10 +203,11 @@
 
 <nav>
   <a href="#canzone2">1. Alla fiera dell'Est</a>
-  <a href="#relazioni-scienza">2. Una scienza delle relazioni</a>
-  <a href="#catena">3. La tua catena</a>
-  <a href="#interdisciplinare">4. Le relazioni tra le scienze</a>
-  <a href="#fisica-umana2">5. Geografia fisica e umana</a>
+  <a href="#canzoni-catena">2. Canzoni a catena</a>
+  <a href="#relazioni-scienza">3. Una scienza delle relazioni</a>
+  <a href="#catena">4. La tua catena</a>
+  <a href="#interdisciplinare">5. Le relazioni tra le scienze</a>
+  <a href="#fisica-umana2">6. Geografia fisica e umana</a>
 </nav>
 
 <main data-prec="cos-e-la-geografia.html" data-prec-titolo="Parte 1: Cos'è la geografia?" data-succ="perche-la-geografia.html" data-succ-titolo="Parte 3: Perché la geografia?">
@@ -220,16 +223,66 @@
   <p class="nota">Suggerimento: fai attenzione a <em>come</em> è costruita la canzone. Che cosa succede ogni volta che arriva un personaggio nuovo?</p>
 
   <div class="video" id="videoFiera" data-youtube="IaeRmVy9fwI"></div>
-  <p id="testoFiera" data-link="" hidden>📄 Il testo lo puoi leggere qui: <a target="_blank" rel="noopener"></a></p>
+  <p id="testoFiera" data-link="https://theitaliansong.com/it/songs/alla-fiera-dellest-2/" hidden>Il testo della canzone lo puoi leggere qui: <a target="_blank" rel="noopener"></a></p>
 
 
   <div class="lo-sapevi">💡 <strong>Lo sapevi?</strong> Branduardi si è ispirato a un'antica filastrocca che si canta
-    durante la Pasqua ebraica. Le canzoni «a catena» esistono in molte lingue e culture del mondo.</div>
+    durante la Pasqua ebraica. Le canzoni «a catena» esistono in molte lingue e culture del mondo: le scopriamo nella prossima pagina.</div>
 </section>
 
-<!-- ============ 2. UNA SCIENZA DELLE RELAZIONI ============ -->
+<!-- ============ 2. CANZONI A CATENA ============ -->
+<section id="canzoni-catena" class="spiega">
+  <h2><span class="n">2</span> Canzoni a catena</h2>
+  <p>«Alla fiera dell'Est» è una <span class="parola">canzone a catena</span> (si dice anche <em>canzone cumulativa</em>):
+     a ogni strofa arriva un personaggio nuovo e poi si <strong>ripetono tutti quelli di prima</strong>, uno dopo l'altro, fino al primo.
+     Per questo la canzone diventa sempre più lunga… e per cantarla bisogna ricordarsi l'ordine giusto!</p>
+
+  <h3>🔗 Chi arriva dopo?</h3>
+  <p>Scegli una canzone e ricomponi la sua catena: tocca il personaggio che arriva <strong>per primo</strong>, poi il secondo, e così via.</p>
+  <div class="scelte-catena" id="sceltaCanzoni"></div>
+  <div class="anelli" id="catenaFiera"></div>
+  <div class="mazzo" id="mazzoFiera"></div>
+  <div class="esito" id="esitoFiera"></div>
+  <p class="nota">Ogni personaggio fa qualcosa a quello che viene prima: è questo che tiene insieme la catena.</p>
+
+  <h3>🌍 Canzoni a catena nel mondo</h3>
+  <div class="due">
+    <div class="quaderno"><strong><a class="link-favola" href="https://it.wikipedia.org/wiki/Chad_Gadya" target="_blank" rel="noopener">Chad Gadya</a></strong> («Un capretto») – antica filastrocca in aramaico che si canta da secoli
+      alla fine della cena di Pasqua ebraica. È quella da cui è partito Branduardi: al posto del topolino c'è un capretto.</div>
+    <div class="quaderno"><strong><a class="link-favola" href="https://www.youtube.com/watch?v=J01ZgpOmjAA" target="_blank" rel="noopener">The House That Jack Built</a></strong> («La casa che Jack costruì») – filastrocca inglese:
+      ogni strofa aggiunge qualcosa (il malto, il topo, il gatto, il cane…) alla casa di Jack.</div>
+    <div class="quaderno"><strong><a class="link-favola" href="https://www.youtube.com/watch?v=A84WuK04Fcg" target="_blank" rel="noopener">Alla fiera di Mastr'Andrè</a></strong> – canzone popolare napoletana: a ogni strofa si compra
+      uno strumento musicale nuovo e si ripetono i suoni di tutti quelli comprati prima.</div>
+    <div class="quaderno"><strong><a class="link-favola" href="https://www.youtube.com/watch?v=EEZTIwhRf48" target="_blank" rel="noopener">Ci vuole un fiore</a></strong> – Sergio Endrigo, su parole di Gianni Rodari (1974).
+      Qui la catena va <em>all'indietro</em>: per fare una cosa ci vuole un'altra cosa, e per fare quella… ne serve un'altra ancora.</div>
+  </div>
+
+  <h3>⏪ Una catena all'indietro: che cosa ci vuole?</h3>
+  <p>Proviamo a fare come Rodari. Scegli una cosa di tutti i giorni e risali la catena: tocca le carte nell'ordine giusto.</p>
+  <div class="scelte-catena" id="sceltaIndietro"></div>
+  <div class="domanda" id="domandaIndietro">Per fare il pane… che cosa ci vuole?</div>
+  <div class="anelli" id="catenaPane"></div>
+  <div class="mazzo" id="mazzoPane"></div>
+  <div class="esito" id="esitoPane"></div>
+
+  <div class="ponte" id="pontePane" hidden>
+    <strong>🤔 Due modi di guardare una catena</strong>
+    <ol>
+      <li><em>In avanti</em>, come alla fiera: che cosa succede <strong>dopo</strong>? (causa → conseguenza)</li>
+      <li><em>All'indietro</em>, come in «Ci vuole un fiore»: da che cosa <strong>dipende</strong> questa cosa? (conseguenza → causa)</li>
+    </ol>
+    Il geografo usa tutti e due: vedremo subito come.
+  </div>
+
+  <div class="quaderno">
+    Per il quaderno: inventa una strofa a catena di almeno <strong>quattro anelli</strong> che parta da qualcosa che usi ogni giorno
+    (la tua merenda, una maglietta di cotone, la cioccolata…). Per fare <span class="vuoto"></span> ci vuole <span class="vuoto"></span>…
+  </div>
+</section>
+
+<!-- ============ 3. UNA SCIENZA DELLE RELAZIONI ============ -->
 <section id="relazioni-scienza" class="spiega">
-  <h2><span class="n">2</span> Una scienza delle relazioni</h2>
+  <h2><span class="n">3</span> Una scienza delle relazioni</h2>
   <p>Nella canzone ogni personaggio è legato a quello che viene prima: se ne togli uno, la storia non sta più in piedi.</p>
   <div class="domanda">Anche sulla Terra le cose sono collegate «a catena»?</div>
 
@@ -238,15 +291,16 @@
      <span class="parola">collegamenti</span> tra i fenomeni: il clima, i rilievi, le acque, le piante, le persone e le loro attività.
      Per questo diciamo che la geografia è una <strong>scienza delle relazioni</strong>.</p>
 
-  <h3>⛓️ La catena del Tevere</h3>
-  <p>Ecco una catena geografica che parla di noi. Le carte sono in disordine: tocca quella che viene <strong>per prima</strong>, poi la seconda, e così via.</p>
+  <h3>⛓️ Catene geografiche</h3>
+  <p>Ecco due catene geografiche: una parla di noi, l'altra del Nord Italia. Scegline una. Le carte sono in disordine: tocca quella che viene <strong>per prima</strong>, poi la seconda, e così via.</p>
+  <div class="scelte-catena" id="sceltaGeo"></div>
   <div class="anelli" id="catenaTevere"></div>
   <div class="mazzo" id="mazzoTevere"></div>
   <div class="esito" id="esitoTevere"></div>
 
   <div class="ponte" id="ponteTevere" hidden>
     <strong>🤔 E se togliamo un anello?</strong>
-    <ol>
+    <ol id="domandePonte">
       <li>Che cosa succederebbe se sull'Appennino smettesse di piovere e nevicare?</li>
       <li>Roma sarebbe nata proprio lì, senza il fiume?</li>
       <li>Quali anelli sono <em>naturali</em> (geografia fisica) e quali <em>umani</em> (geografia umana)?</li>
@@ -256,7 +310,7 @@
 
 <!-- ============ 3. LA TUA CATENA ============ -->
 <section id="catena">
-  <h2><span class="n">3</span> La tua catena</h2>
+  <h2><span class="n">4</span> La tua catena</h2>
   <p>Ora tocca a te: costruisci una catena geografica di almeno <strong>quattro anelli</strong>.
      Ogni anello deve essere la conseguenza di quello prima.</p>
   <p class="nota">Puoi partire da qui: <em>il sole</em>, <em>il mare</em>, <em>una montagna</em>, <em>un vulcano</em>, <em>una strada nuova</em>…</p>
@@ -274,7 +328,7 @@
 
 <!-- ============ 4. UNA SCIENZA CHE COLLABORA ============ -->
 <section id="interdisciplinare" class="spiega">
-  <h2><span class="n">4</span> Le relazioni tra le scienze</h2>
+  <h2><span class="n">5</span> Le relazioni tra le scienze</h2>
   <div class="domanda">La geografia può capire il mondo da sola?</div>
   <p>Per capire tutte le relazioni di un ambiente, la geografia da sola non basta: ha bisogno di <strong>lavorare in squadra</strong>
      con altre scienze, ognuna esperta di qualcosa. Per questo diciamo che la geografia è una scienza
@@ -310,7 +364,7 @@
 
 <!-- ============ 5. GEOGRAFIA FISICA E UMANA ============ -->
 <section id="fisica-umana2" class="spiega">
-  <h2><span class="n">5</span> Geografia fisica e umana: un legame nei due sensi</h2>
+  <h2><span class="n">6</span> Geografia fisica e umana: un legame nei due sensi</h2>
   <div class="domanda">Come sono collegate la natura e le persone?</div>
   <h3>🏔️ 🏘️ Due grandi famiglie</h3>
   <p>Ricordi? La geografia si divide in due grandi parti. Ora le conosciamo meglio.</p>
@@ -375,33 +429,75 @@ let stato=Object.assign({parole:[],brain:{},fu:{},risposta:""},leggi());
   if(id){v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Alla fiera dell\'Est" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>';}
   else{v.className="da-inserire";v.textContent="🎬 Video da inserire";}
   const t=document.getElementById("testoFiera");
-  if(t.dataset.link){const a=t.querySelector("a");a.href=t.dataset.link;a.textContent="testo di «Alla fiera dell'Est»";t.hidden=false;}
+  if(t.dataset.link){const a=t.querySelector("a");a.href=t.dataset.link;a.textContent="«Alla fiera dell'Est»";t.hidden=false;}
 })();
 
-/* ---------- 9. La catena del Tevere ---------- */
-(function(){
-  const CATENA=[
-    "🌧️ Sull'Appennino piove e nevica",
-    "💧 L'acqua scende a valle e forma un grande fiume: il Tevere",
-    "🌊 Il Tevere attraversa la pianura e arriva al mare",
-    "🛶 Vicino al fiume si trovano acqua, pesci e una via per le barche",
-    "🏛️ Sui colli vicino al fiume nasce Roma",
-    "🌆 Oggi Roma è una grande città attraversata dal Tevere"
-  ];
-  const catena=document.getElementById("catenaTevere"), mazzo=document.getElementById("mazzoTevere");
+/* ---------- Canzoni a catena: ricomponi l'ordine ---------- */
+function catenaOrdina(CATENA,idCatena,idMazzo,idEsito,msg,fine){
+  const catena=document.getElementById(idCatena), mazzo=document.getElementById(idMazzo);
+  catena.innerHTML="";mazzo.innerHTML="";document.getElementById(idEsito).textContent="";
   let prossimo=0;
-  const ordine=CATENA.map((t,i)=>[Math.random(),t,i]).sort((a,b)=>a[0]-b[0]);
-  ordine.forEach(([_,t,i])=>{const d=document.createElement("div");d.className="carta";d.textContent=t;
+  CATENA.map((t,i)=>[Math.random(),t,i]).sort((a,b)=>a[0]-b[0]).forEach(([_,t,i])=>{
+    const d=document.createElement("div");d.className="carta";d.textContent=t;
     d.onclick=()=>{ if(d.classList.contains("usata"))return;
       if(i===prossimo){
         if(prossimo>0){const f=document.createElement("span");f.className="freccia";f.textContent="→";catena.appendChild(f);}
         const a=document.createElement("span");a.className="anello";a.textContent=t;catena.appendChild(a);
         d.classList.add("usata");prossimo++;
-        if(prossimo===CATENA.length){document.getElementById("esitoTevere").textContent="🎉 Catena completa! Ogni anello dipende da quello prima.";
-          document.getElementById("ponteTevere").hidden=false;}
+        if(prossimo===CATENA.length){document.getElementById(idEsito).textContent=msg;if(fine)fine();}
       }else{d.classList.add("no");setTimeout(()=>d.classList.remove("no"),400);} };
     mazzo.appendChild(d);});
-})();
+}
+function sceltaCatene(idScelta,LISTA,gioca){
+  const box=document.getElementById(idScelta);
+  LISTA.forEach((c,k)=>{const b=document.createElement("span");b.className="chip";b.textContent=c.nome;
+    b.onclick=()=>{box.querySelectorAll(".chip").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+      gioca(c,()=>b.classList.add("fatta"));};
+    box.appendChild(b);});
+  box.querySelector(".chip").click();
+}
+const CANZONI=[
+  {nome:"🎶 Alla fiera dell'Est",anelli:["🐭 il topolino","🐱 il gatto","🐶 il cane","🪵 il bastone","🔥 il fuoco","💧 l'acqua","🐂 il toro","🔪 il macellaio","💀 l'angelo della morte","✨ il Signore"],
+   fine:"🎉 Bravo! Hai ricostruito tutta la fiera, dal topolino all'ultimo anello."},
+  {nome:"🐐 Chad Gadya",anelli:["🐐 il capretto","🐱 il gatto","🐶 il cane","🪵 il bastone","🔥 il fuoco","💧 l'acqua","🐂 il bue","🔪 il macellaio","💀 l'angelo della morte","✨ Dio"],
+   fine:"🎉 Perfetto! Hai visto? È quasi la stessa catena di Branduardi: cambia solo qualche anello."},
+  {nome:"🏠 The House That Jack Built",anelli:["🏠 la casa di Jack","🌾 il malto","🐀 il topo","🐱 il gatto","🐶 il cane","🐄 la mucca dal corno storto","👧 la ragazza che munge","🧔 l'uomo vestito di stracci","⛪ il prete","🐓 il gallo che canta al mattino","👨‍🌾 il contadino che semina"],
+   fine:"🎉 Catena completa! Undici anelli: dalla casa di Jack al contadino."}
+];
+const INDIETRO=[
+  {nome:"🍞 il pane",dom:"Per fare il pane… che cosa ci vuole?",
+   anelli:["🍞 il pane","🌾 la farina","🌱 il grano","🚜 un campo coltivato","⛰️ una terra pianeggiante e fertile","🌦️ la pioggia e il sole al momento giusto"],
+   fine:"🎉 Catena completa! Dal pane siamo arrivati… al clima e al territorio."},
+  {nome:"🚰 l'acqua del rubinetto",dom:"Per avere l'acqua del rubinetto… che cosa ci vuole?",
+   anelli:["🚰 l'acqua del rubinetto","🏛️ l'acquedotto","⛰️ una sorgente in montagna","🪨 l'acqua che filtra sottoterra","🌨️ la pioggia e la neve","☁️ le nuvole","🌊 il mare che evapora al sole"],
+   fine:"🎉 Bravo! L'acqua che bevi a casa è partita dal mare: è il ciclo dell'acqua."},
+  {nome:"🥛 il latte",dom:"Per fare il latte… che cosa ci vuole?",
+   anelli:["🥛 il latte","🐄 la mucca","🌿 l'erba","🏞️ un prato o un pascolo","🌧️ la pioggia"],
+   fine:"🎉 Catena completa! Senza pioggia niente erba… e niente latte."},
+  {nome:"🫒 l'olio d'oliva",dom:"Per fare l'olio d'oliva… che cosa ci vuole?",
+   anelli:["🫒 l'olio d'oliva","🫒 le olive","🌳 l'ulivo","⛰️ una collina soleggiata","☀️ il clima mediterraneo: estati calde e inverni miti"],
+   fine:"🎉 Perfetto! Ecco perché gli ulivi crescono vicino al Mediterraneo e non sulle Alpi."},
+  {nome:"📓 il quaderno",dom:"Per fare un quaderno… che cosa ci vuole?",
+   anelli:["📓 il quaderno","📄 la carta","🪵 la pasta di legno","🌲 gli alberi","🌳 il bosco","🌧️ un clima con abbastanza pioggia"],
+   fine:"🎉 Catena completa! Anche il tuo quaderno viene da un bosco."}
+];
+sceltaCatene("sceltaCanzoni",CANZONI,(c,fatto)=>catenaOrdina(c.anelli,"catenaFiera","mazzoFiera","esitoFiera",c.fine,fatto));
+sceltaCatene("sceltaIndietro",INDIETRO,(c,fatto)=>{document.getElementById("domandaIndietro").textContent=c.dom;
+  catenaOrdina(c.anelli,"catenaPane","mazzoPane","esitoPane",c.fine,()=>{fatto();document.getElementById("pontePane").hidden=false;});});
+
+/* ---------- 9. Catene geografiche: Tevere e Po ---------- */
+const GEO=[
+  {nome:"🏛️ Il Tevere e Roma",
+   anelli:["🌧️ Sull'Appennino piove e nevica","💧 L'acqua scende a valle e forma un grande fiume: il Tevere","🌊 Il Tevere attraversa la pianura e arriva al mare","🛶 Vicino al fiume si trovano acqua, pesci e una via per le barche","🏛️ Sui colli vicino al fiume nasce Roma","🌆 Oggi Roma è una grande città attraversata dal Tevere"],
+   dom:["Che cosa succederebbe se sull'Appennino smettesse di piovere e nevicare?","Roma sarebbe nata proprio lì, senza il fiume?","Quali anelli sono <em>naturali</em> (geografia fisica) e quali <em>umani</em> (geografia umana)?"]},
+  {nome:"🏔️ Le Alpi e la Pianura Padana",
+   anelli:["❄️ Sulle Alpi nevica e si formano i ghiacciai","💧 In primavera e in estate neve e ghiacci si sciolgono e alimentano il Po e i suoi affluenti","🏞️ Per migliaia di anni i fiumi trasportano sabbia e fango e costruiscono una grande pianura","🌾 La pianura è piatta, fertile e ricca d'acqua: perfetta per coltivare","🏘️ Tante persone vanno ad abitarci e nascono molte città","🏭 Oggi la Pianura Padana è una delle zone più abitate e produttive d'Europa"],
+   dom:["Che cosa succederebbe al Po se i ghiacciai delle Alpi continuassero a sciogliersi e a diventare sempre più piccoli?","Perché nella Pianura Padana ci sono più città e campi che sulle Alpi?","Quali anelli sono <em>naturali</em> (geografia fisica) e quali <em>umani</em> (geografia umana)?"]}
+];
+sceltaCatene("sceltaGeo",GEO,(c,fatto)=>{
+  const ponte=document.getElementById("ponteTevere");ponte.hidden=true;
+  document.getElementById("domandePonte").innerHTML=c.dom.map(d=>"<li>"+d+"</li>").join("");
+  catenaOrdina(c.anelli,"catenaTevere","mazzoTevere","esitoTevere","🎉 Catena completa! Ogni anello dipende da quello prima.",()=>{fatto();ponte.hidden=false;});});
 
 /* ---------- 10. La tua catena ---------- */
 (function(){

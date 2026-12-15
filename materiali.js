@@ -98,7 +98,7 @@ var MODULI = [
       },
       {
         titoletto: "Come facciamo a capire – Gli strumenti",
-        titolo: "Dove siamo?",
+        titolo: "Dove siamo? Come ci siamo arrivati?",
         descrizione: "Con «Gli uccelli» (Battiato): guardare la Terra dall'alto, la migrazione, il cambio di prospettiva. La scala degli strumenti, il video delle parole chiave; il Sole e i punti cardinali, le stelle, il reticolato geografico e le coordinate.",
         link: "geografia/prima/perche-la-geografia/lezioni/come-facciamo-a-capire.html", uso: ["lim"],
         data: "2026-12-11",

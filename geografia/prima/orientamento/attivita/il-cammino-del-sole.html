@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Il cammino del Sole</title>
+<script>/* aperta nella finestra di una lezione: nascondo i link di navigazione, si torna con CHIUDI */
+if(window.self!==window.top){var st=document.createElement("style");st.textContent=".lnav,.nav-su,a.continua{display:none!important}";document.head.appendChild(st);}
+/* avvisa la lezione che l'attività è conclusa: si attiva il tasto «CHIUDI e vai avanti» */
+function segnalaFine(){ if(window.self!==window.top){ try{ window.parent.postMessage({tipo:"attivita-finita"},"*"); }catch(e){} } }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
@@ -481,6 +485,14 @@ details ol{margin-top:10px}
     rejump(); render();
   }));
   $('compare').addEventListener('change', e => { state.compare = e.target.checked; render(); });
+  /* conclusione: ha visto alba, mezzogiorno e tramonto, ha controllato la risposta, ha provato un'altra stagione e Sydney */
+  const visti = new Set(), TUTTI = ['goRise','goNoon','goSet','controlla','stagione','citta'];
+  const segna = k => { visti.add(k); if (TUTTI.every(x => visti.has(x))) segnalaFine(); };
+  for (const k in JUMPS) $(k).addEventListener('click', () => segna(k));
+  $('hour').addEventListener('input', () => { for (const k in JUMPS) if (Math.abs(state.t - JUMPS[k]()) < 0.4) segna(k); });
+  document.querySelectorAll('details').forEach(d => { if (/Controlla/.test(d.textContent)) d.addEventListener('toggle', () => { if (d.open) segna('controlla'); }); });
+  document.querySelectorAll('.day').forEach(b => b.addEventListener('click', () => { if (b.dataset.k !== 'equi') segna('stagione'); }));
+  document.querySelectorAll('.city').forEach(b => b.addEventListener('click', () => { if (b.dataset.c === 'sydney') segna('citta'); }));
 
   new ResizeObserver(() => render()).observe(pano);
   new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

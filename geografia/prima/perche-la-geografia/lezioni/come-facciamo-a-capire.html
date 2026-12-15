@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dove siamo? – Geografia 1</title>
+<title>Dove siamo? Come ci siamo arrivati? – Geografia 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -184,6 +184,57 @@
   .gira .fronte .giu{margin-top:auto;font:600 .9rem var(--cond);opacity:.8}
   .gira .retro{background:#fff;border:3px solid var(--blu);transform:rotateY(180deg);font-size:.98rem;line-height:1.45}
   .gira .retro b{font:700 1.2rem var(--cond);color:var(--blu)}
+  /* schede delle attività collegate */
+  .tappe{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0}
+  .tappa{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;background:var(--blu-chiaro);
+         border-left:6px solid var(--blu);color:var(--testo);text-decoration:none;font-size:.95rem}
+  .tappa:hover{background:#d6e2dc}
+  .tappa .et{font:600 .85rem/1.2 var(--cond);letter-spacing:.04em;text-transform:uppercase;color:var(--grigio)}
+  .tappa b{font:700 1.3rem/1.15 var(--cond);color:var(--blu)}
+  .tappa.sec{border-left-color:var(--g4);background:#f7f2e3}
+  .tappa{position:relative}
+  .tappa.fatta::after{content:"✓ Fatta";position:absolute;top:10px;right:12px;font:700 .8rem var(--cond);letter-spacing:.04em;
+         color:#fff;background:var(--g2);border-radius:999px;padding:2px 9px}
+  /* la strada delle attività (tipo gioco dell'oca) */
+  .strada svg{width:100%;height:auto;display:block}
+  .strada .tp{cursor:pointer}
+  .strada .tp:focus{outline:none}
+  .strada .tp:focus-visible circle.disco{stroke:var(--g1);stroke-width:6}
+  .strada .tp:hover circle.disco{filter:brightness(1.08)}
+  .strada .tp.prossima circle.alone{animation:pulsa 1.6s ease-in-out infinite}
+  .strada circle.alone{transform-box:fill-box;transform-origin:center}
+  @keyframes pulsa{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.45;transform:scale(1.2)}}
+  @media (prefers-reduced-motion:reduce){.strada .tp.prossima circle.alone{animation:none;opacity:.35}}
+  .strada .pedina{transition:transform .8s ease-in-out}
+  .strada .meta{margin:8px auto 0;max-width:760px;text-align:center}
+  .strada .cornice{position:relative;border:5px solid var(--blu);border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#1f3a4a}
+  .strada .cornice img{width:100%;height:100%;object-fit:cover;display:block}
+  .strada .tessere{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(6,1fr)}
+  .strada .tessere span{background:#1f3a4a;border:1px solid #2d5266;box-shadow:0 0 0 1px #1f3a4a;transition:opacity .6s}  /* l'ombra chiude le fessure tra le tessere */
+  .strada .ricomincia{margin-top:6px}
+  .strada .tessere span.via{opacity:0}
+  .strada .meta figcaption{margin-top:8px;font:600 1.15rem var(--cond);color:var(--blu)}
+  /* finestra delle attività, sopra la lezione */
+  .finestra{position:fixed;inset:0;z-index:200;max-width:none;max-height:none;width:auto;height:auto;margin:0;background:rgba(20,35,45,.55);display:flex;padding:16px}
+  .finestra[hidden]{display:none}
+  .finestra .box{flex:1;display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .finestra .barra{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--blu);color:#fff}
+  .finestra .barra b{flex:1;font:700 1.25rem/1.2 var(--cond)}
+  .finestra .barra button{background:#fff;color:var(--blu);font-weight:800;letter-spacing:.04em}
+  .finestra iframe{flex:1;width:100%;border:0;background:#fff}
+  .finestra .piede{display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:10px 14px;border-top:1px solid #e3e7ea}
+  .finestra .piede .avviso{flex:1;font-weight:700;color:var(--g2)}
+  .finestra #vaiAvanti:disabled{background:#e3e7ea;color:#5B6B70;cursor:not-allowed}
+  .finestra #vaiAvanti.pronto{background:var(--g2);animation:pronto 1s ease-in-out 2}
+  @keyframes pronto{50%{transform:scale(1.06)}}
+  body.con-finestra{overflow:hidden}
+  .sul-libro{border:2px dashed #cfd8e0;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+  .sul-libro b:first-child{font:700 .85rem var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--g1);margin-right:6px}
+  .sul-libro ul{margin:6px 0 0;padding-left:1.2rem}
+  .definizione{background:#f7f7f4;border-radius:12px;padding:12px 16px;line-height:2.4}
+  .definizione input{font:inherit;width:9.5em;padding:2px 8px;border:0;border-bottom:2px solid var(--blu);background:#fff;border-radius:4px 4px 0 0}
+  .definizione input.ok{border-bottom-color:var(--g2);background:#e4f3ec}
+  .definizione input.ko{border-bottom-color:var(--g1);background:#fbe6e0}
   /* scala degli strumenti */
   .scala{list-style:none;margin:16px 0 8px;padding:0;display:flex;align-items:flex-end;gap:8px}
   .scala li{flex:1}
@@ -233,7 +284,7 @@
 <div class="testata-su"><a href="../../../index.html?classe=prima">← Geografia · prima: tutti i moduli</a><p class="percorso">Geografia · classe prima · Modulo 1 · Capitolo 2 · Parte 1</p></div>
 <header class="banner">
   <a class="modulo" href="../index.html">Il laboratorio del geografo</a>
-  <h1>Dove siamo?</h1>
+  <h1>Dove siamo? Come ci siamo arrivati?</h1>
 </header>
 <div class="impianto">
   <aside class="indice-lezioni" aria-label="Le lezioni dell'introduzione">
@@ -242,7 +293,7 @@
     <a class="lez" href="cosa-studia-la-geografia.html"><span class="n">Parte 2 · Alla fiera dell'Est</span><b>Cosa studia la geografia?</b><span class="d">Una scienza delle relazioni: la catena del Tevere, la ruota delle scienze amiche, il legame tra natura e persone.</span></a>
     <a class="lez" href="perche-la-geografia.html"><span class="n">Parte 3 · Todo cambia</span><b>Perché la geografia?</b><span class="d">Paesaggio e ambiente, paesaggi umani, come cambia il paesaggio, la Convenzione europea del paesaggio.</span></a>
     <p class="tit">Gli strumenti</p>
-    <a class="lez qui" aria-current="page" href="come-facciamo-a-capire.html"><span class="n">Parte 1 · Gli uccelli</span><b>Dove siamo?</b><span class="d">Il Sole e i punti cardinali, le stelle, il reticolato geografico e le coordinate.</span></a>
+    <a class="lez qui" aria-current="page" href="come-facciamo-a-capire.html"><span class="n">Parte 1 · Gli uccelli</span><b>Dove siamo? Come ci siamo arrivati?</b><span class="d">Il Sole e i punti cardinali, le stelle, il reticolato geografico e le coordinate.</span></a>
     <a class="lez" href="come-disegniamo-la-terra.html"><span class="n">Parte 2 · L'isola che non c'è</span><b>Come disegniamo la Terra?</b><span class="d">Le carte: ridotte, approssimate e simboliche, la scala, carte fisiche, politiche e tematiche; la mia isola.</span></a>
     <div class="in-prep"><span class="n">Parte 3</span><b>Come descriviamo la Terra e chi ci abita?</b><span class="d">In preparazione</span></div>
     <a class="altre" href="../index.html#attivita">Altre attività dell'introduzione →</a>
@@ -258,7 +309,8 @@
   <a href="#video">6. Il video delle parole chiave</a>
   <a href="#punti">7. I punti cardinali</a>
   <a href="#reticolato">8. Il reticolato e le coordinate</a>
-  <a href="#verifica">9. Vero o falso?</a>
+  <a href="#orientamento">9. L'orientamento e i suoi strumenti</a>
+  <a href="#verifica">10. Vero o falso?</a>
 </nav>
 
 <main data-prec="perche-la-geografia.html" data-prec-titolo="La teoria · Parte 3: Perché la geografia?" data-succ="come-disegniamo-la-terra.html" data-succ-titolo="Gli strumenti · Parte 2: Come disegniamo la Terra?">
@@ -318,7 +370,7 @@
 <!-- ============ 3. SPUNTI ============ -->
 <section id="spunti">
   <h2><span class="n">3</span> Voliamo con gli uccelli</h2>
-  <p>Nella canzone ci sono sei immagini che portano dritte alla geografia. Leggete l'immagine, discutete in classe la domanda, poi girate la carta.</p>
+  <p>Nella canzone ci sono tre immagini che portano dritte alla geografia. Leggete l'immagine, discutete in classe la domanda, poi girate la carta.</p>
   <div class="girevoli" id="girevoli"></div>
 </section>
 
@@ -415,9 +467,42 @@
   <div class="esito" id="esitoCoord" aria-live="polite"></div>
 </section>
 
-<!-- ============ 9. VERO O FALSO ============ -->
+<!-- ============ 9. L'ORIENTAMENTO E I SUOI STRUMENTI ============ -->
+<section id="orientamento">
+  <h2><span class="n">9</span> L'orientamento e i suoi strumenti</h2>
+  <p class="nota-breve">Libro: pp. A4–A5</p>
+  <p><strong>Dove sono? Dove devo andare?</strong> In un posto che conosci trovi la strada quasi senza pensarci. Ma come fai quando arrivi in un luogo nuovo?
+     Per orientarti ti servono <strong>punti di riferimento</strong>, una <strong>direzione</strong> e una <strong>posizione</strong>.</p>
+
+  <div class="sul-libro"><b>Sul libro</b>Cerca a <strong>p. A4</strong> la definizione di <span class="parola">orientamento</span> e completa le quattro parole mancanti.</div>
+  <p class="definizione" id="defOrient">L'orientamento è il procedimento che serve per individuare la
+    <input data-r="posizione" aria-label="Parola 1" autocomplete="off" autocapitalize="none" spellcheck="false">
+    in cui ci troviamo e la
+    <input data-r="direzione" aria-label="Parola 2" autocomplete="off" autocapitalize="none" spellcheck="false">
+    che dobbiamo prendere per
+    <input data-r="raggiungere" aria-label="Parola 3" autocomplete="off" autocapitalize="none" spellcheck="false">
+    la nostra
+    <input data-r="destinazione" aria-label="Parola 4" autocomplete="off" autocapitalize="none" spellcheck="false">.</p>
+  <div class="riga"><button id="controllaDef">Controlla</button><button class="sec" id="riprovaDef">Riprova</button></div>
+  <div class="esito" id="esitoDef" aria-live="polite"></div>
+
+  <h3>Le attività</h3>
+  <p>Percorri la strada <strong>da A a B</strong>: tocca la tappa per aprirla, svolgi l'attività, poi chiudi e passa alla tappa successiva.
+     Alla fine saprai <strong>come trovare una direzione</strong> e <strong>come spiegare un percorso</strong>.</p>
+  <div class="strada" id="strada" role="list" aria-label="La strada dell'orientamento: sei tappe da A a B"></div>
+  <p class="nota-breve" id="stradaStato" aria-live="polite"></p>
+
+  <div class="sul-libro"><b>Sul libro</b>Dopo le attività, torna alle pp. A4–A5:
+    <ul>
+      <li><strong>p. A4 · Studio attivo:</strong> descrivi con parole tue il percorso da casa a scuola, con punti di riferimento utili anche a chi non lo conosce.</li>
+      <li><strong>p. A5 · Prima di girare pagina:</strong> svolgi gli esercizi 1–3. Se hai un dubbio, torna all'attività sull'argomento.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 10. VERO O FALSO ============ -->
 <section id="verifica">
-  <h2><span class="n">9</span> Vero o falso?</h2>
+  <h2><span class="n">10</span> Vero o falso?</h2>
   <div class="vf" id="vf"></div>
   <div class="riga"><button id="correggi">Correggi</button></div>
   <div class="esito" id="esitoVF"></div>
@@ -437,6 +522,14 @@
 </div>
 <footer>didattica.amnesiacreativa.it · Geografia 1</footer>
 
+<!-- finestra in cui si aprono le attività -->
+<div class="finestra" id="finestra" hidden role="dialog" aria-modal="true" aria-labelledby="finestraTitolo">
+  <div class="box">
+    <div class="barra"><b id="finestraTitolo"></b><button type="button" class="chiudi-finestra" title="Chiudi: se l'attività non è conclusa, la tappa resta da fare">✕ CHIUDI</button></div>
+    <iframe id="finestraFrame" title="Attività"></iframe>
+    <div class="piede"><span class="avviso" id="finestraAvviso"></span><button type="button" id="vaiAvanti" disabled>🔒 Completa l'attività per andare avanti</button></div>
+  </div>
+</div>
 <script>
 /* ---------- piccola memoria locale (facoltativa) ---------- */
 const CHIAVE="geo1-come-facciamo-a-capire";
@@ -525,23 +618,17 @@ document.getElementById("aggiungi").onclick=aggiungi;
 input.addEventListener("keydown",e=>{if(e.key==="Enter")aggiungi();});
 document.getElementById("svuota").onclick=()=>{
   if(!stato.parole.length)return;
-  stato={parole:[],brain:{},fu:{},voti:{},uscite:{},risposta:stato.risposta}; votiSfida={};ultimi=[];sfidaN=0;inGara=[]; salva(stato); disegnaBrain(); disegnaFU(); document.getElementById("podio").hidden=true; document.getElementById("sfida").hidden=true;
+  stato={parole:[],brain:{},fu:{},voti:{},uscite:{},risposta:stato.risposta,fatte:stato.fatte,ordineTessere:stato.ordineTessere}; votiSfida={};ultimi=[];sfidaN=0;inGara=[]; salva(stato); disegnaBrain(); disegnaFU(); document.getElementById("podio").hidden=true; document.getElementById("sfida").hidden=true;
 };
 
 function disegnaFU(){}
 
 /* ---------- 3. Carte girevoli: gli spunti della canzone ---------- */
 const SPUNTI=[
-  ["☁️","Le nuvole","Gli uccelli volano tra le nuvole. Che cosa ci dicono le nuvole sul tempo che farà?",
-   "<b>Il tempo e il clima</b><br>Le nuvole portano pioggia e neve: osservarle serve a prevedere il tempo. Oggi i satelliti le fotografano dall'alto: sono le immagini che vedi nelle previsioni del meteo."],
-  ["✈️","Meglio degli aeroplani","Gli uccelli volano senza motore e senza carte. Come hanno fatto le persone a vedere la Terra dall'alto?",
-   "<b>Vedere dall'alto</b><br>Prima si saliva su montagne e torri; poi sono arrivati le mongolfiere, gli aerei e infine i satelliti. Ogni passo ha cambiato il modo di disegnare le carte."],
-  ["🪐","Il sistema solare","La canzone guarda ancora più in alto, fino ai pianeti. Che posto ha la Terra nel sistema solare?",
-   "<b>Il Sole, primo punto di riferimento</b><br>La Terra è uno dei pianeti che girano intorno al Sole. Il Sole sorge sempre dalla stessa parte, a Est: per questo è stato il primo strumento per orientarsi."],
   ["🧭","La migrazione","Ogni anno molti uccelli percorrono migliaia di chilometri e tornano nello stesso posto. Come fanno a non perdersi?",
    "<b>Orientarsi</b><br>Gli uccelli migratori usano il Sole di giorno, le stelle di notte e il campo magnetico della Terra, come una bussola interna. Anche le persone migrano: per lavoro, per studio, per fuggire da una guerra."],
-  ["🍂","Il cambio di stagione","Gli uccelli partono in autunno e tornano in primavera. Perché cambiano le stagioni?",
-   "<b>La Terra si muove</b><br>Le stagioni dipendono dal giro della Terra intorno al Sole e dall'inclinazione del suo asse. Cambiano la luce, la temperatura e il cibo: per questo molti animali si spostano."],
+  ["✈️","Meglio degli aeroplani","Gli uccelli volano senza motore e senza carte. Come hanno fatto le persone a vedere la Terra dall'alto?",
+   "<b>Vedere dall'alto</b><br>Prima si saliva su montagne e torri; poi sono arrivati le mongolfiere, gli aerei e infine i satelliti. Ogni passo ha cambiato il modo di disegnare le carte."],
   ["🦅","Il cambio di prospettiva","Che cosa vede un uccello che noi, da terra, non vediamo?",
    "<b>A volo d'uccello</b><br>Dall'alto si capisce la forma di un luogo: dove sono le strade, i fiumi, le case. Le carte geografiche sono proprio disegni della Terra vista dall'alto, come la vedrebbe un uccello."]
 ];
@@ -554,6 +641,135 @@ const SPUNTI=[
     b.onclick=()=>{b.classList.toggle("girata");b.setAttribute("aria-pressed",b.classList.contains("girata"));};
     box.appendChild(b);
   });
+})();
+
+/* ---------- 9. La definizione di orientamento ---------- */
+(function(){
+  const campi=[...document.querySelectorAll("#defOrient input")], esito=document.getElementById("esitoDef");
+  const norm=v=>v.trim().toLowerCase().replace(/[.,;]/g,"");
+  document.getElementById("controllaDef").onclick=()=>{
+    let giuste=0;
+    campi.forEach(c=>{const ok=norm(c.value)===c.dataset.r; c.classList.toggle("ok",ok); c.classList.toggle("ko",!ok); if(ok)giuste++;});
+    esito.textContent=giuste===campi.length?"Perfetto! Hai completato la definizione.":(giuste===1?"1 parola giusta":giuste+" parole giuste")+" su "+campi.length+". Rileggi la definizione a p. A4 e correggi quelle in rosso.";
+  };
+  document.getElementById("riprovaDef").onclick=()=>{campi.forEach(c=>{c.value="";c.classList.remove("ok","ko");}); esito.textContent="";};
+})();
+
+/* ---------- 9. La strada delle attività: le tappe si aprono in una finestra sopra la lezione ---------- */
+(function(){
+  const TAPPE=[
+    {href:"../../orientamento/attivita/il-paese-delle-indicazioni.html", t:"Il paese delle indicazioni", et:"Tappa 1", ic:"🏘️", tipo:"a", lab:"sx"},
+    {href:"../../orientamento/attivita/il-cammino-del-sole.html", t:"Il cammino del Sole", et:"Tappa 2", ic:"☀️", tipo:"a", lab:"su"},
+    {href:"../../orientamento/attivita/orientarsi-con-le-stelle.html", t:"Orientarsi con le stelle", et:"Tappa 3", ic:"⭐", tipo:"a", lab:"dx"},
+    {href:"../../orientamento/attivita/la-terra-che-gira.html", t:"La Terra che gira", et:"Tappa 4", ic:"🌍", tipo:"a", lab:"giu"},
+    {href:"../../orientamento/attivita/il-paese-in-classe.html", t:"Il paese in classe", et:"In classe · tutti insieme", ic:"👥", tipo:"c", lab:"dxg"},
+    {href:"../../orientamento/index.html#consolidamento", t:"Sai orientarti da solo?", et:"Ripasso", ic:"🧭", tipo:"c", lab:"dxg"}
+  ];
+  const NS="http://www.w3.org/2000/svg", box=document.getElementById("strada"), info=document.getElementById("stradaStato");
+  const el=(n,a,par)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(par)par.appendChild(e);return e;};
+  const svg=el("svg",{viewBox:"-80 0 1090 470"},box);
+  const D="M60,330 C190,330 190,150 330,150 S470,330 600,330 S760,150 920,150";
+  /* la meta: una foto nascosta che si svela tappa dopo tappa (per cambiarla basta cambiare FOTO e DIDA) */
+  const COL=10, RIG=6;   /* 60 tessere piccole */
+  const FOTO="img/parigi.jpg", FOTO_RISERVA="img/terra-1972.jpg", DIDA="Eccoci a Parigi!";
+  el("path",{d:D,fill:"none",stroke:"#c9d3cf","stroke-width":"58","stroke-linecap":"round"},svg);
+  el("path",{d:D,fill:"none",stroke:"#8a9a95","stroke-width":"46","stroke-linecap":"round"},svg);
+  el("path",{d:D,fill:"none",stroke:"#fff","stroke-width":"4","stroke-dasharray":"16 14"},svg);
+  const strada=el("path",{d:D,fill:"none",stroke:"none"},svg), L=strada.getTotalLength();
+  const punto=f=>strada.getPointAtLength(f*L);
+  const testo=(par,x,y,righe,cls,anc)=>{const t=el("text",{x,y,"text-anchor":anc||"middle"},par);
+    righe.forEach((r,i)=>{const s=el("tspan",{x,dy:i?"1.15em":"0"},t);s.textContent=r;}); if(cls)t.setAttribute("style",cls); return t;};
+  const a_capo=t=>{if(t.length<17)return[t];const p=t.split(" ");let r1="";while(p.length&&(r1+" "+p[0]).trim().length<=17)r1=(r1+" "+p.shift()).trim();return[r1,p.join(" ")];};
+  /* partenza */
+  const A=punto(0), B=punto(1);
+  el("circle",{cx:A.x,cy:A.y,r:30,fill:"var(--blu)"},svg); testo(svg,A.x,A.y+11,["A"],"font:700 32px var(--cond);fill:#fff");
+  testo(svg,A.x,A.y+58,["Partenza","Dove sono?"],"font:700 19px var(--cond);fill:var(--blu)");
+  /* arrivo */
+  el("circle",{cx:B.x,cy:B.y,r:30,fill:"var(--blu)"},svg); testo(svg,B.x,B.y+11,["B"],"font:700 32px var(--cond);fill:#fff");
+  testo(svg,B.x,B.y-62,["Arrivo","Dove siamo arrivati?"],"font:700 19px var(--cond);fill:var(--blu)");
+  testo(svg,B.x,B.y+62,["La meta è","nella foto ↓"],"font:600 16px var(--cond);fill:var(--grigio)");
+  /* la meta: una foto grande sotto la strada, coperta da tante tessere piccole che si tolgono a caso, tappa dopo tappa */
+  const meta=document.createElement("figure"); meta.className="meta";
+  meta.innerHTML='<div class="cornice"><img alt="La meta del viaggio" src="'+FOTO+'"><div class="tessere">'+'<span></span>'.repeat(COL*RIG)+'</div></div><figcaption></figcaption><button type="button" class="sec ricomincia">↺ Ricomincia il percorso</button>';
+  box.appendChild(meta);
+  const foto=meta.querySelector("img"); foto.onerror=()=>{foto.onerror=null; foto.src=FOTO_RISERVA;};
+  const tessere=[...meta.querySelectorAll(".tessere span")], dida=meta.querySelector("figcaption");
+  /* ordine casuale delle tessere, scelto una volta sola e conservato, così la foto si scopre sempre allo stesso modo */
+  let ORDINE=stato.ordineTessere;
+  if(!Array.isArray(ORDINE)||ORDINE.length!==tessere.length){
+    ORDINE=tessere.map((_,i)=>i); for(let i=ORDINE.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ORDINE[i],ORDINE[j]]=[ORDINE[j],ORDINE[i]];}
+    stato.ordineTessere=ORDINE; salva(stato);
+  }
+  let scoperte=-1;
+  /* tappe */
+  const nodi=TAPPE.map((tp,i)=>{
+    const p=punto((i+1)/(TAPPE.length+1)), col=tp.tipo==="c"?"var(--g4)":"var(--blu)";
+    const g=el("g",{class:"tp",tabindex:"0",role:"listitem button","aria-label":tp.et+": "+tp.t},svg);
+    el("circle",{class:"alone",cx:p.x,cy:p.y,r:40,fill:col,opacity:"0"},g);
+    el("circle",{class:"disco",cx:p.x,cy:p.y,r:32,fill:"#fff",stroke:col,"stroke-width":"5"},g);
+    const ic=testo(g,p.x,p.y+11,[tp.ic],"font-size:30px");
+    const spunta=el("g",{opacity:"0"},g);
+    el("circle",{cx:p.x+24,cy:p.y-24,r:13,fill:"var(--g2)"},spunta); testo(spunta,p.x+24,p.y-18,["✓"],"font:700 17px sans-serif;fill:#fff");
+    let lx=p.x, ly=tp.lab==="su"?p.y-92:p.y+60, anc="middle";
+    if(tp.lab==="sx"){lx=p.x-44; ly=p.y-38; anc="end";}
+    if(tp.lab==="dx"){lx=p.x+44; ly=p.y-38; anc="start";}
+    if(tp.lab==="dxg"){lx=p.x+40; ly=p.y+42; anc="start";}
+    testo(g,lx,ly,[tp.et.toUpperCase()],"font:600 13px var(--cond);letter-spacing:.06em;fill:var(--grigio)",anc);
+    testo(g,lx,ly+24,a_capo(tp.t),"font:700 20px var(--cond);fill:"+col,anc);
+    return {tp,g,p,spunta};
+  });
+  /* pedina */
+  const ped=el("g",{class:"pedina"},svg);
+  el("ellipse",{cx:0,cy:4,rx:13,ry:5,fill:"rgba(0,0,0,.25)"},ped);
+  el("path",{d:"M-11,2 Q-9,-18 -5,-22 A9,9 0 1 1 5,-22 Q9,-18 11,2 Z",fill:"#e8462a",stroke:"#fff","stroke-width":"2.5"},ped);
+
+  const fin=document.getElementById("finestra"), fr=document.getElementById("finestraFrame"), tit=document.getElementById("finestraTitolo");
+  document.body.appendChild(fin); /* fuori da ogni contenitore, così copre tutta la pagina */
+  const fatte=new Set(stato.fatte||[]); let aperta=null, ultimo=null;
+  function aggiorna(){
+    let prossima=nodi.findIndex(n=>!fatte.has(n.tp.href));
+    nodi.forEach((n,i)=>{const f=fatte.has(n.tp.href); n.spunta.setAttribute("opacity",f?"1":"0"); n.g.classList.toggle("prossima",i===prossima);
+      n.g.setAttribute("aria-label",n.tp.et+": "+n.tp.t+(f?" (fatta)":i===prossima?" (prossima tappa)":""));});
+    const p=prossima===-1?B:prossima===0?A:nodi[prossima-1].p;
+    ped.setAttribute("transform","translate("+(p.x-(prossima===-1?0:0))+","+(p.y-36)+")");
+    const n=fatte.size>=TAPPE.length?TAPPE.length:nodi.filter(x=>fatte.has(x.tp.href)).length;
+    const k=Math.round(tessere.length*n/TAPPE.length);          /* quante tessere scoprire */
+    ORDINE.forEach((t,i)=>{const via=i<k, nuova=via&&scoperte>=0&&i>=scoperte;
+      tessere[t].style.transitionDelay=nuova?((i-scoperte)*0.08)+"s":"0s";   /* le nuove spariscono una dopo l'altra */
+      tessere[t].classList.toggle("via",via);});
+    scoperte=k;
+    dida.innerHTML=n===TAPPE.length?"<b>"+DIDA+"</b>":"<b>Dove ci porta la strada?</b> "+(n?"Tappe fatte: "+n+" su "+TAPPE.length+" · foto scoperta al "+Math.round(100*k/tessere.length)+"%.":"Ogni tappa scopre un pezzo della foto.");
+    info.textContent=prossima===-1?"🏁 Sei arrivato a B: hai completato tutte le tappe e svelato la meta!":"Prossima tappa: "+nodi[prossima].tp.t+".";
+  }
+  aggiorna();
+  const avanti=document.getElementById("vaiAvanti"), avviso=document.getElementById("finestraAvviso");
+  let conclusa=false;
+  function sblocca(ok){
+    conclusa=ok; avanti.disabled=!ok; avanti.classList.toggle("pronto",ok);
+    avanti.textContent=ok?"CHIUDI e vai avanti →":"🔒 Completa l'attività per andare avanti";
+    avviso.textContent=ok?"✓ Attività conclusa!":"";
+  }
+  /* l'attività, quando è conclusa, manda un messaggio alla lezione */
+  window.addEventListener("message",e=>{ if(e.source===fr.contentWindow&&e.data&&e.data.tipo==="attivita-finita") sblocca(true); });
+  function apri(n){
+    aperta=n.tp.href; ultimo=n.g; tit.textContent=n.tp.t; fr.src=n.tp.href;
+    sblocca(fatte.has(n.tp.href));   /* se era già stata conclusa, si può andare avanti subito */
+    fin.hidden=false; document.body.classList.add("con-finestra"); fin.querySelector(".chiudi-finestra").focus();
+  }
+  meta.querySelector(".ricomincia").onclick=()=>{
+    if(!confirm("Ricominciare il percorso? Le tappe tornano da fare e la foto si copre di nuovo."))return;
+    fatte.clear(); stato.fatte=[]; stato.ordineTessere=null; salva(stato); location.reload();
+  };
+  nodi.forEach(n=>{n.g.addEventListener("click",()=>apri(n)); n.g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();apri(n);}});});
+  function chiudi(){
+    if(fin.hidden)return;
+    fin.hidden=true; document.body.classList.remove("con-finestra"); fr.src="about:blank";
+    if(aperta&&conclusa){fatte.add(aperta); stato.fatte=[...fatte]; salva(stato); aggiorna();}   /* la tappa conta solo se l'attività è conclusa */
+    if(ultimo)ultimo.focus();
+  }
+  fin.querySelectorAll(".chiudi-finestra").forEach(b=>b.onclick=chiudi);
+  avanti.onclick=chiudi;
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")chiudi();});
 })();
 
 /* ---------- 4. Risposta personale ---------- */

@@ -94,6 +94,7 @@
   .passi span{flex:1}
   @media print{section{display:block}.passi{display:none}}
   .link-favola{color:var(--blu);font-weight:700;text-decoration:underline dotted}
+  .prima-di{background:#fff4d6;border-left:6px solid var(--g4);border-radius:8px;padding:10px 14px;font-weight:600}
   .velo{position:fixed;inset:0;background:rgba(20,30,40,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
   .velo.aperto{display:flex}
   .finestra{background:#fff;border-radius:16px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:22px 26px;position:relative}
@@ -184,6 +185,24 @@
   .gira .fronte .giu{margin-top:auto;font:600 .9rem var(--cond);opacity:.8}
   .gira .retro{background:#fff;border:3px solid var(--blu);transform:rotateY(180deg);font-size:.98rem;line-height:1.45}
   .gira .retro b{font:700 1.2rem var(--cond);color:var(--blu)}
+  /* carte girevoli con disegno (sezioni 6 e 7) */
+  .girevoli.disegnate .gira,.girevoli.disegnate .gira .dentro-carta{min-height:360px}
+  .girevoli.disegnate .fronte svg{width:100%;height:auto;background:#fff;border-radius:8px;padding:4px}
+  .girevoli.disegnate .retro{overflow:auto}
+  .girevoli.disegnate .retro .es{display:block;margin-top:auto;border-top:1px solid #cfd8e0;padding-top:6px;font-size:.92rem}
+  .prova .sit svg{width:78px;height:48px;background:#fbfaf6;border:1px solid #cfd8e0;border-radius:6px;vertical-align:middle}
+  .sul-libro{border:2px dashed #cfd8e0;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+  .sul-libro b:first-child{font:700 .85rem var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--g1);margin-right:6px}
+  textarea{font:inherit;width:100%;min-height:3.6em;padding:9px 12px;border:2px solid #cfd8e0;border-radius:10px;resize:vertical;margin:4px 0 8px}
+  details.risposte{margin:8px 0}
+  details.risposte summary{cursor:pointer;font:700 1.05rem var(--cond);color:var(--blu)}
+  details.risposte p{margin:.4em 0}
+  .lettura{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start;margin:12px 0}
+  @media (max-width:760px){.lettura{grid-template-columns:1fr}}
+  .autore{background:#f7f7f4;border-radius:12px;padding:12px 16px;display:grid;gap:6px;font-size:.95rem}
+  .autore .tit{font:700 1.3rem/1.15 var(--cond);color:var(--blu)}
+  .lettura ol{margin:.4em 0;padding-left:1.3em}
+  .discuti p{font-weight:600;margin:.6em 0 .2em}
   /* scala degli strumenti */
   .scala{list-style:none;margin:16px 0 8px;padding:0;display:flex;align-items:flex-end;gap:8px}
   .scala li{flex:1}
@@ -239,7 +258,71 @@
   .lista-isola input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--g2)}
   .lista-isola label{cursor:pointer}
   .link-video{display:inline-block;margin-top:8px;font-weight:700;text-decoration:underline;cursor:pointer}
+  /* globo che ruota (idea principale) */
+  .globo-box{float:right;width:min(210px,40%);margin:0 0 6px 18px;text-align:center}
+  .riquadro-idea::after{content:"";display:block;clear:both}
+  .globo-box svg{width:100%;height:auto;display:block;cursor:pointer}
+  .globo-box figcaption{font-size:.85rem;color:var(--grigio);line-height:1.35}
+  @media (max-width:640px){.globo-box{float:none;width:200px;margin:6px auto 12px}}
+  /* carta in scala con slider (gradino «Ridotta») */
+  .zoom-box{margin:12px 0 4px;clear:both}
+  .zoom-carta{background:#e9f1f5;border:1px solid #9cc3d8;border-radius:10px;overflow:hidden}
+  .zoom-carta svg{display:block;width:100%;height:auto}
+  .zoom-comandi{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:10px}
+  .zoom-slider{flex:1 1 240px;display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--grigio)}
+  .zoom-slider input{flex:1;accent-color:var(--blu);height:28px}
+  .zoom-scala{flex:0 0 auto;min-width:190px;background:#fff;border:2px solid var(--blu-chiaro);border-radius:10px;padding:6px 12px;text-align:center}
+  .zoom-scala .num{font:700 1.5rem var(--cond);color:var(--blu);letter-spacing:.02em}
+  .zoom-scala .cm{font-size:.82rem;color:var(--grigio)}
+  .zoom-scala svg{display:block;margin:4px auto 0}
+  .zoom-box .nota{margin-top:8px}
+  /* carta con legenda (gradino «Simbolica») */
+  .simboli-box{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px;margin-top:12px;clear:both;align-items:start}
+  .simboli-carta{background:#cfe6f3;border:1px solid #9cc3d8;border-radius:10px;overflow:hidden}
+  .simboli-carta svg{display:block;width:100%;height:auto}
+  .legenda{border:2px solid var(--blu-chiaro);border-radius:10px;padding:8px 10px;background:#fff}
+  .legenda h5{margin:0 0 6px;font:700 1.1rem var(--cond);color:var(--blu);letter-spacing:.04em;text-transform:uppercase}
+  .legenda ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .legenda button{width:100%;display:flex;align-items:center;gap:10px;background:#f6f8f7;border:1px solid #dde4e0;border-radius:8px;padding:3px 8px;line-height:1.25;font:inherit;font-size:.92rem;text-align:left;cursor:pointer;color:var(--testo)}
+  .legenda button svg{flex:none}
+  .legenda button[aria-pressed="true"]{background:var(--blu-chiaro);border-color:var(--blu);font-weight:700}
+  .legenda .tutti{display:flex;gap:6px;margin-top:8px}
+  .legenda .tutti button{justify-content:center;font-size:.82rem;padding:4px}
+  .simboli-box .nota{grid-column:1/-1;margin:0}
+  @media (max-width:700px){.simboli-box{grid-template-columns:1fr}}
+  /* due carte nel gradino «Ridotta» */
+  .zoom-schede{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+  .zoom-schede button{font:inherit;font-size:.92rem;padding:6px 12px;border-radius:999px;border:1px solid var(--blu-chiaro);background:#f6f8f7;color:var(--testo);cursor:pointer}
+  .zoom-schede button[aria-pressed="true"]{background:var(--blu);border-color:var(--blu);color:#fff;font-weight:700}
+  .zoom-vera{aspect-ratio:400/230;border:1px solid #9cc3d8;border-radius:10px;overflow:hidden;background:#e9f1f5}
+  .zoom-vera .leaflet-control-attribution{font-size:9px}
+  /* gradino «Approssimata»: la costa che si semplifica */
+  .appross-box{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;margin-top:12px;clear:both;align-items:center}
+  .appross-carta{background:#cfe6f3;border:1px solid #9cc3d8;border-radius:10px;overflow:hidden;max-width:360px;justify-self:center;width:100%}
+  .appross-carta svg{display:block;width:100%;height:auto}
+  .appross-info{display:flex;flex-direction:column;gap:10px}
+  .appross-slider{flex:none;white-space:nowrap;font-size:.8rem}
+  .appross-adatta b{white-space:nowrap}
+  .appross-adatta{font-size:.88rem;color:var(--grigio);text-align:center;min-height:2.4em}
+  .appross-vera{font-size:.88rem;color:var(--grigio);display:flex;gap:6px;align-items:center;cursor:pointer}
+  .appross-box .nota{grid-column:1/-1;margin:0}
+  @media (max-width:700px){.appross-box{grid-template-columns:1fr}}
+  /* gradino «Approssimata»: due schede e il paese che diventa un punto */
+  #approssSchede{clear:both;margin-top:12px}
+  #approssSchede .zoom-schede{margin-bottom:0}
+  .paese-box{margin-top:12px}
+  .paese-vista{position:relative;aspect-ratio:16/9;border:1px solid #9cc3d8;border-radius:10px;overflow:hidden;background:#dfe9e2}
+  .paese-vista > *{position:absolute;inset:0;width:100%;height:100%;transition:opacity .15s linear}
+  .paese-vista img{object-fit:cover}
+  .paese-tappe{display:flex;justify-content:space-between;gap:4px;margin:8px 0 0;padding:0;list-style:none;font-size:.82rem;color:var(--grigio)}
+  .paese-tappe li{flex:1;text-align:center;cursor:pointer;line-height:1.25}
+  .paese-tappe li.att{color:var(--blu);font-weight:700}
+  .paese-box input[type=range]{width:100%;accent-color:var(--blu);margin-top:8px}
+  .paese-spiega{background:#fff;border:2px solid var(--blu-chiaro);border-radius:10px;padding:8px 12px;margin-top:8px;min-height:3.2em}
+  .paese-credito{font-size:.75rem;color:var(--grigio);margin-top:4px}
+  [hidden]{display:none !important}
 </style>
+<link rel="stylesheet" href="js/leaflet/leaflet.css">
 </head>
 <body>
 
@@ -255,7 +338,7 @@
     <a class="lez" href="cosa-studia-la-geografia.html"><span class="n">Parte 2 · Alla fiera dell'Est</span><b>Cosa studia la geografia?</b><span class="d">Una scienza delle relazioni: la catena del Tevere, la ruota delle scienze amiche, il legame tra natura e persone.</span></a>
     <a class="lez" href="perche-la-geografia.html"><span class="n">Parte 3 · Todo cambia</span><b>Perché la geografia?</b><span class="d">Paesaggio e ambiente, paesaggi umani, come cambia il paesaggio, la Convenzione europea del paesaggio.</span></a>
     <p class="tit">Gli strumenti</p>
-    <a class="lez" href="come-facciamo-a-capire.html"><span class="n">Parte 1 · Gli uccelli</span><b>Dove siamo?</b><span class="d">Il Sole e i punti cardinali, le stelle, il reticolato geografico e le coordinate.</span></a>
+    <a class="lez" href="come-facciamo-a-capire.html"><span class="n">Parte 1 · Gli uccelli</span><b>Dove siamo? Come ci siamo arrivati?</b><span class="d">Il Sole e i punti cardinali, le stelle, il reticolato geografico e le coordinate.</span></a>
     <a class="lez qui" aria-current="page" href="come-disegniamo-la-terra.html"><span class="n">Parte 2 · L'isola che non c'è</span><b>Come disegniamo la Terra?</b><span class="d">Le carte: ridotte, approssimate e simboliche, la scala, carte fisiche, politiche e tematiche; la mia isola.</span></a>
     <div class="in-prep"><span class="n">Parte 3</span><b>Come descriviamo la Terra e chi ci abita?</b><span class="d">In preparazione</span></div>
     <a class="altre" href="../index.html#attivita">Altre attività dell'introduzione →</a>
@@ -270,13 +353,14 @@
   <a href="#domanda">4. La domanda</a>
   <a href="#idea">5. L'idea principale</a>
   <a href="#carte">6. Le carte geografiche</a>
-  <a href="#scala-sez">7. La riduzione in scala</a>
-  <a href="#tipi">8. Tanti tipi di carte</a>
-  <a href="#isola">9. La mia isola che non c'è</a>
-  <a href="#verifica">10. Vero o falso?</a>
+  <a href="#servono">7. A che cosa servono le carte</a>
+  <a href="#scala-sez">8. La riduzione in scala</a>
+  <a href="#tipi">9. Tanti tipi di carte</a>
+  <a href="#isola">10. La mia isola che non c'è</a>
+  <a href="#verifica">11. Vero o falso?</a>
 </nav>
 
-<main data-prec="come-facciamo-a-capire.html" data-prec-titolo="Gli strumenti · Parte 1: Dove siamo?">
+<main data-prec="come-facciamo-a-capire.html" data-prec-titolo="Gli strumenti · Parte 1: Dove siamo? Come ci siamo arrivati?">
 
 <!-- ============ 1. LA CANZONE DEL GIORNO ============ -->
 <section id="canzone">
@@ -286,7 +370,12 @@
   <div class="domanda">🎧 Mentre ascolti, rifletti: che cosa c'entra questa canzone con le carte geografiche?</div>
   <p class="nota">La canzone si ispira a <em>Peter Pan</em>, il romanzo di James Matthew Barrie. Annota parole, immagini, indicazioni di strada… tutto quello che secondo te ha a che fare con la geografia.</p>
 
-  <p><a class="bottone" href="https://www.youtube.com/results?search_query=Edoardo+Bennato+L%27isola+che+non+c%27%C3%A8" target="_blank" rel="noopener">▶ Ascolta la canzone su YouTube</a></p>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/EtmbCMkziZQ" title="L'isola che non c'è"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <p class="nota">Se il video non parte, <a href="https://www.youtube.com/watch?v=EtmbCMkziZQ" target="_blank" rel="noopener">aprilo su YouTube</a>.</p>
+  <p>Il testo della canzone lo puoi leggere qui: <a class="link-favola" href="https://www.bennato.net/testi/lisola-che-non-ce1/" target="_blank" rel="noopener">«L'isola che non c'è»</a></p>
 
   <h3>Alcune frasi della canzone</h3>
   <div data-testo-privato="bennato-isola-che-non-ce" data-fonte="Da: Edoardo Bennato, «L'isola che non c'è» (1980)."></div>
@@ -342,6 +431,38 @@
   <div class="riga"><input type="text" id="rispostaMia" placeholder="Per disegnare la Terra su un foglio…"></div>
   <p class="nota">Tieni da parte la tua risposta: tra poco la confronteremo con l'idea principale della lezione.</p>
 
+  <h3>📖 Una carta grande come l'Impero</h3>
+  <p>C'è chi ha provato a disegnare un territorio senza rimpicciolirlo e senza tralasciare niente. Ecco com'è andata, in un racconto di Borges.</p>
+  <div class="lettura">
+      <div class="autore">
+        <span class="tit">Jorge Luis Borges, «<a class="link-favola" href="https://en.wikipedia.org/wiki/On_Exactitude_in_Science" target="_blank" rel="noopener">Del rigore della scienza</a>»</span>
+        <span>Borges era uno scrittore argentino (1899–1986). Questo è un racconto brevissimo: un solo paragrafo. È stato pubblicato nel 1946 e si trova nella raccolta <em>L'artefice</em>.</span>
+        <span>Borges finge di copiarlo da un vecchio libro di viaggi del Seicento: in realtà il libro e il suo autore non sono mai esistiti.</span>
+      </div>
+      <div>
+        <p><strong>Ascolta la lettura dell'insegnante.</strong> Mentre ascolti, cerca di capire:</p>
+        <ol>
+          <li>che cosa volevano costruire i cartografi dell'Impero;</li>
+          <li>quanto era grande la loro carta;</li>
+          <li>che cosa ne pensarono le generazioni successive, e che fine fece la carta.</li>
+        </ol>
+      </div>
+    </div>
+    <div data-testo-privato="borges-rigore-della-scienza" data-fonte="Jorge Luis Borges, «Del rigore della scienza», nella raccolta L'artefice."></div>
+
+    <h3>Parliamone</h3>
+    <div class="discuti">
+      <div class="d"><p>1. I cartografi volevano una carta perfetta, senza errori. Che cosa hanno fatto per riuscirci?</p><textarea aria-label="Risposta 1"></textarea></div>
+      <div class="d"><p>2. Perché alla fine quella carta non serviva a niente? Prova a immaginare di doverla usare.</p><textarea aria-label="Risposta 2"></textarea></div>
+      <div class="d"><p>3. Allora come deve essere una carta, per essere utile? Scrivi almeno due caratteristiche.</p><textarea aria-label="Risposta 3"></textarea></div>
+    </div>
+    <details class="risposte"><summary>Risposte possibili, per l'insegnante</summary>
+      <p>1. Hanno disegnato una carta grande quanto l'Impero, che coincideva con il territorio punto per punto: ogni cosa vera aveva il suo posto, alla sua grandezza.</p>
+      <p>2. Una carta così non si può aprire, portare con sé, guardare tutta insieme: per vederla bisognerebbe percorrerla, come il territorio stesso. Non aiuta a orientarsi né a capire. Infatti fu abbandonata e ne rimasero solo brandelli nel deserto.</p>
+      <p>3. Deve essere <strong>più piccola</strong> del territorio (ridotta), deve <strong>scegliere</strong> che cosa mostrare (approssimata), deve usare <strong>segni</strong> facili da leggere (simbolica). Il paradosso del racconto: la carta «perfetta» è la più inutile. Le tre parole le ritroviamo nell'idea principale e nelle carte girevoli della sezione 6.</p>
+    </details>
+  <div class="lo-sapevi">💡 <strong>Lo sapevi?</strong> Mezzo secolo prima, nel 1893, lo scrittore inglese Lewis Carroll (quello di <em>Alice nel paese delle meraviglie</em>) aveva immaginato la stessa idea in un romanzo, <em>Sylvie e Bruno</em>. Un personaggio racconta che nel suo Paese hanno fatto una carta «in scala di un miglio per un miglio», ma non l'hanno mai aperta: i contadini protestavano perché avrebbe coperto tutti i campi e tolto la luce del sole. <q>Così adesso usiamo il Paese stesso come carta di sé stesso, e vi assicuro che funziona quasi altrettanto bene.</q></div>
+
   <h3>A che cosa ci servirà saper leggere una carta?</h3>
   <p>Chiediti: a quali domande saprò rispondere? Per esempio, a che serve…</p>
   <ul class="serve">
@@ -360,6 +481,54 @@
   <p>Tocca i gradini: si sale dal globo fino alla carta finita.</p>
   <ol class="scala" id="scala"></ol>
   <div class="riquadro-idea" id="spiegaScala"><span class="vuota">Tocca un gradino per leggere la spiegazione.</span></div>
+  <figure class="globo-box" id="globoBox" hidden>
+    <svg id="globo" viewBox="0 0 240 300" role="img" aria-label="Un mappamondo che ruota sul suo supporto"></svg>
+    <figcaption>Tocca il globo per fermarlo o farlo ripartire.</figcaption>
+  </figure>
+  <div class="simboli-box" id="simboliBox" hidden>
+    <div class="simboli-carta"><svg id="simboliSvg" viewBox="0 0 400 320" role="img" aria-label="Carta dell'isola che non c'è: i simboli compaiono quando si sceglie una voce della legenda"></svg></div>
+    <div class="legenda"><h5>Legenda</h5><ul id="legendaLista"></ul>
+      <div class="tutti"><button type="button" id="legTutti">Mostra tutto</button><button type="button" id="legNessuno">Togli tutto</button></div></div>
+    <p class="nota">Tocca una voce della legenda: il simbolo compare sulla carta. Senza legenda, una carta è solo un disegno muto!</p>
+  </div>
+  <div id="approssSchede" hidden>
+    <div class="zoom-schede" id="approssTab"><button type="button" data-v="costa" aria-pressed="true">🏝️ La costa che si semplifica</button><button type="button" data-v="paese" aria-pressed="false">🏘️ Dal paese al punto</button></div>
+  <div class="appross-box" id="approssBox">
+    <div class="appross-carta"><svg id="approssSvg" viewBox="0 0 260 340" role="img" aria-label="La costa della Sardegna disegnata con sempre meno dettagli"></svg></div>
+    <div class="appross-info">
+      <label class="zoom-slider appross-slider">tutti i dettagli <input type="range" id="approssRange" min="0" max="1000" value="0" aria-label="Quanto semplificare la costa"> pochi dettagli</label>
+      <div class="zoom-scala"><div class="num" id="approssPunti">578</div><div class="cm">punti per disegnare la costa</div></div>
+      <div class="cm appross-adatta" id="approssAdatta"></div>
+      <label class="appross-vera"><input type="checkbox" id="approssVera"> mostra la costa vera, in grigio</label>
+    </div>
+    <p class="nota">Fai scorrere il cursore: la Sardegna perde golfi, capi e insenature, finché resta una forma semplice. Su una carta piccola i dettagli non si vedrebbero comunque: il cartografo <strong>sceglie</strong> che cosa tenere e <strong>semplifica</strong> il resto.</p>
+  </div>
+    <div class="paese-box" id="paeseBox" hidden>
+      <div class="paese-vista" id="paeseVista">
+        <img id="paeseFoto" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/G%C3%B6%C3%9Fweinstein-s%C3%BCden.jpg/1280px-G%C3%B6%C3%9Fweinstein-s%C3%BCden.jpg" alt="Foto dall'alto del paese di Gößweinstein, in Baviera, tra i boschi" loading="lazy">
+        <svg id="paeseSvg" viewBox="0 0 400 225" role="img" aria-label="Lo stesso paese disegnato a scale sempre più piccole"></svg>
+      </div>
+      <input type="range" id="paeseRange" min="0" max="400" value="0" aria-label="Dalla foto al punto">
+      <ol class="paese-tappe" id="paeseTappe"><li>📷 La foto</li><li>1 : 5 000</li><li>1 : 50 000</li><li>1 : 500 000</li><li>1 : 5 000 000</li></ol>
+      <div class="paese-spiega" id="paeseSpiega" aria-live="polite"></div>
+      <p class="paese-credito">Foto: Gößweinstein (Baviera, Germania), di Archaecopteryx, <a href="https://commons.wikimedia.org/wiki/File:G%C3%B6%C3%9Fweinstein-s%C3%BCden.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Le carte sono disegni semplificati, non rilievi esatti.</p>
+    </div>
+  </div>
+  <div class="zoom-box" id="zoomBox" hidden>
+    <div class="zoom-schede"><button type="button" data-modo="disegno" aria-pressed="true">✏️ Carta semplificata</button><button type="button" data-modo="vera" aria-pressed="false">🌐 Carta vera (serve internet)</button></div>
+    <div class="zoom-vera" id="zoomVera" hidden></div>
+    <div class="zoom-carta" id="zoomDisegno"><svg id="zoomSvg" viewBox="0 0 400 230" role="img" aria-label="Planisfero che si rimpicciolisce con il cursore"></svg></div>
+    <div class="zoom-comandi">
+      <label class="zoom-slider">tutta la Terra <input type="range" id="zoomRange" min="0" max="1000" value="0" aria-label="Scala della carta"> più vicino</label>
+      <div class="zoom-scala" aria-live="polite">
+        <div class="num" id="zoomNum">1 : 100 000 000</div>
+        <div class="cm" id="zoomCm">1 cm sulla carta = 1 000 km nella realtà</div>
+        <svg id="zoomBarra" width="240" height="30"></svg>
+      </div>
+    </div>
+    <p class="nota" id="notaVera" hidden>Questa è una carta vera: per ogni scala c'è una carta disegnata apposta. Fai scorrere il cursore dal planisfero fino al centro di Roma: la scala è quella reale del tuo schermo. Guarda quando compaiono le regioni, le città, le strade… e il Colosseo!</p>
+    <p class="nota" id="notaDisegno">Immagina che questo riquadro sia un foglio e che il planisfero intero ci stia con l'Equatore lungo <strong>40 cm</strong> (nella realtà circa <strong>40 000 km</strong>). Fai scorrere il cursore: il foglio resta lo stesso, ma la Terra è rimpicciolita sempre meno. Così ci sta una parte di Terra sempre più piccola, e compaiono sempre più dettagli.</p>
+  </div>
 
   <p class="nota">🗺️ In questa seconda parte studiamo le <strong>carte</strong>: che cosa sono, la scala, i tipi di carte. Nella Parte 1 abbiamo imparato a orientarci; nella Parte 3 vedremo fotografie, dati e grafici.</p>
   <div class="riga"><button class="sec" id="confronta">Confronta con la tua risposta</button></div>
@@ -369,10 +538,24 @@
 <!-- ============ 6. LE CARTE GEOGRAFICHE ============ -->
 <section id="carte">
   <h2><span class="n">6</span> Le carte geografiche</h2>
-  <p class="nota-breve">Libro: pp. A8–A9</p>
-  <p>Ogni carta è <span class="parola">ridotta</span>, perché un territorio non entra in un foglio con le sue misure vere;
-     <span class="parola">approssimata</span>, perché non può mostrare tutto e perché la Terra è curva e il foglio è piatto;
-     <span class="parola">simbolica</span>, perché usa simboli e colori che si leggono nella <strong>legenda</strong>.</p>
+  <p class="nota-breve">Libro: p. A8</p>
+  <h3>Tre parole per capire le carte</h3>
+  <p>Ogni carta geografica ha tre caratteristiche: è <span class="parola">ridotta</span>, <span class="parola">approssimata</span> e <span class="parola">simbolica</span>.
+     Leggi la domanda su ogni carta e prova a rispondere a voce. Poi <strong>tocca la carta</strong> per girarla e controllare.</p>
+  <div class="girevoli disegnate" id="girevoliTre"></div>
+
+  <h3>Che cosa vuol dire questo simbolo?</h3>
+  <p>Ecco alcuni simboli come quelli dell'atlante. Per ciascuno scegli che cosa rappresenta.</p>
+  <ol class="prova" id="provaSimboli"></ol>
+  <div class="esito" id="esitoSimboli" aria-live="polite"></div>
+  <div class="sul-libro"><b>Sul libro</b>Controlla le tue risposte a <strong>p. A8</strong>, nel punto <strong>3</strong>: quali forme e quali colori cita il libro?</div>
+
+  <h3>✏️ Disegna la strada per la scuola</h3>
+  <p><strong>Prendi il quaderno.</strong> In cinque minuti disegna la strada da casa tua a scuola. Segna la casa, la scuola e almeno due cose che incontri lungo la strada.</p>
+  <p>Hai finito? Senza accorgertene hai fatto delle scelte. Per ogni scelta, decidi che cosa rende il tuo disegno.</p>
+  <ol class="prova" id="provaStrada"></ol>
+  <div class="esito" id="esitoStrada" aria-live="polite"></div>
+  <div class="lo-sapevi" id="impara-strada" hidden>🗺️ <strong>Hai fatto una carta!</strong> Il tuo disegno è <b>ridotto</b> (molto più piccolo della realtà), <b>approssimato</b> (non contiene tutto, e le forme sono semplificate) e <b>simbolico</b> (usa segni e colori al posto delle cose vere). Sono le tre proprietà di ogni carta geografica.</div>
 
   <h3>Ridotta, approssimata o simbolica?</h3>
   <p>Leggi ogni frase e scegli quale proprietà della carta descrive.</p>
@@ -381,16 +564,46 @@
 
   <h3>Le attività</h3>
   <div class="tappe">
-    <a class="tappa" href="../../carte-geografiche/attivita/che-cos-e-una-carta.html"><span class="et">Attività 1 · 📽 Alla LIM</span><b>Che cos'è una carta?</b><span>Ridotta, approssimata e simbolica; carte nautiche, celesti e catastali; le carte digitali.</span></a>
-    <a class="tappa" href="../../carte-geografiche/attivita/leggere-una-carta.html"><span class="et">Attività 2 · 📽 Alla LIM</span><b>Leggere una carta</b><span>La legenda, i simboli e le tre proprietà di una carta, su una regione inventata.</span></a>
-    <a class="tappa" href="../../metodo-e-strumenti/lezioni/proiezioni.html"><span class="et">Attività 3 · 📽 Alla LIM</span><b>Dal globo alla carta</b><span>Perché una superficie curva non si stende su un foglio senza deformarla: le proiezioni.</span></a>
+    <a class="tappa" href="../../carte-geografiche/attivita/leggere-una-carta.html"><span class="et">Attività 1 · 📽 Alla LIM</span><b>Leggere una carta</b><span>La legenda, i simboli e le tre proprietà di una carta, su una regione inventata.</span></a>
+    <a class="tappa" href="../../metodo-e-strumenti/lezioni/proiezioni.html"><span class="et">Attività 2 · 📽 Alla LIM</span><b>Dal globo alla carta</b><span>Perché una superficie curva non si stende su un foglio senza deformarla: le proiezioni.</span></a>
     <a class="tappa sec" href="../../carte-geografiche/attivita/storia-della-cartografia.html"><span class="et">Approfondimento · 👤 Da soli</span><b>La storia della cartografia</b><span>Come sono cambiate le carte nei secoli, dalle tavolette di argilla a oggi.</span></a>
   </div>
 </section>
 
-<!-- ============ 7. LA RIDUZIONE IN SCALA ============ -->
+<!-- ============ 7. A CHE COSA SERVONO LE CARTE ============ -->
+<section id="servono">
+  <h2><span class="n">7</span> A che cosa servono le carte</h2>
+  <p class="nota-breve">Libro: p. A9</p>
+  <p>Fin dall'antichità le persone hanno avuto bisogno di carte, per scopi diversi. Con il tempo sono nati tipi di carte diversi.</p>
+  <div class="sul-libro"><b>Sul libro</b>Leggi a <strong>p. A9</strong> il primo punto dell'elenco. Su quali materiali venivano incise le carte nell'antichità? Scegli i tre materiali giusti.</div>
+  <div class="prova"><div class="opz" id="mat"></div></div>
+  <div class="esito" id="esitoMat" aria-live="polite"></div>
+
+  <h3>Quattro tipi di carte</h3>
+  <p>Leggi la domanda su ogni carta e prova a rispondere. Poi <strong>tocca la carta</strong> per girarla.</p>
+  <div class="girevoli disegnate" id="girevoliQuattro"></div>
+
+  <h3>Chi ha bisogno di quale carta?</h3>
+  <p>Leggi le situazioni e scegli la carta che serve.</p>
+  <ol class="prova" id="provaBisogni"></ol>
+  <div class="esito" id="esitoBisogni" aria-live="polite"></div>
+  <div class="sul-libro"><b>Sul libro</b>Guarda la <strong>figura B a p. A9</strong> e leggi la didascalia. Che cosa indicano i numeri scritti sul mare? Perché sono importanti per chi naviga?</div>
+  <textarea aria-label="I numeri sul mare"></textarea>
+  <details class="risposte"><summary>Risposta per controllare</summary><p>Indicano la <strong>profondità dei fondali</strong> nei vari punti (didascalia della figura B). A chi naviga serve sapere dove il mare è poco profondo, per non toccare il fondo con la nave ed entrare nei porti in sicurezza.</p></details>
+
+  <h3>📱 Carte che cambiano ogni giorno</h3>
+  <p>Oggi molte carte non sono più di carta: le consultiamo su uno schermo. Leggi il paragrafo «Che cosa sono le carte digitali?» a p. A9, poi decidi: vero o falso?</p>
+  <ol class="prova" id="provaDigitali"></ol>
+  <div class="esito" id="esitoDigitali" aria-live="polite"></div>
+  <div class="sul-libro"><b>Sul libro</b>Rileggi il paragrafo a <strong>p. A9</strong>. Spiega con parole tue perché una carta digitale può essere più utile di una carta stampata. Fai un esempio preso dalla tua vita.</div>
+  <textarea aria-label="Perché una carta digitale può essere più utile"></textarea>
+  <details class="risposte"><summary>Risposta per controllare</summary><p>Una carta digitale contiene <strong>moltissime informazioni</strong> (strade, negozi, mezzi pubblici, traffico) e viene <strong>aggiornata continuamente</strong>, mentre una carta stampata resta com'è. Esempio: con Google Maps vedo se c'è traffico e quale autobus prendere per arrivare a una festa.</p></details>
+  <p class="nota"><strong>A casa:</strong> fai l'esercizio 3 di «Prima di girare pagina» a p. A9, usando Google Maps con un adulto.</p>
+</section>
+
+<!-- ============ 8. LA RIDUZIONE IN SCALA ============ -->
 <section id="scala-sez">
-  <h2><span class="n">7</span> La riduzione in scala</h2>
+  <h2><span class="n">8</span> La riduzione in scala</h2>
   <p class="nota-breve">Libro: pp. A10–A11</p>
   <p>La <span class="parola">scala</span> dice quante volte la realtà è stata rimpicciolita. In una carta in scala <strong>1 : 100 000</strong>, 1 cm sulla carta corrisponde a 100 000 cm nella realtà, cioè a <strong>1 km</strong>.
      Le carte a <strong>grande scala</strong> mostrano un territorio piccolo con molti dettagli; quelle a <strong>piccola scala</strong> un territorio ampio con pochi dettagli.</p>
@@ -408,7 +621,7 @@
 
 <!-- ============ 8. TANTI TIPI DI CARTE ============ -->
 <section id="tipi">
-  <h2><span class="n">8</span> Tanti tipi di carte</h2>
+  <h2><span class="n">9</span> Tanti tipi di carte</h2>
   <p class="nota-breve">Libro: pp. A12–A13</p>
   <div class="due">
     <div class="ramo f"><h3>⛰️ Carte fisiche</h3>Mostrano gli <strong>elementi naturali</strong>: monti, pianure, fiumi, laghi, mari. L'altezza dei rilievi si disegna con le <strong>curve di livello</strong> e le <strong>tinte altimetriche</strong>.</div>
@@ -429,7 +642,7 @@
 
 <!-- ============ 9. LA MIA ISOLA CHE NON C'È ============ -->
 <section id="isola">
-  <h2><span class="n">9</span> La mia isola che non c'è</h2>
+  <h2><span class="n">10</span> La mia isola che non c'è</h2>
   <p>La regione di Lorenia e l'isola delle curve di livello non esistono, ma sono disegnate con regole vere. Ora tocca a te:
      inventa un'isola e disegnane la <strong>carta fisico-politica</strong> su un foglio a quadretti, usando tutto quello che hai imparato.</p>
   <div class="lo-sapevi">📚 <strong>Lo sapevi?</strong> Robert Louis Stevenson disegnò prima la mappa di un'isola inventata, giocando con il figliastro, e solo dopo scrisse <em>L'isola del tesoro</em>. E per secoli le carte vere hanno mostrato <strong>isole fantasma</strong>, che nessuno aveva mai visto davvero.</div>
@@ -443,7 +656,7 @@
 
 <!-- ============ 10. VERO O FALSO ============ -->
 <section id="verifica">
-  <h2><span class="n">10</span> Vero o falso?</h2>
+  <h2><span class="n">11</span> Vero o falso?</h2>
   <div class="vf" id="vf"></div>
   <div class="riga"><button id="correggi">Correggi</button></div>
   <div class="esito" id="esitoVF"></div>
@@ -456,7 +669,21 @@
     Il significato dei simboli si legge nella <span class="vuoto"></span>.
     Le carte <span class="vuoto"></span> mostrano gli elementi naturali, le carte <span class="vuoto"></span> gli elementi umani, le carte <span class="vuoto"></span> un fenomeno.
     Le <span class="vuoto"></span> uniscono i punti che hanno la stessa altitudine.
+    Le carte <span class="vuoto"></span> mostrano le coste e i porti visti dal mare; le carte <span class="vuoto"></span> mostrano le stelle; le mappe <span class="vuoto"></span> registrano le proprietà dei terreni e i confini.
+    Le carte digitali contengono moltissime informazioni e vengono <span class="vuoto"></span> continuamente.
   </div>
+
+  <h3>Prima di uscire</h3>
+  <div class="discuti">
+    <p>1. Un compagno dice: «Sulla carta il fiume è quasi dritto, ma io l'ho visto: fa tantissime curve. La carta è sbagliata!» Che cosa gli rispondi?</p>
+    <textarea aria-label="Risposta al compagno"></textarea>
+    <p>2. Devi andare a una festa in un quartiere che non conosci. Useresti una carta stampata o una carta digitale? Perché?</p>
+    <textarea aria-label="Carta stampata o digitale"></textarea>
+  </div>
+  <details class="risposte"><summary>Risposte per l'insegnante</summary>
+    <p>1. La carta non è sbagliata: è <strong>approssimata</strong>. Disegna l'andamento generale del fiume, non tutte le sue curve (p. A8, punto 2). Criterio: usa la parola «approssimata» e la spiega.</p>
+    <p>2. Di solito la carta digitale: è aggiornata, mostra le strade, i mezzi pubblici e il traffico, e si consulta sullo smartphone. Criterio: almeno un motivo preso da p. A9.</p>
+  </details>
 </section>
 
 </main>
@@ -598,7 +825,7 @@ const SCALA=[
   ["🌍","Il globo","La Terra in piccolo",
    "<p>Il <span class=\"parola\">globo</span> è il modello più fedele della Terra: ha la sua forma rotonda e ne rispetta forme, distanze e superfici.</p><p>Però non entra in tasca, non si può piegare e mostra solo poca parte della Terra alla volta.</p>"],
   ["📏","Ridotta","Rimpicciolire tutto allo stesso modo",
-   "<p>Per stare su un foglio, il territorio va rimpicciolito, e tutto <strong>dello stesso numero di volte</strong>. Quel numero è la <span class=\"parola\">scala</span>.</p><p>Più il territorio è grande, più va rimpicciolito.</p>"],
+   "<p class=\"prima-di\">👀 Prima di leggere, guarda <a class=\"link-favola\" href=\"vicino-lontano.html\" target=\"_blank\">Vicino, lontano</a>: ti aiuterà a capire che cos'è la scala.</p><p>Per stare su un foglio, il territorio va rimpicciolito, e tutto <strong>dello stesso numero di volte</strong>. Quel numero è la <span class=\"parola\">scala</span>.</p><p>Più il territorio è grande, più va rimpicciolito.</p>"],
   ["✂️","Approssimata","Scegliere e semplificare",
    "<p>Una carta non può mostrare tutto: un fiume si disegna con il suo andamento generale, non con ogni curva; le case di un paese diventano un punto.</p><p>E poiché la Terra è curva e il foglio è piatto, ogni carta è anche un po' <strong>deformata</strong>.</p>"],
   ["🔣","Simbolica","Tradurre in simboli",
@@ -607,13 +834,17 @@ const SCALA=[
    "<p>Ecco la <span class=\"parola\">carta geografica</span>: un disegno <strong>ridotto, approssimato e simbolico</strong> di un territorio.</p><p>Secondo che cosa mostra può essere <strong>fisica</strong>, <strong>politica</strong> o <strong>tematica</strong>.</p>"]
 ];
 (function(){
-  const ol=document.getElementById("scala"), out=document.getElementById("spiegaScala");
+  const ol=document.getElementById("scala"), out=document.getElementById("spiegaScala"), globo=document.getElementById("globoBox"), zoom=document.getElementById("zoomBox"), simboli=document.getElementById("simboliBox"), appross=document.getElementById("approssSchede");
   SCALA.forEach(([ic,t,sott,testo],i)=>{
     const li=document.createElement("li"), b=document.createElement("button");
     b.type="button"; b.style.minHeight=(70+i*26)+"px"; b.setAttribute("aria-pressed","false");
     b.innerHTML='<span class="ic">'+ic+'</span>'+t;
     b.onclick=()=>{ol.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-      out.innerHTML='<h4>'+ic+' '+t+' · '+sott+'</h4>'+testo;};
+      out.innerHTML='<h4>'+ic+' '+t+' · '+sott+'</h4>'+testo;
+      if(i===0){globo.hidden=false; out.insertBefore(globo,out.children[1]);}
+      if(i===1){zoom.hidden=false; out.appendChild(zoom); document.getElementById("zoomRange").focus({preventScroll:true});}
+      if(i===2){appross.hidden=false; out.appendChild(appross); document.getElementById("approssRange").focus({preventScroll:true});}
+      if(i===3){simboli.hidden=false; out.appendChild(simboli);}};
     li.appendChild(b); ol.appendChild(li);
   });
 })();
@@ -667,6 +898,80 @@ prova("provaTipi","esitoTipi",["Fisica","Politica","Tematica"],[
   ["Mostra il Monte Bianco con le curve di livello.",0,"Le curve di livello descrivono i rilievi: carta fisica."],
   ["Mostra quante persone abitano in ogni regione.",2,"La popolazione è un fenomeno: carta tematica."]
 ],"🧭");
+
+/* ---------- carte girevoli con disegno (sezioni 6 e 7) ---------- */
+function girevoliDisegnate(idBox,CARTE){
+  const box=document.getElementById(idBox);
+  CARTE.forEach(([svg,t,dom,retro])=>{
+    const b=document.createElement("button"); b.type="button"; b.className="gira"; b.setAttribute("aria-pressed","false");
+    b.innerHTML='<div class="dentro-carta"><div class="faccia fronte">'+svg+'<b>'+t+'</b><span class="dom">'+dom+'</span><span class="giu">Tocca per girare ↻</span></div>'+
+      '<div class="faccia retro">'+retro+'</div></div>';
+    b.onclick=()=>{b.classList.toggle("girata");b.setAttribute("aria-pressed",b.classList.contains("girata"));};
+    box.appendChild(b);
+  });
+}
+girevoliDisegnate("girevoliTre",[["<svg viewBox=\"0 0 220 130\" role=\"img\" aria-label=\"Un quartiere vero, grande, rimpicciolito in una piccola carta con la scala\">\n<g opacity=\".55\"><rect x=\"4\" y=\"6\" width=\"112\" height=\"112\" rx=\"3\" fill=\"#e9eee4\" stroke=\"#9aa3ad\" stroke-dasharray=\"5 4\"/>\n<rect x=\"14\" y=\"16\" width=\"40\" height=\"30\" fill=\"#d9d2c6\"/><rect x=\"62\" y=\"16\" width=\"44\" height=\"30\" fill=\"#d9d2c6\"/><rect x=\"14\" y=\"54\" width=\"40\" height=\"54\" fill=\"#bcd9a8\"/><rect x=\"62\" y=\"54\" width=\"44\" height=\"22\" fill=\"#d9d2c6\"/><rect x=\"62\" y=\"84\" width=\"44\" height=\"24\" fill=\"#e2b9a6\"/>\n<path d=\"M4 50 H116 M58 6 V118\" stroke=\"#fff\" stroke-width=\"6\"/></g>\n<text x=\"60\" y=\"126\" text-anchor=\"middle\" font-size=\"9\" fill=\"#5B6B70\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\">il quartiere vero</text>\n<path d=\"M122 62 L146 62\" stroke=\"#B3412F\" stroke-width=\"3\"/><path d=\"M140 55 L148 62 L140 69\" fill=\"none\" stroke=\"#B3412F\" stroke-width=\"3\"/>\n<rect x=\"152\" y=\"34\" width=\"60\" height=\"60\" rx=\"2\" fill=\"#fbfaf6\" stroke=\"#1D2A30\" stroke-width=\"1.5\"/>\n<rect x=\"157\" y=\"39\" width=\"21\" height=\"16\" fill=\"#e9b9a3\"/><rect x=\"183\" y=\"39\" width=\"24\" height=\"16\" fill=\"#e9b9a3\"/><rect x=\"157\" y=\"59\" width=\"21\" height=\"30\" fill=\"#9ac27a\"/><rect x=\"183\" y=\"59\" width=\"24\" height=\"12\" fill=\"#e9b9a3\"/><rect x=\"183\" y=\"75\" width=\"24\" height=\"14\" fill=\"#c0282d\"/>\n<path d=\"M152 57 H212 M180.5 34 V94\" stroke=\"#e08a2c\" stroke-width=\"2\"/>\n<path d=\"M156 104 H186\" stroke=\"#1D2A30\" stroke-width=\"2\"/><path d=\"M156 101 V107 M186 101 V107\" stroke=\"#1D2A30\" stroke-width=\"1.5\"/><text x=\"171\" y=\"117\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1D2A30\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\">0 — 100 m</text>\n<text x=\"182\" y=\"27\" text-anchor=\"middle\" font-size=\"9\" fill=\"#5B6B70\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\">sulla carta</text></svg>", "Ridotta", "Si può disegnare la tua città grande come è davvero?", "<b>Ridotta</b><span>Un territorio non si può disegnare nelle sue dimensioni vere: sulla carta è <strong>rimpicciolito</strong>. Più il territorio è grande, più va rimpicciolito; un'area piccola si rimpicciolisce meno, e la carta è più dettagliata.</span><span class=\"es\"><strong>Esempio:</strong> una città intera sta su una pagina dell'atlante.</span>"], ["<svg viewBox=\"0 0 220 130\" role=\"img\" aria-label=\"A sinistra un fiume vero con tante curve, alberi e case; a destra lo stesso fiume sulla carta, una linea quasi liscia\">\n<rect x=\"4\" y=\"8\" width=\"100\" height=\"106\" rx=\"4\" fill=\"#cfe3c0\"/>\n<path d=\"M10 14 C30 20 20 34 36 38 S30 58 48 60 S40 82 60 84 S70 100 96 108\" fill=\"none\" stroke=\"#3f86c8\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n<g fill=\"#3f7d3a\"><circle cx=\"66\" cy=\"22\" r=\"5\"/><circle cx=\"76\" cy=\"30\" r=\"4\"/><circle cx=\"18\" cy=\"70\" r=\"5\"/><circle cx=\"26\" cy=\"96\" r=\"4\"/><circle cx=\"84\" cy=\"62\" r=\"5\"/><circle cx=\"70\" cy=\"48\" r=\"3.5\"/><circle cx=\"14\" cy=\"44\" r=\"3.5\"/></g>\n<g fill=\"#c9a27a\" stroke=\"#7a5a3a\" stroke-width=\".8\"><rect x=\"78\" y=\"40\" width=\"9\" height=\"7\"/><rect x=\"90\" y=\"46\" width=\"8\" height=\"7\"/><rect x=\"40\" y=\"96\" width=\"8\" height=\"7\"/></g>\n<text x=\"54\" y=\"126\" text-anchor=\"middle\" font-size=\"9\" fill=\"#5B6B70\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\">la realtà</text>\n<rect x=\"116\" y=\"8\" width=\"100\" height=\"106\" rx=\"4\" fill=\"#fbfaf6\" stroke=\"#1D2A30\" stroke-width=\"1.2\"/>\n<rect x=\"117\" y=\"9\" width=\"98\" height=\"104\" fill=\"#9ac27a\" fill-opacity=\".35\"/>\n<path d=\"M122 14 C140 34 146 52 160 70 S190 98 208 108\" fill=\"none\" stroke=\"#3f86c8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<circle cx=\"196\" cy=\"50\" r=\"4\" fill=\"#fff\" stroke=\"#1d1d1d\" stroke-width=\"1.5\"/>\n<text x=\"166\" y=\"126\" text-anchor=\"middle\" font-size=\"9\" fill=\"#5B6B70\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\">sulla carta</text></svg>", "Approssimata", "Sulla carta ci sono proprio tutti gli alberi e tutte le curve di un fiume?", "<b>Approssimata</b><span>Una carta <strong>non può contenere tutto</strong>: sceglie gli elementi più importanti. Un fiume non ha tutte le sue curve, ma solo il suo andamento generale. E poi la Terra è curva e il foglio è piatto: per disegnarla ci sono sempre delle <strong>deformazioni</strong>.</span><span class=\"es\"><strong>Esempio:</strong> sull'atlante il Tevere è una linea azzurra quasi liscia.</span>"], ["<svg viewBox=\"0 0 220 130\" role=\"img\" aria-label=\"Il particolare di una carta: mare azzurro, pianura verde, colline marroni, una città, una strada e una ferrovia\">\n<rect x=\"2\" y=\"4\" width=\"216\" height=\"118\" rx=\"4\" fill=\"#9ac27a\"/>\n<path d=\"M2 4 H70 C60 30 76 50 58 72 C44 90 50 108 40 122 H2 Z\" fill=\"#8cc0e9\"/>\n<path d=\"M150 4 H218 V122 H176 C168 96 186 80 170 58 C160 42 168 22 150 4 Z\" fill=\"#c79a5e\"/>\n<path d=\"M176 4 H218 V70 C204 60 196 40 190 4 Z\" fill=\"#a0703f\"/>\n<path d=\"M150 36 L160 26 L170 36 M180 70 L190 58 L200 70\" fill=\"none\" stroke=\"#6b4423\" stroke-width=\"1.5\"/>\n<path d=\"M66 64 C96 70 120 56 160 76 S200 100 218 98\" fill=\"none\" stroke=\"#e08a2c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<path d=\"M60 96 C100 96 140 104 218 116\" stroke=\"#222\" stroke-width=\"4\" fill=\"none\"/><path d=\"M60 96 C100 96 140 104 218 116\" stroke=\"#fff\" stroke-width=\"2\" stroke-dasharray=\"6 6\" fill=\"none\"/>\n<path d=\"M86 10 C96 30 92 50 100 66\" fill=\"none\" stroke=\"#3f86c8\" stroke-width=\"2.5\"/>\n<circle cx=\"78\" cy=\"62\" r=\"7\" fill=\"#fff\" stroke=\"#1d1d1d\" stroke-width=\"2\"/><circle cx=\"78\" cy=\"62\" r=\"2.8\" fill=\"#1d1d1d\"/>\n<text x=\"90\" y=\"54\" font-size=\"11\" font-weight=\"700\" fill=\"#151515\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif;paint-order:stroke;stroke:#fbfaf6;stroke-width:3px\">Portovento</text>\n<text x=\"22\" y=\"40\" font-size=\"10\" font-style=\"italic\" fill=\"#1f5f9c\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\">mare</text></svg>", "Simbolica", "Come disegni una città intera con un segno solo?", "<b>Simbolica</b><span>Al posto delle cose vere ci sono <strong>simboli</strong>: cerchi o quadrati per le città, rettangoli per gli edifici, linee per strade e ferrovie. Anche i <strong>colori</strong> sono simboli: marrone e giallo per i rilievi, verde per le pianure, azzurro per mari e fiumi.</span><span class=\"es\">Il significato dei simboli è spiegato nella <strong>legenda</strong>.</span>"]]);
+girevoliDisegnate("girevoliQuattro",[["<svg viewBox=\"0 0 220 130\" role=\"img\" aria-label=\"Una carta antica disegnata su pergamena con un bosco, un valico tra le montagne, una sorgente con il suo fiume e un villaggio\"><rect x=\"4\" y=\"4\" width=\"212\" height=\"122\" rx=\"10\" fill=\"#ead9b0\" stroke=\"#a7884f\" stroke-width=\"2\"/>\n<path d=\"M20 100 L44 62 L62 90 L84 52 L106 96\" fill=\"none\" stroke=\"#8a6d4b\" stroke-width=\"2.5\"/><path d=\"M76 62 L84 52 L92 62\" fill=\"none\" stroke=\"#8a6d4b\" stroke-width=\"2.5\"/>\n<path d=\"M84 52 m-6 -4 h12\" stroke=\"#b3412f\" stroke-width=\"2\"/><text x=\"84\" y=\"40\" text-anchor=\"middle\" font-size=\"9\" fill=\"#5a3b1a\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\">valico</text>\n<path d=\"M120 20 C130 50 150 60 160 90 S190 112 208 116\" fill=\"none\" stroke=\"#5b8fb0\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"20\" r=\"4\" fill=\"#5b8fb0\"/><text x=\"128\" y=\"18\" font-size=\"9\" fill=\"#5a3b1a\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\">sorgente</text>\n<g fill=\"#6b7d3a\"><circle cx=\"30\" cy=\"30\" r=\"5\"/><circle cx=\"40\" cy=\"24\" r=\"5\"/><circle cx=\"50\" cy=\"32\" r=\"5\"/><circle cx=\"38\" cy=\"38\" r=\"5\"/></g><text x=\"40\" y=\"54\" text-anchor=\"middle\" font-size=\"9\" fill=\"#5a3b1a\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\">bosco</text>\n<g fill=\"#8a4b2a\"><path d=\"M168 54 l6 -6 l6 6 v7 h-12 z\"/><path d=\"M182 62 l5 -5 l5 5 v6 h-10 z\"/></g><text x=\"180\" y=\"80\" text-anchor=\"middle\" font-size=\"9\" fill=\"#5a3b1a\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\">villaggio</text></svg>", "Carta geografica", "Dove sono i villaggi, le sorgenti, i passaggi tra i monti?", "<b>Carta geografica</b><span>Rappresenta un <strong>territorio</strong> con i suoi elementi: villaggi, sorgenti, valichi, boschi ricchi di legname e di animali da cacciare. Le prime carte, nell'antichità, venivano incise su argilla, pergamena o papiro.</span><span class=\"es\"><strong>Esempio:</strong> le carte dell'atlante.</span>"], ["<svg viewBox=\"0 0 220 130\" role=\"img\" aria-label=\"La costa vista dal mare, con un porto e tanti numeri scritti sull'acqua\"><rect x=\"4\" y=\"4\" width=\"212\" height=\"122\" rx=\"6\" fill=\"#dceaf3\"/>\n<path d=\"M4 4 H216 V40 C190 46 170 36 150 52 C132 66 118 50 100 58 C80 68 62 54 40 62 C24 68 12 60 4 66 Z\" fill=\"#e8dcc0\" stroke=\"#7a6a4a\" stroke-width=\"1.5\"/>\n<path d=\"M150 52 C150 62 140 70 132 66\" fill=\"none\" stroke=\"#7a6a4a\" stroke-width=\"1.5\"/>\n<g font-size=\"10\" fill=\"#2c5872\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\"><text x=\"40\" y=\"86\">8</text><text x=\"78\" y=\"80\">5</text><text x=\"110\" y=\"90\">12</text><text x=\"150\" y=\"80\">18</text><text x=\"186\" y=\"74\">25</text><text x=\"30\" y=\"112\">30</text><text x=\"90\" y=\"116\">45</text><text x=\"150\" y=\"112\">60</text><text x=\"196\" y=\"106\">80</text></g>\n<path d=\"M128 70 l4 -10 l4 10 z\" fill=\"#b3412f\"/><text x=\"140\" y=\"68\" font-size=\"9\" fill=\"#5a3b1a\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\">porto</text>\n<path d=\"M30 96 Q60 90 100 100 T200 92\" fill=\"none\" stroke=\"#7fa7c4\" stroke-dasharray=\"3 3\"/></svg>", "Carta nautica", "Che cosa vuol dire «nautica»? Chi la usa?", "<b>Carta nautica</b><span>Mostra la <strong>forma delle coste</strong> e gli <strong>approdi</strong> (i porti e i punti dove una nave può fermarsi), come si vedono dal mare. I numeri sul mare indicano la <strong>profondità</strong> dei fondali.</span><span class=\"es\"><strong>Esempio:</strong> la carta dello Stretto di Messina, nella figura B di p. A9.</span>"], ["<svg viewBox=\"0 0 220 130\" role=\"img\" aria-label=\"Un cielo notturno con le stelle dell'Orsa Maggiore e la Stella Polare\"><rect x=\"4\" y=\"4\" width=\"212\" height=\"122\" rx=\"6\" fill=\"#16264a\"/>\n<circle cx=\"110\" cy=\"65\" r=\"56\" fill=\"none\" stroke=\"#3d5a8a\" stroke-width=\"1\"/><circle cx=\"110\" cy=\"65\" r=\"30\" fill=\"none\" stroke=\"#3d5a8a\" stroke-width=\"1\"/>\n<g fill=\"#fff\"><circle cx=\"40\" cy=\"30\" r=\"1.5\"/><circle cx=\"190\" cy=\"24\" r=\"1.5\"/><circle cx=\"196\" cy=\"100\" r=\"1.2\"/><circle cx=\"24\" cy=\"104\" r=\"1.2\"/><circle cx=\"160\" cy=\"112\" r=\"1.4\"/><circle cx=\"70\" cy=\"114\" r=\"1.2\"/></g>\n<g fill=\"#ffe9a8\"><circle cx=\"58\" cy=\"54\" r=\"2.6\"/><circle cx=\"72\" cy=\"48\" r=\"2.6\"/><circle cx=\"86\" cy=\"50\" r=\"2.6\"/><circle cx=\"98\" cy=\"58\" r=\"2.6\"/><circle cx=\"96\" cy=\"76\" r=\"2.6\"/><circle cx=\"120\" cy=\"78\" r=\"2.6\"/><circle cx=\"124\" cy=\"62\" r=\"2.6\"/></g>\n<path d=\"M58 54 L72 48 L86 50 L98 58 L124 62 L120 78 L96 76 L98 58\" fill=\"none\" stroke=\"#ffe9a8\" stroke-width=\"1\" opacity=\".7\"/>\n<circle cx=\"150\" cy=\"34\" r=\"4\" fill=\"#fff\"/><text x=\"158\" y=\"30\" font-size=\"10\" fill=\"#fff\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\">Stella Polare</text>\n<text x=\"88\" y=\"98\" text-anchor=\"middle\" font-size=\"9\" fill=\"#cdd8ee\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\">Orsa Maggiore</text></svg>", "Carta celeste", "Si può fare una carta di qualcosa che non si tocca?", "<b>Carta celeste</b><span>Rappresenta le <strong>stelle</strong> che si vedono da un certo luogo, in un certo periodo dell'anno. In passato era utile soprattutto per <strong>orientarsi in mare</strong>, di notte.</span><span class=\"es\"><strong>Esempio:</strong> con la Stella Polare i marinai trovavano il nord.</span>"], ["<svg viewBox=\"0 0 220 130\" role=\"img\" aria-label=\"Tanti campi divisi da confini, ognuno con un numero; un campo è evidenziato\"><rect x=\"4\" y=\"4\" width=\"212\" height=\"122\" rx=\"4\" fill=\"#fbfaf6\" stroke=\"#1D2A30\" stroke-width=\"1\"/>\n<path d=\"M4 76 C60 70 140 82 216 72\" fill=\"none\" stroke=\"#c9c2b4\" stroke-width=\"10\"/>\n<g fill=\"none\" stroke=\"#1D2A30\" stroke-width=\"1.4\"><path d=\"M4 4 L70 4 L64 72\"/><path d=\"M70 4 L130 4 L136 74\"/><path d=\"M130 4 L216 4\"/><path d=\"M180 4 L176 72\"/><path d=\"M64 36 L4 40\"/><path d=\"M136 40 L176 38\"/>\n<path d=\"M10 82 L80 84 L84 126\"/><path d=\"M80 84 L150 82 L156 126\"/><path d=\"M150 82 L216 80\"/></g>\n<path d=\"M70 4 L130 4 L136 74 L64 72 Z\" fill=\"#f6e6be\" stroke=\"#B3412F\" stroke-width=\"2.5\"/>\n<g font-size=\"10\" fill=\"#1D2A30\" style=\"font-family:Barlow Condensed,Arial Narrow,Arial,sans-serif\" text-anchor=\"middle\"><text x=\"34\" y=\"24\">112</text><text x=\"30\" y=\"60\">113</text><text x=\"100\" y=\"40\">114</text><text x=\"156\" y=\"24\">115</text><text x=\"156\" y=\"60\">116</text><text x=\"198\" y=\"40\">117</text><text x=\"44\" y=\"108\">208</text><text x=\"118\" y=\"108\">209</text><text x=\"186\" y=\"106\">210</text></g></svg>", "Mappa catastale", "Di chi è quel campo? E dove finisce?", "<b>Mappa catastale</b><span>Serve a registrare le <strong>proprietà dei terreni</strong> e i loro <strong>confini</strong>. Ogni terreno ha un numero, e un ufficio tiene l'elenco dei proprietari.</span><span class=\"es\"><strong>Esempio:</strong> chi compra una casa o un campo lo trova sulla mappa catastale.</span>"]]);
+
+/* ---------- 6. che cosa vuol dire questo simbolo? ---------- */
+(function(){
+  const SIMB=[
+    ['<circle cx="39" cy="24" r="11" fill="#fff" stroke="#1d1d1d" stroke-width="3"/><circle cx="39" cy="24" r="4.5" fill="#1d1d1d"/>','Città','Cerchi e quadrati indicano le città: più il simbolo è grande o complicato, più la città è grande.'],
+    ['<rect x="26" y="13" width="26" height="22" fill="#e9b9a3" stroke="#1d1d1d" stroke-width="2"/>','Edificio','I rettangoli indicano gli edifici, sulle carte molto dettagliate.'],
+    ['<path d="M4 34 C24 30 50 18 74 12" fill="none" stroke="#e08a2c" stroke-width="5" stroke-linecap="round"/>','Strada','Le strade sono linee colorate.'],
+    ['<path d="M4 30 L74 16" stroke="#222" stroke-width="6"/><path d="M4 30 L74 16" stroke="#fff" stroke-width="3" stroke-dasharray="7 7"/>','Ferrovia','La ferrovia è spesso una linea a tratti bianchi e neri.'],
+    ['<rect x="0" y="0" width="78" height="48" fill="#9ac27a"/>','Pianura','Il verde indica le pianure.'],
+    ['<rect x="0" y="0" width="78" height="48" fill="#b07a45"/><path d="M10 40 L28 12 L44 36 L56 20 L72 40" fill="none" stroke="#6b4423" stroke-width="2"/>','Montagne','Il marrone (e il giallo) indicano i rilievi: più è scuro, più sono alti.'],
+    ['<rect x="0" y="0" width="78" height="48" fill="#8cc0e9"/><path d="M8 28 C18 22 28 34 38 28 S58 22 70 28" fill="none" stroke="#3f86c8" stroke-width="2"/>','Mare','L\'azzurro indica i mari, i laghi e i fiumi.']
+  ];
+  const ETI=['Città','Edificio','Strada','Ferrovia','Pianura','Montagne','Mare'];
+  const items=SIMB.map(r=>[ '<svg viewBox="0 0 78 48" role="img" aria-label="Un simbolo della carta">'+r[0]+'</svg>', ETI.indexOf(r[1]), r[2] ]);
+  for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}
+  prova("provaSimboli","esitoSimboli",ETI,items,"🔣 Tutti i simboli riconosciuti!");
+})();
+
+/* ---------- 6. disegna la strada per la scuola ---------- */
+prova("provaStrada","esitoStrada",["Ridotta","Approssimata","Simbolica"],[
+  ["Il disegno sta in una pagina, ma la strada vera è lunga centinaia di metri.",0,"Il territorio è stato rimpicciolito."],
+  ["Non hai disegnato ogni albero, ogni auto e ogni lampione.",1,"Una carta non può contenere tutto."],
+  ["Hai fatto la strada con una linea e la scuola con un quadratino.",2,"Al posto delle cose vere ci sono dei segni."],
+  ["La curva della strada l'hai fatta più semplice di com'è davvero.",1,"La forma è semplificata: si disegna l'andamento generale."],
+  ["Hai colorato di verde il parco e di azzurro la fontana.",2,"Anche i colori sono simboli."],
+  ["Casa e scuola, sul foglio, sono a pochi centimetri.",0,"Le distanze vere sono molto più grandi."]
+],"✏️");
+(function(){ /* quando la prova è finita compare il riquadro «Hai fatto una carta!» */
+  const es=document.getElementById("esitoStrada");
+  new MutationObserver(()=>{ if(es.textContent) document.getElementById("impara-strada").hidden=false; }).observe(es,{childList:true,characterData:true,subtree:true});
+})();
+
+/* ---------- 7. i materiali delle carte antiche ---------- */
+(function(){
+  const MAT=[['argilla',1],['pergamena',1],['papiro',1],['plastica',0],['vetro',0],['carta da fotocopie',0]];
+  const box=document.getElementById("mat"), es=document.getElementById("esitoMat"); let trovati=0;
+  MAT.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).forEach(([_,[t,ok]])=>{
+    const b=document.createElement("button"); b.type="button"; b.textContent=t;
+    b.onclick=()=>{ if(b.className) return; b.className=ok?"ok":"ko"; if(!ok) b.disabled=true;
+      if(ok) trovati++;
+      es.textContent = ok ? (trovati===3?"🎉 Bravo! Argilla, pergamena e papiro: li trovi a p. A9.":"Giusto ("+trovati+" su 3).") : "No: "+t+" non c'era ancora, o non si usava per le carte."; };
+    box.appendChild(b); });
+})();
+
+/* ---------- 7. chi ha bisogno di quale carta? ---------- */
+prova("provaBisogni","esitoBisogni",["Carta geografica","Carta nautica","Carta celeste","Mappa catastale"],[
+  ["Il capitano di una nave deve entrare in un porto senza toccare il fondo con lo scafo.",1,"Le carte nautiche mostrano le coste, gli approdi e la profondità del mare."],
+  ["Un marinaio di tanti secoli fa vuole capire dove andare di notte, guardando il cielo.",2,"Le carte celesti mostrano le stelle visibili in un certo periodo dell'anno e da un certo luogo."],
+  ["Un ufficio del Comune deve sapere di chi è un campo e dove finisce.",3,"Le mappe catastali registrano le proprietà dei terreni e i confini."],
+  ["Un popolo antico vuole ricordare dove sono i villaggi, le sorgenti e i valichi tra le montagne.",0,"Le carte geografiche rappresentano il territorio: villaggi, sorgenti, valichi, boschi."]
+],"🧭");
+
+/* ---------- 7. carte digitali: vero o falso ---------- */
+prova("provaDigitali","esitoDigitali",["Vero","Falso"],[
+  ["Le carte digitali contengono poche informazioni, come quelle stampate.",1,"Le carte digitali contengono moltissime informazioni e vengono aggiornate continuamente."],
+  ["Le carte digitali si possono consultare sullo smartphone o sul computer.",0,"Lo dice il libro a p. A9."],
+  ["Google Maps può mostrare i trasporti pubblici e il traffico in tempo reale.",0,"Lo vedi anche nella figura C di p. A9: un percorso a piedi a Genova."],
+  ["Molte informazioni delle carte digitali vengono dalle foto scattate dai satelliti.",0,"Google Earth, per esempio, usa le immagini dei satelliti."],
+  ["I GIS sono grandi carte stampate, appese nelle aule.",1,"I GIS sono sistemi informatici che collegano informazioni (per esempio meteo o traffico) alle coordinate geografiche, per fare carte utili."]
+],"📱");
 
 /* ---------- 9. La mia isola: lista di controllo ---------- */
 (function(){
@@ -745,6 +1050,399 @@ disegnaBrain();
     window.scrollTo(0,0);
   }
   window.addEventListener("hashchange",mostra); mostra();
+})();
+</script>
+<script>
+/* ---------- 5. Gradino «Approssimata»: la costa che si semplifica ---------- */
+(function(){
+  const svg=document.getElementById("approssSvg"); if(!svg) return;
+  const COSTA=[[9.7939,40.5568],[9.8191,40.5365],[9.8263,40.5298],[9.8263,40.5197],[9.8155,40.5028],[9.8119,40.4926],[9.8083,40.4707],[9.8011,40.4555],[9.7795,40.4268],[9.7615,40.3913],[9.7507,40.3778],[9.7291,40.3728],[9.7111,40.366],[9.7003,40.3525],[9.6823,40.3238],[9.6715,40.312],[9.6463,40.2968],[9.6355,40.2833],[9.6247,40.263],[9.6247,40.2478],[9.6283,40.2056],[9.6319,40.1955],[9.6535,40.1448],[9.6643,40.1313],[9.6787,40.1262],[9.6895,40.1212],[9.7111,40.0958],[9.7327,40.084],[9.7291,40.0688],[9.6931,39.9928],[9.6859,39.9607],[9.6967,39.9337],[9.7039,39.9371],[9.7111,39.9405],[9.7147,39.9405],[9.7183,39.9337],[9.7147,39.9253],[9.7075,39.9219],[9.7003,39.9219],[9.6967,39.9202],[9.6895,39.9067],[9.6859,39.8949],[9.6823,39.8831],[9.6895,39.8712],[9.6823,39.8712],[9.6823,39.8662],[9.6895,39.8628],[9.6931,39.8594],[9.6967,39.8577],[9.6967,39.8527],[9.6859,39.8392],[9.6751,39.8189],[9.6715,39.7936],[9.6679,39.7699],[9.6715,39.7564],[9.6751,39.7328],[9.6751,39.7176],[9.6751,39.7075],[9.6643,39.6906],[9.6643,39.6771],[9.6607,39.6703],[9.6571,39.6635],[9.6499,39.6517],[9.6499,39.6382],[9.6571,39.5943],[9.6535,39.5673],[9.6283,39.5014],[9.6463,39.4846],[9.6391,39.4525],[9.6139,39.4001],[9.6031,39.3562],[9.5995,39.341],[9.6031,39.3258],[9.6103,39.3174],[9.6355,39.3039],[9.6355,39.2971],[9.6067,39.2887],[9.5815,39.2667],[9.5671,39.238],[9.5743,39.2144],[9.5671,39.2043],[9.5671,39.1992],[9.5743,39.1941],[9.5815,39.1874],[9.5779,39.1789],[9.5671,39.1587],[9.5671,39.1485],[9.5563,39.1401],[9.5383,39.1333],[9.5239,39.1249],[9.5203,39.1046],[9.5095,39.108],[9.5059,39.1114],[9.5059,39.1164],[9.5131,39.1249],[9.4951,39.1333],[9.4807,39.135],[9.4663,39.1316],[9.4519,39.1249],[9.4411,39.1249],[9.4375,39.1333],[9.4303,39.1384],[9.4087,39.1468],[9.3835,39.1688],[9.3763,39.1722],[9.3691,39.1772],[9.3439,39.1958],[9.3367,39.2009],[9.3259,39.2026],[9.3115,39.2076],[9.3007,39.2144],[9.2935,39.2211],[9.2863,39.2144],[9.2719,39.2211],[9.2539,39.2245],[9.2179,39.2279],[9.1963,39.2211],[9.1819,39.2076],[9.1711,39.1941],[9.1675,39.1874],[9.1387,39.1941],[9.1135,39.211],[9.0739,39.2482],[9.0631,39.2431],[9.0559,39.2482],[9.0487,39.2566],[9.0379,39.2617],[9.0235,39.265],[9.0127,39.2634],[9.0127,39.26],[9.0271,39.2566],[9.0271,39.2482],[9.0199,39.2397],[9.0271,39.2363],[9.0343,39.233],[9.0379,39.2279],[9.0487,39.2262],[9.0739,39.2296],[9.0811,39.2245],[9.0811,39.2161],[9.0775,39.2127],[9.0379,39.1789],[9.0271,39.1654],[9.0199,39.1468],[9.0163,39.1232],[9.0199,39.1046],[9.0235,39.0861],[9.0307,39.0692],[9.0379,39.0641],[9.0451,39.059],[9.0451,39.0506],[9.0307,39.0303],[9.0199,38.9949],[9.0271,38.9949],[9.0163,38.9898],[9.0127,38.9915],[9.0055,38.9949],[8.9947,38.9831],[8.8939,38.902],[8.8867,38.9003],[8.8759,38.8986],[8.8723,38.8952],[8.8615,38.8817],[8.8543,38.8784],[8.8399,38.88],[8.8291,38.8885],[8.8039,38.9054],[8.8039,38.8851],[8.7895,38.9037],[8.7679,38.9206],[8.7391,38.9307],[8.7175,38.9324],[8.6959,38.9256],[8.6671,38.9104],[8.6527,38.8919],[8.6563,38.8716],[8.6419,38.8649],[8.6347,38.8716],[8.6419,38.8902],[8.6347,38.8952],[8.6167,38.8952],[8.5987,38.8986],[8.5987,38.9054],[8.6167,38.9223],[8.6167,38.9476],[8.6023,38.9645],[8.5807,38.9611],[8.5735,39.0134],[8.5591,39.0573],[8.5519,39.0573],[8.5447,39.0506],[8.5195,39.0607],[8.5051,39.0624],[8.5087,39.0675],[8.5195,39.0827],[8.5051,39.0911],[8.4835,39.081],[8.4835,39.0844],[8.4763,39.0911],[8.4727,39.108],[8.4655,39.1198],[8.4547,39.1249],[8.4439,39.1181],[8.4367,39.1283],[8.4403,39.1536],[8.4367,39.1654],[8.4295,39.1739],[8.4187,39.1772],[8.4115,39.1755],[8.4151,39.1654],[8.4079,39.1688],[8.4043,39.1739],[8.4007,39.1806],[8.4007,39.1907],[8.3971,39.2009],[8.3935,39.2043],[8.3863,39.2043],[8.3791,39.2076],[8.3719,39.2228],[8.3719,39.2313],[8.3755,39.238],[8.4259,39.2836],[8.4331,39.3022],[8.4151,39.3241],[8.4187,39.3393],[8.3827,39.3596],[8.3755,39.3782],[8.3791,39.3883],[8.3971,39.4035],[8.4007,39.412],[8.4043,39.4271],[8.4043,39.4356],[8.3899,39.4626],[8.3863,39.466],[8.3863,39.4694],[8.3935,39.4812],[8.4223,39.5082],[8.4367,39.5251],[8.4511,39.5589],[8.4619,39.5774],[8.4547,39.5842],[8.4655,39.5977],[8.4619,39.618],[8.4511,39.6585],[8.4475,39.7041],[8.4439,39.7142],[8.4439,39.721],[8.4475,39.7311],[8.4439,39.7564],[8.4475,39.7632],[8.4583,39.7598],[8.4691,39.7547],[8.5015,39.7159],[8.5159,39.7024],[8.5375,39.6956],[8.5663,39.7007],[8.5159,39.7142],[8.5051,39.721],[8.5051,39.7378],[8.5195,39.7547],[8.5339,39.7716],[8.5447,39.7834],[8.5375,39.7834],[8.5339,39.7767],[8.5303,39.7699],[8.5267,39.7666],[8.5195,39.7632],[8.5303,39.7733],[8.5411,39.7885],[8.5483,39.8071],[8.5519,39.8206],[8.5555,39.8527],[8.5519,39.8645],[8.5447,39.878],[8.5231,39.8983],[8.4943,39.9118],[8.4619,39.9135],[8.4367,39.8983],[8.4439,39.8932],[8.4439,39.8983],[8.4511,39.8999],[8.4547,39.8983],[8.4619,39.8983],[8.4511,39.8932],[8.4439,39.8831],[8.4367,39.8577],[8.4295,39.8662],[8.4367,39.8763],[8.4295,39.8848],[8.4187,39.8915],[8.4043,39.9033],[8.4007,39.9033],[8.3971,39.905],[8.3935,39.9135],[8.3935,39.9202],[8.3971,39.927],[8.4007,39.9337],[8.4007,39.9405],[8.3935,39.9776],[8.3935,39.9878],[8.4079,40.0097],[8.4079,40.0215],[8.3935,40.0367],[8.3791,40.03],[8.3755,40.0333],[8.3863,40.0418],[8.4007,40.0502],[8.4043,40.0502],[8.4331,40.0502],[8.4511,40.0553],[8.4583,40.057],[8.4691,40.0621],[8.4799,40.0739],[8.4871,40.0891],[8.4907,40.1043],[8.4835,40.1178],[8.4691,40.1448],[8.4619,40.1634],[8.4583,40.2157],[8.4763,40.263],[8.4763,40.2917],[8.4619,40.3153],[8.4403,40.3322],[8.4151,40.3457],[8.4079,40.3373],[8.3863,40.3525],[8.3827,40.3711],[8.3935,40.4234],[8.3899,40.442],[8.3791,40.469],[8.3647,40.4926],[8.3503,40.5028],[8.3323,40.5112],[8.3251,40.5315],[8.3179,40.5551],[8.3107,40.5788],[8.2927,40.5956],[8.2675,40.594],[8.2171,40.5703],[8.1955,40.5788],[8.2063,40.5973],[8.2171,40.6125],[8.1919,40.6176],[8.1775,40.6058],[8.1667,40.5872],[8.1631,40.5636],[8.1523,40.5771],[8.1487,40.594],[8.1415,40.6193],[8.1415,40.6243],[8.1595,40.6328],[8.1739,40.6412],[8.1847,40.6564],[8.1883,40.6801],[8.1919,40.6801],[8.1955,40.6851],[8.1991,40.6919],[8.1919,40.6936],[8.1775,40.6953],[8.1739,40.697],[8.1667,40.702],[8.1523,40.7189],[8.1451,40.7257],[8.1343,40.729],[8.2099,40.8658],[8.2171,40.881],[8.2171,40.8996],[8.2099,40.9148],[8.1919,40.9199],[8.1775,40.9283],[8.1811,40.9452],[8.1919,40.9638],[8.2027,40.9756],[8.2099,40.9756],[8.2135,40.9638],[8.2207,40.9621],[8.2279,40.9621],[8.2351,40.9553],[8.2351,40.9469],[8.2315,40.935],[8.2279,40.9215],[8.2315,40.9097],[8.2783,40.8658],[8.3107,40.8506],[8.4223,40.8388],[8.4763,40.827],[8.5015,40.8253],[8.5195,40.827],[8.5987,40.8523],[8.6167,40.8658],[8.6347,40.881],[8.6419,40.8962],[8.7103,40.9199],[8.7355,40.9215],[8.7499,40.9199],[8.7643,40.9131],[8.8219,40.9469],[8.8399,40.9621],[8.8759,41.0077],[8.8867,41.0161],[8.8867,41.0195],[8.8867,41.0212],[8.8795,41.0229],[8.9119,41.033],[8.9227,41.0364],[8.9299,41.0431],[8.9407,41.0617],[8.9479,41.0651],[8.9587,41.0701],[8.9767,41.082],[8.9911,41.0972],[9.0055,41.1225],[9.0235,41.1292],[9.0919,41.136],[9.1063,41.1394],[9.1351,41.1596],[9.1423,41.1529],[9.1567,41.1681],[9.1639,41.185],[9.1639,41.2255],[9.1711,41.2424],[9.1891,41.2508],[9.2107,41.2559],[9.2323,41.2626],[9.2323,41.2542],[9.2395,41.2491],[9.2467,41.2474],[9.2575,41.2491],[9.2683,41.2373],[9.2683,41.2018],[9.2791,41.1951],[9.2755,41.2002],[9.2719,41.2052],[9.2755,41.212],[9.2791,41.2221],[9.2863,41.2221],[9.2899,41.2086],[9.2899,41.2052],[9.2863,41.2018],[9.2863,41.1951],[9.3007,41.1968],[9.3043,41.1985],[9.3115,41.2018],[9.3151,41.1968],[9.3331,41.1883],[9.3367,41.212],[9.3511,41.2069],[9.3871,41.1799],[9.3871,41.1883],[9.3979,41.1833],[9.4051,41.1816],[9.4123,41.1799],[9.4231,41.1799],[9.4231,41.1748],[9.4159,41.1714],[9.4159,41.1681],[9.4123,41.1647],[9.4087,41.1596],[9.4195,41.1563],[9.4267,41.1495],[9.4339,41.1411],[9.4411,41.1326],[9.4375,41.1259],[9.4375,41.1157],[9.4411,41.0921],[9.4555,41.1123],[9.4591,41.1208],[9.4699,41.1259],[9.4663,41.1309],[9.4663,41.1343],[9.4627,41.1377],[9.4555,41.1411],[9.4699,41.1461],[9.4807,41.1461],[9.4951,41.1427],[9.5095,41.1411],[9.5131,41.1427],[9.5167,41.1495],[9.5239,41.1495],[9.5311,41.1411],[9.5239,41.1326],[9.5347,41.1275],[9.5419,41.1225],[9.5455,41.1208],[9.5527,41.1259],[9.5599,41.1259],[9.5599,41.1225],[9.5635,41.1208],[9.5671,41.1191],[9.5635,41.1073],[9.5635,41.0972],[9.5563,41.087],[9.5455,41.0769],[9.5455,41.082],[9.5419,41.087],[9.5383,41.0921],[9.5203,41.0313],[9.5131,41.0161],[9.5311,41.0161],[9.5239,41.0313],[9.5419,41.0364],[9.5527,41.0347],[9.5563,41.0245],[9.5527,41.0093],[9.5563,41.0093],[9.5599,41.011],[9.5599,41.0144],[9.5599,41.0161],[9.5671,41.011],[9.5671,41.0093],[9.5743,41.0093],[9.5887,41.0212],[9.6175,41.0195],[9.6427,41.011],[9.6643,41.0026],[9.6499,40.9908],[9.6355,40.9925],[9.6211,40.9992],[9.6031,41.0026],[9.5887,40.9958],[9.5815,40.9806],[9.5779,40.9621],[9.5671,40.9486],[9.5707,40.935],[9.5563,40.9317],[9.5131,40.935],[9.5095,40.93],[9.5131,40.9283],[9.5059,40.9266],[9.5131,40.9148],[9.5203,40.9148],[9.5275,40.9199],[9.5383,40.9199],[9.5491,40.9165],[9.5671,40.908],[9.5743,40.9063],[9.5923,40.9097],[9.6067,40.9182],[9.6211,40.9232],[9.6427,40.9199],[9.6355,40.9114],[9.6319,40.9047],[9.6247,40.9013],[9.6139,40.8996],[9.6139,40.8928],[9.6499,40.8793],[9.6571,40.8759],[9.6571,40.8641],[9.6643,40.8591],[9.6715,40.8591],[9.6823,40.8658],[9.6895,40.8557],[9.7003,40.8506],[9.7111,40.8472],[9.7255,40.8456],[9.6895,40.8354],[9.6823,40.8304],[9.6895,40.8168],[9.6895,40.8101],[9.6751,40.8135],[9.6607,40.8084],[9.6571,40.8],[9.6679,40.7898],[9.6715,40.8016],[9.6751,40.7881],[9.7039,40.7594],[9.7111,40.7459],[9.7147,40.7274],[9.7435,40.6801],[9.7471,40.6666],[9.7543,40.6058],[9.7579,40.5956],[9.7615,40.5872],[9.7687,40.5838],[9.7831,40.5821],[9.7867,40.5754],[9.7867,40.5669],[9.7939,40.5568]];  /* Sardegna, Natural Earth 1:10 milioni */
+  const LAT0=40, kx=Math.cos(LAT0*Math.PI/180);
+  const xs=COSTA.map(c=>c[0]*kx), ys=COSTA.map(c=>-c[1]);
+  const x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+  const sc=Math.min(220/(x1-x0), 300/(y1-y0)), ox=(260-(x1-x0)*sc)/2, oy=(340-(y1-y0)*sc)/2+6;
+  const P=COSTA.map((c,i)=>[ox+(xs[i]-x0)*sc, oy+(ys[i]-y0)*sc]);
+  const KM_UNITA=111.2/sc;   /* km reali per unità del disegno */
+  function dp(pts,tol){ /* Douglas-Peucker: tiene solo i punti che si discostano più di tol */
+    if(tol<=0) return pts;
+    const tieni=new Uint8Array(pts.length); tieni[0]=tieni[pts.length-1]=1;
+    const pila=[[0,pts.length-1]];
+    while(pila.length){const [a,b]=pila.pop(); let md=0, mi=-1;
+      const [ax,ay]=pts[a],[bx,by]=pts[b], dx=bx-ax, dy=by-ay, L=Math.hypot(dx,dy)||1;
+      for(let i=a+1;i<b;i++){const d=Math.abs(dy*(pts[i][0]-ax)-dx*(pts[i][1]-ay))/L; if(d>md){md=d;mi=i;}}
+      if(md>tol){tieni[mi]=1; pila.push([a,mi],[mi,b]);}}
+    return pts.filter((_,i)=>tieni[i]);
+  }
+  /* si parte da due punti lontani, così l'anello si chiude bene */
+  const meta=P.reduce((m,p,i)=>p[1]>P[m][1]?i:m,0);
+  const A=P.slice(0,meta+1), B=P.slice(meta).concat([P[0]]);
+  const F='font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif"';
+  svg.innerHTML=`<defs><pattern id="aOnde" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M0 5 q3.5 -3 7 0 t7 0" fill="none" stroke="#a9cfe3" stroke-width="1"/></pattern></defs>
+    <rect width="260" height="340" fill="url(#aOnde)"/>
+    <path id="aVera" d="M${P.map(p=>p.map(v=>v.toFixed(1)).join(" ")).join("L")}Z" fill="none" stroke="#5B6B70" stroke-width="1" stroke-dasharray="2 1.5" style="display:none"/>
+    <path id="aSempl" fill="#b9d79c" fill-opacity=".85" stroke="#2F7A5A" stroke-width="1.6" stroke-linejoin="round"/>
+    <g id="aPunti" fill="#b3412f"></g>
+    <text x="130" y="22" text-anchor="middle" font-size="16" font-weight="700" fill="#2C5872" ${F}>Sardegna</text>`;
+  const r=document.getElementById("approssRange"), sempl=document.getElementById("aSempl"), punti=document.getElementById("aPunti");
+  const nP=document.getElementById("approssPunti"), adatta=document.getElementById("approssAdatta"), vera=document.getElementById("approssVera");
+  const fmt=n=>Math.round(n).toLocaleString("it-IT").replace(/\./g," ");
+  function tondo(n){const p=Math.pow(10,Math.floor(Math.log10(n))), m=n/p, passi=[1,1.5,2,2.5,3,4,5,6,7.5,8,10];
+    return passi.reduce((a,c)=>Math.abs(c-m)<Math.abs(a-m)?c:a)*p;}
+  function aggiorna(){
+    const t=r.value/1000, tol=t===0?0:0.15*Math.pow(40/0.15,t);
+    const pts=dp(A,tol).concat(dp(B,tol).slice(1,-1));
+    sempl.setAttribute("d","M"+pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")+"Z");
+    punti.innerHTML=pts.length<=60?pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.2"/>`).join(""):"";
+    nP.textContent=pts.length;
+    /* una linea sul foglio è larga circa mezzo millimetro: i dettagli più piccoli non si vedrebbero */
+    const scala=tondo(tol*KM_UNITA*2e6);
+    adatta.innerHTML=t===0?"La costa più precisa che abbiamo.":"Va bene per una carta in scala circa <b>1 : "+fmt(scala)+"</b>";
+  }
+  r.addEventListener("input",aggiorna);
+  r.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key]; if(!d) return;
+    e.preventDefault(); r.value=Math.min(1000,Math.max(0,+r.value+d*(e.shiftKey?10:50))); aggiorna();});
+  vera.addEventListener("change",()=>{document.getElementById("aVera").style.display=vera.checked?"":"none";});
+  aggiorna();
+})();
+</script>
+<script>
+/* ---------- 5. Gradino «Approssimata»: dal paese al punto ---------- */
+(function(){
+  const svg=document.getElementById("paeseSvg"); if(!svg) return;
+  /* schede: la costa / il paese */
+  const tb=[...document.querySelectorAll("#approssTab button")], costa=document.getElementById("approssBox"), paese=document.getElementById("paeseBox");
+  tb.forEach(b=>b.onclick=()=>{const p=b.dataset.v==="paese"; tb.forEach(x=>x.setAttribute("aria-pressed",x===b));
+    costa.hidden=p; paese.hidden=!p; document.getElementById(p?"paeseRange":"approssRange").focus({preventScroll:true});});
+  const F='font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif"';
+  /* numeri casuali sempre uguali (seme fisso), per disegnare le case */
+  let seme=7; const caso=()=>(seme=(seme*16807)%2147483647)/2147483647;
+  const STRADA="M0 168 C60 160 110 150 150 140 C190 130 220 118 250 112 C290 104 330 104 400 96";
+  const VIA_SUD="M250 112 C252 140 256 170 262 225";
+  const VIA_CAST="M150 140 C130 120 112 100 96 76";
+  /* isolati: zone dove disegnare le case [cx, cy, rx, ry, quante] */
+  const ZONE=[[175,118,55,20,70],[255,98,40,14,30],[330,96,45,12,26],[262,150,12,28,16],[110,150,30,10,18],[300,128,22,10,10]];
+  let case_="";
+  ZONE.forEach(([cx,cy,rx,ry,n])=>{for(let k=0;k<n;k++){const a=caso()*Math.PI*2, d=Math.sqrt(caso());
+    const x=cx+Math.cos(a)*rx*d, y=cy+Math.sin(a)*ry*d, w=3+caso()*3.5, h=2.5+caso()*2.5, r=-20+caso()*40;
+    case_+=`<rect x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" transform="rotate(${r.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;}});
+  const CENTRO="M118 128 C140 98 196 92 232 90 C272 84 316 84 372 88 C380 98 372 108 340 110 C316 116 300 136 276 134 C272 160 268 176 254 178 C248 160 246 140 226 136 C196 146 160 160 120 162 C98 162 94 146 118 128 Z";
+  svg.innerHTML=`
+  <defs><pattern id="pBosco" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#7fae6e"/><circle cx="8" cy="8" r="1.6" fill="#7fae6e"/></pattern></defs>
+  <g id="pT1">
+    <rect width="400" height="225" fill="#cfe3bd"/><rect width="400" height="225" fill="url(#pBosco)"/>
+    <path d="M190 160 C220 150 240 160 244 188 C230 200 200 198 186 186 Z" fill="#e6f0c9" stroke="#9cbf7a"/>
+    <text x="215" y="181" text-anchor="middle" font-size="8" fill="#5c7a48" ${F}>prato</text>
+    <path d="${STRADA}" fill="none" stroke="#fff" stroke-width="5"/><path d="${VIA_SUD}" fill="none" stroke="#fff" stroke-width="4"/><path d="${VIA_CAST}" fill="none" stroke="#fff" stroke-width="3"/>
+    <path d="${STRADA}" fill="none" stroke="#a9a9a9" stroke-width=".6"/>
+    <g fill="#d9845a" stroke="#9a5232" stroke-width=".4">${case_}</g>
+    <rect x="226" y="92" width="22" height="12" fill="#c9b9a6" stroke="#6b5a48"/><rect x="223" y="90" width="5" height="5" fill="#6b5a48"/><rect x="223" y="101" width="5" height="5" fill="#6b5a48"/>
+    <text x="237" y="86" text-anchor="middle" font-size="8" font-weight="700" ${F}>Basilica</text>
+    <rect x="86" y="68" width="16" height="11" fill="#c9b9a6" stroke="#6b5a48"/><text x="94" y="62" text-anchor="middle" font-size="8" font-weight="700" ${F}>Castello</text>
+  </g>
+  <g id="pT2">
+    <rect width="400" height="225" fill="#d8e8c8"/>
+    <path d="M0 0 H400 V60 C330 70 270 60 220 70 C150 80 90 60 0 80 Z" fill="#b5d3a0"/><path d="M0 225 H400 V190 C330 200 290 215 240 205 C170 200 90 215 0 200 Z" fill="#b5d3a0"/>
+    <path d="${CENTRO}" fill="#e9a27c" stroke="#b86a44" stroke-width="1"/>
+    <path d="${STRADA}" fill="none" stroke="#e07b39" stroke-width="3"/><path d="${VIA_SUD}" fill="none" stroke="#e07b39" stroke-width="2"/>
+    <text x="237" y="106" text-anchor="middle" font-size="13" fill="#3b2210">✝</text><text x="94" y="80" text-anchor="middle" font-size="13">🏰</text>
+    <text x="200" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#1D2A30" ${F}>Gößweinstein</text>
+  </g>
+  <g id="pT3">
+    <rect width="400" height="225" fill="#e3eed8"/>
+    <path d="M0 140 C120 125 260 118 400 110" fill="none" stroke="#e07b39" stroke-width="1.6"/>
+    <path d="M60 225 C100 170 140 140 200 120 C240 105 300 60 330 0" fill="none" stroke="#2f7fbf" stroke-width="1.4"/>
+    <circle cx="200" cy="122" r="5" fill="#b3412f" stroke="#fff" stroke-width="1.2"/>
+    <text x="208" y="112" font-size="14" font-weight="700" fill="#1D2A30" ${F}>Gößweinstein</text>
+    <circle cx="90" cy="70" r="7" fill="#fff" stroke="#b3412f" stroke-width="2"/><circle cx="90" cy="70" r="3" fill="#b3412f"/><text x="90" y="56" text-anchor="middle" font-size="12" font-weight="700" ${F}>Bamberga</text>
+    <circle cx="320" cy="190" r="7" fill="#fff" stroke="#b3412f" stroke-width="2"/><circle cx="320" cy="190" r="3" fill="#b3412f"/><text x="320" y="176" text-anchor="middle" font-size="12" font-weight="700" ${F}>Norimberga</text>
+  </g>
+  <g id="pT4">
+    <rect width="400" height="225" fill="#e8efe2"/>
+    <path d="M0 40 C60 60 80 30 140 50 C200 70 220 40 290 60 C330 70 360 50 400 58" fill="none" stroke="#8a7a6a" stroke-dasharray="4 2" stroke-width="1"/>
+    <circle cx="210" cy="118" r="5" fill="#fff" stroke="#b3412f" stroke-width="1.6"/><circle cx="210" cy="118" r="2" fill="#b3412f"/>
+    <text x="218" y="114" font-size="11" font-weight="700" ${F}>Norimberga</text>
+    <circle cx="160" cy="170" r="7" fill="#fff" stroke="#b3412f" stroke-width="2"/><circle cx="160" cy="170" r="3" fill="#b3412f"/><text x="160" y="190" text-anchor="middle" font-size="13" font-weight="700" ${F}>Monaco di Baviera</text>
+    <text x="200" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#2C5872" letter-spacing="2" ${F}>GERMANIA</text>
+    <text x="300" y="150" text-anchor="middle" font-size="11" font-style="italic" fill="#5B6B70" ${F}>Gößweinstein non c'è più!</text>
+  </g>`;
+  const foto=document.getElementById("paeseFoto"), r=document.getElementById("paeseRange"), sp=document.getElementById("paeseSpiega");
+  const tappe=[...document.querySelectorAll("#paeseTappe li")], strati=[foto,...[1,2,3,4].map(k=>document.getElementById("pT"+k))];
+  const TESTI=[
+    "<b>La foto.</b> Il paese di Gößweinstein, in Germania, visto dall'alto di una torre: case, tetti, la basilica, il castello, i boschi. Si vede tutto… ma è una foto, non una carta.",
+    "<b>1 : 5 000 – una pianta.</b> Ora guardiamo dritto dall'alto. Ogni casa è ancora un piccolo rettangolo, le strade hanno la loro larghezza, la basilica e il castello hanno la loro forma.",
+    "<b>1 : 50 000 – una carta topografica.</b> Le case non si distinguono più: tutto il paese diventa una macchia. Restano la strada principale e i simboli della chiesa ✝ e del castello.",
+    "<b>1 : 500 000 – una carta regionale.</b> Il paese è diventato un <strong>punto</strong> con il suo nome. Accanto compaiono città più grandi e lontane.",
+    "<b>1 : 5 000 000 – una carta della Germania.</b> Il paese è troppo piccolo: <strong>non c'è più</strong>. Il cartografo ha scelto di tenere solo le città più importanti."];
+  function aggiorna(){
+    const v=r.value/100, t=Math.round(v);
+    strati.forEach((e,k)=>e.style.opacity=Math.max(0,1-Math.abs(v-k)));
+    tappe.forEach((li,k)=>li.classList.toggle("att",k===t));
+    sp.innerHTML=TESTI[t];
+  }
+  tappe.forEach((li,k)=>li.onclick=()=>{r.value=k*100; aggiorna();});
+  r.addEventListener("input",aggiorna);
+  r.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key]; if(!d) return;
+    e.preventDefault(); r.value=Math.min(400,Math.max(0,Math.round(r.value/100+d)*100)); aggiorna();});
+  foto.onerror=()=>{foto.replaceWith(Object.assign(document.createElement("div"),{id:"paeseFoto",style:"display:flex;align-items:center;justify-content:center;background:#eef1ee;color:#5B6B70;font-size:.9rem",textContent:"La foto si vede solo con internet."})); strati[0]=document.getElementById("paeseFoto"); aggiorna();};
+  aggiorna();
+})();
+</script>
+<script>
+/* ---------- 5. Gradino «Simbolica»: la carta e la sua legenda ---------- */
+(function(){
+  const svg=document.getElementById("simboliSvg"); if(!svg) return;
+  const F='font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif"';
+  const COSTA="M40 120 C38 82 78 52 122 58 C150 30 196 34 222 52 C252 34 300 40 326 66 C356 90 366 128 344 156 C330 186 290 194 258 180 C232 200 186 204 160 186 C128 202 82 196 62 172 C44 160 40 140 40 120 Z";
+  const ferro=d=>`<path d="${d}" fill="none" stroke="#222" stroke-width="3"/><path d="${d}" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+  const STRATI=[
+    ["rilievo","Pianura, collina, montagna",
+      `<rect x="1" y="1" width="10" height="16" fill="#b9d79c"/><rect x="12" y="1" width="10" height="16" fill="#e8d48f"/><rect x="23" y="1" width="10" height="16" fill="#c08a4e"/>`,
+      `<path d="${COSTA}" fill="#b9d79c"/>
+       <path d="M150 92 C175 66 218 68 240 90 C254 110 238 134 206 136 C174 140 146 122 150 92 Z" fill="#e8d48f"/>
+       <path d="M178 92 C194 78 216 84 224 98 C226 114 208 120 192 116 C178 112 172 102 178 92 Z" fill="#c08a4e"/>`],
+    ["acque","Fiumi e laghi",
+      `<path d="M2 12 C10 2 20 16 30 6" fill="none" stroke="#2f7fbf" stroke-width="2"/><ellipse cx="30" cy="12" rx="4" ry="3" fill="#8fc3e6" stroke="#2f7fbf"/>`,
+      `<path d="M206 112 C214 132 236 142 262 150 C280 156 300 158 320 156" fill="none" stroke="#2f7fbf" stroke-width="2.4"/>
+       <path d="M184 116 C166 134 132 142 104 158 C90 166 78 172 66 176" fill="none" stroke="#2f7fbf" stroke-width="2"/>
+       <ellipse cx="282" cy="100" rx="15" ry="9" fill="#8fc3e6" stroke="#2f7fbf" stroke-width="1.4"/>
+       <text x="286" y="173" font-size="9" font-style="italic" fill="#2a6f9a" ${F}>fiume Spugna</text>
+       <text x="282" y="88" font-size="9" font-style="italic" fill="#2a6f9a" text-anchor="middle" ${F}>lago Sirena</text>`],
+    ["monti","Monti e cime",
+      `<path d="M10 16 L17 3 L24 16 Z" fill="#7a4e24"/>`,
+      `<path d="M193 104 L201 88 L209 104 Z" fill="#7a4e24"/><path d="M176 110 L182 99 L188 110 Z" fill="#7a4e24"/><path d="M214 108 L220 97 L226 108 Z" fill="#7a4e24"/>
+       <text x="190" y="93" font-size="10" font-style="italic" text-anchor="end" fill="#3b2210" ${F}>M. Seconda Stella 1840 m</text>`],
+    ["confine","Confine di regione",
+      `<path d="M1 9 H33" stroke="#6c5ce7" stroke-width="2" stroke-dasharray="6 3 1.5 3"/>`,
+      `<path d="M232 47 C244 76 248 110 242 140 C238 160 246 178 250 189" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-dasharray="7 3 2 3"/>
+       <text x="66" y="110" font-size="10" letter-spacing="2" fill="#6c5ce7" ${F}>OVEST</text><text x="300" y="72" font-size="10" letter-spacing="2" fill="#6c5ce7" ${F}>EST</text>`],
+    ["strade","Strade",
+      `<path d="M1 9 H33" stroke="#e07b39" stroke-width="3"/>`,
+      `<path d="M96 150 C120 168 140 176 160 176 C200 178 240 162 292 140" fill="none" stroke="#e07b39" stroke-width="2.6"/>
+       <path d="M292 140 C286 118 270 96 254 76" fill="none" stroke="#e07b39" stroke-width="2"/>`],
+    ["ferrovia","Ferrovia",
+      `<path d="M1 9 H33" stroke="#222" stroke-width="4"/><path d="M1 9 H33" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/>`,
+      ferro("M96 150 C106 118 138 82 176 68 C206 58 236 66 254 76")],
+    ["citta","Città e paesi",
+      `<circle cx="17" cy="9" r="4.5" fill="#b3412f" stroke="#fff" stroke-width="1.2"/>`,
+      `<circle cx="292" cy="140" r="4.5" fill="#b3412f" stroke="#fff" stroke-width="1.2"/><circle cx="160" cy="176" r="3.4" fill="#b3412f" stroke="#fff"/><circle cx="254" cy="76" r="3.4" fill="#b3412f" stroke="#fff"/>
+       <text x="292" y="130" font-size="12" font-weight="700" text-anchor="middle" ${F}>Mattino</text>
+       <text x="160" y="192" font-size="10" text-anchor="middle" ${F}>Cala Uncino</text><text x="261" y="73" font-size="10" text-anchor="start" ${F}>Pan</text>`],
+    ["capoluogo","Capoluogo",
+      `<circle cx="17" cy="9" r="6.5" fill="#fff" stroke="#b3412f" stroke-width="2"/><circle cx="17" cy="9" r="3" fill="#b3412f"/>`,
+      `<circle cx="96" cy="150" r="7" fill="#fff" stroke="#b3412f" stroke-width="2.2"/><circle cx="96" cy="150" r="3.2" fill="#b3412f"/>
+       <text x="98" y="136" font-size="15" font-weight="700" text-anchor="middle" ${F}>PORTOSTELLA</text>`],
+    ["porto","Porto",
+      `<text x="17" y="15" font-size="15" text-anchor="middle">⚓</text>`,
+      `<text x="70" y="157" font-size="15" text-anchor="middle">⚓</text>`],
+    ["aeroporto","Aeroporto",
+      `<text x="17" y="15" font-size="15" text-anchor="middle">✈️</text>`,
+      `<text x="318" y="118" font-size="15" text-anchor="middle">✈️</text>`]
+  ];
+  let html=`<defs><pattern id="sOnde" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M0 5 q3.5 -3 7 0 t7 0" fill="none" stroke="#a9cfe3" stroke-width="1"/></pattern></defs>
+    <rect width="400" height="320" fill="url(#sOnde)"/>
+    <text x="200" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#2C5872" ${F}>L'isola che non c'è</text>
+    <g transform="translate(-20 42) scale(1.1)"><path d="${COSTA}" fill="#f7f3e6"/>`;
+  STRATI.forEach(([id,, ,disegno])=>{html+=`<g id="strato-${id}" style="display:none">${disegno}</g>`;});
+  html+=`<path d="${COSTA}" fill="none" stroke="#5c8a48" stroke-width="2"/></g>
+    <g transform="translate(374 34)" font-family="Arial" font-size="10" fill="#2C5872" text-anchor="middle"><path d="M0 -12 L5 4 L0 0 L-5 4 Z"/><text y="16">N</text></g>`;
+  svg.innerHTML=html;
+  const lista=document.getElementById("legendaLista"), bottoni=[];
+  function mostra(b,acceso){b.setAttribute("aria-pressed",acceso); document.getElementById("strato-"+b.dataset.id).style.display=acceso?"":"none";}
+  STRATI.forEach(([id,nome,simbolo])=>{
+    const li=document.createElement("li"), b=document.createElement("button");
+    b.type="button"; b.dataset.id=id; b.setAttribute("aria-pressed","false");
+    b.innerHTML=`<svg width="34" height="18" viewBox="0 0 34 18" aria-hidden="true">${simbolo}</svg><span>${nome}</span>`;
+    b.onclick=()=>mostra(b,b.getAttribute("aria-pressed")!=="true");
+    li.appendChild(b); lista.appendChild(li); bottoni.push(b);
+  });
+  document.getElementById("legTutti").onclick=()=>bottoni.forEach(b=>mostra(b,true));
+  document.getElementById("legNessuno").onclick=()=>bottoni.forEach(b=>mostra(b,false));
+})();
+</script>
+<script src="js/globo-terra.js"></script>
+<script src="js/planisfero-dati.js"></script>
+<script>
+/* ---------- 5. Gradino «Ridotta»: la carta riempie sempre il riquadro, cambia la porzione di Terra ---------- */
+(function(){
+  const svg=document.getElementById("zoomSvg"); if(!svg) return;
+  const DATI=window.PLANISFERO||window.GLOBO_TERRE;
+  if(!window.d3||!d3.geoNaturalEarth1||!window.topojson||!DATI){svg.innerHTML='<text x="200" y="118" text-anchor="middle" font-size="12">Carta non disponibile</text>';return;}
+  const NS="http://www.w3.org/2000/svg", EQ_KM=40000, MAX_CM=40, SCALA_MIN=100000000, SCALA_MAX=5000000;
+  const W=400, H=230, CX=200, CY=127, CENTRO=[12.5,42]; /* si avvicina all'Italia */
+  const proj=d3.geoNaturalEarth1().rotate([-CENTRO[0],0]).fitExtent([[4,28],[396,226]],{type:"Sphere"});
+  const S0=proj.scale(), T0=proj.translate();
+  const yIt=(()=>{const q=d3.geoNaturalEarth1().rotate([-CENTRO[0],0]).scale(1).translate([0,0]); return q(CENTRO)[1];})(); /* negativo: a nord */
+  const path=d3.geoPath(proj), LARGH=path.bounds({type:"Sphere"})[1][0]-path.bounds({type:"Sphere"})[0][0];
+  const terre=DATI.objects.land?topojson.feature(DATI,DATI.objects.land):null;
+  const confini=DATI.objects.countries?topojson.mesh(DATI,DATI.objects.countries,(a,b)=>a!==b):null;
+  const linea=lat=>({type:"LineString",coordinates:d3.range(-180,181,2).map(l=>[l,lat])});
+  function el(t,a,p){const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); (p||svg).appendChild(e); return e;}
+  svg.innerHTML=`<defs><clipPath id="zClip"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
+  const g=el("g",{"clip-path":"url(#zClip)"});
+  const mare=el("path",{fill:"#cfe6f3",stroke:"#7fb0cc","stroke-width":"1"},g);
+  const ret=el("path",{fill:"none",stroke:"#fff","stroke-width":".6"},g);
+  const terra=el("path",{fill:"#b9d79c",stroke:"#5c8a48","stroke-width":".6","stroke-linejoin":"round"},g);
+  const conf=el("path",{fill:"none",stroke:"#8a7a6a","stroke-width":".6","stroke-dasharray":"2.5 1.5"},g);
+  const eq=el("path",{fill:"none",stroke:"#b3412f","stroke-width":"1.1"},g);
+  const trop=el("path",{fill:"none",stroke:"#b3412f","stroke-width":".8","stroke-dasharray":"4 3"},g);
+  const etich=el("g",{"font-family":"Barlow Condensed,Arial Narrow,Arial,sans-serif","text-anchor":"middle"},g);
+  /* nomi: [testo, lon, lat, da zoom, a zoom, tipo]  tipo: c continente, o mare, s Stato, t città, e equatore */
+  const NOMI=[["America del Nord",-100,47,1,2.6,"c"],["America del Sud",-60,-14,1,2.6,"c"],["Europa",22,54,1,3,"c"],["Africa",20,6,1,3,"c"],
+    ["Asia",90,48,1,2.6,"c"],["Oceania",134,-25,1,2.6,"c"],["Antartide",20,-80,1,1.8,"c"],
+    ["Oceano Pacifico",-140,-14,1,1.8,"o"],["Oceano Atlantico",-40,30,1,3,"o"],["Oceano Indiano",78,-30,1,2.2,"o"],["Equatore",-20,0,1,3,"e"],
+    ["Mar Mediterraneo",18,34,2.6,9,"o"],["Italia",13,43,2.6,7,"s"],["Francia",2.5,46.6,3.5,99,"s"],["Spagna",-3.7,40,3.5,99,"s"],
+    ["Germania",10.3,51,3.5,99,"s"],["Algeria",3,31,3.5,99,"s"],["Libia",17,29,3.5,99,"s"],["Grecia",22,39.6,4,99,"s"],["Tunisia",9.6,33.6,5,99,"s"],
+    ["Mar Tirreno",11.6,40,8,99,"o"],["Mar Adriatico",16.2,43,8,99,"o"],["Mar Ionio",18.6,38.3,8,99,"o"],["Mar Ligure",8.6,43.6,15,99,"o"],
+    ["Roma",12.5,41.9,7,99,"t"],["Milano",9.19,45.46,8,99,"t"],["Napoli",14.27,40.85,8,99,"t"],["Palermo",13.36,38.12,8,99,"t"],
+    ["Torino",7.68,45.07,15,99,"t"],["Venezia",12.33,45.44,15,99,"t"],["Firenze",11.25,43.77,15,99,"t"],["Bari",16.87,41.12,15,99,"t"],["Cagliari",9.11,39.22,15,99,"t"]];
+  const STILE={c:["11","700","normal","#1D2A30"],o:["9","400","italic","#2a6f9a"],s:["10","700","normal","#5a4a3a"],t:["9.5","700","normal","#1D2A30"],e:["8.5","400","italic","#b3412f"]};
+  const r=document.getElementById("zoomRange"), num=document.getElementById("zoomNum"), cmT=document.getElementById("zoomCm"), barra=document.getElementById("zoomBarra");
+  const fmt=n=>Math.round(n).toLocaleString("it-IT").replace(/\./g," ");
+  function tondo(n){const p=Math.pow(10,Math.floor(Math.log10(n))), m=n/p, passi=[1,1.25,1.5,2,2.5,3,4,5,6,7.5,8,10];
+    return passi.reduce((a,c)=>Math.abs(c-m)<Math.abs(a-m)?c:a)*p;}
+  function aggiorna(){
+    if(window.ZOOM_MODO==="vera") return;
+    const t=r.value/1000, scala=tondo(SCALA_MIN*Math.pow(SCALA_MAX/SCALA_MIN,t)), f=SCALA_MIN/scala;
+    const s=S0*f;
+    const yIt1=T0[1]+yIt*S0, yItf=CY+(yIt1-CY)/f;   /* a f=1 la carta intera; poi il centro va piano piano sull'Italia */
+    proj.scale(s).translate([T0[0], yItf-yIt*s]);
+    mare.setAttribute("d",path({type:"Sphere"}));
+    ret.setAttribute("d",path(d3.geoGraticule().step(f<3?[20,20]:f<8?[10,10]:[5,5])()));
+    terra.setAttribute("d",terre?path(terre):"");
+    conf.setAttribute("d",confini&&f>=2.2?path(confini):"");
+    eq.setAttribute("d",path(linea(0)));
+    trop.setAttribute("d",path(linea(23.44))+path(linea(-23.44)));
+    etich.innerHTML="";
+    NOMI.forEach(([n,lo,la,da,a,tipo])=>{ if(f<da||f>a) return;
+      const p=proj([lo,la]); if(!p||p[0]<-20||p[0]>W+20||p[1]<-10||p[1]>H+10) return;
+      const [fs,fw,fst,col]=STILE[tipo];
+      if(tipo==="t") el("circle",{cx:p[0],cy:p[1],r:n==="Roma"?3.2:2.3,fill:"#b3412f",stroke:"#fff","stroke-width":".8"},etich);
+      const e=el("text",{x:p[0]+(tipo==="t"?4:0),y:p[1]+(tipo==="t"?-3:tipo==="e"?-3:3),"font-size":fs,"font-weight":fw,"font-style":fst,fill:col,"text-anchor":tipo==="t"?"start":"middle"},etich);
+      e.textContent=n;});
+    num.textContent="1 : "+fmt(scala);
+    cmT.textContent="1 cm sulla carta = "+fmt(scala/100000)+" km nella realtà";
+    const schermo=(svg.getBoundingClientRect().width/W)||1, pxPerKm=LARGH*f/EQ_KM*schermo;
+    const km=[50,100,200,250,500,1000,2000,2500,5000,10000].find(k=>k*pxPerKm>=95)||10000, L=km*pxPerKm;
+    barra.innerHTML=`<g transform="translate(10 6)" font-family="Arial" font-size="10" fill="#1D2A30">
+      <rect x="0" y="0" width="${L/2}" height="6" fill="#1D2A30"/><rect x="${L/2}" y="0" width="${L/2}" height="6" fill="#fff" stroke="#1D2A30"/>
+      <rect x="0" y="0" width="${L}" height="6" fill="none" stroke="#1D2A30"/>
+      <text x="0" y="19" text-anchor="middle">0</text><text x="${L/2}" y="19" text-anchor="middle">${fmt(km/2)}</text>
+      <text x="${L}" y="19" text-anchor="middle">${fmt(km)} km</text></g>`;
+  }
+  let attesa=0; function presto(){ if(!attesa) attesa=requestAnimationFrame(()=>{attesa=0; aggiorna();}); }
+  r.addEventListener("input",presto); aggiorna();
+  /* frecce della tastiera: 20 passi dal planisfero all'Italia (con Maiusc passi piccoli) */
+  r.addEventListener("keydown",e=>{
+    const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key]; if(!d) return;
+    e.preventDefault(); r.value=Math.min(1000,Math.max(0,+r.value+d*(e.shiftKey?10:50))); r.dispatchEvent(new Event("input"));});
+  window.ZOOM_DISEGNO=aggiorna;
+  if(window.ResizeObserver) new ResizeObserver(presto).observe(svg);
+})();
+</script>
+<script src="js/leaflet/leaflet.js"></script>
+<script>
+/* ---------- 5. Gradino «Ridotta»: la carta vera (OpenStreetMap) con lo stesso cursore ---------- */
+(function(){
+  const box=document.getElementById("zoomVera"); if(!box) return;
+  const r=document.getElementById("zoomRange"), num=document.getElementById("zoomNum"), cmT=document.getElementById("zoomCm"), barra=document.getElementById("zoomBarra");
+  const disegno=document.getElementById("zoomDisegno"), nV=document.getElementById("notaVera"), nD=document.getElementById("notaDisegno");
+  const INIZIO=[25,12], FINE=[41.8902,12.4922], Z_MAX=16.5;   /* dal planisfero al Colosseo */
+  let mappa=null;
+  const fmt=n=>Math.round(n).toLocaleString("it-IT").replace(/\./g," ");
+  function tondo(n){const p=Math.pow(10,Math.floor(Math.log10(n))), m=n/p, passi=[1,1.25,1.5,2,2.5,3,4,5,6,7.5,8,10];
+    return passi.reduce((a,c)=>Math.abs(c-m)<Math.abs(a-m)?c:a)*p;}
+  const misura=km=>km<1?fmt(km*1000)+" m":fmt(km)+" km";
+  function zMin(){return Math.log2(Math.max(box.clientWidth,256)/256);}
+  function crea(){
+    if(mappa||!window.L) return;
+    mappa=L.map(box,{zoomSnap:0,zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false,worldCopyJump:false,attributionControl:true});
+    const OSM='© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+    if(/^https?:/.test(location.protocol)){
+      /* sul sito: OpenStreetMap, con i nomi nella lingua del posto (in Italia in italiano) */
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:OSM}).addTo(mappa);
+    } else {
+      /* pagina aperta dal computer: OpenStreetMap e CARTO la rifiutano, usiamo la carta topografica di Esri */
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,
+        attribution:'Carta: Esri, HERE, Garmin, FAO, NOAA, USGS, © OpenStreetMap e comunità GIS'}).addTo(mappa);
+    }
+    mappa.attributionControl.setPrefix(false);
+  }
+  function aggiorna(){
+    if(window.ZOOM_MODO!=="vera"||!mappa) return;
+    const t=r.value/1000, z0=zMin(), z=z0+(Z_MAX-z0)*t;
+    /* il centro scivola verso Roma man mano che ci si avvicina */
+    const a=mappa.project(INIZIO,z), b=mappa.project(FINE,z);
+    const w=(1-Math.pow(2,z0-z))/(1-Math.pow(2,z0-Z_MAX));
+    mappa.setView(mappa.unproject(a.add(b.subtract(a).multiplyBy(w)),z),z,{animate:false});
+    const lat=mappa.getCenter().lat, mpp=40075016.686*Math.cos(lat*Math.PI/180)/(256*Math.pow(2,z));   /* metri per pixel */
+    const scala=tondo(mpp/0.0002646);   /* 1 pixel dello schermo ≈ 0,26 mm */
+    num.textContent="1 : "+fmt(scala);
+    cmT.textContent="1 cm sullo schermo = "+misura(scala/100000)+" nella realtà";
+    const pxPerKm=1000/mpp, km=[0.05,0.1,0.2,0.25,0.5,1,2,2.5,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000,10000].find(k=>k*pxPerKm>=95)||10000, L2=km*pxPerKm;
+    barra.innerHTML=`<g transform="translate(10 6)" font-family="Arial" font-size="10" fill="#1D2A30">
+      <rect x="0" y="0" width="${L2/2}" height="6" fill="#1D2A30"/><rect x="${L2/2}" y="0" width="${L2/2}" height="6" fill="#fff" stroke="#1D2A30"/>
+      <rect x="0" y="0" width="${L2}" height="6" fill="none" stroke="#1D2A30"/>
+      <text x="0" y="19" text-anchor="middle">0</text><text x="${L2/2}" y="19" text-anchor="middle">${misura(km/2).replace(/ (k?m)$/,"")}</text>
+      <text x="${L2}" y="19" text-anchor="middle">${misura(km)}</text></g>`;
+  }
+  let attesa=0; r.addEventListener("input",()=>{ if(!attesa) attesa=requestAnimationFrame(()=>{attesa=0; aggiorna();}); });
+  document.querySelectorAll("#zoomBox .zoom-schede button").forEach(b=>b.onclick=()=>{
+    const vera=b.dataset.modo==="vera"; window.ZOOM_MODO=vera?"vera":"disegno";
+    document.querySelectorAll("#zoomBox .zoom-schede button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    box.hidden=!vera; disegno.hidden=vera; nV.hidden=!vera; nD.hidden=vera;
+    if(vera){ if(!window.L){box.textContent="La carta vera non si è caricata.";return;} crea(); mappa.invalidateSize(); aggiorna(); }
+    else if(window.ZOOM_DISEGNO) window.ZOOM_DISEGNO();
+    r.focus({preventScroll:true});
+  });
+  if(window.ResizeObserver) new ResizeObserver(()=>{ if(mappa&&window.ZOOM_MODO==="vera"){mappa.invalidateSize(); aggiorna();} }).observe(box);
+})();
+</script>
+<script>
+/* ---------- 5. Il globo che ruota sul suo supporto ---------- */
+(function(){
+  const svg=document.getElementById("globo"); if(!svg) return;
+  const NS="http://www.w3.org/2000/svg", cx=120, cy=125, R=88, RR=99, TILT=23.4;
+  function el(t,a,p){const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); (p||svg).appendChild(e); return e;}
+  svg.innerHTML=`<defs>
+    <radialGradient id="gLuce" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#001a2c" stop-opacity=".45"/></radialGradient>
+    <linearGradient id="gOttone" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".5" stop-color="#e9c46a"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
+    <linearGradient id="gLegno" x1="0" x2="1"><stop offset="0" stop-color="#5a3519"/><stop offset=".45" stop-color="#9c6235"/><stop offset="1" stop-color="#4a2a12"/></linearGradient>
+    <clipPath id="gClip"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs>`;
+  /* supporto: base e colonnina */
+  el("ellipse",{cx,cy:282,rx:62,ry:11,fill:"#000",opacity:".12"});
+  el("path",{d:`M70 278 Q120 262 170 278 L170 284 Q120 298 70 284 Z`,fill:"url(#gLegno)"});
+  el("ellipse",{cx,cy:278,rx:50,ry:9,fill:"url(#gLegno)",stroke:"#3b2210","stroke-width":".8"});
+  el("path",{d:`M114 ${cy+RR} L112 268 Q120 272 128 268 L126 ${cy+RR} Z`,fill:"url(#gLegno)"});
+  el("ellipse",{cx,cy:268,rx:12,ry:4,fill:"#6d4321"});
+  /* globo + anello, inclinati come l'asse terrestre */
+  const g=el("g",{transform:`rotate(${TILT} ${cx} ${cy})`});
+  el("circle",{cx,cy,r:R,fill:"#4f8fb8"},g);
+  const terra=el("g",{"clip-path":"url(#gClip)"},g);
+  const reticolo=el("path",{fill:"none",stroke:"#fff","stroke-opacity":".28","stroke-width":".6"},terra);
+  const terre=el("path",{fill:"#8cbf72",stroke:"#5c8a48","stroke-width":".5"},terra);
+  el("circle",{cx,cy,r:R,fill:"url(#gLuce)"},g);
+  el("circle",{cx,cy,r:R,fill:"none",stroke:"#1f4660","stroke-width":"1"},g);
+  /* mezzo meridiano di ottone e perni ai poli */
+  el("path",{d:`M${cx} ${cy-RR} A${RR} ${RR} 0 0 1 ${cx} ${cy+RR}`,fill:"none",stroke:"url(#gOttone)","stroke-width":"6","stroke-linecap":"round"},g);
+  el("line",{x1:cx,y1:cy-RR-4,x2:cx,y2:cy-R+2,stroke:"#7a5a1c","stroke-width":"3","stroke-linecap":"round"},g);
+  el("line",{x1:cx,y1:cy+R-2,x2:cx,y2:cy+RR+4,stroke:"#7a5a1c","stroke-width":"3","stroke-linecap":"round"},g);
+  /* attacco dell'anello alla colonnina */
+  el("circle",{cx,cy:cy+RR,r:5,fill:"url(#gOttone)",stroke:"#6b4e17","stroke-width":".8"});
+
+  if(!window.d3||!d3.geoOrthographic||!window.topojson){
+    el("text",{x:cx,y:cy+4,"text-anchor":"middle","font-size":"11",fill:"#fff"},g).textContent="Globo non disponibile";
+    return;
+  }
+  const proj=d3.geoOrthographic().scale(R).translate([cx,cy]).clipAngle(90).precision(.5);
+  const path=d3.geoPath(proj), grat=d3.geoGraticule10();
+  let lambda=-12, mondo=null, va=true, t0=null;
+  function disegna(){proj.rotate([lambda,-8,0]); reticolo.setAttribute("d",path(grat)); if(mondo) terre.setAttribute("d",path(mondo));}
+  function giro(t){ if(t0!==null&&va) lambda+= (t-t0)*0.012; t0=t; disegna(); requestAnimationFrame(giro); }
+  svg.addEventListener("click",()=>{va=!va;});
+  if(window.GLOBO_TERRE){const w=window.GLOBO_TERRE; mondo=topojson.feature(w,w.objects.land);}
+  requestAnimationFrame(giro);
 })();
 </script>
 <script src="../../../../assets/barra.js"></script>

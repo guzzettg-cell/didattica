@@ -98,7 +98,7 @@
     /* schermi stretti: in alto ⌂ e ricerca (accanto ad A− / A+), sotto le materie in una riga */
     ".menu-sito .ms-corto{display:none}" +
     "@media (max-width:880px){.menu-sito,.menu-sito.ms-zm{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 12px 8px}" +
-    ".menu-sito.ms-zm{grid-template-columns:minmax(0,1fr) 178px}" +
+    ".menu-sito.ms-zm{grid-template-columns:minmax(0,1fr) 250px}" +
     ".menu-sito form{grid-column:1;grid-row:1;margin:0;min-width:0}" +
     ".menu-sito .ms-materie{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}" +
     ".menu-sito .ms-materie::-webkit-scrollbar{display:none}" +
@@ -147,7 +147,7 @@
         return;
       }
       clearTimeout(attesa);
-      var tieni = /^(scuolafacile-offline|cl-brano$)/;
+      var tieni = /^(scuolafacile-offline|cl-brano$|sito-tema$)/;
       try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (!tieni.test(k)) localStorage.removeItem(k); } } catch (err) {}
       try { sessionStorage.clear(); } catch (err) {}
       try { history.replaceState(null, "", location.pathname); } catch (err) {}
@@ -355,6 +355,72 @@
 
   function avvia() { try { zoom(); } catch (e) {} try { menu(); } catch (e) {} try { barra(); } catch (e) {} }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", avvia); else avvia();
+})();
+
+/* =============================================================
+   6. SFONDO CHIARO / SCURO
+   Due pulsanti (☀ chiaro, ☾ scuro) accanto ad A− / A+. La scelta vale
+   per tutto il sito e resta salvata su questo dispositivo.
+   - Le pagine che hanno già i loro colori scuri (regole con
+     [data-theme="dark"]) li usano: basta <html data-theme="dark">.
+   - Le altre si scuriscono invertendo i colori; foto, video, mappe
+     e riquadri incorporati vengono rigirati, così restano come sono.
+   Finché non si sceglie niente, ogni pagina resta com'è sempre stata.
+   ============================================================= */
+(function () {
+  "use strict";
+  if (window.__temaSito) return; window.__temaSito = true;
+  var KEY = "sito-tema", html = document.documentElement;
+  function leggi() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function scrivi(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var CSS = "html.tema-filtro{filter:invert(1) hue-rotate(180deg);background:#fff}" +
+    "html.tema-filtro img,html.tema-filtro video,html.tema-filtro iframe,html.tema-filtro canvas,html.tema-filtro embed,html.tema-filtro object," +
+    "html.tema-filtro .leaflet-tile-pane,html.tema-filtro [data-non-invertire]{filter:invert(1) hue-rotate(180deg)}" +
+    "html.tema-filtro picture img,html.tema-filtro .leaflet-tile-pane img{filter:none}" +
+    ".tema-sito{display:inline-flex;gap:2px;align-items:center;margin-left:4px;padding-left:6px;border-left:1px solid rgba(127,127,127,.4)}" +
+    ".tema-sito button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-2px}" +
+    "@media print{html.tema-filtro{filter:none}html.tema-filtro img,html.tema-filtro video,html.tema-filtro iframe,html.tema-filtro canvas{filter:none}.tema-sito{display:none!important}}";
+  var st = document.createElement("style"); st.textContent = CSS; (document.head || html).appendChild(st);
+  /* la pagina ha già un tema scuro suo? */
+  var nativo = null;
+  function haScuro() {
+    if (nativo !== null) return nativo;
+    nativo = false;
+    var ss = document.querySelectorAll("style");
+    for (var i = 0; i < ss.length; i++) if (/data-theme=["']?dark/.test(ss[i].textContent)) { nativo = true; break; }
+    return nativo;
+  }
+  function applica(t) {
+    html.classList.remove("tema-filtro");
+    if (t === "scuro") { if (haScuro()) html.setAttribute("data-theme", "dark"); else { html.removeAttribute("data-theme"); html.classList.add("tema-filtro"); } }
+    else if (t === "chiaro") { if (haScuro()) html.setAttribute("data-theme", "light"); else html.removeAttribute("data-theme"); }
+    var bb = document.querySelectorAll(".tema-sito button");
+    for (var k = 0; k < bb.length; k++) bb[k].setAttribute("aria-pressed", bb[k].getAttribute("data-tema") === t ? "true" : "false");
+  }
+  if (window.self !== window.top) { applica(leggi()); return; }   /* pagina dentro un'altra: solo i colori */
+  function pulsanti() {
+    if (document.querySelector(".tema-sito")) return;
+    var g = document.createElement("span"); g.className = "tema-sito"; g.setAttribute("role", "group"); g.setAttribute("aria-label", "Sfondo della pagina");
+    [["chiaro", "☀", "Sfondo chiaro"], ["scuro", "☾", "Sfondo scuro"]].forEach(function (x) {
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-tema", x[0]);
+      b.textContent = x[1]; b.title = x[2]; b.setAttribute("aria-label", x[2]); b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () { scrivi(x[0]); applica(x[0]); });
+      g.appendChild(b);
+    });
+    var zm = document.querySelector(".zm");
+    if (zm) zm.appendChild(g);
+    else {
+      var m = document.querySelector(".menu-sito");
+      if (m) m.appendChild(g);
+      else { g.style.cssText = "position:fixed;top:10px;right:10px;z-index:100;background:#fff;border:1px solid #ccd;border-radius:999px;padding:4px"; document.body.appendChild(g); }
+    }
+    applica(leggi());
+    /* il menu del sito si sposta per lasciare spazio ai pulsanti */
+    try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+  }
+  applica(leggi());
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(pulsanti, 0); });
+  else setTimeout(pulsanti, 0);
 })();
 
 /* =============================================================

@@ -75,6 +75,7 @@ h1 .v{color:var(--s1)} h1 .l{color:var(--s6)}
 .cartello{position:absolute;left:12px;top:12px;font:700 clamp(1rem,2.6vw,1.45rem) var(--cond);color:#fff;background:rgba(0,0,0,.62);border-left:6px solid var(--c,#fff);padding:.25rem .7rem .3rem;border-radius:4px;pointer-events:none;transition:opacity .25s}
 .cartello small{display:block;font:500 .78em var(--cond);opacity:.85;letter-spacing:.03em}
 .cartello.nascosto{opacity:0}
+video::cue{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;color:#fff;background:rgba(0,0,0,.62)}
 .crediti{font:500 .95rem var(--cond);color:var(--muted);margin-top:.35rem}
 .scala{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
 .scala li{margin:0}
@@ -83,6 +84,19 @@ h1 .v{color:var(--s1)} h1 .l{color:var(--s6)}
 .scala button span small{display:block;font:500 .9rem var(--cond);color:var(--muted)}
 .scala button.attiva{background:var(--sel);border-color:var(--c)}
 .scala-nota{font:500 .95rem var(--cond);color:var(--muted)}
+/* schermo intero: a sinistra il video, a destra le scale */
+.video-box:fullscreen{background:var(--paper);width:100vw;height:100vh;padding:1.5rem 2rem;grid-template-columns:minmax(0,1fr) 20rem;gap:2rem;align-items:center}
+.video-box:-webkit-full-screen{background:var(--paper);width:100vw;height:100vh;padding:1.5rem 2rem;grid-template-columns:minmax(0,1fr) 20rem;gap:2rem;align-items:center}
+.video-box:fullscreen .schermo{width:min(100%,calc((100vh - 5rem)*16/9));margin:0 auto}
+.video-box:-webkit-full-screen .schermo{width:min(100%,calc((100vh - 5rem)*16/9));margin:0 auto}
+.video-box:fullscreen .cartello{font-size:2rem;left:20px;top:20px}
+.video-box:-webkit-full-screen .cartello{font-size:2rem;left:20px;top:20px}
+.video-box:fullscreen .scala{gap:.6rem}
+.video-box:-webkit-full-screen .scala{gap:.6rem}
+.video-box:fullscreen .scala button{font-size:1.5rem;padding:.6rem .8rem}
+.video-box:-webkit-full-screen .scala button{font-size:1.5rem;padding:.6rem .8rem}
+.video-box:fullscreen .scala button span small{font-size:1.15rem}
+.video-box:-webkit-full-screen .scala button span small{font-size:1.15rem}
 
 /* esercizi */
 .righe{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
@@ -197,7 +211,7 @@ header.banner h1{font:600 1.9rem/1.1 var(--cond);opacity:.92;margin:0;text-align
     <a class="lez" href="cosa-studia-la-geografia.html"><span class="n">Parte 2 · Alla fiera dell'Est</span><b>Cosa studia la geografia?</b><span class="d">Una scienza delle relazioni: la catena del Tevere, la ruota delle scienze amiche, il legame tra natura e persone.</span></a>
     <a class="lez" href="perche-la-geografia.html"><span class="n">Parte 3 · Todo cambia</span><b>Perché la geografia?</b><span class="d">Paesaggio e ambiente, paesaggi umani, come cambia il paesaggio, la Convenzione europea del paesaggio.</span></a>
     <p class="tit">Gli strumenti</p>
-    <a class="lez" href="come-facciamo-a-capire.html"><span class="n">Parte 1 · Gli uccelli</span><b>Dove siamo?</b><span class="d">Il Sole e i punti cardinali, le stelle, il reticolato geografico e le coordinate.</span></a>
+    <a class="lez" href="come-facciamo-a-capire.html"><span class="n">Parte 1 · Gli uccelli</span><b>Dove siamo? Come ci siamo arrivati?</b><span class="d">Il Sole e i punti cardinali, le stelle, il reticolato geografico e le coordinate.</span></a>
     <a class="lez" href="come-disegniamo-la-terra.html"><span class="n">Parte 2 · L'isola che non c'è</span><b>Come disegniamo la Terra?</b><span class="d">Le carte: ridotte, approssimate e simboliche, la scala, carte fisiche, politiche e tematiche; la mia isola.</span></a>
     <div class="in-prep"><span class="n">Parte 3</span><b>Come descriviamo la Terra e chi ci abita?</b><span class="d">In preparazione</span></div>
     <a class="altre" href="../index.html#attivita">Altre attività dell'introduzione →</a>
@@ -211,8 +225,7 @@ header.banner h1{font:600 1.9rem/1.1 var(--cond);opacity:.92;margin:0;text-align
 
   <nav aria-label="Le fasi del ripasso"><ol class="schede" id="schede">
     <li><a href="#fase-1"><b>1</b>Cos’è una scala?</a></li>
-    <li><a href="#fase-2"><b>2</b>Le foto del libro</a></li>
-    <li><a href="#fase-3"><b>3</b>A quale scala?</a></li>
+    <li><a href="#fase-2"><b>2</b>A quale scala?</a></li>
   </ol></nav>
 
   <!-- ===================== 1. LA PAROLA SCALA ===================== -->
@@ -222,16 +235,16 @@ header.banner h1{font:600 1.9rem/1.1 var(--cond);opacity:.92;margin:0;text-align
     <h2 id="t1">Cos’è una scala?</h2>
   </div>
   <p>La scala è qualcosa che usiamo per salire o scendere, per allontanarci dal suolo. O per avvicinarci.</p>
-  <p class="web-domanda">Tornano quindi i concetti di <strong>vicino</strong> e <strong>lontano</strong>.</p>
+  <p class="web-domanda">Usiamo qui i concetti di <strong>vicino</strong> e <strong>lontano</strong>.</p>
   <p>In geografia, la parola scala ha un significato un po' diverso, ma comunque simile. Anzi, in realtà, ha due significati.</p>
   <p class="web-ricorda"><strong>Un significato alla volta.</strong> Per ora ci occuperemo di uno soltanto; scopriremo l’altro quando parleremo delle carte geografiche.</p>
   <p>Vediamo cosa vuol dire, con questo video preparato con Google Earth:</p>
 
   <div class="card">
-    <div class="video-box">
+    <div class="video-box" id="videoBox">
       <div>
         <div class="schermo">
-          <video id="video" controls preload="metadata" playsinline poster="video/poster-vicino-lontano.jpg" aria-describedby="crediti-video">
+          <video id="video" controls controlslist="nofullscreen" preload="metadata" playsinline poster="video/poster-vicino-lontano.jpg" aria-describedby="crediti-video">
             <source src="video/vicino-lontano.mp4" type="video/mp4">
             Il tuo browser non riesce a mostrare il video.
           </video>
@@ -242,6 +255,7 @@ header.banner h1{font:600 1.9rem/1.1 var(--cond);opacity:.92;margin:0;text-align
       <div>
         <ol class="scala" id="scala" aria-label="Le tappe del video, dal vicino al lontano"></ol>
         <p class="scala-nota" id="stato-scala" aria-live="polite" style="margin-top:.5rem">Premi ▶ per partire.</p>
+        <button class="btn" type="button" id="schermoIntero" hidden style="margin-top:.5rem;width:100%">⛶ Schermo intero con le scale</button>
       </div>
     </div>
   </div>
@@ -269,7 +283,8 @@ header.banner h1{font:600 1.9rem/1.1 var(--cond);opacity:.92;margin:0;text-align
 
   </section>
 
-  <!-- ===================== 3. CON IL LIBRO ===================== -->
+  <!-- ===================== LE FOTO DEL LIBRO (p. A1): tolte da qui, da riusare nella parte sulle fotografie ===================== -->
+  <!--
   <section class="parte" id="fase-2" aria-labelledby="t3">
   <div class="fase">
     <p class="n">Fase 2</p>
@@ -290,11 +305,12 @@ header.banner h1{font:600 1.9rem/1.1 var(--cond);opacity:.92;margin:0;text-align
   </div>
 
   </section>
+  -->
 
   <!-- ===================== 4. ESERCIZI ===================== -->
-  <section class="parte" id="fase-3" aria-labelledby="t4">
+  <section class="parte" id="fase-2" aria-labelledby="t4">
   <div class="fase">
-    <p class="n">Fase 3</p>
+    <p class="n">Fase 2</p>
     <h2 id="t4">A quale scala?</h2>
   </div>
   <div class="card">
@@ -339,9 +355,18 @@ header.banner h1{font:600 1.9rem/1.1 var(--cond);opacity:.92;margin:0;text-align
   </div>
 
   <nav class="avanti" aria-label="Continua">
-    <a href="come-facciamo-a-capire.html">← Come facciamo a capire?</a>
-    <a href="../../orientamento/index.html" target="_blank" rel="noopener">L'orientamento e i suoi strumenti →</a>
+    <a href="come-disegniamo-la-terra.html#idea" id="tornaCarte">← Torna a «Come disegniamo la Terra?»</a>
   </nav>
+  <script>
+  /* se la pagina è stata aperta in una nuova scheda da «Come disegniamo la Terra?», si chiude e si torna lì, al punto in cui eravamo */
+  document.getElementById('tornaCarte').addEventListener('click', function(e){
+    try {
+      if (window.opener && !window.opener.closed && /come-disegniamo-la-terra\.html/.test(window.opener.location.pathname)){
+        e.preventDefault(); window.opener.focus(); window.close();
+      }
+    } catch(err){}
+  });
+  </script>
   </section>
 
   <!-- ===================== DIGRESSIONE: LA TERRA VISTA DALLA LUNA ===================== -->
@@ -379,7 +404,7 @@ header.banner h1{font:600 1.9rem/1.1 var(--cond);opacity:.92;margin:0;text-align
     </div>
     <p class="dg-crediti">Foto: NASA, in pubblico dominio (Apollo 8, 1968; Apollo 17, 1972; Lunar Reconnaissance Orbiter, 2015).</p>
   </div>
-  <p class="torna-su"><a href="#fase-3">← Torna a «A quale scala?»</a></p>
+  <p class="torna-su"><a href="#fase-2">← Torna a «A quale scala?»</a></p>
   </section>
 
 </div>
@@ -400,7 +425,7 @@ header.banner h1{font:600 1.9rem/1.1 var(--cond);opacity:.92;margin:0;text-align
   /* ---------- tappe del video (secondi in cui la vista arriva su ogni tappa) ---------- */
   var TAPPE = [
     { id:'q', nome:'Il quartiere della scuola', scala:'scala locale',       c:'--s1', andata:0,    ritorno:70.6 },
-    { id:'r', nome:'Roma',                      scala:'scala locale',       c:'--s2', andata:7.6,  ritorno:63.6 },
+    { id:'r', nome:'Roma',                      scala:'scala cittadina',       c:'--s2', andata:7.6,  ritorno:63.6 },
     { id:'l', nome:'Il Lazio',                  scala:'scala regionale',    c:'--s3', andata:14.6, ritorno:56.6 },
     { id:'i', nome:'L’Italia',             scala:'scala nazionale',    c:'--s4', andata:21.6, ritorno:49.6 },
     { id:'m', nome:'Il Mediterraneo e l’Europa', scala:'scala continentale', c:'--s5', andata:28.6, ritorno:42.6 },
@@ -455,9 +480,78 @@ header.banner h1{font:600 1.9rem/1.1 var(--cond);opacity:.92;margin:0;text-align
   video.addEventListener('seeked', function(){ ultima = null; aggiorna(); });
   video.addEventListener('play', function(){ fermoSu = null; ultima = null; aggiorna(); });
 
+  /* ---------- soste: a ogni tappa il video si ferma un po' più a lungo, poi riparte da solo ---------- */
+  var SOSTA = 6000; /* millisecondi in più a ogni tappa: cambia questo numero per soste più lunghe o più corte */
+  var prossima = 0, timerSosta = null, inSosta = false;
+  function calcolaProssima(){
+    var now = video.currentTime || 0; prossima = ARRIVI.length;
+    for (var i = 0; i < ARRIVI.length; i++) if (ARRIVI[i].t > now + 0.05){ prossima = i; break; }
+  }
+  function annullaSosta(){ if (timerSosta){ clearTimeout(timerSosta); timerSosta = null; } inSosta = false; }
+  function controllaSosta(){
+    if (!video.paused && !video.ended){
+      if (prossima < ARRIVI.length && video.currentTime >= ARRIVI[prossima].t){
+        prossima++;
+        inSosta = true; video.pause();
+        timerSosta = setTimeout(function(){ timerSosta = null; inSosta = false;
+          var p = video.play(); if (p && p.catch) p.catch(function(){}); }, SOSTA);
+      }
+      requestAnimationFrame(controllaSosta);
+    }
+  }
+  video.addEventListener('play', function(){ if (timerSosta){ clearTimeout(timerSosta); timerSosta = null; } inSosta = false; calcolaProssima(); requestAnimationFrame(controllaSosta); });
+  video.addEventListener('seeked', function(){ annullaSosta(); calcolaProssima(); });
+  video.addEventListener('pause', function(){ if (!inSosta) annullaSosta(); });
+
+  /* ---------- a schermo intero: le tappe e le scale come scritte sul video ----------
+     Il cartello sopra il video a schermo intero non si vede: usiamo una traccia di testo,
+     che il browser mostra anche a schermo intero (computer, tablet e iPhone). */
+  var traccia = null;
+  try {
+    if (video.addTextTrack && window.VTTCue){
+      traccia = video.addTextTrack('captions', 'Tappe e scale', 'it');
+      traccia.mode = 'hidden';
+      ARRIVI.forEach(function(a, i){
+        var fine = i + 1 < ARRIVI.length ? ARRIVI[i + 1].t : 9999;
+        var c = new VTTCue(a.t, fine, a.tappa.nome + ' — ' + a.tappa.scala);
+        c.line = 1; c.align = 'start'; c.position = 3;
+        try { c.positionAlign = 'line-left'; } catch(e){}
+        traccia.addCue(c);
+      });
+    }
+  } catch(e){ traccia = null; }
+  function schermoIntero(si){ if (traccia) traccia.mode = si ? 'showing' : 'hidden'; }
+  function controllaSchermo(){
+    var fe = document.fullscreenElement || document.webkitFullscreenElement;
+    schermoIntero(fe === video);
+  }
+  document.addEventListener('fullscreenchange', controllaSchermo);
+  document.addEventListener('webkitfullscreenchange', controllaSchermo);
+  video.addEventListener('webkitbeginfullscreen', function(){ schermoIntero(true); });
+  video.addEventListener('webkitendfullscreen', function(){ schermoIntero(false); });
+
+  /* pulsante: schermo intero con il video a sinistra e le scale a destra */
+  var box = document.getElementById('videoBox'), btnSI = document.getElementById('schermoIntero');
+  var puoSI = box.requestFullscreen || box.webkitRequestFullscreen;
+  if (puoSI){
+    btnSI.hidden = false;
+    btnSI.addEventListener('click', function(){
+      var fe = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fe){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+      else { var r = puoSI.call(box); if (r && r.catch) r.catch(function(){}); }
+    });
+    function etichetta(){
+      var fe = document.fullscreenElement || document.webkitFullscreenElement;
+      btnSI.textContent = fe === box ? '✕ Esci dallo schermo intero' : '⛶ Schermo intero con le scale';
+    }
+    document.addEventListener('fullscreenchange', etichetta);
+    document.addEventListener('webkitfullscreenchange', etichetta);
+  }
+
   /* ---------- ordina le foto del libro ---------- */
   var FOTO = ['La Sicilia', 'L’Italia', 'Il Mar Mediterraneo'];
   var ord = document.getElementById('ordina-foto');
+  if (ord) {
   function disegnaOrdine(voci){
     ord.innerHTML = '';
     voci.forEach(function(v, i){
@@ -483,6 +577,7 @@ header.banner h1{font:600 1.9rem/1.1 var(--cond);opacity:.92;margin:0;text-align
     fb.className = 'fb ' + (giusti === FOTO.length ? 'ok' : 'no');
     fb.textContent = giusti === FOTO.length ? 'Giusto: Sicilia (scala regionale), Italia (scala nazionale), Mediterraneo (più lontano ancora).' : 'Non ancora: quale foto mostra il territorio più piccolo?';
   });
+  }
 
   /* ---------- a quale scala? ---------- */
   var SCALE = ['locale', 'regionale', 'nazionale', 'planetaria'];
@@ -543,7 +638,7 @@ header.banner h1{font:600 1.9rem/1.1 var(--cond);opacity:.92;margin:0;text-align
     for (var id in GIUSTE){ var s = document.getElementById(id); var ok = s.value === GIUSTE[id]; s.classList.toggle('ok', ok); s.classList.toggle('no', !ok); if (ok) giusti++; }
     var fb = document.getElementById('fb-frase');
     fb.className = 'fb ' + (giusti === 4 ? 'ok' : 'no');
-    fb.textContent = giusti === 4 ? 'Giusto! È quello che succede nel video e nelle foto del libro.' : 'Ripensa al video: dal quartiere si vedevano i tetti, dallo spazio i continenti.';
+    fb.textContent = giusti === 4 ? 'Giusto! È quello che succede nel video.' : 'Ripensa al video: dal quartiere si vedevano i tetti, dallo spazio i continenti.';
   });
   ['s1', 's2', 's3', 's4'].forEach(function(id){ document.getElementById(id).addEventListener('change', function(){ this.classList.remove('ok', 'no'); }); });
 })();

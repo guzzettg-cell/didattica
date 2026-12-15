@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orientarsi con le stelle</title>
+<script>/* aperta nella finestra di una lezione: nascondo i link di navigazione, si torna con CHIUDI */
+if(window.self!==window.top){var st=document.createElement("style");st.textContent=".lnav,.nav-su,a.continua{display:none!important}";document.head.appendChild(st);}
+/* avvisa la lezione che l'attività è conclusa: si attiva il tasto «CHIUDI e vai avanti» */
+function segnalaFine(){ if(window.self!==window.top){ try{ window.parent.postMessage({tipo:"attivita-finita"},"*"); }catch(e){} } }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
@@ -431,14 +435,14 @@ details ol{margin-top:10px}
     if (st.h === 'N'){
       let best = null, bd = 18;
       for (const s of STARS){ const p = P(s, st.t); if (!p || p.alt < 0) continue; const d = Math.hypot(p.x-x, p.y-y); if (d < bd){ bd = d; best = s; } }
-      if (best && best.id === 'polaris'){ st.found = true; st.msg = '<b>Esatto!</b>'; }
+      if (best && best.id === 'polaris'){ st.found = true; st.msg = '<b>Esatto!</b>'; segnalaFine(); }
       else if (best){
         const extra = best.g === 'uma' ? ' Fa parte del Grande Carro: usala per trovare la Polare!' : (best.mag < 1 ? ' È molto più luminosa della Stella polare.' : '');
         st.msg = '<b>Non è questa.</b> Hai scelto ' + best.name + '.' + extra;
       } else st.msg = '<b>Lì non c\'è una stella importante.</b> Prova a cliccare proprio sopra una stella.';
     } else {
       const a = altaz(poleRA, poleDec(), st.t), q = proj(a.alt, a.az), d = Math.hypot(q.x-x, q.y-y);
-      if (d < 38){ st.found = true; st.msg = '<b>Esatto!</b>'; }
+      if (d < 38){ st.found = true; st.msg = '<b>Esatto!</b>'; segnalaFine(); }
       else st.msg = d < 90 ? '<b>Ci sei quasi!</b> Prolunga ancora un po\' il braccio lungo della Croce del Sud.' : '<b>Non è qui.</b> Parti dalla Croce del Sud e segui il suo braccio lungo.';
     }
     render();
