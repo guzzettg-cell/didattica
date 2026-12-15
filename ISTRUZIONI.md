@@ -285,8 +285,8 @@ con la sua icona. Se il pulsante non compare: menu ⋮ di Chrome → «Aggiungi 
 In ogni pagina, accanto alle materie, c'è **↺ Ricomincia**: cancella tutto ciò che il sito ha salvato in quel
 browser (risposte, testi scritti, punteggi, dizionari scritti dai ragazzi, ingrandimento) e riapre la pagina
 dall'inizio, così un nuovo studente trova le attività pulite. Il primo tocco chiede conferma, il secondo cancella.
-Restano solo il sito salvato per l'uso senza internet e il brano incollato dal docente nelle lezioni sul
-*Barone rampante*. Il pulsante è in `assets/barra.js`.
+Restano solo il sito salvato per l'uso senza internet, la modalità docente (tasto «Classi»), lo sfondo chiaro o
+scuro e il brano incollato dal docente nelle lezioni sul *Barone rampante*. Il pulsante è in `assets/barra.js`.
 
 ## Storia, classe prima: «Seguiamo il filo della storia»
 

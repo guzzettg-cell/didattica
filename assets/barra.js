@@ -131,8 +131,8 @@
     }
     /* pulsante «Ricomincia»: cancella ciò che il sito ha salvato in questo browser (risposte, testi scritti,
        punteggi, zoom…) e riapre la pagina dall'inizio, così un nuovo studente trova tutto pulito.
-       Restano solo: il sito salvato per l'uso senza internet (scuolafacile-offline…) e il brano incollato
-       dal docente (cl-brano). Il primo tocco chiede conferma, il secondo cancella. */
+       Restano solo: il sito salvato per l'uso senza internet (scuolafacile-offline…), la modalità docente
+       (scuolafacile-docente), lo sfondo chiaro/scuro (sito-tema) e il brano incollato dal docente (cl-brano). Il primo tocco chiede conferma, il secondo cancella. */
     var r = document.createElement("a");
     r.href = "#"; r.className = "ms-reset"; r.setAttribute("role", "button");
     r.textContent = "↺ Ricomincia";
@@ -147,7 +147,7 @@
         return;
       }
       clearTimeout(attesa);
-      var tieni = /^(scuolafacile-offline|cl-brano$|sito-tema$)/;
+      var tieni = /^(scuolafacile-offline|scuolafacile-docente$|cl-brano$|sito-tema$)/;
       try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (!tieni.test(k)) localStorage.removeItem(k); } } catch (err) {}
       try { sessionStorage.clear(); } catch (err) {}
       try { history.replaceState(null, "", location.pathname); } catch (err) {}
