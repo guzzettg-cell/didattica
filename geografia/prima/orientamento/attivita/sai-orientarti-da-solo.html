@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sai orientarti da solo?</title>
+<meta name="description" content="Ripasso sull'orientamento: le parole per orientarsi, la bussola, un percorso sulla carta, il Sole e le stelle. In classe o da soli.">
+<script>/* aperta nella finestra di una lezione: nascondo i link di navigazione, si torna con CHIUDI */
+if(window.self!==window.top){var st=document.createElement("style");st.textContent=".lnav{display:none!important}";document.head.appendChild(st);}
+/* avvisa la lezione che l'attività è conclusa: si attiva il tasto «CHIUDI e vai avanti» */
+function segnalaFine(){ if(window.self!==window.top){ try{ window.parent.postMessage({tipo:"attivita-finita"},"*"); }catch(e){} } }</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF1EE; --paper:#FAFBF9; --ink:#1D2A30; --muted:#5B6B70; --line:#C9D2CE;
+  --space:#0E1620; --space-ink:#E9EEF2; --space-muted:#9FB0BD;
+  --ocean:#2C5872; --warm:#B3412F;
+  --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141C1F; --paper:#1B2529; --ink:#E4EAE7; --muted:#9AAAA9; --line:#2F3C40;
+    --space:#070B10; --ocean:#80B1CC; --warm:#EF8A73; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141C1F; --paper:#1B2529; --ink:#E4EAE7; --muted:#9AAAA9; --line:#2F3C40;
+  --space:#070B10; --ocean:#80B1CC; --warm:#EF8A73; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.6}
+h1,h2,h3{font-family:var(--cond);line-height:1.1;margin:0}
+h1{font-size:clamp(2rem,5vw,2.9rem)} h2{font-size:1.9rem} h3{font-size:1.5rem}
+p{margin:0}
+a{color:var(--ocean)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ocean);outline-offset:2px}
+.wrap{max-width:58rem;margin:0 auto;padding:20px 16px 48px;display:grid;gap:1.2rem}
+.lnav{font:600 1.05rem var(--cond)}
+.btn{font:600 1.08rem var(--cond);background:var(--ink);color:var(--paper);border:0;border-radius:6px;padding:.5rem 1rem;min-height:44px;cursor:pointer}
+.btn.chiaro{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.comandi{display:flex;flex-wrap:wrap;gap:.6rem}
+details{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.7rem 1.1rem}
+summary{font:600 1.15rem var(--cond);cursor:pointer;color:var(--ocean)}
+.libro{background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:1rem 1.2rem;display:grid;gap:.5rem}
+.libro b.t{font:700 1.05rem var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--warm)}
+.passo-r{display:grid;gap:1rem}
+.modo{display:flex;flex-wrap:wrap;gap:10px}
+.modo button{flex:1 1 130px;font:700 1.3rem var(--cond);letter-spacing:.03em;min-height:52px;padding:10px 18px;border-radius:12px;border:2px solid var(--ocean);background:var(--paper);color:var(--ocean);cursor:pointer}
+.modo button[aria-pressed="true"]{background:var(--ocean);color:var(--paper)}
+body.da-soli .per-classe,body:not(.da-soli) .per-soli{display:none!important}
+body.da-soli .passo-r:not(.ora){display:none}
+.pallini{display:flex;gap:8px;flex-wrap:wrap}
+.pallini span{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 1rem var(--cond);color:var(--muted)}
+.pallini .ora{border-color:var(--ocean);color:var(--ocean)} .pallini .ok{background:#2F7A5A;border-color:#2F7A5A;color:#fff}
+.piede-soli{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.piede-soli .avviso{color:var(--muted);flex:1 1 220px}
+.piede-soli .btn{background:#2F7A5A;color:#fff;font-size:1.2rem;padding:.6rem 1.3rem}
+.piede-soli .btn:disabled{background:var(--line);color:var(--muted);cursor:default}
+.risultato{background:var(--paper);border:2px solid #2F7A5A;border-radius:12px;padding:1.2rem;display:grid;gap:.8rem}
+.risultato ul{margin:0;padding-left:1.3rem;display:grid;gap:.4rem}
+@media print{.modo,.lnav,.piede-soli{display:none!important}}
+</style>
+<style id="stile-ripasso">
+.ripasso-griglia{display:grid;gap:1rem}.ripasso-esercizio{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1.2rem;display:grid;gap:1rem}.ripasso-esercizio fieldset{border:0;padding:0;margin:0;min-width:0}.ripasso-esercizio legend{font-weight:600;margin-bottom:.5rem}.ripasso-esercizio label{display:block;margin:.5rem 0}.ripasso-esercizio select,.ripasso-esercizio textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:.5rem;max-width:100%;min-height:44px}.ripasso-esercizio select{display:block;width:100%;margin-top:.3rem}.ripasso-esercizio textarea{width:100%;min-height:110px}.ripasso-esercizio [aria-invalid=true]{border:2px dashed var(--warm)}.ripasso-esercizio :focus-visible{outline:3px solid var(--ocean);outline-offset:3px}.ripasso-esito:empty,.ripasso-aiuto:empty{display:none}.ripasso-esito{font-weight:600}.ripasso-aiuto{color:var(--warm);margin:.3rem 0 .7rem}.ripasso-numero{font:700 1.1rem var(--cond);color:var(--warm)}.ripasso-carta{width:100%;max-width:36rem;height:auto;display:block;margin:auto;background:var(--bg);border-radius:6px}.ripasso-ritorno{border-left:4px solid var(--ocean);padding-left:1rem}.ripasso-esercizio .comandi{margin-top:.3rem}.ripasso-nota{font-size:.95rem;color:var(--muted)}@media print{.ripasso-esercizio .comandi{display:none}.ripasso-esercizio{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="lnav" aria-label="Lezione"><a href="../index.html">← L'orientamento e i suoi strumenti</a></nav>
+  <p class="ripasso-numero">Consolidamento e ripasso · pp. A4–A5</p>
+  <h1>Sai orientarti anche da solo?</h1>
+  <div class="modo" role="group" aria-label="Come vuoi lavorare?">
+    <button type="button" id="modoClasse" aria-pressed="true">👥 IN CLASSE</button>
+    <button type="button" id="modoSoli" aria-pressed="false">👤 DA SOLI</button>
+  </div>
+  <p class="per-classe">Prova prima senza guardare il libro. Premi <strong>Controlla</strong>: se una risposta non è corretta, usa l’indizio per ripensarci. Poi riapri il libro e cerca la spiegazione.</p>
+  <p class="per-soli">Cinque esercizi, uno alla volta. Prova prima senza guardare il libro e premi <strong>Controlla</strong>: se sbagli, leggi l’indizio e correggi. Alla fine scopri che cosa devi ripassare.</p>
+  <p class="ripasso-nota">Le risposte non vengono conservate quando chiudi o ricarichi la pagina.</p>
+  <div class="pallini per-soli" id="pallini" aria-hidden="true"></div>
+  <div class="ripasso-griglia" id="griglia"><div class="passo-r"><form class="ripasso-esercizio" id="ripasso-parole" novalidate><h3>1 · Le parole per orientarsi</h3><p>Scegli la parola adatta a ogni situazione.</p><div><label>«Sono davanti alla biblioteca.» Sto indicando…<select name="r0" aria-describedby="ripasso-parole-r0-aiuto"><option value="">Scegli una risposta…</option><option value="0">la mia posizione</option><option value="1">la direzione da seguire</option><option value="2">la mia destinazione</option></select></label><p class="ripasso-aiuto" id="ripasso-parole-r0-aiuto"></p></div><div><label>«Devo raggiungere la palestra.» La palestra è…<select name="r1" aria-describedby="ripasso-parole-r1-aiuto"><option value="">Scegli una risposta…</option><option value="0">un punto cardinale</option><option value="1">la mia destinazione</option><option value="2">la mia posizione attuale</option></select></label><p class="ripasso-aiuto" id="ripasso-parole-r1-aiuto"></p></div><div><label>«Procedi verso nord.» Sto indicando…<select name="r2" aria-describedby="ripasso-parole-r2-aiuto"><option value="">Scegli una risposta…</option><option value="0">una distanza</option><option value="1">una posizione</option><option value="2">una direzione</option></select></label><p class="ripasso-aiuto" id="ripasso-parole-r2-aiuto"></p></div><div><label>Quale riferimento aiuta di più uno sconosciuto a trovare una strada?<select name="r3" aria-describedby="ripasso-parole-r3-aiuto"><option value="">Scegli una risposta…</option><option value="0">L’albero che piace a me</option><option value="1">L’ingresso della biblioteca con la sua insegna</option><option value="2">Un’automobile parcheggiata oggi</option></select></label><p class="ripasso-aiuto" id="ripasso-parole-r3-aiuto"></p></div><div class="comandi"><button class="btn" type="submit">Controlla</button><button class="btn chiaro" type="reset">Riprova</button></div><p class="ripasso-esito" role="status" aria-live="polite" aria-atomic="true"></p><p class="ripasso-ritorno"><strong>Se hai un dubbio:</strong> rileggi la definizione di orientamento e la parte sui punti di riferimento; riprendi <a href="il-paese-delle-indicazioni.html">Il paese delle indicazioni</a>.</p></form></div><div class="passo-r"><form class="ripasso-esercizio" id="ripasso-cardinali" novalidate><h3>2 · Completa la bussola</h3><p>Immagina di guardare verso nord. Le domande si riferiscono sempre a questa posizione.</p><div><label>Alla tua destra trovi…<select name="r0" aria-describedby="ripasso-cardinali-r0-aiuto"><option value="">Scegli una risposta…</option><option value="0">ovest</option><option value="1">est</option><option value="2">sud</option></select></label><p class="ripasso-aiuto" id="ripasso-cardinali-r0-aiuto"></p></div><div><label>Alle tue spalle trovi…<select name="r1" aria-describedby="ripasso-cardinali-r1-aiuto"><option value="">Scegli una risposta…</option><option value="0">sud</option><option value="1">est</option><option value="2">ovest</option></select></label><p class="ripasso-aiuto" id="ripasso-cardinali-r1-aiuto"></p></div><div><label>Alla tua sinistra trovi…<select name="r2" aria-describedby="ripasso-cardinali-r2-aiuto"><option value="">Scegli una risposta…</option><option value="0">sud</option><option value="1">est</option><option value="2">ovest</option></select></label><p class="ripasso-aiuto" id="ripasso-cardinali-r2-aiuto"></p></div><div><label>La direzione compresa tra nord ed est si chiama…<select name="r3" aria-describedby="ripasso-cardinali-r3-aiuto"><option value="">Scegli una risposta…</option><option value="0">sud-est</option><option value="1">nord-est</option><option value="2">nord-ovest</option></select></label><p class="ripasso-aiuto" id="ripasso-cardinali-r3-aiuto"></p></div><div class="comandi"><button class="btn" type="submit">Controlla</button><button class="btn chiaro" type="reset">Riprova</button></div><p class="ripasso-esito" role="status" aria-live="polite" aria-atomic="true"></p><p class="ripasso-ritorno"><strong>Se hai un dubbio:</strong> cerca nel libro la rosa dei venti, poi riprendi <a href="il-paese-delle-indicazioni.html">Il paese delle indicazioni</a>.</p></form></div><div class="passo-r"><div class="ripasso-esercizio"><h3>3 · Un percorso sulla carta</h3><p>Nel paese immaginario il nord è in alto. Ogni luogo si trova su un incrocio; le linee sono le strade. Leggi la carta prima di rispondere.</p><svg class="ripasso-carta" viewBox="0 0 600 350" role="img" aria-labelledby="ripasso-mappa-t ripasso-mappa-d"><title id="ripasso-mappa-t">La carta di un piccolo paese</title><desc id="ripasso-mappa-d">Nord in alto. Nella riga in alto, da ovest a est: scuola, parco, biblioteca. Nella riga in basso: palestra, piazza, stazione. Le strade collegano i luoghi lungo le righe e le colonne.</desc><g stroke="#8FA3A6" stroke-width="12" fill="none"><path d="M100 110H500M100 250H500M100 110V250M300 110V250M500 110V250"/></g><g fill="var(--ocean)"><circle cx="100" cy="110" r="10"/><circle cx="300" cy="110" r="10"/><circle cx="500" cy="110" r="10"/><circle cx="100" cy="250" r="10"/><circle cx="300" cy="250" r="10"/><circle cx="500" cy="250" r="10"/></g><g fill="var(--ink)" font-family="Barlow Condensed,Arial,sans-serif" font-size="24" text-anchor="middle"><text x="100" y="85">Scuola</text><text x="300" y="85">Parco</text><text x="500" y="85">Biblioteca</text><text x="100" y="290">Palestra</text><text x="300" y="290">Piazza</text><text x="500" y="290">Stazione</text><text x="560" y="32">N</text></g><path d="M560 72V43M552 54L560 43L568 54" stroke="var(--warm)" stroke-width="3" fill="none"/></svg><details><summary>Leggi la carta in parole</summary><p>Il nord è in alto. In alto, da ovest a est: scuola, parco, biblioteca. In basso: palestra, piazza, stazione. Le strade collegano i luoghi lungo le righe e le colonne.</p></details></div><form class="ripasso-esercizio" id="ripasso-percorso" novalidate><h3>Leggi, immagina, scegli</h3><p>Usa i punti cardinali della carta, indipendentemente dalla direzione in cui immagini di essere girato.</p><div><label>Dalla piazza al parco ti muovi verso…<select name="r0" aria-describedby="ripasso-percorso-r0-aiuto"><option value="">Scegli una risposta…</option><option value="0">sud</option><option value="1">nord</option><option value="2">est</option></select></label><p class="ripasso-aiuto" id="ripasso-percorso-r0-aiuto"></p></div><div><label>Dalla scuola alla biblioteca ti muovi verso…<select name="r1" aria-describedby="ripasso-percorso-r1-aiuto"><option value="">Scegli una risposta…</option><option value="0">ovest</option><option value="1">sud</option><option value="2">est</option></select></label><p class="ripasso-aiuto" id="ripasso-percorso-r1-aiuto"></p></div><div><label>Dalla biblioteca vai a sud fino alla prima strada orizzontale, poi a ovest fino alla piazza. Dove sei passato?<select name="r2" aria-describedby="ripasso-percorso-r2-aiuto"><option value="">Scegli una risposta…</option><option value="0">Alla stazione</option><option value="1">Al parco</option><option value="2">Alla scuola</option></select></label><p class="ripasso-aiuto" id="ripasso-percorso-r2-aiuto"></p></div><div><label>Dalla palestra vai a nord fino alla scuola, poi a est per due tratti. Arrivi…<select name="r3" aria-describedby="ripasso-percorso-r3-aiuto"><option value="">Scegli una risposta…</option><option value="0">al parco</option><option value="1">alla biblioteca</option><option value="2">alla stazione</option></select></label><p class="ripasso-aiuto" id="ripasso-percorso-r3-aiuto"></p></div><div class="comandi"><button class="btn" type="submit">Controlla</button><button class="btn chiaro" type="reset">Riprova</button></div><p class="ripasso-esito" role="status" aria-live="polite" aria-atomic="true"></p><p class="ripasso-ritorno"><strong>Se hai un dubbio:</strong> ripercorri la strada con il dito e rileggi nel libro come si usano punti di riferimento e direzioni.</p></form></div><div class="passo-r"><form class="ripasso-esercizio" id="ripasso-cielo" novalidate><h3>4 · Orientarsi con il cielo</h3><p>Ragioniamo su osservazioni fatte in Italia.</p><div><label>Al mattino il Sole si trova, in generale, dalla parte…<select name="r0" aria-describedby="ripasso-cielo-r0-aiuto"><option value="">Scegli una risposta…</option><option value="0">dell’ovest</option><option value="1">dell’est</option><option value="2">del nord</option></select></label><p class="ripasso-aiuto" id="ripasso-cielo-r0-aiuto"></p></div><div><label>Al mezzogiorno solare, in Italia, il Sole indica la direzione…<select name="r1" aria-describedby="ripasso-cielo-r1-aiuto"><option value="">Scegli una risposta…</option><option value="0">sud</option><option value="1">nord</option><option value="2">ovest</option></select></label><p class="ripasso-aiuto" id="ripasso-cielo-r1-aiuto"></p></div><div><label>La Stella Polare ci aiuta a individuare…<select name="r2" aria-describedby="ripasso-cielo-r2-aiuto"><option value="">Scegli una risposta…</option><option value="0">il sud</option><option value="1">l’est</option><option value="2">il nord</option></select></label><p class="ripasso-aiuto" id="ripasso-cielo-r2-aiuto"></p></div><div><label>Vediamo il Sole spostarsi nel cielo soprattutto perché…<select name="r3" aria-describedby="ripasso-cielo-r3-aiuto"><option value="">Scegli una risposta…</option><option value="0">la Terra ruota su se stessa</option><option value="1">la Stella Polare si muove</option><option value="2">la Terra smette di ruotare di notte</option></select></label><p class="ripasso-aiuto" id="ripasso-cielo-r3-aiuto"></p></div><div class="comandi"><button class="btn" type="submit">Controlla</button><button class="btn chiaro" type="reset">Riprova</button></div><p class="ripasso-esito" role="status" aria-live="polite" aria-atomic="true"></p><p class="ripasso-ritorno"><strong>Se hai un dubbio:</strong> riprendi <a href="il-cammino-del-sole.html">Il cammino del Sole</a>, <a href="orientarsi-con-le-stelle.html">Orientarsi con le stelle</a> o <a href="la-terra-che-gira.html">La Terra che gira</a>.</p></form></div><div class="passo-r"><div class="ripasso-esercizio"><h3><span class="per-classe">5 · Spiega a un compagno</span><span class="per-soli">5 · Scrivi il percorso</span></h3><p>Usa la carta del paese: <span class="per-classe">un compagno</span><span class="per-soli">un amico</span> è alla stazione e deve raggiungere la scuola. Scrivi un percorso usando almeno due punti cardinali e un luogo intermedio. Poi spiega perché «vai a destra» può essere meno chiaro di «vai a ovest».</p><svg class="ripasso-carta per-soli" viewBox="0 0 600 350" role="img" aria-labelledby="ripasso-mappa2-t ripasso-mappa2-d"><title id="ripasso-mappa2-t">La carta di un piccolo paese</title><desc id="ripasso-mappa2-d">Nord in alto. Nella riga in alto, da ovest a est: scuola, parco, biblioteca. Nella riga in basso: palestra, piazza, stazione. Le strade collegano i luoghi lungo le righe e le colonne.</desc><g stroke="#8FA3A6" stroke-width="12" fill="none"><path d="M100 110H500M100 250H500M100 110V250M300 110V250M500 110V250"/></g><g fill="var(--ocean)"><circle cx="100" cy="110" r="10"/><circle cx="300" cy="110" r="10"/><circle cx="500" cy="110" r="10"/><circle cx="100" cy="250" r="10"/><circle cx="300" cy="250" r="10"/><circle cx="500" cy="250" r="10"/></g><g fill="var(--ink)" font-family="Barlow Condensed,Arial,sans-serif" font-size="24" text-anchor="middle"><text x="100" y="85">Scuola</text><text x="300" y="85">Parco</text><text x="500" y="85">Biblioteca</text><text x="100" y="290">Palestra</text><text x="300" y="290">Piazza</text><text x="500" y="290">Stazione</text><text x="560" y="32">N</text></g><path d="M560 72V43M552 54L560 43L568 54" stroke="var(--warm)" stroke-width="3" fill="none"/></svg><label for="ripasso-spiegazione">La tua spiegazione (oppure scrivi sul quaderno)</label><textarea id="ripasso-spiegazione"></textarea><details><summary>Dopo aver scritto: controlla il tuo percorso</summary><p>Un percorso possibile è: «Dalla stazione vai a ovest fino alla palestra, passando per la piazza. Poi vai a nord fino alla scuola». Un altro passa dalla biblioteca e dal parco. Destra e sinistra dipendono da dove è girata la persona; i punti cardinali indicano direzioni fisse.</p><p>Controlla: hai indicato la partenza? I luoghi intermedi sono nell’ordine giusto? Le direzioni portano davvero alla scuola?</p></details></div></div></div>
+  <div class="risultato per-soli" id="risultato" role="status" hidden></div>
+  <div class="piede-soli per-soli"><span class="avviso" id="avviso"></span><button type="button" class="btn" id="avanti">Avanti →</button></div>
+  <div class="per-classe"><div class="libro"><b class="t">Torna al libro · pp. A4–A5</b><h3>Il mio ripasso</h3><p>Scegli una risposta che hai corretto. Cerca nel libro la spiegazione e riscrivila con parole tue sul quaderno. Poi svolgi gli esercizi assegnati dall’insegnante.</p><p>Completa: «Ora so…» e «Ho ancora bisogno di ripassare…». Per il secondo punto, riapri l’attività corrispondente.</p></div></div>
+</main>
+<script id="script-ripasso">
+(function(){
+const esercizi={"ripasso-parole": {"r0": ["0", "La frase dice dove ti trovi in questo momento."], "r1": ["1", "La destinazione è il luogo che vuoi raggiungere."], "r2": ["2", "Pensa a dove devi dirigerti, non al punto in cui sei."], "r3": ["1", "Un riferimento utile è riconoscibile, abbastanza stabile e comprensibile anche agli altri."]}, "ripasso-cardinali": {"r0": ["1", "Ricostruisci la rosa dei venti: nord in alto, est a destra."], "r1": ["0", "Cerca il punto cardinale opposto al nord."], "r2": ["2", "Est e ovest sono opposti."], "r3": ["1", "Unisci i nomi dei due punti cardinali tra cui si trova."]}, "ripasso-percorso": {"r0": ["1", "Sulla carta il parco è sopra la piazza e la freccia indica il nord."], "r1": ["2", "La biblioteca è a destra della scuola; usa il nord indicato sulla carta."], "r2": ["0", "Segui prima la strada verticale sotto la biblioteca."], "r3": ["1", "Dalla scuola il primo tratto porta al parco, il secondo al luogo successivo."]}, "ripasso-cielo": {"r0": ["1", "Ripensa alla direzione in cui vediamo sorgere il Sole: il punto preciso cambia durante l’anno."], "r1": ["0", "È la parte del cielo in cui il Sole raggiunge la maggiore altezza quotidiana. Il mezzogiorno solare non coincide sempre con le 12 dell’orologio."], "r2": ["2", "Rileggi la parte del libro sull’orientamento notturno nell’emisfero nord."], "r3": ["0", "Distingui il movimento che osserviamo nel cielo dalla rotazione del nostro pianeta."]}};
+const fatti=new Set();   /* conclusione: tutti gli esercizi con correzione sono giusti */
+Object.entries(esercizi).forEach(function([id,risposte]){
+ const form=document.getElementById(id),esito=form.querySelector('.ripasso-esito');
+ form.addEventListener('submit',function(event){event.preventDefault();let corrette=0,mancanti=0;
+ Object.entries(risposte).forEach(function([name,[attesa,indizio]]){const campo=form.elements.namedItem(name),v=campo.value,ok=v===attesa;campo.setAttribute('aria-invalid',String(!ok));document.getElementById(id+'-'+name+'-aiuto').textContent=ok?'Corretto.':v?indizio:'Scegli una risposta prima di controllare.';if(ok)corrette++;if(!v)mancanti++;});
+ const totale=Object.keys(risposte).length;if(corrette===totale){fatti.add(id);if(fatti.size===Object.keys(esercizi).length&&!document.body.classList.contains('da-soli'))segnalaFine();}if(window.ripassoProva)ripassoProva(id,corrette,totale,mancanti);esito.textContent=corrette===totale?'Tutte le risposte sono corrette. Prova ora a spiegare a voce il tuo ragionamento.':corrette+' risposte corrette su '+totale+'. '+(mancanti?'Completa le risposte mancanti. ':'')+'Leggi gli indizi sotto le domande da rivedere e riprova.';
+ });
+ form.addEventListener('change',function(event){const campo=event.target;if(!campo.name)return;campo.removeAttribute('aria-invalid');document.getElementById(id+'-'+campo.name+'-aiuto').textContent='';esito.textContent='';});
+ form.addEventListener('reset',function(){Object.keys(risposte).forEach(function(name){form.elements.namedItem(name).removeAttribute('aria-invalid');document.getElementById(id+'-'+name+'-aiuto').textContent='';});esito.textContent='';});
+});
+})();
+</script>
+<script>
+/* ---------- IN CLASSE / DA SOLI ----------
+   In classe si vedono tutti gli esercizi. Da soli se ne vede uno alla volta: si va avanti quando è corretto.
+   Link diretto: sai-orientarti-da-solo.html#da-soli */
+(function(){
+  function $(i){ return document.getElementById(i); }
+  var passi=[].slice.call(document.querySelectorAll('.passo-r')), n=0, prime={}, finiti={};
+  var ID=['ripasso-parole','ripasso-cardinali','ripasso-percorso','ripasso-cielo'];
+  var RIVEDI=[['Le parole per orientarsi','il-paese-delle-indicazioni.html','Il paese delle indicazioni'],['La bussola','il-paese-in-classe.html#da-soli','Il paese: gioca da solo'],
+              ['Un percorso sulla carta','il-paese-in-classe.html#da-soli','Il paese: gioca da solo'],['Orientarsi con il cielo','il-cammino-del-sole.html','Il cammino del Sole']];
+  var testo=$('ripasso-spiegazione');
+  function aggiorna(){
+    var fine=n>=passi.length, h='';
+    passi.forEach(function(p,i){ p.classList.toggle('ora',i===n); h+='<span class="'+(i<n?'ok':i===n?'ora':'')+'">'+(i<n?'✓':i+1)+'</span>'; });
+    $('pallini').innerHTML=h; $('risultato').hidden=!fine;
+    var ok=fine||(n<4?!!finiti[ID[n]]:testo.value.trim().length>=15);
+    $('avanti').disabled=!ok; $('avanti').textContent=fine?'↺ Ricomincia gli esercizi':n===passi.length-1?'Vedi il risultato →':'Avanti →';
+    $('avviso').textContent=ok?'':n<4?'Rispondi a tutte le domande e premi «Controlla». Quando sono tutte giuste vai avanti.':'Scrivi il percorso, poi controllalo con la soluzione.';
+  }
+  window.ripassoProva=function(id,corrette,totale,mancanti){
+    if(mancanti) return;                                  /* si conta solo quando ha risposto a tutto */
+    if(prime[id]===undefined) prime[id]=corrette;
+    if(corrette===totale) finiti[id]=1;
+    aggiorna();
+  };
+  function risultato(){
+    var tot=0, da=''; ID.forEach(function(id,i){ tot+=prime[id]||0; if((prime[id]||0)<4) da+='<li>'+RIVEDI[i][0]+' ('+(prime[id]||0)+' su 4): riprendi <a href="'+RIVEDI[i][1]+'">'+RIVEDI[i][2]+'</a>.</li>'; });
+    $('risultato').innerHTML='<h2>Hai finito il ripasso!</h2><p>Risposte giuste al primo controllo: <strong>'+tot+' su 16</strong>.</p>'+
+      (da?'<p><strong>Da ripassare:</strong></p><ul>'+da+'</ul>':'<p>Tutto giusto al primo controllo: sai orientarti anche da solo.</p>')+
+      '<p><strong>Sul quaderno:</strong> completa «Ora so…» e «Ho ancora bisogno di ripassare…».</p>';
+  }
+  $('avanti').addEventListener('click',function(){
+    if(n>=passi.length){ prime={}; finiti={}; n=0; [].forEach.call(document.querySelectorAll('.passo-r form'),function(f){ f.reset(); }); testo.value=''; [].forEach.call(document.querySelectorAll('.passo-r details'),function(d){ d.open=false; }); }
+    else { n++; if(n>=passi.length){ risultato(); segnalaFine(); } }
+    aggiorna(); $('pallini').scrollIntoView({block:'start'});
+  });
+  testo.addEventListener('input',aggiorna);
+  function modo(soli){
+    document.body.classList.toggle('da-soli',soli);
+    $('modoSoli').setAttribute('aria-pressed',soli); $('modoClasse').setAttribute('aria-pressed',!soli);
+    try{ history.replaceState(null,'',soli?'#da-soli':location.pathname+location.search); }catch(e){}
+    aggiorna();
+  }
+  $('modoSoli').addEventListener('click',function(){ modo(true); });
+  $('modoClasse').addEventListener('click',function(){ modo(false); });
+  modo(location.hash==='#da-soli');
+})();
+</script>
+<script src="../../../../assets/barra.js"></script>
+</body>
+</html>

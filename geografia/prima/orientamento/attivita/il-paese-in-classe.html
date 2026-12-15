@@ -88,6 +88,66 @@ aside{display:grid;gap:14px}
 .step output{font-family:var(--f-display);font-weight:800;font-size:1.4rem;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
 .tools .hint{color:var(--muted);font-size:.9rem;flex:1 1 220px}
 @media print{.tools{display:none}.desk .off{display:block}.desk.extra::after{display:none}}
+/* ---------- scelta: in classe / da soli ---------- */
+[hidden]{display:none!important}
+.modo{display:flex;flex-wrap:wrap;gap:10px}
+.modo button{flex:1 1 130px;font:inherit;font-family:var(--f-display);font-weight:800;font-size:1.15rem;letter-spacing:.03em;padding:12px 18px;min-height:52px;border-radius:12px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.modo button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.modo button:focus-visible,.solo button:focus-visible{outline:3px solid var(--start);outline-offset:2px}
+body.da-soli .solo-classe{display:none!important}
+/* ---------- da soli ---------- */
+.solo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.solo .paese,.solo .pannello{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.solo .nord,.solo .sud{text-align:center;font-family:var(--f-display);font-weight:800;color:var(--muted)}
+.solo .mappa{position:relative;display:grid;grid-template-columns:26px repeat(6,minmax(0,1fr));gap:12px;background:var(--street);border-radius:8px;padding:10px 14px 14px 6px;margin:6px 0}
+.solo .mappa .t{display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);font-size:.85rem}
+.solo .lg{font:inherit;color:inherit;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:86px;padding:6px 3px;background:var(--desk);border:2px solid var(--desk-edge);border-radius:6px;cursor:pointer;min-width:0}
+.solo .lg .ic{font-size:1.7rem;line-height:1.1}
+.solo .lg b{font-family:var(--f-display);font-weight:700;font-size:.82rem;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+.solo .mappa.guarda .lg{cursor:default}
+.solo .lg.qui{border-color:var(--start);box-shadow:0 0 0 3px var(--start)}
+.solo .lg.meta{border-color:#2F7A5A;box-shadow:0 0 0 3px #2F7A5A}
+.solo .lg.tappa{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+.solo .lg.passato{border-style:dashed;border-color:var(--start)}
+.solo .lg.no{border-color:#B3412F;animation:noscuoti .35s}
+@keyframes noscuoti{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.solo .lg.chiuso{background:var(--free);border:2px dashed #B3412F}
+.solo .lg.chiuso .ic,.solo .lg.chiuso b{opacity:.4}
+.solo .lg.chiuso::after{content:"🚧";position:absolute;top:2px;right:3px;font-size:1.1rem}
+.solo .segno{position:absolute;z-index:2;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--start);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:18px;pointer-events:none;transition:left .4s ease,top .4s ease}
+@media (prefers-reduced-motion:reduce){.solo .segno{transition:none}.solo .lg.no{animation:none}}
+.solo .pannello{display:grid;gap:12px}
+.solo .pallini{display:flex;gap:6px;flex-wrap:wrap}
+.solo .pallini span{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:var(--muted)}
+.solo .pallini .ora{border-color:var(--accent);color:var(--accent)}
+.solo .pallini .ok{background:#2F7A5A;border-color:#2F7A5A;color:#fff}
+.solo .pannello h2{font-family:var(--f-display);font-size:1.3rem;line-height:1.15;margin:0}
+.solo .testo{font-size:1.05rem}
+.solo .testo ol{margin:8px 0;padding-left:1.4em;display:grid;gap:4px}
+.solo .testo p{margin:0 0 6px}
+/* i tasti sono in ordine alfabetico, non a croce: la posizione non deve suggerire la direzione */
+.solo .croce{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.solo .croce button{padding:4px 2px;font:inherit;font-weight:700;min-height:48px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+/* Nord e Sud compaiono sulla mappa solo a missione risolta, per controllare */
+.solo .paese:not(.risolta) .nord,.solo .paese:not(.risolta) .sud{visibility:hidden}
+.solo .percorso{min-height:44px;background:var(--bg);border-radius:8px;padding:8px 10px;font-weight:700;overflow-wrap:anywhere}
+.solo .percorso i{font-weight:400;color:var(--muted)}
+.solo .fila{display:flex;flex-wrap:wrap;gap:8px}
+.solo .fila button{flex:1 1 auto;font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.solo .fila button.vai{background:#2F7A5A;border-color:#2F7A5A;color:#fff}
+.solo button:disabled{opacity:.45;cursor:default}
+.solo .dice{border-left:5px solid var(--line);padding:6px 12px;min-height:2.9em}
+.solo .dice.bene{border-color:#2F7A5A}.solo .dice.male{border-color:#B3412F}
+@media (max-width:900px){.solo{grid-template-columns:minmax(0,1fr)}.solo .pannello{order:-1}}
+@media (max-width:620px){
+  .solo .paese{padding:8px}
+  .solo .mappa{grid-template-columns:16px repeat(6,minmax(0,1fr));gap:6px;padding:6px 6px 8px 2px}
+  .solo .lg{min-height:54px;padding:2px}
+  .solo .lg b{display:none}
+  .solo .lg .ic{font-size:1.55rem}
+  .solo .segno{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:13px}
+}
+@media print{.modo,.solo{display:none!important}}
 </style>
 
 </head>
@@ -100,14 +160,43 @@ aside{display:grid;gap:14px}
     <p>24 banchi: 6 affiancati sul lato della lavagna, 4 dalla lavagna al fondo dell'aula. Ogni banco è un luogo del paese, le corsie tra i banchi sono le strade. La lavagna è a Nord. Se ci sono meno di 24 ragazzi, indica quanti sono: i banchi in più diventano liberi e fanno da incroci o spazi da attraversare.</p>
   </header>
 
-  <div class="tools" role="group" aria-label="Ragazzi presenti">
+  <div class="modo" role="group" aria-label="Come vuoi giocare?">
+    <button type="button" id="modoClasse" aria-pressed="true">👥 IN CLASSE</button>
+    <button type="button" id="modoSoli" aria-pressed="false">👤 DA SOLI</button>
+  </div>
+
+  <!-- gioco da soli: la mappa e le missioni le disegna lo script in fondo alla pagina -->
+  <div class="solo" id="solo" hidden>
+    <div class="paese">
+      <div class="nord">↑ NORD</div>
+      <div class="mappa" id="soloMappa"></div>
+      <div class="sud">SUD ↓</div>
+    </div>
+    <div class="pannello">
+      <div class="pallini" id="soloPallini" aria-hidden="true"></div>
+      <h2 id="soloTitolo"></h2>
+      <div class="testo" id="soloTesto"></div>
+      <div id="soloComandi">
+        <div class="croce">
+          <button type="button" data-d="E">Est</button><button type="button" data-d="N">Nord</button>
+          <button type="button" data-d="O">Ovest</button><button type="button" data-d="S">Sud</button>
+        </div>
+        <p class="percorso" id="soloPercorso" aria-live="polite"></p>
+        <div class="fila"><button type="button" id="soloTogli">⌫ Togli l'ultimo</button><button type="button" class="vai" id="soloParti">▶ Parti</button></div>
+      </div>
+      <div class="dice" id="soloDice" role="status"></div>
+      <div class="fila"><button type="button" class="vai" id="soloAvanti" hidden>Avanti →</button></div>
+    </div>
+  </div>
+
+  <div class="tools solo-classe" role="group" aria-label="Ragazzi presenti">
     <span class="lab" id="lab-pres">Ragazzi presenti</span>
     <span class="step"><button type="button" id="meno" aria-label="Un ragazzo in meno">−</button><output id="pres" aria-labelledby="lab-pres">24</output><button type="button" id="piu" aria-label="Un ragazzo in più">+</button></span>
     <button type="button" class="reset" id="tutti">Tutti i 24 luoghi</button>
     <span class="hint">Con meno ragazzi si liberano prima i banchi facoltativi, poi i luoghi meno usati. Puoi anche toccare un banco per toglierlo o rimetterlo. La Scuola resta sempre.</span>
   </div>
 
-  <div class="layout">
+  <div class="layout solo-classe">
     <div class="room">
       <div class="inner">
         <div class="board">LAVAGNA · NORD<small>i luoghi più a Nord del paese sono nella prima riga</small></div>
@@ -155,7 +244,7 @@ aside{display:grid;gap:14px}
     </aside>
   </div>
 </div>
-<p class="fine-gioco" style="text-align:center;margin:24px 0"><button type="button" id="finito" style="font:inherit;font-weight:700;padding:12px 22px;border-radius:999px;border:0;background:#2F7A5A;color:#fff;cursor:pointer">✓ Abbiamo finito il gioco in classe</button></p>
+<p class="fine-gioco solo-classe" style="text-align:center;margin:24px 0"><button type="button" id="finito" style="font:inherit;font-weight:700;padding:12px 22px;border-radius:999px;border:0;background:#2F7A5A;color:#fff;cursor:pointer">✓ Abbiamo finito il gioco in classe</button></p>
 <script>
 document.getElementById('finito').addEventListener('click',function(){ this.textContent='✓ Gioco concluso!'; this.disabled=true; segnalaFine(); });
 </script>
@@ -179,6 +268,142 @@ document.getElementById('finito').addEventListener('click',function(){ this.text
   document.getElementById('tutti').addEventListener('click',function(){ off={}; draw(); });
   desks.forEach(function(d){ d.addEventListener('click',function(){ var k=d.dataset.k; if(d.classList.contains('start')) return; if(off[k]) delete off[k]; else off[k]=1; draw(); }); });
   draw();
+})();
+</script>
+<script>
+/* ---------- IL PAESE DA SOLI ----------
+   Sei missioni sulla stessa mappa dei banchi: tre volte si seguono le indicazioni, tre volte si scrive il percorso.
+   I percorsi cambiano a ogni partita. Non si salva nulla. Link diretto: il-paese-in-classe.html#da-soli */
+(function(){
+  var IC={A1:'🚉',B1:'📮',C1:'⛪',D1:'🏥',E1:'🏛️',F1:'📚',A2:'🏫',B2:'🌳',C2:'🏢',D2:'⛲',E2:'🎬',F2:'🏋️',
+          A3:'📰',B3:'🧺',C3:'💊',D3:'🥖',E3:'☕',F3:'🚌',A4:'🎭',B4:'🛒',C4:'🍕',D4:'⚽',E4:'🚒',F4:'🍦'};
+  var DIR={N:[0,-1,'Nord'],S:[0,1,'Sud'],E:[1,0,'Est'],O:[-1,0,'Ovest']}, COL='ABCDEF';
+  function $(i){ return document.getElementById(i); }
+  var mappa=$('soloMappa'), nomi={}, posti={}, segno, M=[], n=0, stelle=0, errori=0, passi=[], fermo=false, giro=0;
+  [].forEach.call(document.querySelectorAll('#grid .desk'),function(d){ nomi[d.getAttribute('data-k')]=d.querySelector('b').textContent; });
+  function k(x,y){ return COL.charAt(x)+(y+1); }
+  function xy(c){ return [COL.indexOf(c.charAt(0)),+c.charAt(1)-1]; }
+  function muovi(c,d){ var p=xy(c), x=p[0]+DIR[d][0], y=p[1]+DIR[d][1]; return x<0||x>5||y<0||y>3?null:k(x,y); }
+  function luogo(c){ return '<strong>'+IC[c]+' '+nomi[c]+'</strong>'; }
+  function caso(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function quanti(q){ return q===1?'1 passo':q+' passi'; }
+  function dist(a,b){ var p=xy(a),q=xy(b); return Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1]); }
+  var TUTTI=Object.keys(IC);
+
+  /* mappa */
+  (function(){
+    var h='<div></div>',x,y; for(x=0;x<6;x++) h+='<div class="t">'+COL.charAt(x)+'</div>';
+    for(y=0;y<4;y++){ h+='<div class="t">'+(y+1)+'</div>'; for(x=0;x<6;x++){ var c=k(x,y);
+      h+='<button type="button" class="lg" data-k="'+c+'" title="'+nomi[c]+'" aria-label="'+nomi[c]+', '+c+'"><span class="ic" aria-hidden="true">'+IC[c]+'</span><b>'+nomi[c]+'</b></button>'; } }
+    mappa.innerHTML=h+'<span class="segno" aria-hidden="true">🚶</span>'; segno=mappa.querySelector('.segno');
+    [].forEach.call(mappa.querySelectorAll('.lg'),function(b){ posti[b.getAttribute('data-k')]=b; b.addEventListener('click',function(){ tocca(b.getAttribute('data-k')); }); });
+  })();
+  var dove='A2';
+  function metti(c){ dove=c; var b=posti[c]; segno.style.left=(b.offsetLeft+b.offsetWidth-6)+'px'; segno.style.top=(b.offsetTop+8)+'px'; }
+  function pulisci(cl){ TUTTI.forEach(function(c){ cl.forEach(function(z){ posti[c].classList.remove(z); }); }); }
+
+  /* strada più breve, evitando i luoghi chiusi */
+  function breve(a,b,chiusi){ var v={},coda=[[a,0]]; v[a]=1;
+    while(coda.length){ var q=coda.shift(); if(q[0]===b) return q[1];
+      for(var d in DIR){ var c=muovi(q[0],d); if(c&&!v[c]&&chiusi.indexOf(c)<0){ v[c]=1; coda.push([c,q[1]+1]); } } }
+    return -1; }
+
+  /* missioni */
+  function segui(tratti,da,coord){
+    for(;;){ var c=da||caso(TUTTI), inizio=c, visti=[c], t=[], asse=caso([0,1]), ok=true;
+      for(var i=0;i<tratti&&ok;i++){ var d=caso((i+asse)%2?['N','S']:['E','O']), q=caso((i+asse)%2?[1,2]:[1,2,3]);
+        for(var j=0;j<q;j++){ c=muovi(c,d); if(!c||visti.indexOf(c)>=0){ ok=false; break; } visti.push(c); }
+        t.push([d,q]); }
+      if(ok&&dist(inizio,c)>=3) return {tipo:'segui',da:inizio,a:c,strada:visti,tratti:t,coord:coord}; } }
+  function scrivi(o){ for(;;){ var a=o.da||caso(TUTTI), b=o.a||caso(TUTTI), v=null, ch=[];
+      if(dist(a,b)<4) continue;
+      if(o.via){ v=caso(TUTTI); if(v===a||v===b||dist(a,v)+dist(v,b)<=dist(a,b)) continue; }
+      if(o.chiusi){ while(ch.length<o.chiusi){ var c=caso(TUTTI); if(c!==a&&c!==b&&ch.indexOf(c)<0) ch.push(c); } if(breve(a,b,ch)<=dist(a,b)) continue; }
+      return {tipo:'scrivi',da:a,a:b,via:v,chiusi:ch,minimo:v?dist(a,v)+dist(v,b):breve(a,b,ch)}; } }
+  function nuova(){ M=[segui(2,'A2'),segui(3),segui(3,null,true),scrivi({}),scrivi({via:true}),scrivi({da:'A2',a:'F4',chiusi:5})]; n=0; stelle=0; mostra(); }
+
+  function dice(t,cl){ $('soloDice').className='dice'+(cl?' '+cl:''); $('soloDice').innerHTML=t; }
+  function pallini(){ var h=''; for(var i=0;i<M.length;i++) h+='<span class="'+(i<n?'ok':i===n?'ora':'')+'">'+(i<n?'✓':i+1)+'</span>'; $('soloPallini').innerHTML=h; }
+  function scriviPassi(){
+    var h='',i=0; while(i<passi.length){ var j=i; while(passi[j]===passi[i]) j++; h+=(h?', ':'')+(j-i)+' '+DIR[passi[i]][2]; i=j; }
+    $('soloPercorso').innerHTML=h||'<i>Tocca i punti cardinali per scrivere il percorso.</i>';
+    $('soloTogli').disabled=$('soloParti').disabled=!passi.length||fermo;
+    [].forEach.call(document.querySelectorAll('.solo .croce button'),function(b){ b.disabled=fermo||passi.length>=20; });
+  }
+  function mostra(){
+    var m=M[n], t; giro++; errori=0; passi=[]; fermo=false; pallini(); mappa.parentNode.classList.remove('risolta'); pulisci(['qui','meta','tappa','passato','no','chiuso']);
+    $('soloAvanti').hidden=true; $('soloComandi').hidden=m.tipo!=='scrivi'; mappa.classList.toggle('guarda',m.tipo!=='segui');
+    posti[m.da].classList.add('qui'); metti(m.da);
+    if(m.tipo==='segui'){
+      $('soloTitolo').textContent='Missione '+(n+1)+' · Segui le indicazioni';
+      t='<p>'+(m.coord?'Parti dal luogo che ha le coordinate <strong>'+m.da+'</strong>.':'Parti da qui: '+luogo(m.da)+'.')+'</p><ol>';
+      m.tratti.forEach(function(x){ t+='<li>'+quanti(x[1])+' verso <strong>'+DIR[x[0]][2]+'</strong></li>'; });
+      $('soloTesto').innerHTML=t+'</ol><p>Dove arrivi? Tocca il luogo sulla mappa.</p>';
+      if(m.coord){ posti[m.da].classList.remove('qui'); segno.style.visibility='hidden'; }else segno.style.visibility='';
+      dice('Un passo porta da un luogo a quello vicino.');
+    }else{
+      segno.style.visibility=''; posti[m.a].classList.add('meta');
+      if(m.via) posti[m.via].classList.add('tappa');
+      m.chiusi.forEach(function(c){ posti[c].classList.add('chiuso'); });
+      $('soloTitolo').textContent='Missione '+(n+1)+' · Scrivi il percorso';
+      $('soloTesto').innerHTML='<p>Vai da '+luogo(m.da)+' a '+luogo(m.a)+'.</p>'+(m.via?'<p>Prima, però, devi passare da '+luogo(m.via)+'.</p>':'')+
+        (m.chiusi.length?'<p>Attento: dove vedi 🚧 non si può passare.</p>':'');
+      dice('Scrivi tutto il percorso, poi premi «Parti».'); scriviPassi();
+    }
+  }
+  function vinta(t){ if(!errori) stelle++; mappa.parentNode.classList.add('risolta'); fermo=true; n++; pallini(); n--; dice('✅ '+(errori?'':'Al primo colpo! ')+t,'bene');
+    $('soloAvanti').textContent=n===M.length-1?'Vedi il risultato →':'Avanti →'; $('soloAvanti').hidden=false; if(M[n].tipo==='scrivi') scriviPassi(); }
+  function cammina(strada,fine){ var i=0, g=giro; (function passo(){ if(g!==giro) return; metti(strada[i]); if(i) posti[strada[i-1]].classList.add('passato'); i++;
+    if(i<strada.length) setTimeout(passo,450); else setTimeout(function(){ if(g===giro) fine(); },450); })(); }
+
+  function tocca(c){ var m=M[n]; if(!m||m.tipo!=='segui'||fermo) return;
+    pulisci(['no']);
+    if(c===m.a){ fermo=true; segno.style.visibility=''; dice('Esatto, controlliamo la strada…','bene'); cammina(m.strada,function(){ posti[c].classList.add('meta'); vinta('Sei arrivato a '+luogo(c)+', coordinate '+c+'.'); }); return; }
+    errori++; posti[c].classList.add('no');
+    var q=m.tratti[0][1], primo=m.strada[q];
+    dice(errori===1?'❌ Questo è '+luogo(c)+'. Ricorda: con il Nord in alto, l\'Est è a destra e l\'Ovest a sinistra. Riprova.':
+      '❌ Non è '+luogo(c)+'. Un aiuto: '+(m.coord?'parti da '+luogo(m.da)+' e ':'')+'dopo il primo tratto sei a '+luogo(primo)+'. Continua da lì.','male');
+  }
+  [].forEach.call(document.querySelectorAll('.solo .croce button'),function(b){ b.addEventListener('click',function(){ if(fermo) return; passi.push(b.getAttribute('data-d')); scriviPassi(); }); });
+  $('soloTogli').addEventListener('click',function(){ passi.pop(); scriviPassi(); });
+  $('soloParti').addEventListener('click',function(){
+    var m=M[n], c=m.da, strada=[c], stop='';
+    for(var i=0;i<passi.length;i++){ var z=muovi(c,passi[i]);
+      if(!z){ stop='Da '+luogo(c)+' non si può andare verso '+DIR[passi[i]][2]+': il paese finisce.'; break; }
+      if(m.chiusi.indexOf(z)>=0){ stop='Da '+luogo(c)+' verso '+DIR[passi[i]][2]+' la strada è chiusa 🚧.'; break; }
+      c=z; strada.push(c); }
+    fermo=true; scriviPassi(); pulisci(['passato']); dice('In cammino…');
+    cammina(strada,function(){
+      if(!stop&&c!==m.a) stop='Sei arrivato a '+luogo(c)+', non a '+luogo(m.a)+'.';
+      if(!stop&&m.via&&strada.indexOf(m.via)<0) stop='Sei arrivato, ma non sei passato da '+luogo(m.via)+'.';
+      if(stop){ errori++; fermo=false; scriviPassi(); dice('❌ '+stop+' Correggi il percorso e riparti da '+luogo(m.da)+'.','male'); return; }
+      var p=strada.length-1; vinta('Sei arrivato a '+luogo(m.a)+' in '+quanti(p)+'. '+(p>m.minimo?'C\'è anche una strada più corta, di '+quanti(m.minimo)+'.':'È la strada più corta.'));
+    });
+  });
+  $('soloAvanti').addEventListener('click',function(){
+    if(n>=M.length){ nuova(); return; }
+    n++; if(n<M.length){ mostra(); return; }
+    giro++; pallini(); pulisci(['qui','meta','tappa','passato','no','chiuso']); mappa.classList.add('guarda'); $('soloComandi').hidden=true;
+    $('soloTitolo').textContent='Hai completato le sei missioni!';
+    $('soloTesto').innerHTML='<p>Risolte al primo colpo: <strong>'+stelle+' su '+M.length+'</strong>.</p><p><strong>Sul quaderno:</strong> scrivi le indicazioni per andare dalla Scuola alla Gelateria passando dal Cinema. Usa i punti cardinali e il numero dei passi. Poi falle provare a qualcuno a casa.</p>';
+    dice('🏁 Vuoi riprovare? I percorsi cambiano ogni volta.','bene'); $('soloAvanti').textContent='↺ Nuova partita'; $('soloAvanti').hidden=false; segnalaFine();
+  });
+
+  /* scelta del modo */
+  var H=document.querySelector('header h1'), P=document.querySelector('header p'), E=document.querySelector('.eyebrow'), classe=[H.textContent,P.textContent,E.textContent];
+  function modo(soli){
+    document.body.classList.toggle('da-soli',soli); $('solo').hidden=!soli;
+    $('modoSoli').setAttribute('aria-pressed',soli); $('modoClasse').setAttribute('aria-pressed',!soli);
+    H.textContent=soli?'Il paese: gioca da solo':classe[0]; E.textContent=soli?'Il paese delle indicazioni · gioco da fare a casa':classe[2];
+    P.textContent=soli?'Sei missioni per muoverti nel paese con i punti cardinali. Nelle prime tre segui le indicazioni, nelle ultime tre scrivi tu il percorso. La mappa è orientata come una carta geografica: dov\'è il Nord?':classe[1];
+    if(soli){ if(!M.length) nuova(); else metti(dove); }
+    try{ history.replaceState(null,'',soli?'#da-soli':location.pathname+location.search); }catch(e){}
+  }
+  $('modoSoli').addEventListener('click',function(){ modo(true); });
+  $('modoClasse').addEventListener('click',function(){ modo(false); });
+  window.addEventListener('resize',function(){ if(!$('solo').hidden) metti(dove); });
+  window.addEventListener('load',function(){ if(!$('solo').hidden) metti(dove); });
+  if(location.hash==='#da-soli') modo(true);
 })();
 </script>
 <script src="../../../../assets/barra.js"></script>
