@@ -367,6 +367,9 @@ var MODULI = [
       },
       { titolo: "L'Italia centrale", dipartimento: true, libri: ["paesaggi"], pagine: "B146–B161", attivita: [] },
       { titolo: "L'Italia meridionale e insulare", dipartimento: true, libri: ["paesaggi"], pagine: "B162–B189", attivita: [] }
+    ],
+    attivita: [
+      { tipo: "Gioco", titolo: "Esploriamo l'Italia", descrizione: "105 domande sulle venti regioni, su tre livelli. Quattro modi di giocare a squadre: duello; escape room in cinque tappe, con le regioni da riconoscere dalla forma; Pacchi d'Italia; L'Atlante dei campioni, torneo a eliminazione.", link: "geografia/prima/regioni-italiane/esploriamo-l-italia.html", uso: ["lim"], data: "2026-12-21" }
     ]
   },
   {
@@ -801,7 +804,7 @@ var MODULI = [
     descrizione: "Prima di partire per l'Africa e gli altri continenti: che cosa sappiamo già del mondo fuori dall'Europa?",
     lezioni: [],
     attivita: [
-      { tipo: "Gioco", titolo: "Esploriamo il mondo", descrizione: "102 domande sugli Stati di Asia, Africa, Americhe e Oceania, su tre livelli. Due modi di giocare: duello a squadre (2–4 squadre) oppure escape room in cinque tappe, con foto da scoprire e un codice finale da ricostruire con le latitudini.", link: "geografia/terza/stati-del-mondo/giochi/esploriamo-il-mondo.html", uso: ["lim"], data: "2026-12-21" }
+      { tipo: "Gioco", titolo: "Esploriamo il mondo", descrizione: "102 domande sugli Stati di Asia, Africa, Americhe e Oceania, su tre livelli. Quattro modi di giocare: duello a squadre (2–4 squadre); escape room in cinque tappe, con foto da scoprire e un codice finale da ricostruire con le latitudini; Pacchi dal mondo, dove chi risponde bene sceglie tra punti sicuri e bonus segreto; L'Atlante dei campioni, torneo a eliminazione in quattro prove.", link: "geografia/terza/stati-del-mondo/giochi/esploriamo-il-mondo.html", uso: ["lim"], data: "2026-12-21" }
     ]
   },
   {

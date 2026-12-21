@@ -10,24 +10,38 @@ header{max-width:1080px;margin:auto;padding:28px 24px 18px;display:flex;justify-
 main{max-width:1080px;margin:auto;padding:28px 24px 60px}button,input,select{font:inherit}button{border:1px solid var(--line);cursor:pointer;background:#31475d;padding:12px 17px;color:var(--text);border-radius:12px;font-weight:700;text-align:center}button:hover:not(:disabled){border-color:var(--accent);filter:brightness(1.12)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{cursor:default;opacity:.65}.primary{background:var(--accent);color:#102c30;border-color:var(--accent)}.ghost{background:transparent}.small{padding:7px 11px;font-size:.86em}.screen[hidden]{display:none!important}.hero{padding:26px 0}.hero p{margin:12px 0 0;max-width:680px;color:var(--muted)}.eyebrow{color:var(--accent);font-size:.79em;font-weight:800;letter-spacing:.11em;text-transform:uppercase;margin-bottom:9px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0 22px}.mode{padding:25px;border:1px solid var(--line);border-radius:19px;background:var(--panel);text-align:left;display:flex;flex-direction:column;gap:10px}.mode:hover,.mode.selected{border-color:var(--accent);background:#1c3e48}.mode .icon{font-size:40px}.mode p{font-weight:400;color:var(--muted)}.mode strong{font-size:1.43em}.panel{background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:19px;margin-bottom:18px}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-weight:700}input,select{width:100%;padding:11px 12px;background:#101c2b;color:var(--text);border:1px solid var(--line);border-radius:10px}.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 19px}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}.stat{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:13px;overflow-wrap:anywhere}.stat.active{border:2px solid var(--accent)}.stat b{display:block;font-size:1.35em}.stat small{display:block;font-size:.8em}.progress{height:9px;background:#33475a;border-radius:99px;overflow:hidden;margin:14px 0}.progress span{height:100%;background:var(--accent);display:block;transition:width .3s}.question-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-weight:650;font-size:.9em}.question{font-size:clamp(25px,3.6vw,40px);padding:20px 0 24px;line-height:1.25;font-weight:750}.question-flag{display:block;text-align:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:clamp(100px,18vw,200px);line-height:1.15;margin:0 auto 16px;font-weight:normal}.flag-prompt{display:block;text-align:center}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{display:flex;gap:12px;align-items:center;text-align:left;min-height:82px;padding:16px;font-size:1.08em;background:var(--card)}.answer .letter{display:grid;place-items:center;flex:none;width:34px;height:34px;background:#101c2b;border:1px solid var(--line);border-radius:8px}.answer.eliminated{opacity:.55;background:#152435;text-decoration:line-through}.answer.eliminated .letter{text-decoration:none}.answer.correct{background:#16543e;border:2px solid var(--good);opacity:1}.answer.wrong{background:#65333c;border:2px solid var(--red);opacity:1}.feedback{margin-top:18px;padding:15px;border-radius:10px;background:#132538;border-left:4px solid var(--accent)}.feedback.bad{border-color:var(--red)}.feedback strong{display:block;margin-bottom:4px}.region-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}.region{padding:12px 10px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:.8em;line-height:1.3}.region.current{border-color:var(--gold);color:var(--gold)}.region.solved{border-color:var(--good);color:var(--good)}.region b{display:block;margin-bottom:6px}.photo-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:15px}.photo-card{margin:0;min-width:0;max-width:none;width:100%;justify-self:center;background:#142437;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.photo-frame{position:relative;overflow:hidden;background:#0d1725;width:100%}.photo-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(36,minmax(0,1fr));grid-template-rows:repeat(36,minmax(0,1fr));perspective:800px}.tile{display:grid;place-items:center;background:#29475b;box-shadow:inset 0 0 0 .35px #7c9eaf;color:#bce5e1;font-size:0;transition:transform .45s ease,opacity .35s ease;transform-origin:center;backface-visibility:hidden}.tile:nth-child(even){background:#213b4c}.tile.open{transform:rotateY(90deg);opacity:0;pointer-events:none}.photo-caption{padding:13px 15px}.photo-caption h3{margin:10px 0 5px}.photo-caption p{color:var(--text)}.photo-credit{display:block;margin-top:8px;font-size:.78em;color:var(--muted)}.photo-credit a{color:var(--accent)}@media(prefers-reduced-motion:reduce){.tile{transition:none}}.keyset{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:15px}.key{padding:15px;background:#122736;border:1px dashed var(--accent);border-radius:10px}.coordinate{font-size:.9em;line-height:1.4;margin-top:5px;overflow-wrap:break-word}.key strong{font-size:2em;color:var(--gold);display:block}.code{font-variant-numeric:tabular-nums;letter-spacing:.28em;font-size:1.6em;max-width:320px}.flash{color:var(--gold);font-weight:700}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;margin-top:15px}td,th{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}.instructions{margin:14px 0 0;color:var(--muted);font-size:.9em}.badge{background:#113e3e;border-radius:99px;padding:5px 12px;color:var(--accent);white-space:nowrap}footer{max-width:1080px;margin:auto;padding:0 24px 20px;color:var(--muted);font-size:.82em}
 @media(max-width:650px){header{padding:18px 14px;align-items:flex-start}.compass{display:none}main{padding:18px 14px 35px}.modes,.answers,.form,.names{grid-template-columns:1fr}.region-list{grid-template-columns:repeat(2,1fr)}.panel{padding:18px}.answer{min-height:66px}.topcontrols{justify-content:flex-end}.hero{padding:16px 0}.question{padding:16px 0}.mode{padding:18px}}
 :root[data-theme="dark"]{color-scheme:dark}
+/* L'Atlante dei campioni */
+.prove{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.prova{padding:7px 13px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-weight:650;font-size:.9em}.prova.attiva{border-color:var(--gold);color:var(--gold)}.prova.fatta{border-color:var(--good);color:var(--good)}#atScores .fuori{opacity:.5}#atlante .question{font-size:clamp(23px,3vw,34px);padding:14px 0 20px}#atlante .answer{min-height:66px}
+.coppie{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.coppie>div{display:grid;gap:10px;align-content:start}.coppie button{min-height:62px;font-size:1.1em;background:var(--card)}.coppie .presa{border:2px solid var(--gold);background:#4d4535}.coppie .giusta{background:#16543e;border-color:var(--good);opacity:1}.coppie .errata{background:#65333c;border-color:var(--red);opacity:1}
+.indizi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin:18px 0}.indizio{min-height:112px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;border:1px solid var(--accent);border-radius:12px;background:var(--card);font-weight:750;font-size:1.1em;line-height:1.3;overflow-wrap:anywhere}button.indizio{background:#131f30;border:1px dashed var(--line);color:var(--muted)}#atlante .paese{max-width:480px;font-size:1.25em}.classifica{display:flex;justify-content:space-between;gap:10px;padding:13px 15px;margin-top:9px;background:var(--card);border-radius:10px;font-size:1.1em}
+@media(max-width:740px){.indizi{grid-template-columns:repeat(2,minmax(0,1fr))}.indizio{min-height:80px}}
+/* Pacchi dal mondo */
+.mode{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:center;padding:19px 21px}.mode .icon{grid-row:1/3}.mode strong{font-size:1.3em;line-height:1.25;align-self:end}.mode p{align-self:start}.regole{margin:14px 0 0}.regole summary{cursor:pointer;color:var(--accent);font-weight:700}.regole li{margin:6px 0}
+#pacchi .tavolo{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}#pacchi .question{font-size:clamp(21px,2.4vw,30px);padding:12px 0 18px}#pacchi .question-flag{font-size:clamp(80px,10vw,120px);margin-bottom:8px}#pacchi .answers{grid-template-columns:1fr;gap:10px}#pacchi .answer{min-height:58px;padding:11px 14px}
+.casse{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.cassa{position:relative;min-height:112px;border:2px solid #b89463;border-radius:10px;background:linear-gradient(90deg,#b28c56 0 6%,#d1ad76 6% 47%,#9e7947 47% 53%,#d1ad76 53% 94%,#b28c56 94%);color:#262118;box-shadow:0 4px 0 #59472d;padding:15px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.cassa:disabled{opacity:1}.cassa:before,.cassa:after{content:"";position:absolute;height:6px;left:0;right:0;background:#98713f66;pointer-events:none}.cassa:before{top:7px}.cassa:after{bottom:7px}.cassa b{font-size:1.7em;line-height:1}.cassa small{background:#f5dfb6;color:#262118;max-width:100%;font-size:.74em;padding:3px 5px;border-radius:4px;line-height:1.2}.cassa.scelta{outline:3px solid var(--accent);outline-offset:2px}.cassa.aperta{background:#1c2f42;color:var(--muted);border-color:var(--line);box-shadow:none}.cassa.aperta:before,.cassa.aperta:after{display:none}.cassa.aperta small{background:transparent;color:var(--muted)}.cassa.aperta b{font-size:1.2em}
+.offerta{background:#132538;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}.offerta strong{display:block;font-size:2.3em;line-height:1.25;color:var(--gold)}.offerta p{color:var(--muted)}.dorato{background:var(--gold);color:#302415;border-color:var(--gold)}.esito{font-size:2em;font-weight:800;color:var(--gold);margin:10px 0}
+@media(max-width:900px){.modes,#pacchi .tavolo{grid-template-columns:1fr}}@media(max-width:480px){.casse{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head><body>
 <header><div class="brand"><div class="compass" aria-hidden="true">✥</div><div><h1>Esploriamo il mondo</h1><small>Geografia · Terza media · Fuori dall'Europa</small></div></div><div class="topcontrols"><button class="small ghost" id="home" hidden>Menu del gioco</button></div></header>
 <main>
 <section id="menu" class="screen">
-<div class="hero"><div class="eyebrow">Pronti a partire?</div><h2>Il mondo è la tua sfida.</h2><p>102 domande sugli Stati di Asia, Africa, Americhe e Oceania. Scegli una sfida competitiva o collabora per aprire l'atlante segreto.</p></div>
+<div class="hero"><div class="eyebrow">Pronti a partire?</div><h2>Il mondo è la tua sfida.</h2><p>102 domande sugli Stati di Asia, Africa, Americhe e Oceania. Quattro giochi a squadre: scegliete il vostro.</p></div>
 <div class="modes">
 <button id="chooseDuel" class="mode selected" aria-pressed="true"><span class="icon">⚔</span><strong>Duello a squadre</strong><p>2–4 squadre, turni alternati e punti per ogni risposta corretta.</p></button>
-<button id="chooseEscape" class="mode" aria-pressed="false"><span class="icon">🔐</span><strong>Escape room</strong><p>Quattro squadre, cinque tappe e domande che passano di mano per ritrovare il codice dell'atlante.</p></button></div>
+<button id="chooseEscape" class="mode" aria-pressed="false"><span class="icon">🔐</span><strong>Escape room</strong><p>Quattro squadre, cinque tappe e domande che passano di mano per ritrovare il codice dell'atlante.</p></button>
+<button id="choosePacchi" class="mode" aria-pressed="false"><span class="icon">📦</span><strong>Pacchi dal mondo</strong><p>Quattro squadre e un magazzino di pacchi: chi risponde bene sceglie tra punti sicuri e bonus segreto.</p></button>
+<button id="chooseAtlante" class="mode" aria-pressed="false"><span class="icon">🏆</span><strong>L’Atlante dei campioni</strong><p>Torneo a eliminazione: quattro prove diverse e, a ogni prova, una squadra in meno.</p></button></div>
 <div class="panel" id="config">
 <h3 id="configTitle">Organizza il duello</h3>
-<div class="form"><div class="field duel-only"><label for="teamCount">Numero di squadre</label><select id="teamCount"><option>2</option><option>3</option><option>4</option></select></div>
-<div class="field"><label for="difficulty">Difficoltà delle domande</label><select id="difficulty"><option value="0">Mista — tutti i livelli</option><option value="1">Esploratore — facile</option><option value="2">Viaggiatore — media</option><option value="3">Cartografo — sfida</option></select></div>
-<div class="field duel-only"><label for="roundCount">Domande per squadra</label><select id="roundCount"><option>3</option><option selected>5</option><option>8</option></select></div>
-<div class="field duel-only"><label for="regionFilter">Area geografica</label><select id="regionFilter"><option value="all">Tutte le aree</option></select></div>
-<div class="field"><label for="timer">Tempo per domanda</label><select id="timer"><option value="0">Senza limite</option><option value="20">20 secondi</option><option value="30">30 secondi</option><option value="60">60 secondi</option></select></div></div>
-<div class="names" id="teamNames"></div><div id="setupError" role="alert" class="flash"></div>
-<p id="modeInfo" class="instructions"></p><div class="actions"><button id="start" class="primary">Inizia il duello →</button><button id="bank" class="ghost" hidden>Consulta l'archivio</button></div>
+<div class="form"><div class="field" data-modi="duel"><label for="teamCount">Numero di squadre</label><select id="teamCount"><option>2</option><option>3</option><option>4</option></select></div>
+<div class="field" data-modi="duel escape pacchi"><label for="difficulty">Difficoltà delle domande</label><select id="difficulty"><option value="0">Mista — tutti i livelli</option><option value="1">Esploratore — facile</option><option value="2">Viaggiatore — media</option><option value="3">Cartografo — sfida</option></select></div>
+<div class="field" data-modi="duel"><label for="roundCount">Domande per squadra</label><select id="roundCount"><option>3</option><option selected>5</option><option>8</option></select></div>
+<div class="field" data-modi="duel"><label for="regionFilter">Area geografica</label><select id="regionFilter"><option value="all">Tutte le aree</option></select></div>
+<div class="field" data-modi="pacchi"><label for="packCount">Numero di pacchi</label><select id="packCount"><option>8</option><option selected>12</option><option>16</option><option>20</option></select></div>
+<div class="field" data-modi="duel escape"><label for="timer">Tempo per domanda</label><select id="timer"><option value="0">Senza limite</option><option value="20">20 secondi</option><option value="30">30 secondi</option><option value="60">60 secondi</option></select></div></div>
+<div class="form" data-modi="atlante"><div class="field"><label for="atRounds">Lunghezza del gioco</label><select id="atRounds"><option value="2">Breve</option><option value="3" selected>Standard</option><option value="4">Lunga</option></select></div><div class="field"><label for="atTimer">Tempo per le risposte nel duello</label><select id="atTimer"><option value="0">Senza limite</option><option value="20" selected>20 secondi</option><option value="30">30 secondi</option><option value="45">45 secondi</option></select></div></div><div class="names" id="teamNames"></div><div id="setupError" role="alert" class="flash"></div>
+<p id="modeInfo" class="instructions"></p><details class="regole" data-modi="atlante" open><summary>Come si gioca</summary><ol><li><b>Fatto o errore:</b> stabilite se le affermazioni sono vere o false. La squadra con meno punti esce.</li><li><b>Passaporti:</b> collegate Paesi e capitali. La squadra con meno abbinamenti esatti esce.</li><li><b>Duello:</b> le due squadre rimaste rispondono a turno. Se una sbaglia, l’altra può recuperare. Vince chi ha più punti.</li><li><b>Dossier segreto:</b> la squadra campione deve riconoscere un Paese da cinque indizi. I primi due sono gratuiti; ogni indizio in più toglie 10 punti al bonus finale. Un solo tentativo.</li></ol><p class="instructions">I punti ripartono da zero in ogni prova. In caso di parità per l’ultimo posto si fa uno spareggio.</p></details><details class="regole" data-modi="pacchi" open><summary>Come si gioca</summary><ol><li>Si sorteggia la squadra che inizia. Sceglie un pacco e risponde alla domanda.</li><li>Se sbaglia, la domanda passa alla squadra successiva, fino a tre tentativi. La risposta si scopre solo dopo il terzo errore.</li><li>Chi risponde bene ottiene 10 punti e decide: accettare l’offerta di punti sicuri o aprire il pacco e scoprire il bonus, da 10 a 100 punti.</li><li>Il pacco successivo lo sceglie la squadra che viene dopo quella che aveva scelto l’ultimo. Vince chi ha più punti quando i pacchi sono finiti.</li></ol></details><div class="actions"><button id="start" class="primary">Inizia il duello →</button><button id="bank" class="ghost" hidden>Consulta l'archivio</button></div>
 </div></section>
 <section id="game" class="screen" hidden>
 <div id="scoreboard" class="stats"></div><div id="route" class="region-list" hidden></div><div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -35,6 +49,8 @@ main{max-width:1080px;margin:auto;padding:28px 24px 60px}button,input,select{fon
 <div id="photoPanel" class="panel" hidden><div class="question-head"><h3>Luogo misterioso</h3><span id="photoCount" class="badge"></span></div><p class="instructions" id="photoStatus" role="status"></p><div id="photoGrid" class="photo-grid"></div></div>
 <div id="cluesPanel" class="panel" hidden><h3>Frammenti recuperati</h3><div id="clues" class="keyset"></div></div>
 </section>
+<section id="pacchi" class="screen" hidden><div id="pkScores" class="stats"></div><div class="tavolo"><div class="panel"><div class="question-head"><h3>Magazzino dei pacchi</h3><span id="pkProgress" class="badge"></span></div><div id="pkCasse" class="casse"></div><p class="instructions">Ogni pacco contiene una domanda e un bonus segreto. L’etichetta indica l’area geografica.</p></div><div id="pkPrompt" class="panel" aria-live="polite"></div></div></section>
+<section id="atlante" class="screen" hidden><div id="atProve" class="prove"></div><div id="atScores" class="stats"></div><div id="atPlay" class="panel" aria-live="polite"></div></section>
 <section id="finalPuzzle" class="screen" hidden><div class="hero"><div class="eyebrow">L'ultima serratura</div><h2>Ricostruisci le coordinate</h2><p>Ordina le cinque città associate agli indizi dalla più settentrionale alla più meridionale, quindi digita le cifre nel medesimo ordine.</p></div><div class="panel"><div class="keyset" id="finalClues"></div><div class="actions"><button id="hint" class="ghost">Mostra le latitudini</button><button id="hintLon" class="ghost">Mostra le longitudini</button></div><div style="margin-top:20px"><label for="code"><strong>Codice a 5 cifre</strong></label><input id="code" class="code" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="00000" aria-label="Codice segreto a cinque cifre"></div><div class="actions"><button id="checkCode" class="primary">Apri l'atlante</button></div><p id="codeStatus" role="status" class="flash" style="margin-top:15px"></p></div></section>
 <section id="end" class="screen" hidden><div class="hero"><div class="eyebrow" id="endTag"></div><h2 id="endTitle"></h2><p id="endDesc"></p></div><div class="panel" id="endResults"></div><div class="actions"><button class="primary" id="restart">Nuova partita</button><button class="ghost" id="back">Torna al menu</button></div></section>
 <section id="archive" class="screen" hidden><div class="hero"><h2>Archivio delle domande</h2><p>Per preparare una lezione o ripassare. Le soluzioni sono visibili.</p></div><div class="panel"><div class="field"><label for="archiveFilter">Area geografica</label><select id="archiveFilter"><option value="all">Tutte le aree</option></select></div><div class="tablewrap"><table><thead><tr><th>Domanda</th><th>Risposta</th><th>Livello</th></tr></thead><tbody id="archiveBody"></tbody></table></div></div><button class="primary" id="closeArchive">Torna al menu</button></section>
@@ -47,16 +63,25 @@ const $=id=>document.getElementById(id);
 const AREAS=[...new Set(BANK.map(q=>q.area))];
 const LEVELS=['','Facile','Media','Sfida'];
 const CITY={Asia:{city:'Tokyo',lat:35.7,lon:139.7},Africa:{city:'Il Cairo',lat:30.0,lon:31.2},'America del Nord e centrale':{city:'Ottawa',lat:45.4,lon:-75.7},'America meridionale':{city:'Quito',lat:-0.2,lon:-78.5},Oceania:{city:'Wellington',lat:-41.3,lon:174.8}};
-let mode='duel',state=null,tick=null;
+let mode='duel',state=null,pk=null,at=null,tick=null;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const make=(tag,txt,cls)=>{let el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el};
 function show(id){clearInterval(tick);document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!==id);$('home').hidden=id==='menu';window.scrollTo(0,0)}
 for(const id of ['regionFilter','archiveFilter'])AREAS.forEach(a=>{let o=make('option',a);o.value=a;$(id).append(o)});
-function names(){const old=[...$('teamNames').querySelectorAll('input')].map(x=>x.value);$('teamNames').replaceChildren();for(let i=0;i<(mode==='escape'?4:+$('teamCount').value);i++){let div=make('div',undefined,'field'),label=make('label','Squadra '+(i+1)),input=make('input');input.id='team'+i;label.htmlFor=input.id;input.value=old[i]||['Atlante','Bussola','Orizzonte','Meridiano'][i];input.maxLength=30;div.append(label,input);$('teamNames').append(div)}}
-function choose(m){mode=m;const duel=m==='duel';$('chooseDuel').classList.toggle('selected',duel);$('chooseEscape').classList.toggle('selected',!duel);$('chooseDuel').setAttribute('aria-pressed',duel);$('chooseEscape').setAttribute('aria-pressed',!duel);document.querySelectorAll('.duel-only').forEach(x=>x.style.display=duel?'':'none');$('teamNames').hidden=false;names();$('configTitle').textContent=duel?'Organizza il duello':'Organizza la missione';$('start').textContent=duel?'Inizia il duello →':'Entra nella missione →';$('modeInfo').textContent=duel?'1 punto a risposta corretta. Ogni squadra riceve una domanda diversa della stessa area e difficoltà a ogni turno.':'Quattro squadre, partenza a sorte. Chi risponde correttamente continua, guadagnando 1 punto. In caso di errore la domanda passa: dopo tre tentativi falliti si cambia domanda. Con 3 risposte corrette si rivela il luogo e si recupera una cifra; al cambio di tappa il turno passa.';$('setupError').textContent=''}
-$('chooseDuel').onclick=()=>choose('duel');$('chooseEscape').onclick=()=>choose('escape');$('teamCount').onchange=names;names();choose('duel');
-function toMenu(){state=null;show('menu')} $('home').onclick=()=>{if(!state||!['game','finalPuzzle'].some(x=>!$(x).hidden)||confirm('Interrompere la partita in corso?'))toMenu()};
+function names(){const old=[...$('teamNames').querySelectorAll('input')].map(x=>x.value);$('teamNames').replaceChildren();for(let i=0;i<(mode==='duel'?+$('teamCount').value:4);i++){let div=make('div',undefined,'field'),label=make('label','Squadra '+(i+1)),input=make('input');input.id='team'+i;label.htmlFor=input.id;input.value=old[i]||['Atlante','Bussola','Orizzonte','Meridiano'][i];input.maxLength=30;div.append(label,input);$('teamNames').append(div)}}
+const MODI={
+duel:{b:'chooseDuel',t:'Organizza il duello',s:'Inizia il duello →',i:'1 punto a risposta corretta. Ogni squadra riceve una domanda diversa della stessa area e difficoltà a ogni turno.'},
+escape:{b:'chooseEscape',t:'Organizza la missione',s:'Entra nella missione →',i:'Quattro squadre, partenza a sorte. Chi risponde correttamente continua, guadagnando 1 punto. In caso di errore la domanda passa: dopo tre tentativi falliti si cambia domanda. Con 3 risposte corrette si rivela il luogo e si recupera una cifra; al cambio di tappa il turno passa.'},
+pacchi:{b:'choosePacchi',t:'Prepara la spedizione',s:'Apri il magazzino →',i:'Quattro squadre, partenza a sorte. La conoscenza sblocca i punti: la scelta finale spetta alla squadra.'},
+atlante:{b:'chooseAtlante',t:'Prepara il torneo',s:'Inizia il torneo →',i:'Quattro squadre, un solo campione. Ogni prova chiede un’abilità geografica diversa.'}};
+function choose(m){mode=m;for(const k in MODI){$(MODI[k].b).classList.toggle('selected',k===m);$(MODI[k].b).setAttribute('aria-pressed',k===m)}
+document.querySelectorAll('[data-modi]').forEach(x=>x.hidden=!x.dataset.modi.split(' ').includes(m));
+$('teamNames').hidden=false;names();$('configTitle').textContent=MODI[m].t;$('start').textContent=MODI[m].s;$('modeInfo').textContent=MODI[m].i;$('setupError').textContent=''}
+$('chooseDuel').onclick=()=>choose('duel');$('chooseEscape').onclick=()=>choose('escape');$('choosePacchi').onclick=()=>choose('pacchi');$('chooseAtlante').onclick=()=>choose('atlante');$('teamCount').onchange=names;names();choose('duel');
+function toMenu(){state=null;pk=null;at=null;show('menu')} $('home').onclick=()=>{if(!(state||pk||at)||!['game','finalPuzzle','pacchi','atlante'].some(x=>!$(x).hidden)||confirm('Interrompere la partita in corso?'))toMenu()};
 function start(){
+if(mode==='pacchi')return pkStart();
+if(mode==='atlante')return ATLANTE.start();
 const level=+$('difficulty').value,secs=+$('timer').value;let pool=BANK.filter(q=>!level||q.level===level);$('setupError').textContent='';
 if(mode==='duel'){
 const count=+$('teamCount').value,rounds=+$('roundCount').value,area=$('regionFilter').value;if(area!=='all')pool=pool.filter(q=>q.area===area);
@@ -141,6 +166,173 @@ function renderArchive(){const a=$('archiveFilter').value;$('archiveBody').repla
 const docente=(()=>{const d=new URLSearchParams(location.search).get('docente');if(d==='1')return true;if(d==='0')return false;try{return localStorage.getItem('scuolafacile-docente')==='1'}catch(e){return false}})();
 $('bank').hidden=!docente;
 $('bank').onclick=()=>{show('archive');renderArchive()};$('archiveFilter').onchange=renderArchive;$('closeArchive').onclick=toMenu;
+/* ---------- L'Atlante dei campioni ---------- */
+const ATLANTE=(()=>{
+// Paesi e capitali. L'Indonesia manca apposta: la capitale e' in corso di trasferimento.
+const CAPITALS=[
+['Bangladesh','Dacca'],['Giordania','Amman'],['Cuba','L’Avana'],['Giappone','Tokyo'],['Egitto','Il Cairo'],['Perù','Lima'],['Messico','Città del Messico'],['Australia','Canberra'],['Brasile','Brasília'],['Argentina','Buenos Aires'],['Canada','Ottawa'],['India','Nuova Delhi'],['Cina','Pechino'],['Kenya','Nairobi'],['Marocco','Rabat'],['Vietnam','Hanoi'],['Thailandia','Bangkok'],['Mongolia','Ulan Bator'],['Nuova Zelanda','Wellington'],['Nepal','Kathmandu'],['Madagascar','Antananarivo'],['Corea del Sud','Seul'],['Cile','Santiago'],['Etiopia','Addis Abeba'],['Senegal','Dakar'],['Tunisia','Tunisi'],['Colombia','Bogotá'],['Ecuador','Quito'],['Uruguay','Montevideo'],['Paraguay','Asunción'],['Ghana','Accra'],['Nigeria','Abuja'],['Pakistan','Islamabad'],['Cambogia','Phnom Penh'],['Laos','Vientiane'],['Filippine','Manila'],['Oman','Mascate'],['Qatar','Doha'],['Kuwait','Kuwait City'],['Giamaica','Kingston'],['Costa Rica','San José'],['Panama','Città di Panama'],['Guatemala','Città del Guatemala'],['Honduras','Tegucigalpa'],['El Salvador','San Salvador'],['Nicaragua','Managua'],['Libano','Beirut'],['Iraq','Baghdad'],['Iran','Teheran'],['Bhutan','Thimphu'],['Figi','Suva'],['Samoa','Apia'],['Vanuatu','Port Vila'],['Angola','Luanda'],['Botswana','Gaborone'],['Namibia','Windhoek'],['Zambia','Lusaka'],['Zimbabwe','Harare'],['Mozambico','Maputo']
+];
+// Affermazioni: testo, vero o falso, spiegazione.
+const FACTS=[
+['Il Bangladesh si trova sul delta del Gange e del Brahmaputra.',true,'È un Paese dell’Asia meridionale.'],
+['Cuba è un Paese dell’Oceania.',false,'Cuba si trova nei Caraibi.'],
+['La Giordania confina con il Mar Morto.',true,'Il suo confine occidentale comprende una parte del Mar Morto.'],
+['Il Giappone non ha accesso al mare.',false,'È un arcipelago dell’Oceano Pacifico.'],
+['Il Sahara si trova in Africa.',true,'Occupa un’ampia parte dell’Africa settentrionale.'],
+['Il Brasile ha come lingua ufficiale lo spagnolo.',false,'La lingua ufficiale è il portoghese.'],
+['L’Australia si trova a sud dell’equatore.',true,'Si trova nell’emisfero australe.'],
+['Machu Picchu si trova in Messico.',false,'Si trova in Perù, sulle Ande.'],
+['Il Canada si affaccia sull’Oceano Atlantico.',true,'Si affaccia anche sul Pacifico e sull’Artico.'],
+['Il Nepal è uno Stato insulare.',false,'È uno Stato senza sbocco al mare nell’Himalaya.'],
+['Il Cile si estende lungo le Ande.',true,'Occupa la fascia occidentale del Sud America.'],
+['Il Madagascar si trova nell’Oceano Pacifico.',false,'Si trova nell’Oceano Indiano.'],
+['La Mongolia confina con Cina e Russia.',true,'È priva di accesso al mare.'],
+['Il Nilo attraversa il Giappone.',false,'Il Nilo attraversa l’Africa.'],
+['La Nuova Zelanda si trova in Oceania.',true,'È un Paese insulare del Pacifico.'],
+['La Thailandia si trova in Sud America.',false,'Si trova nel Sud-est asiatico.'],
+['Il Taj Mahal si trova in India.',true,'Si trova nella città di Agra.'],
+['L’Argentina si affaccia sull’Oceano Indiano.',false,'Si affaccia sull’Oceano Atlantico.'],
+['Il Marocco si trova nell’Africa settentrionale.',true,'Si affaccia sull’Atlantico e sul Mediterraneo.'],
+['Il Vietnam non ha accesso al mare.',false,'Ha una lunga costa sul Mar Cinese Meridionale.'],
+['Il Messico confina con gli Stati Uniti.',true,'Gli Stati Uniti sono a nord del Messico.'],
+['L’Egitto si trova interamente nell’emisfero australe.',false,'È nell’emisfero boreale.'],
+['L’Indonesia comprende migliaia di isole.',true,'È un grande arcipelago del Sud-est asiatico.'],
+['L’Everest si trova nell’Africa orientale.',false,'Si trova nell’Himalaya, al confine tra Nepal e Cina.'],
+['Il Kenya si affaccia sull’Oceano Indiano.',true,'È in Africa orientale.'],
+['Il Qatar confina con il Perù.',false,'Il Qatar è in Asia occidentale, il Perù in Sud America.'],
+['Le Filippine sono un arcipelago.',true,'Si trovano nell’Oceano Pacifico occidentale.'],
+['Il Laos è un Paese del Nord America.',false,'È nel Sud-est asiatico.'],
+['Brasile e Argentina si trovano in Sud America.',true,'Sono entrambi Stati dell’America meridionale.'],
+['La Corea del Sud si trova in Africa.',false,'Si trova in Asia orientale.'],
+['Il Bangladesh confina con l’India.',true,'Gran parte del suo territorio è circondato dall’India.'],
+['Petra è una città storica del Canada.',false,'Petra si trova in Giordania.']
+];
+// Paesi da indovinare, con cinque indizi.
+const DOSSIERS=[
+['Bangladesh',['Asia meridionale','Gange e Brahmaputra','Bengalese','Disco rosso su fondo verde','Dacca']],
+['Giordania',['Asia occidentale','Mar Morto','Petra','Nabatei','Amman']],
+['Cuba',['Caraibi','Isola','Capitolio','Salsa','L’Avana']],
+['Giappone',['Asia orientale','Arcipelago','Monte Fuji','Honshu','Tokyo']],
+['Egitto',['Africa settentrionale','Nilo','Sfinge','Giza','Il Cairo']],
+['Perù',['America meridionale','Ande','Inca','Machu Picchu','Lima']],
+['Messico',['America del Nord','Yucatán','Maya','Chichén Itzá','Città del Messico']],
+['Australia',['Oceania','Grande barriera corallina','Canguro','Sydney','Canberra']],
+['Brasile',['Sud America','Amazzonia','Portoghese','Rio de Janeiro','Brasília']],
+['Argentina',['Sud America','Pampa','Tango','Patagonia','Buenos Aires']],
+['Canada',['Nord America','Grandi Laghi','Foglia d’acero','Québec','Ottawa']],
+['India',['Asia meridionale','Gange','Taj Mahal','Agra','Nuova Delhi']],
+['Cina',['Asia orientale','Fiume Giallo','Grande Muraglia','Shanghai','Pechino']],
+['Kenya',['Africa orientale','Equatore','Oceano Indiano','Masai Mara','Nairobi']],
+['Marocco',['Africa settentrionale','Atlante','Stretto di Gibilterra','Marrakech','Rabat']],
+['Vietnam',['Sud-est asiatico','Mekong','Costa allungata','Ho Chi Minh','Hanoi']],
+['Thailandia',['Sud-est asiatico','Golfo di Thailandia','Siam','Chiang Mai','Bangkok']],
+['Mongolia',['Asia centrale e orientale','Gobi','Senza sbocco al mare','Tra Cina e Russia','Ulan Bator']],
+['Nuova Zelanda',['Oceania','Pacifico','Māori','Kiwi','Wellington']],
+['Nepal',['Asia meridionale','Himalaya','Senza sbocco al mare','Everest','Kathmandu']],
+['Madagascar',['Africa','Oceano Indiano','Isola','Lemuri','Antananarivo']],
+['Cile',['Sud America','Ande','Atacama','Isola di Pasqua','Santiago']],
+['Etiopia',['Africa orientale','Corno d’Africa','Nilo Azzurro','Lalibela','Addis Abeba']],
+['Corea del Sud',['Asia orientale','Penisola','Taegeuk','Busan','Seul']]
+];
+const PROVE=['Fatto o errore','Passaporti','Duello','Dossier segreto'];
+const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const name=i=>at.teams[i].name,pts=i=>at.teams[i].points,stop=()=>clearInterval(tick);
+function start(){at={teams:[...$('teamNames').querySelectorAll('input')].map((x,i)=>({name:x.value.trim()||'Squadra '+(i+1),points:0,out:false})),active:[0,1,2,3],stage:0,rounds:+$('atRounds').value,seconds:+$('atTimer').value,facts:shuffle(FACTS),pairs:shuffle(CAPITALS),pool:shuffle(BANK),history:[],tie:null,phase:'',turn:null};show('atlante');begin(0)}
+function begin(stage){stop();Object.assign(at,{stage,tie:null,n:0,active:shuffle(at.active)});at.active.forEach(i=>at.teams[i].points=0);at.turn=at.active[0];
+if(stage===3){const d=shuffle(DOSSIERS)[0];Object.assign(at,{phase:'dossier',dossier:[d[0],shuffle(d[1])],revealed:[],bonus:50,draft:''});render();return}
+at.total=[at.rounds*4,(at.rounds===2?1:2)*3,(at.rounds+1)*2][stage];ask()}
+function ask(){stop();at.turn=at.active[at.n%at.active.length];
+if(at.stage===0){at.fact=at.facts.pop();at.phase='fact';render()}
+else if(at.stage===1){at.group=at.pairs.splice(0,3);at.caps=shuffle(at.group.map(x=>x[1]));at.sel=-1;at.links={};at.phase='match';render()}
+else quiz(at.turn,'duel')}
+function fact(v){if(at.phase!=='fact')return;at.ok=v===at.fact[1];if(at.ok)at.teams[at.turn].points++;at.phase='factEnd';render()}
+function capital(j){if(at.phase!=='match'||at.sel<0||Object.values(at.links).includes(j))return;const i=at.sel;at.links[i]=j;at.sel=-1;if(at.group[i][1]===at.caps[j])at.teams[at.turn].points++;if(Object.keys(at.links).length===3)at.phase='matchEnd';render()}
+function quiz(i,type){stop();if(!at.pool.length)at.pool=shuffle(BANK.filter(q=>q!==at.q));at.q=at.pool.pop();Object.assign(at,{opts:shuffle([at.q.answer,...at.q.wrong]),bad:[],turn:i,stolen:false,type,phase:'quiz',msg:'',left:at.seconds});render();clock()}
+function clock(){stop();if(at.type!=='duel'||!at.seconds||at.phase!=='quiz')return;tick=setInterval(()=>{at.left--;$('atClock').textContent=at.left+' s';if(at.left<=0)reply(-1)},1000)}
+function reply(i){if(at.phase!=='quiz'||at.bad.includes(i))return;stop();const ok=i>=0&&at.opts[i]===at.q.answer;
+if(ok){if(at.type==='tie')at.tie.scores[at.turn]++;else at.teams[at.turn].points++}
+else{if(i>=0)at.bad.push(i);if(at.type==='duel'&&!at.stolen){at.turn=at.active.find(x=>x!==at.turn);at.stolen=true;at.left=at.seconds;at.msg=(i<0?'Tempo scaduto.':'Risposta errata.')+' Può recuperare '+name(at.turn)+'.';render();clock();return}}
+at.late=i<0;at.ok=ok;at.phase='quizEnd';render()}
+function lowest(ids,f){const m=Math.min(...ids.map(f));return ids.filter(i=>f(i)===m)}
+function next(){if(!['factEnd','matchEnd','quizEnd'].includes(at.phase))return;let last;
+if(at.phase==='quizEnd'&&at.type==='tie'){if(++at.tie.n<at.tie.ids.length)return quiz(at.tie.ids[at.tie.n],'tie');last=lowest(at.tie.ids,i=>at.tie.scores[i])}
+else{if(++at.n<at.total)return ask();last=lowest(at.active,pts)}
+if(last.length===1)eliminate(last[0]);else{at.tie={ids:shuffle(last),scores:Object.fromEntries(last.map(i=>[i,0])),n:0};at.phase='tie';at.turn=null;render()}}
+function eliminate(id){at.history.push({stage:at.stage,results:at.active.map(i=>({id:i,score:pts(i)})).sort((a,b)=>b.score-a.score||(a.id===id)-(b.id===id)),out:id});at.teams[id].out=true;at.active=at.active.filter(i=>i!==id);at.phase='out';at.turn=null;render()}
+function reveal(i){if(at.phase!=='dossier'||at.revealed.includes(i))return;at.revealed.push(i);at.bonus=50-Math.max(0,at.revealed.length-2)*10;render()}
+function submit(){const v=at.draft.trim();if(at.phase!=='dossier'||at.revealed.length<2||!v||!confirm('Confermate la risposta definitiva: '+v+'?'))return;const sol=at.dossier[0],ok=[sol,...(sol==='Corea del Sud'?['Sud Corea','Corea Sud','Repubblica di Corea']:[])];at.ok=ok.some(x=>norm(x)===norm(v));at.won=at.ok?at.bonus:0;at.phase='dossierEnd';render()}
+function finish(){const w=name(at.active[0]);show('end');$('endTag').textContent='Torneo concluso';$('endTitle').textContent='Vince '+w+'!';$('endDesc').textContent=(at.ok?'Dossier risolto: +'+at.won+' punti di bonus.':'Dossier non risolto.')+' Il Paese segreto era: '+at.dossier[0]+'.';
+const t=make('table'),h=make('tr');['Prova','Squadra eliminata'].forEach(x=>h.append(make('th',x)));t.append(h);at.history.forEach(x=>{const tr=make('tr');tr.append(make('td',PROVE[x.stage]),make('td',name(x.out)));t.append(tr)});$('endResults').replaceChildren(t)}
+const btn=(label,fn,cls)=>{const b=make('button',label,cls);b.onclick=fn;return b};
+const azione=(p,label,fn)=>{const a=make('div',undefined,'actions');a.append(btn(label,fn,'primary'));p.append(a)};
+const esito=(p,ok,title,text)=>{const f=make('div',undefined,'feedback'+(ok?'':' bad'));f.append(make('strong',title),make('span',text));p.append(f)};
+const opzione=(i,label,fn,cls,off)=>{const b=btn(undefined,fn,'answer '+cls);b.append(make('span','ABCD'[i],'letter'),make('span',label));b.disabled=off;return b};
+function render(){
+$('atProve').replaceChildren(...PROVE.map((x,i)=>make('span',(i<at.stage?'✓ ':'')+(i+1)+' · '+x,'prova'+(i===at.stage?' attiva':i<at.stage?' fatta':''))));
+$('atScores').replaceChildren(...at.teams.map((t,i)=>{const on=at.turn===i,e=make('div',undefined,'stat'+(on?' active':'')+(t.out?' fuori':''));let d=t.out?'Eliminata':at.stage===3?'Campione':on?'In gioco':'In attesa';if(at.tie&&at.tie.ids.includes(i))d+=' · spareggio: '+at.tie.scores[i];e.append(make('small',t.name),make('b',t.out?'—':(at.stage===3?at.bonus:t.points)+' pt'),make('small',d));return e}));
+const p=$('atPlay');p.replaceChildren();
+if(at.phase==='out'){const h=at.history[at.history.length-1];p.append(make('div',at.stage===2?'La squadra campione è '+name(at.active[0])+'!':name(h.out)+' lascia la gara','question'));h.results.forEach(x=>{const e=make('div',undefined,'classifica');e.append(make('span',name(x.id)+(x.id===h.out?' · eliminata':'')),make('b',x.score+' pt'));p.append(e)});azione(p,'Vai a «'+PROVE[at.stage+1]+'» →',()=>begin(at.stage+1));return}
+if(at.phase==='tie'){p.append(make('div','Spareggio per evitare l’eliminazione','question'),make('p',at.tie.ids.map(name).join(' · '),'flash'),make('p','Una domanda a testa. Chi dà meno risposte esatte esce; se serve si ripete.','muted'));azione(p,'Inizia lo spareggio →',()=>quiz(at.tie.ids[0],'tie'));return}
+const head=make('div',undefined,'question-head');head.append(make('span','Turno di '+name(at.turn)+' · '+(at.stage===3?'Enigma finale':at.tie?'Spareggio '+(at.tie.n+1)+' di '+at.tie.ids.length:'Turno '+(at.n+1)+' di '+at.total)));p.append(head);
+if(at.phase==='fact'||at.phase==='factEnd'){const end=at.phase==='factEnd',o=make('div',undefined,'answers');p.append(make('div',at.fact[0],'question'));[[true,'Vero'],[false,'Falso']].forEach(([v,l],i)=>o.append(opzione(i,l,()=>fact(v),end?v===at.fact[1]?'correct':at.ok?'':'wrong':'',end)));p.append(o);if(end){esito(p,at.ok,at.ok?'Esatto! +1 punto':'Non proprio.',at.fact[2]);azione(p,'Continua →',next)}return}
+if(at.phase==='match'||at.phase==='matchEnd'){const end=at.phase==='matchEnd',g=make('div',undefined,'coppie'),a=make('div'),b=make('div'),of=j=>Object.keys(at.links).find(i=>at.links[i]===j),ok=i=>at.group[i][1]===at.caps[at.links[i]];
+p.append(make('div','Collegate ogni Paese alla sua capitale','question'),make('p','Toccate un Paese, poi la sua capitale. Ogni coppia esatta vale un punto.','muted'));a.append(make('h3','Paesi'));b.append(make('h3','Capitali'));
+at.group.forEach((x,i)=>{const done=i in at.links,l=btn(x[0]+(done?' → '+(at.links[i]+1):''),()=>{at.sel=i;render()},done?ok(i)?'giusta':'errata':at.sel===i?'presa':'');l.disabled=done;a.append(l)});
+at.caps.forEach((x,j)=>{const i=of(j),l=btn((j+1)+'. '+x,()=>capital(j),i===undefined?'':ok(i)?'giusta':'errata');l.disabled=i!==undefined||at.sel<0;b.append(l)});g.append(a,b);p.append(g);
+if(end){const n=at.group.filter((x,i)=>ok(i)).length;esito(p,n===3,n===1?'1 coppia esatta':n+' coppie esatte','Soluzioni: '+at.group.map(x=>x.join(' – ')).join(' · ')+'.');azione(p,'Continua →',next)}return}
+if(at.phase==='quiz'||at.phase==='quizEnd'){const end=at.phase==='quizEnd',q=at.q,flag=q.question.match(/^([\u{1F1E6}-\u{1F1FF}]{2})\s*/u),qe=make('div',undefined,'question');
+if(at.seconds&&at.type==='duel'){const c=make('span',at.left+' s','badge');c.id='atClock';head.append(c)}if(at.msg&&!end)p.append(make('p',at.msg,'flash'));
+if(flag){const f=make('span',flag[1],'question-flag');f.setAttribute('role','img');f.setAttribute('aria-label','Bandiera da riconoscere');qe.append(f,make('span',q.question.slice(flag[0].length),'flag-prompt'))}else qe.textContent=q.question;p.append(qe);
+const o=make('div',undefined,'answers');at.opts.forEach((x,i)=>{const bad=at.bad.includes(i);o.append(opzione(i,x,()=>reply(i),end?x===q.answer?'correct':bad?'wrong':'':bad?'eliminated':'',end||bad))});p.append(o);
+if(end){esito(p,at.ok,at.ok?'Esatto! +1 punto':at.late?'Tempo scaduto.':'Non proprio.','Risposta: '+q.answer+'. '+q.explain);azione(p,'Continua →',next)}return}
+const end=at.phase==='dossierEnd',g=make('div',undefined,'indizi');p.append(make('div','Quale Paese unisce gli indizi?','question'));if(!end)p.append(make('p','Scegliete almeno due indizi. I primi due sono gratuiti; ogni indizio in più toglie 10 punti al bonus.','muted'),make('p','Bonus disponibile: '+at.bonus+' punti','flash'));
+at.dossier[1].forEach((x,i)=>g.append(end||at.revealed.includes(i)?make('div',x,'indizio'):btn('Indizio '+(i+1),()=>reveal(i),'indizio')));p.append(g);
+if(end){esito(p,at.ok,at.ok?'Dossier risolto! +'+at.won+' punti':'Dossier non risolto','Risposta della squadra: '+at.draft.trim()+'. Soluzione: '+at.dossier[0]+'.');azione(p,'Risultato finale →',finish);return}
+const input=make('input',undefined,'paese');input.value=at.draft;input.placeholder=at.revealed.length<2?'Prima scoprite due indizi':'Nome del Paese';input.setAttribute('aria-label','Nome del Paese');input.autocomplete='off';input.disabled=at.revealed.length<2;input.oninput=()=>at.draft=input.value;input.onkeydown=e=>{if(e.key==='Enter')submit()};p.append(input);azione(p,'Risposta definitiva',submit);p.lastChild.firstChild.disabled=input.disabled;
+}
+function key(e){if(/^[1-4]$/.test(e.key)){const i=+e.key-1;if(at.phase==='fact'&&i<2)fact(i===0);else if(at.phase==='quiz')reply(i)}else if(e.key==='Enter'&&!['BUTTON','A'].includes(e.target.tagName))next()}
+return{start,key};
+})();
+document.addEventListener('keydown',e=>{if(!at||$('atlante').hidden||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||''))return;ATLANTE.key(e)});
+/* ---------- Pacchi dal mondo ---------- */
+const PK_AREA={'America del Nord e centrale':'Nord/Centro America','America meridionale':'Sud America'},PK_BONUS=[10,20,30,35,40,45,50,60,70,80,90,100];
+const pkBtn=(label,fn,cls)=>{const b=make('button',label,cls);b.onclick=fn;return b};
+function pkStart(){
+const count=+$('packCount').value,level=+$('difficulty').value,pools=Object.fromEntries(AREAS.map(a=>[a,shuffle(BANK.filter(q=>q.area===a&&(!level||q.level===level)))])),qs=[];
+while(qs.length<count){const n=qs.length;for(const a of shuffle(AREAS))if(pools[a].length&&qs.length<count)qs.push(pools[a].pop());if(n===qs.length)break}
+const turn=Math.floor(Math.random()*4);
+pk={teams:[...$('teamNames').querySelectorAll('input')].map((x,i)=>({name:x.value.trim()||'Squadra '+(i+1),score:0,correct:0})),casse:shuffle(qs).map((q,i)=>({id:i+1,q,value:shuffle(PK_BONUS)[0],status:'chiusa'})),turn,starter:turn,cur:null,phase:'select',attempt:0,removed:[],options:[],done:0};
+show('pacchi');pkRender();
+}
+function pkRender(){
+$('pkScores').replaceChildren(...pk.teams.map((t,i)=>{const el=make('div',undefined,'stat'+(i===pk.turn?' active':''));el.append(make('small',t.name),make('b',t.score+' pt'),make('small',(t.correct===1?'1 risposta corretta':t.correct+' risposte corrette')+(i===pk.turn?' · In gioco':'')));return el}));
+$('pkProgress').textContent=pk.done+' / '+pk.casse.length+' risolti';
+$('pkCasse').replaceChildren(...pk.casse.map(c=>{const chiusa=c.status==='chiusa',b=pkBtn(undefined,()=>pkChoose(c),'cassa'+(chiusa?'':' aperta')+(pk.cur===c?' scelta':''));b.disabled=!chiusa||pk.phase!=='select';b.append(make('b',chiusa?String(c.id):c.status==='persa'?'—':c.earned+' pt'),make('small',PK_AREA[c.q.area]||c.q.area));b.setAttribute('aria-label','Pacco '+c.id+', '+c.q.area+(chiusa?'':', risolto'));return b}));
+const p=$('pkPrompt'),team=pk.teams[pk.turn].name,c=pk.cur;p.replaceChildren();
+const head=make('div',undefined,'question-head');head.append(make('span',pk.phase==='select'?'Turno di '+team:'Pacco '+c.id+' · '+team+' · '+c.q.area+' · '+LEVELS[c.q.level]));p.append(head);
+if(pk.phase==='select'){p.append(make('div','Quale pacco scegliete?','question'),make('p','Toccate una cassa ancora chiusa del magazzino.','muted'));return}
+const next=()=>{const a=make('div',undefined,'actions');a.append(pkBtn(pk.done===pk.casse.length?'Vedi il risultato →':'Prossimo pacco →',pkNext,'primary'));p.append(a)};
+if(pk.phase==='result'){p.append(make('div',c.safe?'Offerta accettata!':'Pacco aperto!','question'),make('div','+'+c.earned+' punti','esito'),make('p','10 punti per la risposta + '+(c.earned-10)+' punti di bonus.'),make('p',c.safe?'Il pacco conteneva '+c.value+' punti.':'L’offerta sicura era di '+c.offer+' punti.','muted'));next();return}
+const q=c.q,flag=q.question.match(/^([\u{1F1E6}-\u{1F1FF}]{2})\s*/u),qe=make('div',undefined,'question');
+if(flag){const f=make('span',flag[1],'question-flag');f.setAttribute('role','img');f.setAttribute('aria-label','Bandiera da riconoscere');qe.append(f,make('span',q.question.slice(flag[0].length),'flag-prompt'))}else qe.textContent=q.question;p.append(qe);
+if(pk.phase==='question'){
+const opts=make('div',undefined,'answers');pk.options.forEach((o,i)=>{const out=pk.removed.includes(i),b=pkBtn(undefined,()=>pkAnswer(i),'answer'+(out?' eliminated':''));b.append(make('span','ABCD'[i],'letter'),make('span',o));b.disabled=out;if(out)b.setAttribute('aria-label',o+' — esclusa');opts.append(b)});
+p.append(opts,make('p','Tentativo '+(pk.attempt+1)+' di 3.'+(pk.attempt?' La risposta precedente era errata: tocca a '+team+'.':''),'instructions'));return}
+const ok=pk.phase==='offer',fb=make('div',undefined,'feedback'+(ok?'':' bad'));fb.append(make('strong',ok?'Esatto! +10 punti':'Tre errori: il pacco si chiude senza punti.'),make('span','Risposta: '+q.answer+'. '+q.explain));p.append(fb);
+if(!ok){next();return}
+const o=make('div',undefined,'offerta');o.append(make('p','Offerta di spedizione'),make('strong',c.offer+' punti'),make('p','Oppure scoprite il bonus segreto: da 10 a 100 punti. I 10 punti della risposta restano comunque vostri.'));
+const a=make('div',undefined,'actions');a.append(pkBtn('Accettiamo '+c.offer+' punti',()=>pkDecide(true),'dorato'),pkBtn('Apriamo il pacco',()=>pkDecide(false),'primary'));p.append(o,a);
+}
+function pkChoose(c){if(pk.phase!=='select'||c.status!=='chiusa')return;Object.assign(pk,{cur:c,phase:'question',attempt:0,removed:[],options:shuffle([c.q.answer,...c.q.wrong])});c.offer=32+c.q.level*6+Math.floor(Math.random()*13);pkRender();if(matchMedia('(max-width:900px)').matches)$('pkPrompt').scrollIntoView({block:'start'})}
+function pkAnswer(i){if(pk.phase!=='question'||pk.removed.includes(i)||!pk.options[i])return;const c=pk.cur;
+if(pk.options[i]===c.q.answer){const t=pk.teams[pk.turn];t.score+=10;t.correct++;pk.phase='offer'}
+else{pk.removed.push(i);pk.attempt++;if(pk.attempt===3){c.status='persa';pk.done++;pk.phase='failed'}else pk.turn=(pk.turn+1)%4}pkRender()}
+function pkDecide(safe){if(pk.phase!=='offer')return;const c=pk.cur,bonus=safe?c.offer:c.value;c.safe=safe;c.earned=bonus+10;c.status='aperta';pk.teams[pk.turn].score+=bonus;pk.done++;pk.phase='result';pkRender()}
+function pkNext(){if(!['result','failed'].includes(pk.phase))return;if(pk.done===pk.casse.length)return pkFinish();pk.starter=(pk.starter+1)%4;Object.assign(pk,{turn:pk.starter,cur:null,phase:'select'});pkRender()}
+function pkFinish(){show('end');const sorted=[...pk.teams].sort((a,b)=>b.score-a.score),w=sorted.filter(t=>t.score===sorted[0].score);
+$('endTag').textContent='Spedizione conclusa';$('endTitle').textContent=w.length===1?'Vince '+w[0].name+'!':'Parità: '+w.map(t=>t.name).join(' e ');$('endDesc').textContent='Tutti i '+pk.casse.length+' pacchi sono stati risolti.';
+const table=make('table'),head=make('tr');['Squadra','Punti','Risposte corrette'].forEach(t=>head.append(make('th',t)));table.append(head);sorted.forEach(t=>{const tr=make('tr');[t.name,String(t.score),String(t.correct)].forEach(v=>tr.append(make('td',v)));table.append(tr)});$('endResults').replaceChildren(table)}
+document.addEventListener('keydown',e=>{if(!pk||$('pacchi').hidden||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||''))return;if(pk.phase==='question'&&/^[1-4]$/.test(e.key))pkAnswer(+e.key-1);else if(e.key==='Enter'&&!['BUTTON','A'].includes(e.target.tagName))pkNext()});
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||''))return;if($('game').hidden||!state||['INPUT','SELECT','BUTTON'].includes(document.activeElement.tagName)&&e.key==='Enter')return;if(!state.answered&&/^[1-4]$/.test(e.key)){answer(+e.key-1)}else if(state.answered&&e.key==='Enter')$('next').click()});
 </script><script src="../../../../assets/barra.js"></script>
 </body></html>
