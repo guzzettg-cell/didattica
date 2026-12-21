@@ -791,6 +791,19 @@ var MODULI = [
       { titolo: "I diritti umani", dipartimento: true, libri: ["geoagenda"], descrizione: "La Dichiarazione universale dei diritti dell'uomo: diritti civili e politici, economici, sociali e culturali. GeoAgenda 3: E77.", attivita: [] }
     ]
   },
+  /* Apertura della sezione sui continenti: il gioco si fa prima di cominciare con l'Africa. */
+  {
+    materia: "geografia",
+    classe: "terza",
+    percorso: "cosa",
+    etichetta: "Introduzione",
+    titolo: "Gli Stati del mondo: per cominciare",
+    descrizione: "Prima di partire per l'Africa e gli altri continenti: che cosa sappiamo già del mondo fuori dall'Europa?",
+    lezioni: [],
+    attivita: [
+      { tipo: "Gioco", titolo: "Esploriamo il mondo", descrizione: "102 domande sugli Stati di Asia, Africa, Americhe e Oceania, su tre livelli. Due modi di giocare: duello a squadre (2–4 squadre) oppure escape room in cinque tappe, con foto da scoprire e un codice finale da ricostruire con le latitudini.", link: "geografia/terza/stati-del-mondo/giochi/esploriamo-il-mondo.html", uso: ["lim"], data: "2026-12-21" }
+    ]
+  },
   {
     materia: "geografia",
     classe: "terza",
