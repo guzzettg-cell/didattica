@@ -369,7 +369,7 @@ var MODULI = [
       { titolo: "L'Italia meridionale e insulare", dipartimento: true, libri: ["paesaggi"], pagine: "B162–B189", attivita: [] }
     ],
     attivita: [
-      { tipo: "Gioco", titolo: "Esploriamo l'Italia", descrizione: "105 domande sulle venti regioni, su tre livelli. Quattro modi di giocare a squadre: duello; escape room in cinque tappe, con le regioni da riconoscere dalla forma; Pacchi d'Italia; L'Atlante dei campioni, torneo a eliminazione.", link: "geografia/prima/regioni-italiane/esploriamo-l-italia.html", uso: ["lim"], data: "2026-12-21" }
+      { tipo: "Gioco", titolo: "Esploriamo l'Italia", descrizione: "195 domande sulle venti regioni, su tre livelli. Quattro modi di giocare a squadre: duello; escape room in cinque tappe, con le regioni da riconoscere dalla forma; Pacchi d'Italia; L'Atlante dei campioni, torneo a eliminazione.", link: "geografia/prima/regioni-italiane/esploriamo-l-italia.html", uso: ["lim"], data: "2026-12-21" }
     ]
   },
   {
@@ -495,6 +495,9 @@ var MODULI = [
       { titolo: "L'Europa centrale", dipartimento: true, libri: ["paesaggi"], pagine: "D79–D113", descrizione: "Germania, Svizzera, Austria, Polonia, Repubblica Ceca, Slovacchia, Ungheria.", attivita: [] },
       { titolo: "L'Europa orientale", dipartimento: true, libri: ["paesaggi"], pagine: "D115–D147", descrizione: "Russia, Bielorussia, Ucraina, Moldavia, Romania, Bulgaria, Georgia, Armenia, Azerbaigian.", attivita: [] },
       { titolo: "L'Europa sud-orientale", dipartimento: true, libri: ["paesaggi"], pagine: "D149–D181", descrizione: "I paesi della ex Iugoslavia, Albania, Grecia, Malta, Cipro, Turchia.", attivita: [] }
+    ],
+    attivita: [
+      { tipo: "Gioco", titolo: "Esploriamo l'Europa", descrizione: "195 domande sugli Stati europei, divise nelle cinque regioni del libro e su tre livelli. Quattro modi di giocare a squadre: duello; escape room in cinque tappe, con gli Stati da riconoscere dalla forma; Pacchi d'Europa; L'Atlante dei campioni, torneo a eliminazione.", link: "geografia/seconda/stati-europei/esploriamo-l-europa.html", uso: ["lim"], data: "2026-12-22" }
     ]
   },
   {
