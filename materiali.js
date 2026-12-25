@@ -387,12 +387,13 @@ var MODULI = [
     numero: "VIII",
     percorso: "roma",
     titolo: "Esploriamo Roma",
-    descrizione: "Lezioni extra, non presenti nel libro: storia e geografia camminando per Roma. Si diventa esploratori con «Il piccolo principe», poi si parte dalle pareti della stazione San Giovanni della metro C per cinque passeggiate (missioni), una per epoca, e un atlante da costruire insieme. Le missioni si possono fare anche cercando le informazioni sul web.",
-    link: "geografia/prima/alla-scoperta-di-roma/index.html",
+    descrizione: "Lezioni extra, non presenti nel libro: storia e geografia camminando per Roma. Si comincia con «Il piccolo principe», poi si parte dalle pareti della stazione San Giovanni della metro C per cinque passeggiate (missioni), una per epoca, e un atlante da costruire insieme. Le missioni si possono fare anche cercando le informazioni sul web.",
+    link: "geografia/prima/perche-la-geografia/attivita/il-geografo-che-non-usciva-mai.html",
     lezioni: [
-      { titolo: "Diventare esploratori: Il piccolo principe", descrizione: "Lezione extra. Prima tappa: il capitolo XV del «Piccolo principe», con il geografo che non esce mai e aspetta gli esploratori. Poi si esplora il quartiere e si raccolgono le prove.", link: "geografia/prima/perche-la-geografia/attivita/il-geografo-che-non-usciva-mai.html", data: "2026-12-24", attivita: [
+      { titolo: "Si parte da un libro: Il piccolo principe", descrizione: "Lezione extra. Si parte da un libro: un capitolo del «Piccolo principe», poi una prima esplorazione vicino a casa.", link: "geografia/prima/perche-la-geografia/attivita/il-geografo-che-non-usciva-mai.html", data: "2026-12-24", attivita: [
         { tipo: "Lettura", titolo: "Il geografo che non usciva mai", descrizione: "Leggi, rispondi, esplora vicino a casa e scrivi al geografo.", link: "geografia/prima/perche-la-geografia/attivita/il-geografo-che-non-usciva-mai.html", uso: ["da-soli"], data: "2026-12-24" }
       ] },
+      { titolo: "Come si diventa esploratori", descrizione: "Lezione extra. Che cos'è un esploratore, l'idea del percorso, le tappe e come si fanno le missioni.", link: "geografia/prima/alla-scoperta-di-roma/percorso.html", uso: ["lim"], data: "2026-12-25", attivita: [] },
       { titolo: "Punti di vista: la Terra dall'alto", descrizione: "Lezione extra. Dal tuffo di Google Earth fino a San Giovanni, alle prime testimonianze degli astronauti (Gagarin, Apollo 8, Collins, Mitchell).", link: "geografia/prima/alla-scoperta-di-roma/punti-di-vista.html", data: "2026-11-06", attivita: [
         { tipo: "Lettura", titolo: "Punti di vista", descrizione: "L'arancia blu, la simulazione dello zoom e le parole degli astronauti.", link: "geografia/prima/alla-scoperta-di-roma/punti-di-vista.html", uso: ["lim"], data: "2026-11-06" }
       ] },
