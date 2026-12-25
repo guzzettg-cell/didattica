@@ -457,6 +457,10 @@ p.titoletto-lezioni { margin-top: 28px; margin-bottom: 12px; }
 .home-pannello > .sottotitolo { margin-top: 16px; }
 
 /* Indice di geografia: strumenti, territori e percorso sul campo. */
+/* moduli dentro una sezione (livello: 1 in materiali.js) */
+.modulo-dentro { margin-left: 44px; }
+@media (max-width: 600px) { .modulo-dentro { margin-left: 18px; } }
+
 .percorso-geografia { margin-top: 30px; padding-top: 18px; border-top: 3px solid var(--accento); }
 .percorso-geografia > h3 { font: 700 30px/1.2 var(--serif); color: var(--accento); margin: 0 0 6px; }
 .percorso-sottotitolo { font-weight: 700; margin: 0 0 4px; }

@@ -8,6 +8,8 @@
      classe:       prima | seconda | terza
      numero:       "I", "II", "III"... (o "1", "2"...)
      percorso:     per geografia: come | cosa | roma
+     livello:      facoltativo: 1 se il modulo sta dentro la sezione che lo precede: compare rientrato, sempre visibile
+                   (se una classe lo usa, i titoli Come / Cosa non compaiono)
      titolo:       l'argomento generale
      link:         facoltativo: la pagina iniziale del modulo (cliccando sul titolo)
      descrizione:  facoltativa
@@ -144,6 +146,7 @@ var MODULI = [
     classe: "prima",
     numero: "I",
     percorso: "come",
+    livello: 1,
     titolo: "Gli strumenti della geografia",
     descrizione: "Orientarsi, leggere le carte, usare dati e grafici. Primo quadrimestre, in collegamento con Scienze. Si comincia dalla pagina del modulo: le mappe del video, che portano a tutte le lezioni.",
     link: "geografia/prima/strumenti/index.html",
@@ -239,6 +242,7 @@ var MODULI = [
     classe: "prima",
     numero: "II",
     percorso: "come",
+    livello: 1,
     titolo: "Gli spazi terrestri",
     descrizione: "Il paesaggio e le forze che lo modificano; montagne, colline e pianure, in Europa e in Italia. Qui comincia il percorso «otto lenti per leggere un paesaggio», che continua nei moduli delle acque e del clima. Primo quadrimestre, in collegamento con Scienze.",
     link: "geografia/prima/paesaggio/index.html",
@@ -274,6 +278,7 @@ var MODULI = [
     classe: "prima",
     numero: "III",
     percorso: "come",
+    livello: 1,
     titolo: "Gli spazi acquatici",
     descrizione: "Ghiacciai, fiumi, laghi, mari e coste, in Europa e in Italia; l'acqua come risorsa. In collegamento con Scienze.",
     lezioni: [
@@ -293,6 +298,7 @@ var MODULI = [
     classe: "prima",
     numero: "IV",
     percorso: "come",
+    livello: 1,
     titolo: "Il clima",
     descrizione: "Elementi e fattori del clima, gli ambienti naturali, i climi italiani e i problemi dell'ambiente. In collegamento con Scienze.",
     lezioni: [
@@ -312,6 +318,7 @@ var MODULI = [
     classe: "prima",
     numero: "V",
     percorso: "come",
+    livello: 1,
     titolo: "Popolazioni e città",
     descrizione: "Quanti siamo, dove viviamo, come cambia la popolazione; le città, le culture e il paesaggio. Secondo quadrimestre, in collegamento con Storia.",
     lezioni: [
@@ -329,6 +336,7 @@ var MODULI = [
     classe: "prima",
     numero: "VI",
     percorso: "come",
+    livello: 1,
     titolo: "L'economia",
     descrizione: "Le risorse, il lavoro e i settori dell'economia, in Italia e in Europa. Secondo quadrimestre.",
     lezioni: [

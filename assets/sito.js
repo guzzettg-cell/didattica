@@ -453,6 +453,16 @@ function paginaMateria(id) {
       return;
     }
     var anno = moduli[0].classe;
+    /* se nella classe qualche modulo sta dentro una sezione (livello: 1 in materiali.js), i moduli si vedono
+       nell'ordine del catalogo, quelli interni rientrati, senza i titoli Come / Cosa */
+    if (tutti.some(function (m) { return m.classe === anno && m.livello; })) {
+      moduli.forEach(function (m) {
+        var box = disegnaModulo(m, cercando);
+        if (m.livello) box.className += " modulo-dentro";
+        gruppo.append(box);
+      });
+      return;
+    }
     var territori = {
       prima: "L’Italia e le sue regioni",
       seconda: "L’Europa e i suoi Stati",
