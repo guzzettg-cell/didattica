@@ -231,7 +231,7 @@ Già presente in: geografia, prima, «Come si studia la geografia».
 Le proposte di giochi (dal documento «Didattica ludica Geografia», da *101 idee per la didattica ludica*, Erickson)
 stanno in `privati/giochi.js`, che come i testi privati **non va su GitHub**. Si vedono:
 - nella pagina di Geografia, sotto le lezioni a cui sono collegate (riquadro giallo «🎲 Giochi da valutare») e in fondo ai moduli;
-- nella pagina di «Alla scoperta di Roma» (il modulo nel catalogo è in standby);
+- nella pagina di «Esploriamo Roma» (il modulo nel catalogo è in standby);
 - tutte insieme in `privati/giochi-da-valutare.html`.
 
 In `privati/giochi.js`, per ogni proposta: `stato` («da valutare», «sì», «forse», «no»), `nota` (appunti),
@@ -287,6 +287,19 @@ browser (risposte, testi scritti, punteggi, dizionari scritti dai ragazzi, ingra
 dall'inizio, così un nuovo studente trova le attività pulite. Il primo tocco chiede conferma, il secondo cancella.
 Restano solo il sito salvato per l'uso senza internet, la modalità docente (tasto «Classi»), lo sfondo chiaro o
 scuro e il brano incollato dal docente nelle lezioni sul *Barone rampante*. Il pulsante è in `assets/barra.js`.
+
+## Pulsante «⏱ Timer» (nei giochi)
+
+Nei giochi, in basso a destra, c'è **⏱ Timer**: si sceglie il tempo (valori pronti, oppure minuti e secondi a scelta)
+e un grande conto alla rovescia copre il gioco. Comincia con **PARTI**, che poi diventa **RICOMINCIA**; ci sono anche
+**FERMA / RIPRENDI** e **NUOVO** (un altro tempo). Allo scadere suona e compare **VAI AL GIOCO**.
+Per averlo in un'altra pagina, aggiungi sotto la riga di `barra.js` (con gli stessi `../`):
+
+```html
+<script src="../../assets/timer.js"></script>
+```
+
+I tempi pronti sono nella riga `TEMPI` di `assets/timer.js`, in secondi.
 
 ## Storia, classe prima: «Seguiamo il filo della storia»
 

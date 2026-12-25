@@ -368,7 +368,7 @@ function paginaMateria(id) {
     var percorsi = [
       { id: "come", titolo: "Come", sottotitolo: "Gli strumenti per capire", descrizione: "Strumenti e concetti per leggere paesaggi e territori." },
       { id: "cosa", titolo: "Cosa", sottotitolo: territori[anno], descrizione: "Mettiamo in pratica quello che abbiamo imparato per conoscere i territori." },
-      { id: "roma", titolo: "Alla scoperta di Roma", sottotitolo: "La geografia sul campo", descrizione: "Osserviamo la città, raccogliamo informazioni e costruiamo un atlante dei quartieri." }
+      { id: "roma", titolo: "Esploriamo il mondo che ci circonda", sottotitolo: "La geografia sul campo" }
     ];
     /* i moduli di introduzione (percorso: "intro") stanno in cima, da soli, senza titolo di sezione */
     moduli.filter(function (m) { return m.percorso === "intro"; }).forEach(function (m) { gruppo.append(disegnaModulo(m, cercando)); });
@@ -379,7 +379,7 @@ function paginaMateria(id) {
       var sezione = el("section", { class: "percorso-geografia" + (scelti.every(function (m) { return m.standby; }) ? " percorso-in-standby" : ""), "aria-labelledby": titoloId },
         el("h3", { id: titoloId }, percorso.titolo),
         el("p", { class: "percorso-sottotitolo" }, percorso.sottotitolo),
-        el("p", { class: "percorso-descrizione" }, percorso.descrizione));
+        percorso.descrizione ? el("p", { class: "percorso-descrizione" }, percorso.descrizione) : null);
       scelti.forEach(function (m) { sezione.append(disegnaModulo(m, cercando)); });
       gruppo.append(sezione);
     });

@@ -121,6 +121,15 @@ var MODULI = [
         link: "geografia/prima/perche-la-geografia/lezioni/come-disegniamo-la-terra.html", uso: ["lim"],
         data: "2026-12-12",
         attivita: []
+      },
+      {
+        titolo: "Come descriviamo la Terra e chi ci abita?",
+        libri: ["paesaggi"],
+        pagine: "A16–A21, A141",
+        descrizione: "Con «7 miliardi» (Jovanotti): quanti siamo sulla Terra; le fotografie da terra, dall'alto e dai satelliti, ieri e oggi; i dati, le tabelle e l'ISTAT; cinque tipi di grafico con i dati della classe e dell'Italia; il GIS, una carta a strati. In chiusura: quale strumento uso?",
+        link: "geografia/prima/perche-la-geografia/lezioni/come-descriviamo-la-terra.html", uso: ["lim"],
+        data: "2026-12-23",
+        attivita: []
       }
     ],
     attivita: [
@@ -377,10 +386,13 @@ var MODULI = [
     classe: "prima",
     numero: "VIII",
     percorso: "roma",
-    titolo: "Alla scoperta di Roma",
-    descrizione: "Lezioni extra, non presenti nel libro: storia e geografia camminando per Roma. Si parte dalle pareti della stazione San Giovanni della metro C, poi cinque passeggiate (missioni), una per epoca, e un atlante da costruire insieme. Le missioni si possono fare anche cercando le informazioni sul web.",
+    titolo: "Esploriamo Roma",
+    descrizione: "Lezioni extra, non presenti nel libro: storia e geografia camminando per Roma. Si diventa esploratori con «Il piccolo principe», poi si parte dalle pareti della stazione San Giovanni della metro C per cinque passeggiate (missioni), una per epoca, e un atlante da costruire insieme. Le missioni si possono fare anche cercando le informazioni sul web.",
     link: "geografia/prima/alla-scoperta-di-roma/index.html",
     lezioni: [
+      { titolo: "Diventare esploratori: Il piccolo principe", descrizione: "Lezione extra. Prima tappa: il capitolo XV del «Piccolo principe», con il geografo che non esce mai e aspetta gli esploratori. Poi si esplora il quartiere e si raccolgono le prove.", link: "geografia/prima/perche-la-geografia/attivita/il-geografo-che-non-usciva-mai.html", data: "2026-12-24", attivita: [
+        { tipo: "Lettura", titolo: "Il geografo che non usciva mai", descrizione: "Leggi, rispondi, esplora vicino a casa e scrivi al geografo.", link: "geografia/prima/perche-la-geografia/attivita/il-geografo-che-non-usciva-mai.html", uso: ["da-soli"], data: "2026-12-24" }
+      ] },
       { titolo: "Punti di vista: la Terra dall'alto", descrizione: "Lezione extra. Dal tuffo di Google Earth fino a San Giovanni, alle prime testimonianze degli astronauti (Gagarin, Apollo 8, Collins, Mitchell).", link: "geografia/prima/alla-scoperta-di-roma/punti-di-vista.html", data: "2026-11-06", attivita: [
         { tipo: "Lettura", titolo: "Punti di vista", descrizione: "L'arancia blu, la simulazione dello zoom e le parole degli astronauti.", link: "geografia/prima/alla-scoperta-di-roma/punti-di-vista.html", uso: ["lim"], data: "2026-11-06" }
       ] },

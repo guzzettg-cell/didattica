@@ -550,4 +550,5 @@ const table=make('table'),head=make('tr');['Squadra','Punti','Risposte corrette'
 document.addEventListener('keydown',e=>{if(!pk||$('pacchi').hidden||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||''))return;if(pk.phase==='question'&&/^[1-4]$/.test(e.key))pkAnswer(+e.key-1);else if(e.key==='Enter'&&!['BUTTON','A'].includes(e.target.tagName))pkNext()});
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||''))return;if($('game').hidden||!state||['INPUT','SELECT','BUTTON'].includes(document.activeElement.tagName)&&e.key==='Enter')return;if(!state.answered&&/^[1-4]$/.test(e.key)){answer(+e.key-1)}else if(state.answered&&e.key==='Enter')$('next').click()});
 </script><script src="../../../../assets/barra.js"></script>
+<script src="../../../../assets/timer.js"></script>
 </body></html>
